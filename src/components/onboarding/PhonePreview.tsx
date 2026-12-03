@@ -142,11 +142,11 @@ export function PhonePreview({
                 </svg>
               </div>
 
-              {/* Avatar Frame with Soft Pink Ring */}
-              <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full p-1 bg-[#FCE7E7] shadow-sm">
+              {/* Avatar Frame with Soft Brand Ring */}
+              <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full p-1 bg-blush shadow-sm">
                 <div className="w-full h-full rounded-full overflow-hidden bg-white border border-stone-100 flex items-center justify-center shadow-inner">
                   {hasDisplayName || hasUsername ? (
-                    <div className="w-full h-full bg-gradient-to-tr from-[#E23744] via-[#CB202D] to-orange-400 flex items-center justify-center font-bold text-lg text-white">
+                    <div className="w-full h-full bg-gradient-to-tr from-brand via-brand-hover to-wine-soft flex items-center justify-center font-bold text-lg text-white">
                       {initial}
                     </div>
                   ) : (
@@ -166,7 +166,7 @@ export function PhonePreview({
                 {activeName}
               </h3>
               {(hasDisplayName || hasUsername) && (
-                <VerifiedBadgeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="#E23744" />
+                <VerifiedBadgeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               )}
             </div>
 
@@ -303,11 +303,11 @@ export function PhonePreview({
                       btnBg: 'bg-stone-200/70 text-zinc-800 hover:bg-stone-300',
                     },
                     {
-                      bg: 'bg-[#FCEBE6] text-zinc-900 border-rose-200/60',
-                      subText: 'text-rose-900/60',
-                      badgeBg: 'bg-rose-200/70 text-[#E23744]',
-                      icon: <CalendarIcon className="w-3.5 h-3.5 text-[#E23744]" />,
-                      btnBg: 'bg-rose-200/70 text-[#E23744] hover:bg-rose-300',
+                      bg: 'bg-blush text-zinc-900 border-blush-strong/60',
+                      subText: 'text-wine/70',
+                      badgeBg: 'bg-blush-strong/70 text-brand',
+                      icon: <CalendarIcon className="w-3.5 h-3.5 text-brand" />,
+                      btnBg: 'bg-blush-strong/70 text-brand hover:bg-blush-strong',
                     },
                     {
                       bg: 'bg-white text-zinc-900 border-stone-200/90 shadow-2xs',

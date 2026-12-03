@@ -262,7 +262,7 @@ export function OnboardingWizard({
               <span className="uppercase tracking-wider text-zinc-400 text-[10px]">
                 Phase {currentStep} of 4
               </span>
-              <span className="text-[#E23744] font-bold text-xs">
+              <span className="text-brand font-bold text-xs">
                 {currentStep === 1 && 'Reserve Vanity Link'}
                 {currentStep === 2 && 'Identity & Topics'}
                 {currentStep === 3 && 'Social Networks'}
@@ -275,7 +275,7 @@ export function OnboardingWizard({
                 <div
                   key={step}
                   className={`h-full transition-all duration-300 rounded-full ${
-                    step <= currentStep ? 'bg-[#E23744]' : 'bg-transparent'
+                    step <= currentStep ? 'bg-brand' : 'bg-transparent'
                   }`}
                 />
               ))}
@@ -284,12 +284,12 @@ export function OnboardingWizard({
 
           {/* Global Error Banner */}
           {globalError && (
-            <div className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-[#E23744] text-xs flex items-center justify-between gap-2 shadow-2xs animate-slide-down-fade shrink-0">
+            <div className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs flex items-center justify-between gap-2 shadow-2xs animate-slide-down-fade shrink-0">
               <span>{globalError}</span>
               <button
                 type="button"
                 onClick={() => setGlobalError(null)}
-                className="text-[#E23744] hover:opacity-75 text-xs font-bold"
+                className="text-red-600 hover:opacity-75 text-xs font-bold"
               >
                 ✕
               </button>

@@ -39,15 +39,15 @@ interface Step4StoreProps {
 function getPresetIcon(type: StoreDocItem['type']) {
   switch (type) {
     case 'document':
-      return <DocumentIcon className="w-4 h-4 text-[#E23744] shrink-0" />
+      return <DocumentIcon className="w-4 h-4 text-brand shrink-0" />
     case 'service':
-      return <CalendarIcon className="w-4 h-4 text-[#E23744] shrink-0" />
+      return <CalendarIcon className="w-4 h-4 text-brand shrink-0" />
     case 'product':
-      return <ProductIcon className="w-4 h-4 text-[#E23744] shrink-0" />
+      return <ProductIcon className="w-4 h-4 text-brand shrink-0" />
     case 'affiliate':
-      return <AffiliateIcon className="w-4 h-4 text-[#E23744] shrink-0" />
+      return <AffiliateIcon className="w-4 h-4 text-brand shrink-0" />
     default:
-      return <ShareIcon className="w-4 h-4 text-[#E23744] shrink-0" />
+      return <ShareIcon className="w-4 h-4 text-brand shrink-0" />
   }
 }
 
@@ -134,7 +134,7 @@ export function Step4Store({
               onClick={() => setNewItemType(type)}
               className={`text-[10px] font-semibold px-2 py-0.5 rounded-md capitalize transition cursor-pointer ${
                 newItemType === type
-                  ? 'bg-[#E23744] text-white shadow-2xs'
+                  ? 'bg-brand text-white shadow-2xs'
                   : 'bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-100'
               }`}
             >
@@ -149,14 +149,14 @@ export function Step4Store({
             value={newItemTitle}
             onChange={(e) => setNewItemTitle(e.target.value)}
             placeholder="Title (e.g. 2026 UI Kit, Resume PDF)"
-            className="h-8.5 px-3 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#E23744]"
+            className="h-8.5 px-3 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-brand"
           />
           <input
             type="url"
             value={newItemUrl}
             onChange={(e) => setNewItemUrl(e.target.value)}
             placeholder="Destination URL (drive, gumroad, site)"
-            className="h-8.5 px-3 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#E23744]"
+            className="h-8.5 px-3 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-brand"
           />
         </div>
 
@@ -166,7 +166,7 @@ export function Step4Store({
             value={newItemPrice}
             onChange={(e) => setNewItemPrice(e.target.value)}
             placeholder="Price or tag (e.g. $19, Free)"
-            className="w-32 h-8.5 px-3 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-[#E23744]"
+            className="w-32 h-8.5 px-3 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-brand"
           />
           <button
             type="button"
@@ -224,7 +224,7 @@ export function Step4Store({
           type="button"
           onClick={onFinish}
           disabled={isSubmitting}
-          className="flex-1 h-10 rounded-xl bg-[#E23744] hover:bg-[#CB202D] active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-[#E23744]/25 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
+          className="flex-1 h-10 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
         >
           {isSubmitting ? (
             <>

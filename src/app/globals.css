@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #E23744;
-  --color-brand-hover: #CB202D;
-  --color-brand-muted: rgba(226, 55, 68, 0.08);
+  --color-brand: #C81E3A;
+  --color-brand-hover: #A3162D;
+  --color-brand-muted: rgba(200, 30, 58, 0.08);
 
-  /* Cranberry family used for full-bleed landing sections */
-  --color-wine: #5C0F1B;
-  --color-wine-soft: #7A1826;
-  --color-blush: #FDEBED;
-  --color-blush-strong: #F8CDD2;
+  /* Refined ruby-cranberry & bordeaux family used for full-bleed landing sections */
+  --color-wine: #4A0D1B;
+  --color-wine-soft: #661427;
+  --color-blush: #FDF2F4;
+  --color-blush-strong: #FCE7EB;
 
-  --color-ink: #18181B;
+  --color-ink: #111113;
   --color-ink-soft: #27272A;
 
   --color-surface-app: #FFFFFF;
-  --color-surface-panel: #F7F7F5;
+  --color-surface-panel: #F8F8F7;
   --color-surface-card: #FFFFFF;
   --color-surface-input: #FFFFFF;
-  --color-surface-subtle: #EEEEEC;
+  --color-surface-subtle: #F0EFED;
 
-  --color-border-subtle: #E8E8E5;
-  --color-border-default: #D8D8D4;
+  --color-border-subtle: #E6E5E2;
+  --color-border-default: #D4D3CE;
 
-  --color-text-primary: #18181B;
+  --color-text-primary: #111113;
   --color-text-secondary: #3F3F46;
   --color-text-muted: #71717A;
   --color-text-subtle: #A1A1AA;
@@ -91,7 +91,7 @@
 
 :root {
   --background: #FFFFFF;
-  --foreground: #18181B;
+  --foreground: #111113;
 }
 
 html {
@@ -104,7 +104,7 @@ body {
 }
 
 ::selection {
-  background-color: rgb(226 55 68 / 0.1);
+  background-color: rgb(200 30 58 / 0.12);
   color: var(--color-brand);
 }
 
@@ -241,4 +241,104 @@ body {
 
 .animate-float-gentle {
   animation: floatGentle 3s ease-in-out infinite;
+}
+
+@keyframes qr-sweep {
+  0% {
+    transform: translateX(-14px);
+  }
+  58%,
+  100% {
+    transform: translateX(56px);
+  }
+}
+
+@keyframes qr-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.qr-shine-sweep {
+  animation: qr-sweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.qr-shine-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: qr-sparkle 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-shine-sweep {
+    animation: none;
+  }
+  .qr-shine-sparkle {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Styled native <progress> bar for dashboard setup completion */
+.lb-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  border-radius: 9999px;
+  background-color: var(--color-surface-subtle);
+}
+
+.lb-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.lb-progress::-webkit-progress-value {
+  background-color: var(--color-ink);
+  border-radius: 9999px;
+  transition: inline-size 0.35s var(--ease-out-quart);
+}
+
+.lb-progress::-moz-progress-bar {
+  background-color: var(--color-ink);
+  border-radius: 9999px;
+  transition: inline-size 0.35s var(--ease-out-quart);
+}
+
+@keyframes promo-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.promo-zoom-cycle {
+  animation: promo-zoom 10s ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-zoom-cycle {
+    animation: none;
+  }
 }

@@ -75,7 +75,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           className={`group relative flex items-center h-11 w-full rounded-xl bg-white border transition-all duration-150 shadow-2xs cursor-text ${
             hasError
               ? 'border-red-400 ring-2 ring-red-500/10 bg-red-50/20'
-              : 'border-zinc-300 focus-within:border-[#E23744] focus-within:ring-3 focus-within:ring-[#E23744]/10 hover:border-zinc-400'
+              : 'border-zinc-300 focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/10 hover:border-zinc-400'
           }`}
         >
           {/* Prefix (e.g., linkboost.bio/) */}
@@ -175,7 +175,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           <div
             id={errorId}
             role="alert"
-            className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-[#E23744] animate-slide-down-fade"
+            className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-red-600 animate-slide-down-fade"
           >
             <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
               <path
