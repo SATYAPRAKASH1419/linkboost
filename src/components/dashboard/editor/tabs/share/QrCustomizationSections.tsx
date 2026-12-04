@@ -31,17 +31,11 @@ export function QrCustomizationSections({
   return (
     <>
       {/* QR Style Presets */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">Style</h3>
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-text-muted">
-            <span className="rounded-full bg-wine px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-blush">
-              Pro
-            </span>
-            <span>styles</span>
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+      <div className="space-y-3 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
+        <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
+          Signature QR styles
+        </p>
+        <div className="grid grid-cols-3 gap-2">
           {QR_STYLE_PRESETS.map((preset) => {
             const active = qrSettings.style === preset.id;
             const thumbSettings: QrCodeSettings = {
@@ -54,13 +48,13 @@ export function QrCustomizationSections({
                 key={preset.id}
                 type="button"
                 onClick={() => onChange({ ...preset.settings, style: preset.id })}
-                className={`group relative flex flex-col items-center gap-1.5 rounded-2xl border p-2 text-center transition-all ${
+                className={`group relative p-2 rounded-xl border text-center transition-all cursor-pointer ${
                   active
-                    ? 'border-ink bg-surface-card ring-1 ring-ink shadow-sm'
-                    : 'border-border-subtle bg-surface-card hover:border-border-default'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30'
+                    : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400'
                 }`}
               >
-                <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-surface-panel p-1">
+                <div className="relative w-full aspect-square overflow-hidden rounded-lg bg-stone-100 dark:bg-zinc-900 p-1 mb-1.5">
                   <QrCodeSvg
                     settings={thumbSettings}
                     url={fullUrl}
@@ -69,26 +63,26 @@ export function QrCustomizationSections({
                     ariaLabel={`${preset.name} QR preset`}
                   />
                   {preset.pro && (
-                    <span className="absolute top-1 right-1 rounded-full bg-wine px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-blush">
+                    <span className="absolute top-1 right-1 rounded-full bg-rose-600 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white">
                       Pro
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] font-semibold text-text-primary leading-tight">
+                <span className="text-[11px] font-semibold text-stone-800 dark:text-zinc-200 leading-tight">
                   {preset.name}
                 </span>
               </button>
             );
           })}
         </div>
-      </div>
 
-      {/* Caption */}
-      <div className="rounded-2xl border border-border-subtle bg-surface-card p-4">
-        <label className="block space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-text-primary">Caption</span>
-            <span className="font-mono text-[11px] text-text-muted">
+        {/* Caption */}
+        <div>
+          <div className="flex items-center justify-between mb-1">
+            <label className="text-xs font-medium text-stone-700 dark:text-zinc-300">
+              Card caption
+            </label>
+            <span className="font-mono text-[11px] text-stone-400">
               {qrSettings.caption.length}/32
             </span>
           </div>
@@ -98,43 +92,42 @@ export function QrCustomizationSections({
             value={qrSettings.caption}
             onChange={(e) => onChange({ caption: e.target.value })}
             placeholder="Scan to open my page"
-            className="w-full rounded-xl border border-border-subtle bg-surface-input px-3 py-2 text-xs text-text-primary placeholder:text-text-subtle focus:border-ink focus:outline-none"
+            className="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-rose-600"
           />
-        </label>
+        </div>
+
+        {/* Live Scan Check */}
+        {scanState !== 'unavailable' && (
+          <div
+            className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-medium ${
+              scanState === 'warn'
+                ? 'border border-dashed border-rose-500 bg-rose-50/50 dark:bg-rose-950/20 text-stone-800 dark:text-stone-200'
+                : 'border border-stone-200/80 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900/60 text-stone-700 dark:text-zinc-300'
+            }`}
+          >
+            <span
+              className={`h-2 w-2 shrink-0 ${
+                scanState === 'ok'
+                  ? 'rounded-full bg-emerald-500'
+                  : scanState === 'warn'
+                    ? 'rotate-45 rounded-[2px] border-2 border-rose-500'
+                    : 'rounded-full border-2 border-stone-400 animate-pulse'
+              }`}
+              aria-hidden="true"
+            />
+            <span>
+              {scanState === 'checking'
+                ? 'Checking scan…'
+                : scanState === 'ok'
+                  ? 'Scan check passed'
+                  : 'May not scan. Try stronger contrast or a fuller shape.'}
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Live Scan Check */}
-      {scanState !== 'unavailable' && (
-        <div
-          className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold ${
-            scanState === 'warn'
-              ? 'border border-dashed border-ink bg-surface-panel text-text-primary'
-              : 'border border-border-subtle bg-surface-panel text-text-primary'
-          }`}
-        >
-          <span
-            className={`h-2.5 w-2.5 shrink-0 ${
-              scanState === 'ok'
-                ? 'rounded-full bg-emerald-600'
-                : scanState === 'warn'
-                  ? 'rotate-45 rounded-[2px] border-2 border-ink'
-                  : 'rounded-full border-2 border-ink animate-pulse'
-            }`}
-            aria-hidden="true"
-          />
-          <span>
-            {scanState === 'checking'
-              ? 'Checking scan…'
-              : scanState === 'ok'
-                ? 'Scan check passed'
-                : 'May not scan. Try stronger contrast or a fuller shape.'}
-          </span>
-        </div>
-      )}
-
       {/* Shape Controls */}
-      <div className="space-y-3 rounded-2xl border border-border-subtle bg-surface-card p-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">Style Details</h3>
+      <div className="space-y-3.5 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
         <OptionGroup<QrModuleStyle>
           label="Dots"
           value={qrSettings.moduleStyle}
@@ -169,10 +162,9 @@ export function QrCustomizationSections({
       </div>
 
       {/* Shine Controls */}
-      <div className="space-y-3 rounded-2xl border border-border-subtle bg-surface-card p-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">Shine</h3>
+      <div className="space-y-3.5 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
         <OptionGroup<QrShineEffect>
-          label="Effect"
+          label="Foil shine effect"
           value={qrSettings.shine}
           options={[
             { id: 'off', label: 'Off' },
@@ -185,8 +177,8 @@ export function QrCustomizationSections({
           <div className="space-y-3 pt-1">
             <label className="block space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-text-secondary">Strength</span>
-                <span className="font-mono text-[11px] text-text-muted">{qrSettings.shineStrength}</span>
+                <span className="font-medium text-stone-700 dark:text-zinc-300">Strength</span>
+                <span className="font-mono text-[11px] text-stone-400">{qrSettings.shineStrength}</span>
               </div>
               <input
                 type="range"
@@ -194,13 +186,13 @@ export function QrCustomizationSections({
                 max={100}
                 value={qrSettings.shineStrength}
                 onChange={(e) => onChange({ shineStrength: Number(e.target.value) })}
-                className="w-full accent-ink"
+                className="w-full accent-rose-600 cursor-pointer"
               />
             </label>
             <label className="block space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-text-secondary">Speed</span>
-                <span className="font-mono text-[11px] text-text-muted">{qrSettings.shineSpeed}</span>
+                <span className="font-medium text-stone-700 dark:text-zinc-300">Speed</span>
+                <span className="font-mono text-[11px] text-stone-400">{qrSettings.shineSpeed}</span>
               </div>
               <input
                 type="range"
@@ -208,7 +200,7 @@ export function QrCustomizationSections({
                 max={100}
                 value={qrSettings.shineSpeed}
                 onChange={(e) => onChange({ shineSpeed: Number(e.target.value) })}
-                className="w-full accent-ink"
+                className="w-full accent-rose-600 cursor-pointer"
               />
             </label>
             <OptionGroup<QrShineTint>
@@ -226,8 +218,8 @@ export function QrCustomizationSections({
       </div>
 
       {/* Colour Controls */}
-      <div className="space-y-2.5 rounded-2xl border border-border-subtle bg-surface-card p-4">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">Colour</h3>
+      <div className="space-y-3 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
+        <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">Colors</p>
         <ColorRow
           label="Foreground"
           value={qrSettings.fgColor}

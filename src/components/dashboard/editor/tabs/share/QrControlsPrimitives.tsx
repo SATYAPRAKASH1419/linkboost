@@ -13,8 +13,8 @@ export function OptionGroup<T extends string>({
 }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-[11px] font-semibold text-text-secondary">{label}</p>
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-border-subtle bg-surface-panel p-1">
+      <p className="text-xs font-medium text-stone-700 dark:text-zinc-300">{label}</p>
+      <div className="flex flex-wrap gap-1 rounded-xl bg-stone-100 dark:bg-zinc-900 p-1">
         {options.map((opt) => {
           const active = value === opt.id;
           return (
@@ -22,10 +22,10 @@ export function OptionGroup<T extends string>({
               key={opt.id}
               type="button"
               onClick={() => onSelect(opt.id)}
-              className={`flex-1 min-w-[64px] rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`flex-1 min-w-[64px] rounded-lg px-2.5 py-1.5 text-[11px] font-medium cursor-pointer transition-colors ${
                 active
-                  ? 'bg-ink text-white shadow-xs'
-                  : 'text-text-secondary hover:bg-surface-card hover:text-text-primary'
+                  ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                  : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
               }`}
             >
               {opt.label}
@@ -47,20 +47,20 @@ export function ToggleRow({
   onToggle: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-card px-3.5 py-2.5">
-      <span className="text-xs font-medium text-text-primary">{label}</span>
+    <div className="flex items-center justify-between gap-3 py-1">
+      <span className="text-xs text-stone-700 dark:text-zinc-300">{label}</span>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         onClick={onToggle}
-        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-          checked ? 'bg-ink' : 'bg-border-default'
+        className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
+          checked ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
         }`}
       >
         <span
-          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-xs transition-transform ${
-            checked ? 'translate-x-[18px]' : 'translate-x-[3px]'
+          className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+            checked ? 'translate-x-5' : 'translate-x-0'
           }`}
         />
       </button>
@@ -78,17 +78,19 @@ export function ColorRow({
   onChange: (hex: string) => void;
 }) {
   return (
-    <label className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-card px-3.5 py-2 cursor-pointer">
-      <span className="text-xs font-medium text-text-primary">{label}</span>
-      <span className="flex items-center gap-2">
-        <span className="font-mono text-[11px] uppercase text-text-muted">{value}</span>
+    <div className="flex items-center justify-between gap-3">
+      <span className="text-xs text-stone-700 dark:text-zinc-300">{label}</span>
+      <label className="flex items-center gap-2 px-2.5 py-1 rounded-lg border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-900 cursor-pointer">
         <input
           type="color"
           value={value.toLowerCase()}
           onChange={(e) => onChange(e.target.value)}
-          className="h-7 w-7 cursor-pointer rounded-lg border border-border-subtle bg-transparent p-0"
+          className="w-4 h-4 rounded border-0 bg-transparent cursor-pointer"
         />
-      </span>
-    </label>
+        <span className="text-[11px] font-mono uppercase text-stone-700 dark:text-zinc-300">
+          {value}
+        </span>
+      </label>
+    </div>
   );
 }

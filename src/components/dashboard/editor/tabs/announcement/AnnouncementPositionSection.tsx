@@ -2,7 +2,6 @@
 
 import type {
   AnnouncementSettings,
-  AnnouncementSpeed,
   AnnouncementStyle,
 } from '../../types';
 import { ANNOUNCEMENT_POSITIONS } from './announcementConstants';
@@ -11,7 +10,6 @@ import { PositionWireframe } from './AnnouncementWireframes';
 interface AnnouncementPositionSectionProps {
   position: AnnouncementSettings['position'];
   style: AnnouncementStyle;
-  speed: AnnouncementSpeed;
   align: AnnouncementSettings['align'];
   bgColor: string;
   onChange: (patch: Partial<AnnouncementSettings>) => void;
@@ -20,7 +18,6 @@ interface AnnouncementPositionSectionProps {
 export function AnnouncementPositionSection({
   position,
   style,
-  speed,
   align,
   bgColor,
   onChange,
@@ -44,10 +41,10 @@ export function AnnouncementPositionSection({
               role="radio"
               aria-checked={active}
               onClick={() => onChange({ position: pos.id })}
-              className={`relative flex items-center gap-3 rounded-xl border p-3 text-left transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              className={`relative flex items-center gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-ink bg-surface-card ring-1 ring-ink'
-                  : 'border-border-subtle bg-surface-card hover:border-border-default'
+                  ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                  : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300'
               }`}
             >
               <PositionWireframe position={pos.id} bgColor={bgColor} />
@@ -64,48 +61,26 @@ export function AnnouncementPositionSection({
         })}
       </div>
 
-      {style === 'marquee' ? (
+      {style !== 'marquee' && style !== 'pill' && (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-card px-3.5 py-2.5">
-          <span className="text-xs font-medium text-text-primary">Scroll speed</span>
-          <div className="inline-flex items-center gap-1 rounded-lg bg-surface-panel p-0.5 border border-border-subtle">
-            {(['slow', 'normal', 'fast'] as AnnouncementSpeed[]).map((s) => (
+          <span className="text-xs font-medium text-text-primary">Content alignment</span>
+          <div className="inline-flex items-center p-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900">
+            {(['left', 'center'] as const).map((a) => (
               <button
-                key={s}
+                key={a}
                 type="button"
-                onClick={() => onChange({ speed: s })}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-medium capitalize transition-all ${
-                  speed === s
-                    ? 'bg-surface-card text-text-primary shadow-xs'
-                    : 'text-text-muted hover:text-text-primary'
+                onClick={() => onChange({ align: a })}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                  align === a
+                    ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
-                {s}
+                {a}
               </button>
             ))}
           </div>
         </div>
-      ) : (
-        style !== 'pill' && (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-card px-3.5 py-2.5">
-            <span className="text-xs font-medium text-text-primary">Content alignment</span>
-            <div className="inline-flex items-center gap-1 rounded-lg bg-surface-panel p-0.5 border border-border-subtle">
-              {(['left', 'center'] as const).map((a) => (
-                <button
-                  key={a}
-                  type="button"
-                  onClick={() => onChange({ align: a })}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-medium capitalize transition-all ${
-                    align === a
-                      ? 'bg-surface-card text-text-primary shadow-xs'
-                      : 'text-text-muted hover:text-text-primary'
-                  }`}
-                >
-                  {a}
-                </button>
-              ))}
-            </div>
-          </div>
-        )
       )}
     </div>
   );

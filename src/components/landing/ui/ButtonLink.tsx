@@ -5,10 +5,10 @@ type ButtonSize = 'md' | 'lg'
 
 /** `--fill` is the color that rises through the button on hover (see `fill-hover` in globals.css) */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  brand: 'bg-brand text-white [--fill:var(--color-ink)]',
+  brand: 'bg-brand text-white [--fill:var(--color-brand-hover)]',
   ink: 'bg-ink text-white [--fill:var(--color-wine)]',
-  light: 'bg-white text-ink [--fill:var(--color-ink)] hover:text-white',
-  outline: 'border border-current/25 text-current [--fill:var(--color-ink)] hover:border-ink hover:text-white',
+  light: 'bg-white text-[#292326] [--fill:#292326] hover:text-white',
+  outline: 'border border-current/25 text-current [--fill:var(--color-brand)] hover:border-brand hover:text-white',
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

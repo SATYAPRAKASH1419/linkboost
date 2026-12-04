@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { BlockCoreDraft } from './BlockFieldsForm';
 import { AddBlockConfigView } from './AddBlockConfigView';
 import { AddBlockLibraryView } from './AddBlockLibraryView';
@@ -216,9 +217,9 @@ export function AddBlockModal({
     });
   }
 
-  return (
+  const modalNode = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-6 backdrop-blur-[3px]"
+      className="studio-darkroom fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-6 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-label="Add block to page"
@@ -226,7 +227,7 @@ export function AddBlockModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex h-[min(660px,92vh)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-border-default bg-surface-card shadow-2xl">
+      <div className="studio-inspector flex h-[min(660px,92vh)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-border-default bg-surface-card text-text-primary shadow-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-border-subtle bg-surface-panel/45 px-5 py-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
             {selectedItem ? (
@@ -317,4 +318,7 @@ export function AddBlockModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalNode, document.body);
 }

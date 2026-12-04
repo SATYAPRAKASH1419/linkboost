@@ -5,9 +5,6 @@ import type { DesignState, DesignSetters } from '../types';
 import { getButtonShadowCss } from '../preview/previewPalettes';
 import {
   COLOR_HARMONIES,
-  getContrastBadge,
-  getContrastRatio,
-  pickAccessibleTextColor,
 } from './themeUtils';
 
 interface Props {
@@ -30,13 +27,6 @@ export function ColorsPanel({ state, setters }: Props) {
     { label: 'Page text', desc: 'Bio, handle & details', hex: state.pageTextColor, onChange: setters.setPageTextColor },
     { label: 'Title', desc: 'Profile display name', hex: state.titleColor, onChange: setters.setTitleColor },
   ];
-
-  const pageContrast = getContrastBadge(
-    getContrastRatio(state.pageTextColor, state.bgColor),
-  );
-  const btnContrast = getContrastBadge(
-    getContrastRatio(state.btnTextColor, state.btnColor),
-  );
 
   function handleInvertButtonColors() {
     const prevBtn = state.btnColor;
@@ -113,10 +103,10 @@ export function ColorsPanel({ state, setters }: Props) {
                   setters.setPageTextColor(h.text);
                   setters.setTitleColor(h.text);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink bg-surface-subtle text-text-primary font-semibold'
-                    : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500'
                 }`}
               >
                 <span className="flex -space-x-1">
@@ -142,55 +132,6 @@ export function ColorsPanel({ state, setters }: Props) {
             <ColorPill hex={hex} label={label} onChange={onChange} />
           </div>
         ))}
-      </div>
-
-      {/* Contrast Summary */}
-      <div className="rounded-xl border border-border-subtle bg-surface-panel/40 p-3.5 space-y-2">
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-semibold text-text-primary">Accessibility contrast</p>
-          {(pageContrast.tone === 'poor' || btnContrast.tone === 'poor') && (
-            <button
-              type="button"
-              onClick={() => {
-                if (pageContrast.tone === 'poor') {
-                  const fixed = pickAccessibleTextColor(state.bgColor);
-                  setters.setPageTextColor(fixed);
-                  setters.setTitleColor(fixed);
-                }
-                if (btnContrast.tone === 'poor') {
-                  setters.setBtnTextColor(pickAccessibleTextColor(state.btnColor));
-                }
-              }}
-              className="text-[11px] font-semibold text-brand hover:underline"
-            >
-              Auto-fix low contrast
-            </button>
-          )}
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {[
-            { label: 'Page text / BG', badge: pageContrast },
-            { label: 'Btn text / Btn', badge: btnContrast },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-card px-2.5 py-1.5 text-[11px]"
-            >
-              <span className="text-text-secondary">{item.label}</span>
-              <span
-                className={`font-mono font-semibold ${
-                  item.badge.tone === 'good'
-                    ? 'text-emerald-700'
-                    : item.badge.tone === 'warn'
-                      ? 'text-amber-700'
-                      : 'text-brand'
-                }`}
-              >
-                {item.badge.ratioText}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

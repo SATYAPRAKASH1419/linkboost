@@ -92,12 +92,20 @@ export function BlockViewPicker({ value, onChange, compact = false }: BlockViewP
               role="radio"
               aria-checked={active}
               onClick={() => onChange(opt.id)}
-              className={`flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 ${
                 active
-                  ? 'border-ink bg-surface-card ring-1 ring-ink shadow-xs'
-                  : 'border-border-subtle bg-surface-card/70 hover:border-border-default hover:bg-surface-card'
+                  ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                  : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300'
               }`}
             >
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 right-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white"
+                >
+                  ✓
+                </span>
+              )}
               <div className="flex h-11 w-full items-center justify-center rounded-lg bg-surface-panel px-2">
                 <LayoutWireframe id={opt.id} active={active} />
               </div>

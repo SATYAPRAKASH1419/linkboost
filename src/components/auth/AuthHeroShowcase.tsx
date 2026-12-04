@@ -3,7 +3,7 @@ import { AUTH_COPY } from '@/lib/constants/auth'
 
 export function AuthHeroShowcase() {
   return (
-    <section className="hidden lg:block lg:w-1/2 h-full relative border-r border-zinc-200 overflow-hidden bg-[#FAF9F5]">
+    <section className="hidden lg:block lg:w-1/2 h-full relative border-r border-border-subtle overflow-hidden bg-surface-app">
       {/* 100% Full Edge-to-Edge Storefront Graphic */}
       <Image
         src={AUTH_COPY.hero.imageSrc}

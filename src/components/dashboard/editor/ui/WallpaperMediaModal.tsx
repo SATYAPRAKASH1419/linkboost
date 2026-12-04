@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   DEFAULT_WALLPAPER_TRANSFORM,
   type WallpaperTransform,
@@ -158,7 +159,7 @@ export function WallpaperMediaModal({
     dragStartRef.current = null;
   }
 
-  return (
+  const modalNode = (
     <div
       role="dialog"
       aria-modal="true"
@@ -166,9 +167,9 @@ export function WallpaperMediaModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) requestClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overscroll-contain overflow-y-auto"
+      className="studio-darkroom fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4 overscroll-contain overflow-y-auto"
     >
-      <div className="w-full max-w-md rounded-2xl border border-border-default bg-surface-card p-5 shadow-xl space-y-4 my-auto">
+      <div className="studio-inspector w-full max-w-md rounded-2xl border border-border-default bg-surface-card text-text-primary p-5 shadow-xl space-y-4 my-auto">
         {/* Header */}
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -452,4 +453,7 @@ export function WallpaperMediaModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalNode, document.body);
 }

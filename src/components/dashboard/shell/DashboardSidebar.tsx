@@ -12,6 +12,7 @@ import {
   NavIcon,
   SidebarToggleIcon,
 } from './DashboardIcons';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 function SidebarChildLinks({
   childrenItems,
@@ -215,6 +216,8 @@ export function DashboardSidebar({
       </nav>
 
       <div className="border-t border-border-subtle p-2.5 space-y-2">
+        <ThemeToggle variant="sidebar" collapsed={isCollapsed} />
+
         <Link
           href="/dashboard/refer"
           onClick={onCloseMobile}

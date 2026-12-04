@@ -33,7 +33,7 @@ export function AnnouncementColorsSection({
           </p>
         </div>
         <div
-          className="inline-flex items-center gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle"
+          className="inline-flex items-center p-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900"
           role="radiogroup"
           aria-label="Background fill mode"
         >
@@ -42,10 +42,10 @@ export function AnnouncementColorsSection({
             role="radio"
             aria-checked={!bgGradient}
             onClick={() => onChange({ bgGradient: null })}
-            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+            className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
               !bgGradient
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             Solid
@@ -59,10 +59,10 @@ export function AnnouncementColorsSection({
                 bgGradient: `linear-gradient(90deg, ${customGradStart} 0%, ${customGradEnd} 100%)`,
               })
             }
-            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+            className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
               bgGradient
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             Gradient
@@ -84,10 +84,10 @@ export function AnnouncementColorsSection({
                     onClick={() =>
                       onChange({ bgColor: preset.bg, bgGradient: null, textColor: preset.text })
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'border-ink bg-surface-panel text-text-primary ring-1 ring-ink'
-                        : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary'
+                        ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold'
+                        : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500'
                     }`}
                   >
                     <span
@@ -138,10 +138,10 @@ export function AnnouncementColorsSection({
                         textColor: preset.text,
                       })
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'border-ink bg-surface-panel text-text-primary ring-1 ring-ink'
-                        : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary'
+                        ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold'
+                        : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500'
                     }`}
                   >
                     <span

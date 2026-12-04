@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowUp, Copy, Trash2 } from 'lucide-react';
 import { PlusIcon } from '@/components/dashboard/shell/DashboardIcons';
 import { AddBlockModal, type AddBlockPayload } from '../blocks/AddBlockModal';
 import { BlockCard } from '../blocks/BlockCard';
+import { BlockCardInlineEditor } from '../blocks/BlockCardInlineEditor';
 import { SocialIconsBar } from '../blocks/SocialIconsBar';
 import type { EditorBlock, BlockFilter, SocialLinkItem, SocialPlatform } from '../types';
 
@@ -12,6 +14,8 @@ interface BlocksTabProps {
   socials: SocialLinkItem[];
   filter: BlockFilter;
   showAddBar: boolean;
+  selectedBlockId?: string | null;
+  onSelectBlock?: (id: string | null) => void;
   onFilterChange: (f: BlockFilter) => void;
   onOpenAddBar: () => void;
   onCloseAddBar: () => void;
@@ -25,6 +29,7 @@ interface BlocksTabProps {
   onHoverBlock: (id: string | null) => void;
   onToggleSocial: (id: SocialPlatform) => void;
   onUpdateSocialUrl: (id: SocialPlatform, url: string) => void;
+  onReorderSocial?: (fromIndex: number, toIndex: number) => void;
 }
 
 const FILTER_PILLS: { id: BlockFilter; label: string }[] = [
@@ -39,6 +44,8 @@ export function BlocksTab({
   socials,
   filter,
   showAddBar,
+  selectedBlockId,
+  onSelectBlock,
   onFilterChange,
   onOpenAddBar,
   onCloseAddBar,
@@ -52,6 +59,7 @@ export function BlocksTab({
   onHoverBlock,
   onToggleSocial,
   onUpdateSocialUrl,
+  onReorderSocial,
 }: BlocksTabProps) {
   const filteredBlocks = blocks.filter((b) =>
     filter === 'all' ? true : b.type === filter,
@@ -102,6 +110,14 @@ export function BlocksTab({
     }
     return blocks.length;
   }
+
+  useEffect(() => {
+    if (!selectedBlockId) return;
+    const el = itemRefs.current[selectedBlockId];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [selectedBlockId]);
 
   useEffect(() => {
     if (!dragState) return;
@@ -264,6 +280,125 @@ export function BlocksTab({
     return dragState.dropIndex === slotIndex;
   };
 
+  const selectedBlock = selectedBlockId
+    ? blocks.find((b) => b.id === selectedBlockId) ?? null
+    : null;
+
+  if (selectedBlock) {
+    const idx = blocks.findIndex((b) => b.id === selectedBlock.id);
+    const typeLabel =
+      selectedBlock.type === 'product_card'
+        ? 'Product'
+        : selectedBlock.type === 'header'
+          ? 'Header'
+          : 'Link';
+
+    return (
+      <div className="space-y-5">
+        <div className="flex items-center justify-between gap-2 pb-4 border-b border-stone-200/80 dark:border-zinc-800">
+          <button
+            type="button"
+            onClick={() => onSelectBlock?.(null)}
+            className="flex items-center gap-1.5 text-xs font-medium text-stone-600 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>All blocks</span>
+          </button>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => onMove(idx, -1)}
+              disabled={idx <= 0}
+              title="Move up"
+              aria-label="Move block up"
+              className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-100 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-30 cursor-pointer"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onMove(idx, 1)}
+              disabled={idx >= blocks.length - 1}
+              title="Move down"
+              aria-label="Move block down"
+              className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-100 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-30 cursor-pointer"
+            >
+              <ArrowDown className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onDuplicateBlock(selectedBlock.id)}
+              title="Duplicate block"
+              aria-label="Duplicate block"
+              className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-100 dark:hover:bg-zinc-800 dark:hover:text-white cursor-pointer"
+            >
+              <Copy className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onRemove(selectedBlock.id);
+                onSelectBlock?.(null);
+              }}
+              title="Delete block"
+              aria-label="Delete block"
+              className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs text-stone-500 dark:text-zinc-400">
+            Editing {typeLabel} · <span className="font-mono-tabular">{selectedBlock.clicks} clicks</span>
+          </p>
+          <h3 className="font-display text-base font-bold text-stone-900 dark:text-stone-100 mt-0.5 truncate">
+            {selectedBlock.title || 'Untitled block'}
+          </h3>
+        </div>
+
+        <BlockCardInlineEditor
+          key={selectedBlock.id}
+          block={selectedBlock}
+          onSave={(patch) => {
+            onUpdateBlock(selectedBlock.id, patch);
+            onSelectBlock?.(null);
+          }}
+          onCancel={() => onSelectBlock?.(null)}
+        />
+
+        <div className="pt-3 border-t border-stone-200/70 dark:border-zinc-800 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">
+              Visible on live page
+            </p>
+            <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+              Hide without deleting content
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={selectedBlock.enabled}
+            aria-label={`Show ${selectedBlock.title} on page`}
+            onClick={() => onToggle(selectedBlock.id)}
+            className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer ${
+              selectedBlock.enabled ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
+            }`}
+          >
+            <span
+              className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                selectedBlock.enabled ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`space-y-4 ${dragState ? 'cursor-grabbing select-none' : ''}`}>
       {/* Screen-reader live region for reorder announcements */}
@@ -272,20 +407,20 @@ export function BlocksTab({
       </div>
 
       {/* Header + Primary Add CTA */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <h2 className="text-base font-semibold text-text-primary tracking-tight">
-            Block editor
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+            Blocks
           </h2>
-          <span className="rounded-full bg-surface-panel px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-text-muted border border-border-subtle">
+          <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5 font-mono-tabular">
             {enabledCount} live · {totalClicks} clicks
-          </span>
+          </p>
         </div>
 
         <button
           type="button"
           onClick={() => (showAddBar ? onCloseAddBar() : onOpenAddBar())}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink px-3.5 text-xs font-semibold text-white transition-all hover:bg-ink-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="px-3.5 py-2 rounded-xl bg-[#161514] dark:bg-white text-white dark:text-[#161514] text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
         >
           <PlusIcon className={`w-3.5 h-3.5 transition-transform ${showAddBar ? 'rotate-45' : ''}`} />
           <span>{showAddBar ? 'Close' : 'Add block'}</span>
@@ -297,12 +432,13 @@ export function BlocksTab({
         socials={socials}
         onToggleSocial={onToggleSocial}
         onUpdateSocialUrl={onUpdateSocialUrl}
+        onReorderSocial={onReorderSocial}
       />
 
       {/* Segmented filter bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="space-y-1.5">
         <div
-          className="inline-flex items-center gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle"
+          className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900"
           role="tablist"
           aria-label="Filter blocks by type"
         >
@@ -316,28 +452,21 @@ export function BlocksTab({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onFilterChange(pill.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-surface-card text-text-primary shadow-xs'
-                    : 'text-text-muted hover:text-text-primary'
+                    ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
-                <span>{pill.label}</span>
-                <span
-                  className={`font-mono text-[10px] tabular-nums ${
-                    active ? 'text-text-secondary' : 'text-text-subtle'
-                  }`}
-                >
-                  {count}
-                </span>
+                {pill.id === 'all' ? `All (${count})` : pill.label}
               </button>
             );
           })}
         </div>
 
         {!canReorder && filteredBlocks.length > 1 && (
-          <p className="text-[11px] text-text-muted">
-            Switch to <button type="button" onClick={() => onFilterChange('all')} className="font-semibold text-text-primary underline underline-offset-2">All</button> to reorder
+          <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+            Switch to <button type="button" onClick={() => onFilterChange('all')} className="font-semibold text-stone-900 dark:text-white underline underline-offset-2 cursor-pointer">All</button> to reorder
           </p>
         )}
       </div>
@@ -385,7 +514,7 @@ export function BlocksTab({
           </div>
         </div>
       ) : (
-        <div ref={listRef} className="relative space-y-2.5">
+        <div ref={listRef} className="relative divide-y divide-stone-200/70 dark:divide-zinc-800/80">
           {filteredBlocks.map((block, visibleIdx) => {
             const fullIndex = blocks.findIndex((b) => b.id === block.id);
             const isDragging = dragState?.id === block.id;
@@ -404,6 +533,7 @@ export function BlocksTab({
 
                 <BlockCard
                   block={block}
+                  isSelected={selectedBlockId === block.id}
                   fullIndex={fullIndex}
                   totalCount={blocks.length}
                   isFeatured={block.id === firstEnabledId}
@@ -426,6 +556,7 @@ export function BlocksTab({
                     }
                   }}
                   onHoverChange={onHoverBlock}
+                  onSelect={(id) => onSelectBlock?.(id)}
                   onToggle={onToggle}
                   onUpdate={onUpdateBlock}
                   onDuplicate={onDuplicateBlock}

@@ -68,6 +68,16 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
     onToggleGroup: toggleGroup,
   };
 
+  const isStudioRoute = pathname.startsWith('/dashboard/editor');
+
+  if (isStudioRoute) {
+    return (
+      <div className="fixed inset-0 overflow-hidden flex flex-col bg-[#F3F1EC] dark:bg-[#111113] text-text-primary">
+        {children}
+      </div>
+    );
+  }
+
   return (
     <div className="fixed inset-0 overflow-hidden flex flex-col bg-surface-panel text-text-primary">
       <TopPromoBanner />

@@ -1,8 +1,14 @@
 'use client';
 
 import { useState, type RefObject } from 'react';
-import { QUICK_BIO_EMOJIS } from '../../data/bioTemplates';
-import type { AvatarShape, AvatarTransform, HeaderLayout } from '../../types';
+import { EmojiPicker } from '../../ui/EmojiPicker';
+import { BIO_TONE_STARTERS } from '../../panels/themeUtils';
+import type {
+  AdditionalProfileDetails,
+  AvatarShape,
+  AvatarTransform,
+  HeaderLayout,
+} from '../../types';
 import { ToggleSwitch } from './HeaderBioWireframes';
 
 interface ProfileIdentitySectionProps {
@@ -15,14 +21,15 @@ interface ProfileIdentitySectionProps {
   avatarShape: AvatarShape;
   headerLayout: HeaderLayout;
   showHandle: boolean;
+  details: AdditionalProfileDetails;
   displayNameRef: RefObject<HTMLInputElement | null>;
   bioRef: RefObject<HTMLTextAreaElement | null>;
   onDisplayNameChange: (v: string) => void;
   onBioChange: (v: string) => void;
   onShowHandleChange: (show: boolean) => void;
+  onDetailsChange: (patch: Partial<AdditionalProfileDetails>) => void;
   onOpenPhotoModal: () => void;
   onOpenAiModal: () => void;
-  onOpenExamplesModal: () => void;
 }
 
 export function ProfileIdentitySection({
@@ -35,14 +42,15 @@ export function ProfileIdentitySection({
   avatarShape,
   headerLayout,
   showHandle,
+  details,
   displayNameRef,
   bioRef,
   onDisplayNameChange,
   onBioChange,
   onShowHandleChange,
+  onDetailsChange,
   onOpenPhotoModal,
   onOpenAiModal,
-  onOpenExamplesModal,
 }: ProfileIdentitySectionProps) {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const displayNameWhitespaceOnly = displayName.length > 0 && displayName.trim().length === 0;
@@ -66,11 +74,7 @@ export function ProfileIdentitySection({
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface-card p-4 sm:p-5 space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
-        01 · Profile Identity
-      </p>
-
+    <div className="space-y-4 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
       <div className="flex flex-col sm:flex-row sm:items-start gap-4">
         {/* Avatar + Pencil Crop Trigger */}
         <div className="flex items-center gap-3.5 sm:flex-col sm:items-center sm:gap-1.5">
@@ -207,10 +211,14 @@ export function ProfileIdentitySection({
 
               <button
                 type="button"
-                onClick={onOpenExamplesModal}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-card px-2.5 text-xs font-medium text-text-secondary hover:border-border-default hover:text-text-primary transition-colors"
+                onClick={() => {
+                  const idx = BIO_TONE_STARTERS.indexOf(bio);
+                  const next = BIO_TONE_STARTERS[(idx + 1) % BIO_TONE_STARTERS.length];
+                  onBioChange(next);
+                }}
+                className="inline-flex h-8 items-center rounded-lg border border-border-subtle bg-surface-card px-2.5 text-xs font-medium text-text-secondary hover:border-border-default hover:text-text-primary transition-colors cursor-pointer"
               >
-                <span>Bio examples</span>
+                <span>Try another tone</span>
               </button>
 
               <button
@@ -224,22 +232,59 @@ export function ProfileIdentitySection({
             </div>
 
             {showEmojiPicker && (
-              <div className="mt-2 flex flex-wrap items-center gap-1 rounded-xl border border-border-subtle bg-surface-panel/60 p-2">
-                {QUICK_BIO_EMOJIS.map((emoji) => (
-                  <button
-                    key={emoji}
-                    type="button"
-                    onClick={() => insertEmojiAtCursor(emoji)}
-                    disabled={bio.length + emoji.length > 160}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg text-sm hover:bg-surface-card disabled:opacity-40"
-                    aria-label={`Insert ${emoji} emoji`}
-                  >
-                    {emoji}
-                  </button>
-                ))}
-              </div>
+              <EmojiPicker
+                disabled={bio.length >= 160}
+                onSelect={insertEmojiAtCursor}
+                onClose={() => setShowEmojiPicker(false)}
+              />
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Role & Website Label */}
+      <div className="grid grid-cols-2 gap-2.5 pt-1">
+        <div>
+          <label
+            htmlFor="identity-role-input"
+            className="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5"
+          >
+            Role
+          </label>
+          <input
+            id="identity-role-input"
+            type="text"
+            value={details.designation}
+            onChange={(e) =>
+              onDetailsChange({
+                designation: e.target.value,
+                showDesignation: Boolean(e.target.value.trim()),
+              })
+            }
+            placeholder="Creative Director"
+            className="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:border-rose-600"
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="identity-website-input"
+            className="block text-xs font-medium text-stone-700 dark:text-zinc-300 mb-1.5"
+          >
+            Website label
+          </label>
+          <input
+            id="identity-website-input"
+            type="text"
+            value={details.website}
+            onChange={(e) =>
+              onDetailsChange({
+                website: e.target.value,
+                showWebsite: Boolean(e.target.value.trim()),
+              })
+            }
+            placeholder="studio.com"
+            className="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:border-rose-600"
+          />
         </div>
       </div>
 

@@ -19,7 +19,7 @@ export function SectionHeading({
     <div className={`flex max-w-3xl flex-col gap-4 ${alignment}`}>
       <p className={`font-mono text-xs font-medium uppercase tracking-[0.2em] ${eyebrowClassName}`}>{eyebrow}</p>
       <h2
-        className={`font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-6xl ${titleClassName}`}
+        className={`font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.03em] ${titleClassName}`}
       >
         {title}
       </h2>

@@ -75,16 +75,24 @@ export interface CuratedThemePreset {
   btn: string;
   btnText: string;
   text: string;
+  titleColor: string;
   accent: string;
+  btnShadowColor: string;
   wallpaperStyle: WallpaperStyle;
   buttonStyle: ButtonStyle;
   cornerIdx: CornerIdx;
   btnShadow: ShadowStyle;
   pageFont: string;
   altTitleFont: boolean;
+  wallpaperImageUrl?: string | null;
+  gradientEndColor?: string;
+  ambientColor1?: string;
+  ambientColor2?: string;
+  patternType?: WallpaperPatternType;
 }
 
 export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
+  // ── Existing LinkBoost Themes ───────────────────────────────────────────
   {
     id: 'porcelain',
     themeId: 'porcelain',
@@ -95,7 +103,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#FFFFFF',
     btnText: '#18181B',
     text: '#18181B',
+    titleColor: '#18181B',
     accent: '#E23744',
+    btnShadowColor: '#18181B',
     wallpaperStyle: 'fill',
     buttonStyle: 'filled',
     cornerIdx: 2,
@@ -113,7 +123,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#FFFFFF',
     btnText: '#1C2E22',
     text: '#1C2E22',
+    titleColor: '#1C2E22',
     accent: '#2F6F4E',
+    btnShadowColor: '#1C2E22',
     wallpaperStyle: 'blur',
     buttonStyle: 'filled',
     cornerIdx: 2,
@@ -131,7 +143,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#FFFFFF',
     btnText: '#5C0F1B',
     text: '#5C0F1B',
+    titleColor: '#5C0F1B',
     accent: '#E23744',
+    btnShadowColor: '#5C0F1B',
     wallpaperStyle: 'blur',
     buttonStyle: 'filled',
     cornerIdx: 3,
@@ -149,7 +163,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#FFFFFF',
     btnText: '#18181B',
     text: '#18181B',
+    titleColor: '#18181B',
     accent: '#18181B',
+    btnShadowColor: '#18181B',
     wallpaperStyle: 'pattern',
     buttonStyle: 'filled',
     cornerIdx: 1,
@@ -167,7 +183,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#2B2B30',
     btnText: '#F4F4F5',
     text: '#F4F4F5',
+    titleColor: '#F4F4F5',
     accent: '#E23744',
+    btnShadowColor: '#000000',
     wallpaperStyle: 'fill',
     buttonStyle: 'filled',
     cornerIdx: 2,
@@ -185,7 +203,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#1E293B',
     btnText: '#F8FAFC',
     text: '#F8FAFC',
+    titleColor: '#F8FAFC',
     accent: '#38BDF8',
+    btnShadowColor: '#020617',
     wallpaperStyle: 'blur',
     buttonStyle: 'filled',
     cornerIdx: 3,
@@ -203,7 +223,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#FDEBED',
     btnText: '#2A0A10',
     text: '#FDEBED',
+    titleColor: '#FDEBED',
     accent: '#E23744',
+    btnShadowColor: '#2A0A10',
     wallpaperStyle: 'gradient',
     buttonStyle: 'filled',
     cornerIdx: 2,
@@ -221,7 +243,9 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     btn: '#FFFFFF',
     btnText: '#5C0F1B',
     text: '#FFFFFF',
+    titleColor: '#FFFFFF',
     accent: '#18181B',
+    btnShadowColor: '#18181B',
     wallpaperStyle: 'gradient',
     buttonStyle: 'filled',
     cornerIdx: 3,
@@ -229,6 +253,168 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     pageFont: 'DM Sans',
     altTitleFont: false,
   },
+
+  // ── LinkBoost Studio Presets ────────────────────────────────────────────
+  {
+    id: 'studio-blush-aura',
+    themeId: 'blush',
+    name: 'Blush Aura',
+    tagline: 'Soft rose studio',
+    mood: 'light',
+    bg: '#FDEBED',
+    btn: '#F8F4EC',
+    btnText: '#3E2F23',
+    text: '#5C0F1B',
+    titleColor: '#5C0F1B',
+    accent: '#E23744',
+    btnShadowColor: '#5C4738',
+    wallpaperStyle: 'blur',
+    ambientColor1: '#E23744',
+    ambientColor2: '#F59E0B',
+    buttonStyle: 'filled',
+    cornerIdx: 3,
+    btnShadow: 'hard',
+    pageFont: 'Plus Jakarta Sans',
+    altTitleFont: false,
+  },
+  {
+    id: 'studio-matcha-dots',
+    themeId: 'porcelain',
+    name: 'Matcha Dots',
+    tagline: 'Sage dots & hard ink',
+    mood: 'light',
+    bg: '#EDF2EB',
+    btn: '#F9FBF8',
+    btnText: '#163526',
+    text: '#2A4E3C',
+    titleColor: '#163526',
+    accent: '#1F4D36',
+    btnShadowColor: '#1F4D36',
+    wallpaperStyle: 'pattern',
+    patternType: 'dots',
+    buttonStyle: 'filled',
+    cornerIdx: 2,
+    btnShadow: 'hard',
+    pageFont: 'Lora',
+    altTitleFont: true,
+  },
+  {
+    id: 'studio-sandprint',
+    themeId: 'porcelain',
+    name: 'Travertine Sun',
+    tagline: 'Ceramic editorial plate',
+    mood: 'light',
+    bg: '#EFEAE1',
+    btn: '#FAF8F4',
+    btnText: '#141413',
+    text: '#262421',
+    titleColor: '#141413',
+    accent: '#B45309',
+    btnShadowColor: '#141413',
+    wallpaperStyle: 'image',
+    wallpaperImageUrl: '/images/studio/wallpaper_ceramic_sun_1796404422755.jpg',
+    buttonStyle: 'soft',
+    cornerIdx: 0,
+    btnShadow: 'hard',
+    pageFont: 'Outfit',
+    altTitleFont: false,
+  },
+  {
+    id: 'studio-obsidian-glow',
+    themeId: 'ink',
+    name: 'Obsidian Glow',
+    tagline: 'Dark blur & glass',
+    mood: 'dark',
+    bg: '#0D0D0F',
+    btn: '#1C1C21',
+    btnText: '#F5F5F4',
+    text: '#D4D4D8',
+    titleColor: '#F5F5F4',
+    accent: '#F43F5E',
+    btnShadowColor: '#000000',
+    wallpaperStyle: 'blur',
+    ambientColor1: '#9F1239',
+    ambientColor2: '#312E81',
+    buttonStyle: 'soft',
+    cornerIdx: 2,
+    btnShadow: 'soft',
+    pageFont: 'Plus Jakarta Sans',
+    altTitleFont: false,
+  },
+  {
+    id: 'studio-midnight-cobalt',
+    themeId: 'ink',
+    name: 'Midnight Cobalt',
+    tagline: 'Outline pill & mono',
+    mood: 'dark',
+    bg: '#0B1120',
+    gradientEndColor: '#1E293B',
+    btn: '#0F172A',
+    btnText: '#E2E8F0',
+    text: '#CBD5E1',
+    titleColor: '#F8FAFC',
+    accent: '#38BDF8',
+    btnShadowColor: '#38BDF8',
+    wallpaperStyle: 'gradient',
+    buttonStyle: 'outline',
+    cornerIdx: 3,
+    btnShadow: 'none',
+    pageFont: 'JetBrains Mono',
+    altTitleFont: false,
+  },
+  {
+    id: 'studio-velvet-wine',
+    themeId: 'wine',
+    name: 'Velvet Wine',
+    tagline: 'Deep burgundy atelier',
+    mood: 'bold',
+    bg: '#3A0A14',
+    gradientEndColor: '#1F060C',
+    btn: '#FFF1F2',
+    btnText: '#3A0A14',
+    text: '#FECDD3',
+    titleColor: '#FFF1F2',
+    accent: '#FB7185',
+    btnShadowColor: '#140205',
+    wallpaperStyle: 'gradient',
+    buttonStyle: 'filled',
+    cornerIdx: 1,
+    btnShadow: 'strong',
+    pageFont: 'Playfair Display',
+    altTitleFont: true,
+  },
+  {
+    id: 'studio-botanical-paper',
+    themeId: 'cranberry',
+    name: 'Botanical Paper',
+    tagline: 'Monograph print',
+    mood: 'bold',
+    bg: '#F3F1EC',
+    btn: '#FFFFFF',
+    btnText: '#172536',
+    text: '#1E293B',
+    titleColor: '#172536',
+    accent: '#1D3557',
+    btnShadowColor: '#172536',
+    wallpaperStyle: 'image',
+    wallpaperImageUrl: '/images/studio/wallpaper_botanical_ink_1796404423841.jpg',
+    buttonStyle: 'filled',
+    cornerIdx: 2,
+    btnShadow: 'hard',
+    pageFont: 'Lora',
+    altTitleFont: true,
+  },
+];
+
+export const EDITORIAL_WALLPAPER_PLATES = [
+  { label: 'Travertine Sun', src: '/images/studio/wallpaper_ceramic_sun_1796404422755.jpg' },
+  { label: 'Botanical Ink', src: '/images/studio/wallpaper_botanical_ink_1796404423841.jpg' },
+];
+
+export const BIO_TONE_STARTERS = [
+  'Creative director sharing behind-the-scenes process, studio tools, and weekly essays.',
+  'Independent designer crafting digital objects, 1:1 critiques, and design systems.',
+  'Filmmaker & visual storyteller. New studio dispatch and breakdowns every Friday.',
 ];
 
 export const BUTTON_PRESETS: {
@@ -239,9 +425,9 @@ export const BUTTON_PRESETS: {
   btnShadow: ShadowStyle;
 }[] = [
   { id: 'clean-pill', label: 'Clean Pill', buttonStyle: 'filled', cornerIdx: 3, btnShadow: 'soft' },
-  { id: 'soft-card', label: 'Soft Card', buttonStyle: 'filled', cornerIdx: 2, btnShadow: 'soft' },
-  { id: 'neo-brutal', label: 'Neo-Brutal', buttonStyle: 'filled', cornerIdx: 1, btnShadow: 'hard' },
-  { id: 'minimal-outline', label: 'Minimal Line', buttonStyle: 'outline', cornerIdx: 2, btnShadow: 'none' },
+  { id: 'soft-card', label: 'Soft Card', buttonStyle: 'soft', cornerIdx: 2, btnShadow: 'strong' },
+  { id: 'neo-brutal', label: 'Neo-Brutal', buttonStyle: 'filled', cornerIdx: 0, btnShadow: 'hard' },
+  { id: 'minimal-outline', label: 'Minimal Line', buttonStyle: 'outline', cornerIdx: 1, btnShadow: 'none' },
 ];
 
 export const BUTTON_COLOR_COMBINATIONS: {
@@ -250,14 +436,15 @@ export const BUTTON_COLOR_COMBINATIONS: {
   btnText: string;
   shadow: string;
 }[] = [
-  { name: 'Blush', btn: '#FDEBED', btnText: '#5C0F1B', shadow: '#5C0F1B' },
-  { name: 'Amber', btn: '#FEF3C7', btnText: '#78350F', shadow: '#92400E' },
-  { name: 'Sage', btn: '#E7F3EC', btnText: '#14452F', shadow: '#1B5E3F' },
-  { name: 'Sky', btn: '#E0F2FE', btnText: '#0C4A6E', shadow: '#0369A1' },
+  { name: 'Sand', btn: '#F8F4EC', btnText: '#3E2F23', shadow: '#5C4738' },
+  { name: 'Blush', btn: '#FFF0F3', btnText: '#5C0F1B', shadow: '#C81E3A' },
+  { name: 'Ink', btn: '#141413', btnText: '#FFFFFF', shadow: '#525252' },
+  { name: 'Sage', btn: '#ECF4EE', btnText: '#163526', shadow: '#1F4D36' },
+  { name: 'Amber', btn: '#FEF3C7', btnText: '#451A03', shadow: '#B45309' },
+  { name: 'Sky', btn: '#E0F2FE', btnText: '#0C4A6E', shadow: '#0284C7' },
   { name: 'Lavender', btn: '#F3E8FF', btnText: '#4C1D95', shadow: '#6D28D9' },
   { name: 'Peach', btn: '#FFEDD5', btnText: '#7C2D12', shadow: '#9A3412' },
   { name: 'Mint', btn: '#CCFBF1', btnText: '#134E4A', shadow: '#0F766E' },
-  { name: 'Sand', btn: '#F5EFE6', btnText: '#3E2F23', shadow: '#5C4738' },
 ];
 
 export const COLOR_HARMONIES: {
@@ -313,12 +500,12 @@ export const AMBIENT_WALLPAPER_PRESETS: {
   orb1: string;
   orb2: string;
 }[] = [
-  { name: 'Blush Aura', base: '#FFF5F6', orb1: '#FB7185', orb2: '#FBBF24' },
-  { name: 'Aurora', base: '#F0FDF4', orb1: '#34D399', orb2: '#38BDF8' },
-  { name: 'Golden Hour', base: '#FFFBEB', orb1: '#F59E0B', orb2: '#FB7185' },
-  { name: 'Lilac Haze', base: '#FAF5FF', orb1: '#A78BFA', orb2: '#F472B6' },
-  { name: 'Neon Dusk', base: '#0F172A', orb1: '#6366F1', orb2: '#EC4899' },
-  { name: 'Midnight Berry', base: '#18181B', orb1: '#E23744', orb2: '#F59E0B' },
+  { name: 'Blush Aura', base: '#FDEBED', orb1: '#E23744', orb2: '#F59E0B' },
+  { name: 'Aurora', base: '#ECFEFF', orb1: '#0D9488', orb2: '#38BDF8' },
+  { name: 'Golden Hour', base: '#FFFBEB', orb1: '#F97316', orb2: '#FACC15' },
+  { name: 'Lilac Haze', base: '#FAF5FF', orb1: '#8B5CF6', orb2: '#EC4899' },
+  { name: 'Neon Dusk', base: '#0F1016', orb1: '#4F46E5', orb2: '#E11D48' },
+  { name: 'Midnight Berry', base: '#160A0E', orb1: '#9F1239', orb2: '#EA580C' },
 ];
 
 export const PATTERN_OPTIONS: {
@@ -334,11 +521,14 @@ export const PATTERN_OPTIONS: {
 ];
 
 export const FONT_METADATA: Record<string, { role: string; sample: string }> = {
+  'Plus Jakarta Sans': { role: 'Modern geometric', sample: 'Crisp studio clarity with warm curves' },
   Inter: { role: 'Clean UI sans', sample: 'Sharp, modern, effortless to scan' },
   'DM Sans': { role: 'Geometric sans', sample: 'Friendly proportions with studio clarity' },
+  Outfit: { role: 'Sculpted display', sample: 'Confident, contemporary editorial voice' },
   'Playfair Display': { role: 'Editorial serif', sample: 'High-contrast magazine elegance' },
-  'Space Mono': { role: 'Technical mono', sample: 'Crisp monospace for builders & devs' },
   Lora: { role: 'Warm book serif', sample: 'Balanced serif for writers & coaches' },
+  'JetBrains Mono': { role: 'Technical mono', sample: 'Precision monospace for makers' },
+  'Space Mono': { role: 'Technical mono', sample: 'Crisp monospace for builders & devs' },
   Raleway: { role: 'Refined display', sample: 'Airy, fashion-forward letterforms' },
   Nunito: { role: 'Soft rounded', sample: 'Approachable, warm & conversational' },
 };

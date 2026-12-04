@@ -16,6 +16,7 @@ import {
   type BlockKind,
   type BlockMeta,
   type CornerIdx,
+  type EditorTab,
   type LogoAlignment,
   type QrCodeSettings,
   type ShadowStyle,
@@ -132,6 +133,13 @@ export interface EditorPhonePreviewProps {
   qrSettings?: QrCodeSettings;
   isShareFlipped?: boolean;
   onShareFlipChange?: (flipped: boolean) => void;
+  studioInteractive?: boolean;
+  studioActiveTab?: EditorTab;
+  selectedBlockId?: string | null;
+  onStudioSelectTab?: (tab: EditorTab) => void;
+  onStudioSelectBlock?: (blockId: string | null) => void;
+  onStudioMoveBlock?: (blockId: string, dir: -1 | 1) => void;
+  onStudioCycleBlockLayout?: (blockId: string) => void;
 }
 
 export function EditorPhonePreview({
@@ -192,6 +200,13 @@ export function EditorPhonePreview({
   qrSettings = DEFAULT_QR_SETTINGS,
   isShareFlipped,
   onShareFlipChange,
+  studioInteractive = false,
+  studioActiveTab,
+  selectedBlockId,
+  onStudioSelectTab,
+  onStudioSelectBlock,
+  onStudioMoveBlock,
+  onStudioCycleBlockLayout,
 }: EditorPhonePreviewProps) {
   const [internalFlipped, setInternalFlipped] = useState(false);
   const flipped = isShareFlipped !== undefined ? isShareFlipped : internalFlipped;
@@ -267,65 +282,154 @@ export function EditorPhonePreview({
             }
       }
     >
-      <div className="relative z-10 w-full flex-1 flex flex-col items-center">
-        <AnnouncementBanner
-          announcement={activeAnnouncement}
-          targetPosition="top"
-          previewMode={contentPreviewMode}
-          fullscreenDesktop={fullscreenDesktop}
-          publicPage={publicPage}
-        />
-
-        {showHeader && (
-          <PreviewHeaderSection
-            username={username}
-            activeName={activeName}
-            initial={initial}
-            bio={bio}
-            avatarUrl={avatarUrl}
-            avatarTransform={avatarTransform}
-            headerLayout={headerLayout}
-            frameShape={frameShape}
-            headerBannerColor={headerBannerColor}
-            announcementTopActive={announcementTopActive}
-            announcementStyle={activeAnnouncement.style}
-            showHandle={showHandle}
-            showAvatar={showAvatar}
-            showDisplayName={showDisplayName}
-            showBio={showBio}
-            showDetails={showDetails}
-            avatarSize={avatarSize}
-            avatarShape={avatarShape}
-            avatarBorder={avatarBorder}
-            avatarBorderWidth={avatarBorderWidth}
-            titleStyle={titleStyle}
-            titleLogoUrl={titleLogoUrl}
-            titleLogoAlt={titleLogoAlt}
-            showTitleLogo={showTitleLogo}
-            titleLogoWidth={titleLogoWidth}
-            titleLogoAlign={titleLogoAlign}
-            altTitleFont={altTitleFont}
-            customTitleColor={customTitleColor}
-            details={details}
+      <div
+        className="relative z-10 w-full flex-1 flex flex-col items-center"
+        onClick={() => {
+          if (!publicPage && studioInteractive) {
+            onStudioSelectBlock?.(null);
+          }
+        }}
+      >
+        {!publicPage && studioInteractive && activeAnnouncement.enabled && activeAnnouncement.position === 'top' ? (
+          <div
+            data-studio-selectable="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              onStudioSelectBlock?.(null);
+              onStudioSelectTab?.('ticker');
+            }}
+            className={`w-full cursor-pointer rounded-2xl transition-all ${
+              studioActiveTab === 'ticker'
+                ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
+                : 'hover:ring-1 hover:ring-rose-500/60'
+            }`}
+          >
+            <AnnouncementBanner
+              announcement={activeAnnouncement}
+              targetPosition="top"
+              previewMode={contentPreviewMode}
+              fullscreenDesktop={fullscreenDesktop}
+              publicPage={publicPage}
+            />
+          </div>
+        ) : (
+          <AnnouncementBanner
+            announcement={activeAnnouncement}
+            targetPosition="top"
             previewMode={contentPreviewMode}
             fullscreenDesktop={fullscreenDesktop}
             publicPage={publicPage}
-            palette={palette}
-            bgTop={bgTop}
-            textColor={textColor}
-            isLightBg={isLightBg}
           />
         )}
 
-        <PreviewSocialsRow socials={activeSocials} publicPage={publicPage} />
+        {showHeader && (
+          <div
+            data-studio-selectable={!publicPage && studioInteractive ? 'true' : undefined}
+            onClick={(e) => {
+              if (publicPage || !studioInteractive) return;
+              e.stopPropagation();
+              onStudioSelectBlock?.(null);
+              onStudioSelectTab?.('header');
+            }}
+            className={
+              !publicPage && studioInteractive
+                ? `w-full cursor-pointer rounded-2xl transition-all ${
+                    studioActiveTab === 'header'
+                      ? 'ring-2 ring-rose-500 ring-offset-4 ring-offset-transparent'
+                      : 'hover:ring-1 hover:ring-rose-500/45'
+                  }`
+                : 'w-full'
+            }
+          >
+            <PreviewHeaderSection
+              username={username}
+              activeName={activeName}
+              initial={initial}
+              bio={bio}
+              avatarUrl={avatarUrl}
+              avatarTransform={avatarTransform}
+              headerLayout={headerLayout}
+              frameShape={frameShape}
+              headerBannerColor={headerBannerColor}
+              announcementTopActive={announcementTopActive}
+              announcementStyle={activeAnnouncement.style}
+              showHandle={showHandle}
+              showAvatar={showAvatar}
+              showDisplayName={showDisplayName}
+              showBio={showBio}
+              showDetails={showDetails}
+              avatarSize={avatarSize}
+              avatarShape={avatarShape}
+              avatarBorder={avatarBorder}
+              avatarBorderWidth={avatarBorderWidth}
+              titleStyle={titleStyle}
+              titleLogoUrl={titleLogoUrl}
+              titleLogoAlt={titleLogoAlt}
+              showTitleLogo={showTitleLogo}
+              titleLogoWidth={titleLogoWidth}
+              titleLogoAlign={titleLogoAlign}
+              altTitleFont={altTitleFont}
+              customTitleColor={customTitleColor}
+              details={details}
+              previewMode={contentPreviewMode}
+              fullscreenDesktop={fullscreenDesktop}
+              publicPage={publicPage}
+              palette={palette}
+              bgTop={bgTop}
+              textColor={textColor}
+              isLightBg={isLightBg}
+            />
+          </div>
+        )}
 
-        <AnnouncementBanner
-          announcement={activeAnnouncement}
-          targetPosition="below_header"
-          previewMode={contentPreviewMode}
-          fullscreenDesktop={fullscreenDesktop}
-          publicPage={publicPage}
-        />
+        <div
+          data-studio-selectable={!publicPage && studioInteractive && activeSocials.length > 0 ? 'true' : undefined}
+          onClick={(e) => {
+            if (publicPage || !studioInteractive || activeSocials.length === 0) return;
+            e.stopPropagation();
+            onStudioSelectBlock?.(null);
+            onStudioSelectTab?.('blocks');
+          }}
+          className={
+            !publicPage && studioInteractive && activeSocials.length > 0
+              ? 'cursor-pointer rounded-full px-2 py-0.5 transition-all hover:ring-1 hover:ring-rose-500/50'
+              : undefined
+          }
+        >
+          <PreviewSocialsRow socials={activeSocials} publicPage={publicPage} />
+        </div>
+
+        {!publicPage && studioInteractive && activeAnnouncement.enabled && activeAnnouncement.position === 'below_header' ? (
+          <div
+            data-studio-selectable="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              onStudioSelectBlock?.(null);
+              onStudioSelectTab?.('ticker');
+            }}
+            className={`w-full cursor-pointer rounded-2xl transition-all ${
+              studioActiveTab === 'ticker'
+                ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
+                : 'hover:ring-1 hover:ring-rose-500/60'
+            }`}
+          >
+            <AnnouncementBanner
+              announcement={activeAnnouncement}
+              targetPosition="below_header"
+              previewMode={contentPreviewMode}
+              fullscreenDesktop={fullscreenDesktop}
+              publicPage={publicPage}
+            />
+          </div>
+        ) : (
+          <AnnouncementBanner
+            announcement={activeAnnouncement}
+            targetPosition="below_header"
+            previewMode={contentPreviewMode}
+            fullscreenDesktop={fullscreenDesktop}
+            publicPage={publicPage}
+          />
+        )}
 
         <PreviewBlocksSection
           blocks={visibleBlocks}
@@ -341,15 +445,44 @@ export function EditorPhonePreview({
           btnText={btnText}
           isLightBg={isLightBg}
           publicPage={publicPage}
+          studioInteractive={studioInteractive}
+          selectedBlockId={selectedBlockId}
+          onStudioSelectBlock={onStudioSelectBlock}
+          onStudioMoveBlock={onStudioMoveBlock}
+          onStudioCycleBlockLayout={onStudioCycleBlockLayout}
         />
 
-        <AnnouncementBanner
-          announcement={activeAnnouncement}
-          targetPosition="bottom"
-          previewMode={contentPreviewMode}
-          fullscreenDesktop={fullscreenDesktop}
-          publicPage={publicPage}
-        />
+        {!publicPage && studioInteractive && activeAnnouncement.enabled && activeAnnouncement.position === 'bottom' ? (
+          <div
+            data-studio-selectable="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              onStudioSelectBlock?.(null);
+              onStudioSelectTab?.('ticker');
+            }}
+            className={`w-full cursor-pointer rounded-2xl transition-all ${
+              studioActiveTab === 'ticker'
+                ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
+                : 'hover:ring-1 hover:ring-rose-500/60'
+            }`}
+          >
+            <AnnouncementBanner
+              announcement={activeAnnouncement}
+              targetPosition="bottom"
+              previewMode={contentPreviewMode}
+              fullscreenDesktop={fullscreenDesktop}
+              publicPage={publicPage}
+            />
+          </div>
+        ) : (
+          <AnnouncementBanner
+            announcement={activeAnnouncement}
+            targetPosition="bottom"
+            previewMode={contentPreviewMode}
+            fullscreenDesktop={fullscreenDesktop}
+            publicPage={publicPage}
+          />
+        )}
 
         {publicPage ? (
           <Link
@@ -441,7 +574,7 @@ export function EditorPhonePreview({
     return (
       <div className="flex w-full justify-center select-none">
         <div
-          className="relative w-full max-w-[460px] h-[min(660px,calc(100vh-140px))] rounded-[28px] bg-[#17110f] p-[11px]"
+          className="relative w-[min(460px,calc(100vw-48px))] h-[min(660px,calc(100vh-140px))] rounded-[28px] bg-[#17110f] p-[11px]"
           style={{
             boxShadow: '0 30px 60px -24px rgba(15, 23, 42, 0.55), inset 0 0 0 1.5px #3a2c29',
           }}
@@ -466,10 +599,10 @@ export function EditorPhonePreview({
     return (
       <div className="flex w-full justify-center select-none">
         <div
-          className={`w-full overflow-hidden rounded-[18px] border border-border-default bg-surface-card shadow-xl ${
+          className={`overflow-hidden rounded-[18px] border border-border-default bg-surface-card shadow-xl ${
             fullscreenDesktop
-              ? 'max-w-[680px] h-[min(680px,calc(100vh-140px))] flex flex-col'
-              : 'max-w-[300px] h-[min(520px,calc(100vh-140px))] flex flex-col'
+              ? 'w-[min(680px,calc(100vw-48px))] h-[min(640px,calc(100vh-140px))] flex flex-col'
+              : 'w-full max-w-[300px] h-[min(520px,calc(100vh-140px))] flex flex-col'
           }`}
         >
           <div className="flex items-center gap-2 border-b border-border-subtle bg-surface-panel px-3 py-2 shrink-0">

@@ -4,9 +4,6 @@ import { useState } from 'react';
 import type { DesignState, DesignSetters } from '../types';
 import {
   CURATED_THEME_PRESETS,
-  getContrastBadge,
-  getContrastRatio,
-  pickAccessibleTextColor,
   type CuratedThemePreset,
 } from './themeUtils';
 
@@ -26,8 +23,20 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
     setters.setBtnColor(t.btn);
     setters.setBtnTextColor(t.btnText);
     setters.setPageTextColor(t.text);
-    setters.setTitleColor(t.text);
+    setters.setTitleColor(t.titleColor);
+    setters.setBtnShadowColor?.(t.btnShadowColor);
     setters.setWallpaperStyle(t.wallpaperStyle);
+    if (t.wallpaperImageUrl) {
+      setters.setWallpaperImageUrl?.(t.wallpaperImageUrl);
+    }
+    if (t.gradientEndColor || t.ambientColor1 || t.ambientColor2 || t.patternType) {
+      setters.setWallpaperOptions?.({
+        ...(t.gradientEndColor ? { gradientEndColor: t.gradientEndColor } : {}),
+        ...(t.ambientColor1 ? { ambientColor1: t.ambientColor1 } : {}),
+        ...(t.ambientColor2 ? { ambientColor2: t.ambientColor2 } : {}),
+        ...(t.patternType ? { patternType: t.patternType } : {}),
+      });
+    }
     setters.setButtonStyle(t.buttonStyle);
     setters.setCornerIdx(t.cornerIdx);
     setters.setBtnShadow(t.btnShadow);
@@ -55,13 +64,6 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
       ? CURATED_THEME_PRESETS
       : CURATED_THEME_PRESETS.filter((t) => t.mood === mood);
 
-  const pageContrast = getContrastBadge(
-    getContrastRatio(state.pageTextColor, state.bgColor),
-  );
-  const btnContrast = getContrastBadge(
-    getContrastRatio(state.btnTextColor, state.btnColor),
-  );
-
   return (
     <div className="space-y-5">
       {/* Header row + Surprise Me */}
@@ -75,7 +77,7 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
         <button
           type="button"
           onClick={handleSurpriseMe}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink px-3 text-xs font-semibold text-white hover:bg-ink-soft transition-colors shrink-0"
+          className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-[#161514] dark:bg-white px-3 text-xs font-semibold text-white dark:text-[#161514] hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
@@ -98,10 +100,10 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
             key={tab.id}
             type="button"
             onClick={() => setMood(tab.id)}
-            className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
+            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
               mood === tab.id
-                ? 'bg-ink text-white'
-                : 'border border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary'
+                ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             {tab.label}
@@ -110,7 +112,7 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
       </div>
 
       {/* Theme cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         {visiblePresets.map((t) => {
           const active = isPresetActive(t);
           return (
@@ -118,10 +120,10 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
               key={t.id}
               type="button"
               onClick={() => applyPreset(t)}
-              className={`group rounded-2xl border p-2 text-left transition-all ${
+              className={`group rounded-2xl border p-2 text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-ink ring-1 ring-ink bg-surface-panel/40 shadow-xs'
-                  : 'border-border-subtle bg-surface-card hover:border-border-default hover:-translate-y-0.5'
+                  ? 'border-rose-600 ring-1 ring-rose-600/30 bg-rose-50/40 dark:bg-rose-950/20 shadow-xs'
+                  : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400 hover:-translate-y-0.5'
               }`}
             >
               {/* Miniature phone wireframe */}
@@ -184,7 +186,7 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
                 </div>
 
                 {active && (
-                  <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-white shadow-xs">
+                  <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white shadow-xs">
                     <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M20 6L9 17l-5-5" />
                     </svg>
@@ -210,56 +212,6 @@ export function ThemeGalleryPanel({ state, setters }: Props) {
             </button>
           );
         })}
-      </div>
-
-      {/* Readability & Contrast Health Bar */}
-      <div className="rounded-xl border border-border-subtle bg-surface-panel/50 p-3.5 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold text-text-primary">Readability check</p>
-          {(pageContrast.tone === 'poor' || btnContrast.tone === 'poor') && (
-            <button
-              type="button"
-              onClick={() => {
-                if (pageContrast.tone === 'poor') {
-                  const fixed = pickAccessibleTextColor(state.bgColor);
-                  setters.setPageTextColor(fixed);
-                  setters.setTitleColor(fixed);
-                }
-                if (btnContrast.tone === 'poor') {
-                  setters.setBtnTextColor(pickAccessibleTextColor(state.btnColor));
-                }
-              }}
-              className="text-[11px] font-semibold text-brand hover:underline"
-            >
-              Auto-fix contrast
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {[
-            { label: 'Page text', badge: pageContrast },
-            { label: 'Button text', badge: btnContrast },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-card px-2.5 py-1.5 text-[11px]"
-            >
-              <span className="text-text-secondary">{item.label}</span>
-              <span
-                className={`font-mono font-semibold ${
-                  item.badge.tone === 'good'
-                    ? 'text-emerald-700'
-                    : item.badge.tone === 'warn'
-                      ? 'text-amber-700'
-                      : 'text-brand'
-                }`}
-              >
-                {item.badge.ratioText} · {item.badge.label}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

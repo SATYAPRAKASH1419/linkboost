@@ -26,7 +26,7 @@ interface AuthPageShellProps {
 
 export function AuthLoadingScreen() {
   return (
-    <div className="h-screen w-screen bg-white flex items-center justify-center">
+    <div className="h-screen w-screen bg-surface-app flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
     </div>
   );
@@ -48,14 +48,14 @@ export function AuthPageShell({
   compact = false,
 }: AuthPageShellProps) {
   return (
-    <main className="h-screen w-screen bg-white text-zinc-900 flex flex-col lg:flex-row antialiased selection:bg-brand/10 selection:text-brand overflow-hidden">
+    <main className="h-screen w-screen bg-surface-app text-text-primary flex flex-col lg:flex-row antialiased selection:bg-brand/10 selection:text-brand overflow-hidden">
       <AuthHeroShowcase />
 
       <section
         className={
           compact
-            ? 'flex-1 h-full flex flex-col justify-start lg:justify-center px-5 py-6 sm:px-8 sm:py-8 lg:p-8 xl:p-12 bg-white overflow-y-auto overflow-x-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
-            : 'flex-1 h-full flex flex-col justify-center px-5 py-4 sm:px-8 sm:py-6 lg:p-8 xl:p-12 bg-white overflow-hidden'
+            ? 'flex-1 h-full flex flex-col justify-start lg:justify-center px-5 py-6 sm:px-8 sm:py-8 lg:p-8 xl:p-12 bg-surface-card overflow-y-auto overflow-x-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
+            : 'flex-1 h-full flex flex-col justify-center px-5 py-4 sm:px-8 sm:py-6 lg:p-8 xl:p-12 bg-surface-card overflow-hidden'
         }
       >
         <div

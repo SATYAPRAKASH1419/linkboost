@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { DEFAULT_AVATAR_TRANSFORM, type AvatarTransform } from '../types';
 
 interface AvatarEditorModalProps {
@@ -129,7 +130,7 @@ export function AvatarEditorModal({
     dragStartRef.current = null;
   }
 
-  return (
+  const modalNode = (
     <div
       role="dialog"
       aria-modal="true"
@@ -137,9 +138,9 @@ export function AvatarEditorModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) requestClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overscroll-contain"
+      className="studio-darkroom fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4 overscroll-contain"
     >
-      <div className="w-full max-w-md rounded-2xl border border-border-default bg-surface-card p-5 shadow-xl space-y-5">
+      <div className="studio-inspector w-full max-w-md rounded-2xl border border-border-default bg-surface-card text-text-primary p-5 shadow-xl space-y-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold text-text-primary">
@@ -321,4 +322,7 @@ export function AvatarEditorModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalNode, document.body);
 }

@@ -69,22 +69,19 @@ export function TitleDisplaySection({
   }
 
   return (
-    <div className="border-t border-border-subtle pt-6 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
-            04 · Title Display
-          </p>
-          <p className="text-sm font-semibold text-text-primary mt-0.5">Title display</p>
-        </div>
+    <div className="pb-5 border-b border-stone-200/80 dark:border-zinc-800 space-y-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
+          Title typography
+        </p>
         <div
-          className="inline-flex items-center gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle"
+          className="flex p-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900"
           role="radiogroup"
           aria-label="Title style"
         >
           {([
             { id: 'text', label: 'Text' },
-            { id: 'logo', label: 'Wordmark / Logo' },
+            { id: 'logo', label: 'Wordmark' },
           ] as const).map((opt) => {
             const active = titleStyle === opt.id;
             return (
@@ -94,10 +91,10 @@ export function TitleDisplaySection({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onTitleStyleChange(opt.id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+                className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer transition-colors ${
                   active
-                    ? 'bg-surface-card text-text-primary shadow-xs'
-                    : 'text-text-muted hover:text-text-primary'
+                    ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
                 {opt.label}
@@ -108,9 +105,11 @@ export function TitleDisplaySection({
       </div>
 
       {titleStyle === 'text' ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-card px-3.5 py-2.5">
-            <p className="text-xs font-medium text-text-primary">Editorial serif font</p>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-stone-700 dark:text-zinc-300">
+              Editorial serif display
+            </span>
             <ToggleSwitch
               checked={altTitleFont}
               label="Use editorial title font"
@@ -118,7 +117,7 @@ export function TitleDisplaySection({
             />
           </div>
 
-          <ColorPill hex={titleColor} label="Title color" onChange={onTitleColorChange} />
+          <ColorPill hex={titleColor} label="Title ink color" onChange={onTitleColorChange} />
         </div>
       ) : (
         <div className="space-y-3">
@@ -205,16 +204,16 @@ export function TitleDisplaySection({
 
                 <div className="space-y-1">
                   <p className="text-[11px] text-text-muted">Alignment</p>
-                  <div className="grid grid-cols-3 gap-1 rounded-lg bg-surface-panel p-0.5 border border-border-subtle">
+                  <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
                     {(['left', 'center', 'right'] as const).map((align) => (
                       <button
                         key={align}
                         type="button"
                         onClick={() => onTitleLogoAlignChange(align)}
-                        className={`rounded-md py-1 text-[11px] font-medium capitalize transition-all ${
+                        className={`rounded-md py-1 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
                           titleLogoAlign === align
-                            ? 'bg-surface-card text-text-primary shadow-xs'
-                            : 'text-text-muted hover:text-text-primary'
+                            ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                            : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                         }`}
                       >
                         {align}

@@ -112,6 +112,18 @@ export const GRADIENT_COLOR_PRESETS: {
     fallbackBg: '#18181B',
     text: '#FFFFFF',
   },
+  {
+    name: 'Forest Moss',
+    gradient: 'linear-gradient(90deg, #14532D 0%, #15803D 100%)',
+    fallbackBg: '#14532D',
+    text: '#FFFFFF',
+  },
+  {
+    name: 'Midnight Ink',
+    gradient: 'linear-gradient(90deg, #18181B 0%, #3F3F46 100%)',
+    fallbackBg: '#18181B',
+    text: '#FAFAFA',
+  },
 ];
 
 export function isValidCtaUrl(raw: string): boolean {

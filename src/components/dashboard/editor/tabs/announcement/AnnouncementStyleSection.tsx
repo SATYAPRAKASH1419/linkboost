@@ -43,7 +43,7 @@ export function AnnouncementStyleSection({
         </div>
 
         <div
-          className="inline-flex items-center gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle"
+          className="inline-flex items-center p-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900"
           role="tablist"
           aria-label="Announcement style tier"
         >
@@ -52,10 +52,10 @@ export function AnnouncementStyleSection({
             role="tab"
             aria-selected={styleTier === 'standard'}
             onClick={() => setStyleTier('standard')}
-            className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
+            className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${
               styleTier === 'standard'
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             Standard
@@ -65,10 +65,10 @@ export function AnnouncementStyleSection({
             role="tab"
             aria-selected={styleTier === 'pro'}
             onClick={() => setStyleTier('pro')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${
               styleTier === 'pro'
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             <span>Signature Pro</span>
@@ -113,18 +113,18 @@ export function AnnouncementStyleSection({
               role="radio"
               aria-checked={active}
               onClick={() => onSelectStyle(opt.id)}
-              className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-ink bg-surface-card ring-1 ring-ink'
+                  ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
                   : locked
-                    ? 'border-border-subtle bg-surface-panel/40 hover:border-border-default opacity-90'
-                    : 'border-border-subtle bg-surface-card hover:border-border-default'
+                    ? 'border-stone-200 dark:border-zinc-800 bg-stone-50/50 dark:bg-zinc-900/40 hover:border-stone-400 opacity-90'
+                    : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300'
               }`}
             >
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 right-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+                  className="absolute top-2 right-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white"
                 >
                   ✓
                 </span>

@@ -27,8 +27,8 @@ export function ShareTab({
   pageUrl,
   username,
   displayName,
-  copied,
-  onCopy,
+  copied: _copied,
+  onCopy: _onCopy,
   qrSettings,
   onChange,
   onReset,
@@ -97,18 +97,18 @@ export function ShareTab({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-text-primary tracking-tight">
-            Share &amp; QR
+          <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+            Share Card &amp; QR
           </h2>
-          <p className="text-xs text-text-muted">
-            Visitors tap share on your page and it flips 180° to this QR card.
+          <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
+            Visitors tap Share and the page flips 180° to this artifact.
           </p>
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-medium text-text-muted">
+          <span className="mr-1 text-[11px] font-medium text-stone-500 dark:text-zinc-400">
             {saveStatus === 'saving' ? 'Saving…' : 'Saved'}
           </span>
           <button
@@ -116,7 +116,7 @@ export function ShareTab({
             onClick={onUndo}
             disabled={!canUndo}
             aria-label="Undo QR change"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-text-primary hover:border-border-default disabled:opacity-40"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-rose-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 14 4 9l5-5" />
@@ -128,7 +128,7 @@ export function ShareTab({
             onClick={onRedo}
             disabled={!canRedo}
             aria-label="Redo QR change"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-text-primary hover:border-border-default disabled:opacity-40"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-rose-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m15 14 5-5-5-5" />
@@ -138,19 +138,22 @@ export function ShareTab({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex h-8 items-center rounded-lg border border-border-subtle bg-surface-card px-2.5 text-xs font-medium text-text-secondary hover:border-border-default hover:text-text-primary"
+            className="inline-flex h-8 items-center rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 px-2.5 text-xs font-medium text-stone-600 dark:text-zinc-300 hover:border-rose-500 hover:text-stone-900 dark:hover:text-white cursor-pointer transition-colors"
           >
             Reset
           </button>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <ToggleRow
-          label="Show share button on page"
-          checked={qrSettings.showShareButton}
-          onToggle={() => onChange({ showShareButton: !qrSettings.showShareButton })}
-        />
+      <QrCustomizationSections
+        qrSettings={qrSettings}
+        fullUrl={fullUrl}
+        initialChar={initialChar}
+        scanState={scanState}
+        onChange={onChange}
+      />
+
+      <div className="space-y-2.5 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
         <ToggleRow
           label="Show download QR on share card"
           checked={qrSettings.showDownloadQr ?? true}
@@ -159,20 +162,8 @@ export function ShareTab({
       </div>
 
       <ShareLinkBar
-        pageUrl={pageUrl}
-        username={username}
-        copied={copied}
-        onCopy={onCopy}
         onDownloadPng={handleDownloadPng}
         onDownloadSvg={handleDownloadSvg}
-      />
-
-      <QrCustomizationSections
-        qrSettings={qrSettings}
-        fullUrl={fullUrl}
-        initialChar={initialChar}
-        scanState={scanState}
-        onChange={onChange}
       />
     </div>
   );

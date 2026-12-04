@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AI_BIO_TASKS, BIO_TONES, type AiBioTask, type BioTone } from '../data/bioTemplates';
 
 interface AiBioModalProps {
@@ -10,7 +11,6 @@ interface AiBioModalProps {
   maxLength?: number;
   onClose: () => void;
   onApply: (bio: string) => void;
-  onOpenExamples: () => void;
 }
 
 export function AiBioModal({
@@ -20,7 +20,6 @@ export function AiBioModal({
   maxLength = 160,
   onClose,
   onApply,
-  onOpenExamples,
 }: AiBioModalProps) {
   const [task, setTask] = useState<AiBioTask>(currentBio.trim() ? 'rewrite' : 'generate');
   const [profession, setProfession] = useState(initialDesignation);
@@ -105,7 +104,7 @@ export function AiBioModal({
     }
   }
 
-  return (
+  const modalNode = (
     <div
       role="dialog"
       aria-modal="true"
@@ -113,9 +112,9 @@ export function AiBioModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overscroll-contain overflow-y-auto"
+      className="studio-darkroom fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4 overscroll-contain overflow-y-auto"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-card p-5 shadow-xl space-y-4">
+      <div className="studio-inspector w-full max-w-lg rounded-2xl border border-border-default bg-surface-card text-text-primary p-5 shadow-xl space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold text-text-primary">
@@ -234,16 +233,6 @@ export function AiBioModal({
           <div className="rounded-xl border border-border-default bg-surface-panel/70 p-3.5 space-y-2">
             <p className="text-xs font-semibold text-text-primary">AI service not configured</p>
             <p className="text-xs text-text-muted leading-relaxed">{unavailableReason}</p>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenExamples();
-              }}
-              className="inline-flex h-8 items-center rounded-lg border border-border-default bg-surface-card px-3 text-xs font-semibold text-text-primary hover:bg-surface-subtle transition-colors"
-            >
-              Browse Bio Examples instead
-            </button>
           </div>
         )}
 
@@ -351,4 +340,7 @@ export function AiBioModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalNode, document.body);
 }

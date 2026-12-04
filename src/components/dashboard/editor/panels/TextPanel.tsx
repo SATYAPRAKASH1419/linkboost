@@ -76,10 +76,10 @@ export function TextPanel({ state, setters }: Props) {
                   setters.setPageFont(pair.pageFont);
                   setters.setAltTitleFont(pair.altTitleFont);
                 }}
-                className={`rounded-xl border p-2.5 text-left transition-colors ${
+                className={`rounded-xl border p-2.5 text-left transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink ring-1 ring-ink bg-surface-panel/40'
-                    : 'border-border-subtle bg-surface-card hover:border-border-default'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400'
                 }`}
               >
                 <p
@@ -111,10 +111,10 @@ export function TextPanel({ state, setters }: Props) {
                 key={font}
                 type="button"
                 onClick={() => setters.setPageFont(font)}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink ring-1 ring-ink bg-surface-panel/40'
-                    : 'border-border-subtle bg-surface-card hover:border-border-default'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400'
                 }`}
               >
                 <div className="min-w-0">
@@ -152,13 +152,13 @@ export function TextPanel({ state, setters }: Props) {
           aria-checked={state.altTitleFont}
           aria-label="Toggle editorial serif title font"
           onClick={() => setters.setAltTitleFont(!state.altTitleFont)}
-          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-            state.altTitleFont ? 'bg-ink' : 'bg-border-default'
+          className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
+            state.altTitleFont ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
           }`}
         >
           <span
-            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
-              state.altTitleFont ? 'translate-x-4.5' : 'translate-x-1'
+            className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+              state.altTitleFont ? 'translate-x-5' : 'translate-x-0'
             }`}
           />
         </button>

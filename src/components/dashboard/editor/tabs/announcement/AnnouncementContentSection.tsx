@@ -27,17 +27,13 @@ export function AnnouncementContentSection({
   const ctaUrlValid = isValidCtaUrl(ctaUrl);
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface-card p-4 sm:p-5 space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
-        01 · Content &amp; Action
-      </p>
-
+    <div className="space-y-4 pb-5 border-b border-stone-200/80 dark:border-zinc-800">
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor="drop-ticker-input" className="text-xs font-medium text-text-secondary">
+          <label htmlFor="drop-ticker-input" className="text-xs font-medium text-stone-700 dark:text-zinc-300">
             Announcement message
           </label>
-          <span className="font-mono text-[11px] text-text-subtle">{text.length}/80</span>
+          <span className="font-mono-tabular text-[11px] text-stone-400">{text.length}/80</span>
         </div>
         <input
           id="drop-ticker-input"
@@ -46,7 +42,7 @@ export function AnnouncementContentSection({
           value={text}
           onChange={(e) => onChange({ text: e.target.value })}
           placeholder="NEW DROP · 1:1 BOOKINGS OPEN ·"
-          className="h-10 w-full rounded-xl border border-border-default bg-surface-panel/40 px-3 text-sm text-text-primary focus:border-ink focus:bg-surface-card focus:outline-none transition-colors"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs font-medium text-stone-900 dark:text-stone-100 focus:outline-none focus:border-rose-600"
         />
 
         <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -55,7 +51,7 @@ export function AnnouncementContentSection({
               key={preset}
               type="button"
               onClick={() => onChange({ text: preset, enabled: true })}
-              className="rounded-lg border border-border-subtle bg-surface-panel/60 px-2.5 py-1 text-[11px] font-medium text-text-secondary hover:border-border-default hover:text-text-primary transition-colors"
+              className="text-[10px] px-2 py-1 rounded-lg bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer text-left"
             >
               {preset.replace(/ ·$/, '')}
             </button>
@@ -64,8 +60,8 @@ export function AnnouncementContentSection({
       </div>
 
       {style !== 'marquee' && (
-        <div className="space-y-1.5 border-t border-border-subtle pt-3.5">
-          <p className="text-xs font-medium text-text-secondary">Badge label</p>
+        <div className="space-y-1.5 pt-2">
+          <p className="text-xs font-medium text-stone-700 dark:text-zinc-300">Lead badge</p>
           <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Announcement badge">
             {BADGE_OPTIONS.map((b) => {
               const active = badge === b;
@@ -76,10 +72,10 @@ export function AnnouncementContentSection({
                   role="radio"
                   aria-checked={active}
                   onClick={() => onChange({ badge: b })}
-                  className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
                     active
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-border-subtle bg-surface-panel text-text-secondary hover:border-border-default hover:text-text-primary'
+                      ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
+                      : 'bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                   }`}
                 >
                   {b === 'none' ? 'None' : b}

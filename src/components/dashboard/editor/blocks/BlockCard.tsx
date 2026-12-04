@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { BLOCK_BADGE } from '../types';
 import { BLOCK_LAYOUT_OPTIONS } from './BlockViewPicker';
 import { BlockKindIcon } from './BlockKindIcon';
@@ -50,6 +51,7 @@ interface BlockCardProps {
   fullIndex: number;
   totalCount: number;
   isFeatured: boolean;
+  isSelected?: boolean;
   canReorder: boolean;
   isDragging: boolean;
   dragTranslateY: number;
@@ -60,6 +62,7 @@ interface BlockCardProps {
   onKeyboardHandleKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   onKeyboardHandleBlur: () => void;
   onHoverChange: (id: string | null) => void;
+  onSelect?: (id: string) => void;
   onToggle: (id: string) => void;
   onUpdate: (id: string, patch: Partial<EditorBlock>) => void;
   onDuplicate: (id: string) => void;
@@ -72,6 +75,7 @@ export function BlockCard({
   fullIndex,
   totalCount,
   isFeatured,
+  isSelected = false,
   canReorder,
   isDragging,
   dragTranslateY,
@@ -82,13 +86,21 @@ export function BlockCard({
   onKeyboardHandleKeyDown,
   onKeyboardHandleBlur,
   onHoverChange,
+  onSelect,
   onToggle,
   onUpdate,
   onDuplicate,
   onMove,
   onRemove,
 }: BlockCardProps) {
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(isSelected);
+  const [prevSelected, setPrevSelected] = useState(isSelected);
+  if (isSelected !== prevSelected) {
+    setPrevSelected(isSelected);
+    if (isSelected) {
+      setIsEditing(true);
+    }
+  }
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -121,12 +133,21 @@ export function BlockCard({
   function openEdit() {
     setConfirmDelete(false);
     setMenuOpen(false);
+    if (onSelect) {
+      onSelect(block.id);
+      return;
+    }
     setIsEditing(true);
   }
 
   return (
     <div
       ref={itemRef}
+      onClick={() => {
+        if (onSelect && !isDragging) {
+          onSelect(block.id);
+        }
+      }}
       onMouseEnter={() => onHoverChange(block.id)}
       onMouseLeave={() => onHoverChange(null)}
       onFocus={() => onHoverChange(block.id)}
@@ -140,16 +161,16 @@ export function BlockCard({
           ? { transform: `translate3d(0, ${dragTranslateY}px, 0)` }
           : undefined
       }
-      className={`group relative rounded-2xl border transition-[border-color,box-shadow,background-color] ${
-        block.type === 'header' ? 'bg-surface-panel/50' : 'bg-surface-card'
+      className={`group relative transition-[border-color,box-shadow,background-color] ${
+        onSelect ? 'cursor-pointer' : ''
       } ${
         isDragging
-          ? 'z-30 scale-[1.01] border-ink/40 shadow-xl pointer-events-none'
+          ? 'z-30 rounded-xl bg-white dark:bg-zinc-900 border border-rose-500/50 scale-[1.01] shadow-xl pointer-events-none'
           : isKeyboardGrabbed
-            ? 'z-20 scale-[1.01] border-ink ring-2 ring-ink/15 shadow-md'
+            ? 'z-20 rounded-xl bg-white dark:bg-zinc-900 border border-rose-600 ring-2 ring-rose-500/20 shadow-md'
             : isEditing
-              ? 'border-ink/60 shadow-sm'
-              : 'border-border-subtle hover:border-border-default hover:shadow-xs'
+              ? 'my-2 rounded-2xl border border-stone-200 dark:border-zinc-700 bg-stone-50/70 dark:bg-zinc-900/70 shadow-xs'
+              : 'bg-transparent hover:bg-stone-50/60 dark:hover:bg-zinc-900/40'
       }`}
     >
       <div
@@ -161,7 +182,10 @@ export function BlockCard({
               : 'grid-cols-[24px_40px_minmax(0,1fr)_auto] py-3'
         }`}
       >
-        <div className="flex flex-col items-center justify-center">
+        <div
+          className="flex flex-col items-center justify-center"
+          onClick={(e) => e.stopPropagation()}
+        >
           <button
             ref={handleRef}
             type="button"
@@ -217,7 +241,7 @@ export function BlockCard({
               <span className="shrink-0 rounded-md bg-surface-subtle px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-text-secondary">
                 Section
               </span>
-              <p className="truncate text-xs font-semibold uppercase tracking-wider text-text-primary">
+              <p className="truncate text-xs font-semibold uppercase tracking-wider text-text-primary group-hover:text-rose-600 transition-colors">
                 {block.title}
               </p>
               {!block.enabled && (
@@ -229,7 +253,7 @@ export function BlockCard({
           ) : (
             <>
               <div className="flex items-center gap-2 min-w-0">
-                <p className="truncate text-sm font-semibold text-text-primary">{block.title}</p>
+                <p className="truncate text-sm font-semibold text-text-primary group-hover:text-rose-600 transition-colors">{block.title}</p>
                 {isFeatured && (
                   <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-blush px-2 py-0.5 text-[10px] font-semibold text-brand">
                     Featured
@@ -265,7 +289,10 @@ export function BlockCard({
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div
+          className="flex items-center gap-1.5 shrink-0"
+          onClick={(e) => e.stopPropagation()}
+        >
           {block.type !== 'header' && (
             <div className="hidden sm:block text-right pr-1.5">
               <p className="font-mono text-xs font-semibold tabular-nums text-text-primary leading-tight">
@@ -295,58 +322,26 @@ export function BlockCard({
 
           <button
             type="button"
-            role="switch"
-            aria-checked={block.enabled}
-            aria-label={`Show ${block.title} on page`}
+            aria-pressed={block.enabled}
+            aria-label={block.enabled ? `Hide ${block.title}` : `Show ${block.title}`}
+            title={block.enabled ? 'Hide block' : 'Show block'}
             onClick={() => onToggle(block.id)}
-            className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-              block.enabled ? 'bg-ink' : 'bg-border-default'
+            className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              block.enabled
+                ? 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
+                : 'text-text-subtle hover:bg-surface-panel hover:text-text-primary'
             }`}
           >
-            <span
-              className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
-                block.enabled ? 'translate-x-4.5' : 'translate-x-1'
-              }`}
-            />
+            {block.enabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
           </button>
-
-          {confirmDelete ? (
-            <div className="flex items-center gap-1 rounded-lg bg-blush px-1.5 py-1">
-              <button
-                type="button"
-                onClick={() => onRemove(block.id)}
-                className="rounded px-1.5 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
-              >
-                Delete
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmDelete(false)}
-                className="rounded px-1.5 py-0.5 text-[11px] font-medium text-text-secondary hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink"
-              >
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmDelete(true)}
-              aria-label={`Delete ${block.title}`}
-              title="Delete block"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-blush hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
-              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 6h18" />
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-              </svg>
-            </button>
-          )}
 
           <div ref={menuRef} className="relative">
             <button
               type="button"
-              onClick={() => setMenuOpen((p) => !p)}
+              onClick={() => {
+                setConfirmDelete(false);
+                setMenuOpen((p) => !p);
+              }}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
               aria-label={`More actions for ${block.title}`}
@@ -404,6 +399,37 @@ export function BlockCard({
                 >
                   Duplicate
                 </button>
+                <div className="my-1 h-px bg-border-subtle" role="separator" />
+                {confirmDelete ? (
+                  <div className="flex items-center justify-between gap-1 rounded-lg bg-blush px-2 py-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onRemove(block.id);
+                        setMenuOpen(false);
+                      }}
+                      className="rounded px-1.5 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand hover:text-white transition-colors"
+                    >
+                      Confirm
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDelete(false)}
+                      className="rounded px-1.5 py-0.5 text-[11px] font-medium text-text-secondary hover:text-text-primary"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => setConfirmDelete(true)}
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                  >
+                    Delete
+                  </button>
+                )}
               </div>
             )}
           </div>

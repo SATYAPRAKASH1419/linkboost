@@ -46,17 +46,14 @@ export function AnnouncementScheduleSection({
   })();
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface-card p-4 sm:p-5 space-y-3">
+    <div className="pb-5 border-b border-stone-200/80 dark:border-zinc-800 space-y-3">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
-            02 · Schedule
+          <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
+            Schedule start &amp; end
           </p>
-          <p className="text-sm font-semibold text-text-primary mt-0.5">
-            Start &amp; end date/time
-          </p>
-          <p className="text-[11px] text-text-muted mt-0.5">
-            Automatically show and hide this announcement during a date window.
+          <p className="text-[11px] text-stone-500 dark:text-zinc-400 mt-0.5">
+            Show and hide during a specific date window.
           </p>
         </div>
         <button
@@ -65,13 +62,13 @@ export function AnnouncementScheduleSection({
           aria-checked={scheduleEnabled}
           aria-label="Schedule announcement start and end time"
           onClick={() => onChange({ scheduleEnabled: !scheduleEnabled })}
-          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-            scheduleEnabled ? 'bg-ink' : 'bg-border-default'
+          className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
+            scheduleEnabled ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
           }`}
         >
           <span
-            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
-              scheduleEnabled ? 'translate-x-4.5' : 'translate-x-1'
+            className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+              scheduleEnabled ? 'translate-x-5' : 'translate-x-0'
             }`}
           />
         </button>

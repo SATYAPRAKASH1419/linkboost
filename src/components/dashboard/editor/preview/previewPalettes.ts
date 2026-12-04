@@ -133,11 +133,11 @@ export function buildWallpaperBackground(
     };
   }
   if (wallpaperStyle === 'blur') {
-    const c1 = hexWithAlpha(opts.ambientColor1, 0.42);
-    const c2 = hexWithAlpha(opts.ambientColor2, 0.36);
+    const c1 = hexWithAlpha(opts.ambientColor1, 0.58);
+    const c2 = hexWithAlpha(opts.ambientColor2, 0.50);
     return {
       backgroundColor: bgTop,
-      backgroundImage: `radial-gradient(circle at 18% 18%, ${c1} 0%, transparent 56%), radial-gradient(circle at 82% 78%, ${c2} 0%, transparent 54%)`,
+      backgroundImage: `radial-gradient(circle at 16% 16%, ${c1} 0%, transparent 54%), radial-gradient(circle at 84% 82%, ${c2} 0%, transparent 54%)`,
     };
   }
   if (wallpaperStyle === 'pattern') {

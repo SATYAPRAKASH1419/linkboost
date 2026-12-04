@@ -94,17 +94,14 @@ export function HeaderDesignSection({
     headerLayout === 'velvet_fade';
 
   return (
-    <div ref={sectionRef} className="border-t border-border-subtle pt-6 space-y-5">
+    <div ref={sectionRef} className="pb-5 border-b border-stone-200/80 dark:border-zinc-800 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
-            03 · Header Design
-          </p>
-          <p className="text-sm font-semibold text-text-primary mt-0.5">Header style &amp; avatar</p>
-        </div>
+        <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
+          Header composition
+        </p>
 
         <div
-          className="inline-flex items-center gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle"
+          className="inline-flex items-center gap-1 rounded-xl bg-stone-100 dark:bg-zinc-900 p-1"
           role="tablist"
           aria-label="Header style tier"
         >
@@ -113,10 +110,10 @@ export function HeaderDesignSection({
             role="tab"
             aria-selected={styleTier === 'standard'}
             onClick={() => setStyleTier('standard')}
-            className={`rounded-lg px-3 py-1 text-xs font-medium transition-all ${
+            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
               styleTier === 'standard'
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
             Standard
@@ -126,14 +123,14 @@ export function HeaderDesignSection({
             role="tab"
             aria-selected={styleTier === 'pro'}
             onClick={() => setStyleTier('pro')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
               styleTier === 'pro'
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
-            <span>Signature Pro</span>
-            <span className="rounded-full bg-wine px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blush">
+            <span>Pro</span>
+            <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
               Pro
             </span>
           </button>
@@ -164,9 +161,7 @@ export function HeaderDesignSection({
       )}
 
       <div
-        className={`grid grid-cols-2 gap-2.5 ${
-          styleTier === 'pro' ? 'sm:grid-cols-3' : 'sm:grid-cols-3 md:grid-cols-5'
-        }`}
+        className="grid grid-cols-2 sm:grid-cols-3 gap-2"
         role="radiogroup"
         aria-label="Header layout"
       >
@@ -180,18 +175,18 @@ export function HeaderDesignSection({
               role="radio"
               aria-checked={active}
               onClick={() => onSelectLayout(opt.id)}
-              className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-ink bg-surface-card ring-1 ring-ink'
+                  ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
                   : locked
-                    ? 'border-border-subtle bg-surface-panel/40 hover:border-border-default opacity-90'
-                    : 'border-border-subtle bg-surface-card hover:border-border-default'
+                    ? 'border-stone-200 dark:border-zinc-800 bg-stone-50/50 dark:bg-zinc-900/40 hover:border-stone-400 opacity-90'
+                    : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300'
               }`}
             >
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 right-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+                  className="absolute top-2 right-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white"
                 >
                   ✓
                 </span>
@@ -265,10 +260,10 @@ export function HeaderDesignSection({
                   role="radio"
                   aria-checked={active}
                   onClick={() => onFrameShapeChange(s.id)}
-                  className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border py-2.5 px-1 transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                  className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border py-2.5 px-1 transition-all cursor-pointer ${
                     active
-                      ? 'border-ink bg-surface-card ring-1 ring-ink'
-                      : 'border-border-subtle bg-surface-card hover:border-border-default'
+                      ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30'
+                      : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400'
                   }`}
                 >
                   <FrameShapeGlyph shape={s.id} active={active} />
@@ -296,29 +291,31 @@ export function HeaderDesignSection({
       )}
 
       {/* Avatar Customization */}
-      <div className="rounded-2xl border border-border-subtle bg-surface-card p-4 space-y-3">
+      <div className="pt-4 border-t border-stone-200/70 dark:border-zinc-800 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-semibold text-text-primary">Avatar customization</p>
-            <p className="text-[11px] text-text-muted">
+            <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
+              Avatar geometry
+            </p>
+            <p className="text-[11px] text-stone-500 dark:text-zinc-400">
               {avatarShapeControlledByLayout
-                ? `Shape & size are styled by the ${allLayouts.find((l) => l.id === headerLayout)?.label} layout.`
-                : 'Adjust size, shape, and border independently from your image crop.'}
+                ? `Styled by the ${allLayouts.find((l) => l.id === headerLayout)?.label} layout.`
+                : 'Size, shape, and frame border.'}
             </p>
           </div>
           <button
             type="button"
             onClick={onResetAvatarStyling}
-            className="text-[11px] font-medium text-text-muted hover:text-text-primary underline underline-offset-2 shrink-0"
+            className="text-[11px] font-medium text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white underline underline-offset-2 shrink-0 cursor-pointer"
           >
-            Reset styling
+            Reset
           </button>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-text-muted">Size</p>
-            <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle">
+            <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
               {([
                 { id: 'sm', label: 'Small' },
                 { id: 'md', label: 'Med' },
@@ -329,10 +326,10 @@ export function HeaderDesignSection({
                   type="button"
                   disabled={avatarShapeControlledByLayout}
                   onClick={() => onAvatarSizeChange(s.id)}
-                  className={`rounded-lg py-1 text-[11px] font-medium transition-all disabled:opacity-45 ${
+                  className={`rounded-md py-1 text-[11px] font-medium cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     avatarSize === s.id
-                      ? 'bg-surface-card text-text-primary shadow-xs'
-                      : 'text-text-muted hover:text-text-primary'
+                      ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                   }`}
                 >
                   {s.label}
@@ -343,7 +340,7 @@ export function HeaderDesignSection({
 
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-text-muted">Shape</p>
-            <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle">
+            <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
               {([
                 { id: 'circle', label: 'Circle' },
                 { id: 'rounded', label: 'Round' },
@@ -354,10 +351,10 @@ export function HeaderDesignSection({
                   type="button"
                   disabled={avatarShapeControlledByLayout}
                   onClick={() => onAvatarShapeChange(s.id)}
-                  className={`rounded-lg py-1 text-[11px] font-medium transition-all disabled:opacity-45 ${
+                  className={`rounded-md py-1 text-[11px] font-medium cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     avatarShape === s.id
-                      ? 'bg-surface-card text-text-primary shadow-xs'
-                      : 'text-text-muted hover:text-text-primary'
+                      ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                   }`}
                 >
                   {s.label}
@@ -368,7 +365,7 @@ export function HeaderDesignSection({
 
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-text-muted">Border</p>
-            <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-panel p-1 border border-border-subtle">
+            <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
               {([
                 { id: 'none', label: 'None' },
                 { id: 'solid', label: 'Solid' },
@@ -379,10 +376,10 @@ export function HeaderDesignSection({
                   type="button"
                   disabled={avatarBorderLockedByLayout}
                   onClick={() => onAvatarBorderChange(s.id)}
-                  className={`rounded-lg py-1 text-[11px] font-medium transition-all disabled:opacity-45 ${
+                  className={`rounded-md py-1 text-[11px] font-medium cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     avatarBorder === s.id
-                      ? 'bg-surface-card text-text-primary shadow-xs'
-                      : 'text-text-muted hover:text-text-primary'
+                      ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
                   }`}
                 >
                   {s.label}

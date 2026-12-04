@@ -50,14 +50,22 @@ export function ButtonsPanel({ state, setters }: Props) {
       state.buttonStyle === 'outline'
         ? 'transparent'
         : state.buttonStyle === 'soft'
-          ? 'rgba(128,128,128,0.14)'
+          ? state.btnColor.startsWith('#') && state.btnColor.length === 7
+            ? `${state.btnColor}B8`
+            : state.btnColor
           : state.btnColor,
-    color:
-      state.buttonStyle === 'filled' ? state.btnTextColor : state.pageTextColor,
+    ...(state.buttonStyle === 'soft'
+      ? { backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }
+      : {}),
+    color: state.btnTextColor,
     border:
       state.buttonStyle === 'outline'
-        ? `1.5px solid ${state.pageTextColor}`
-        : '1.5px solid rgba(0,0,0,0.06)',
+        ? `1.5px solid ${state.btnTextColor}`
+        : state.btnShadow === 'hard'
+          ? `1.5px solid ${shadowColor}`
+          : state.btnTextColor.startsWith('#') && state.btnTextColor.length === 7
+            ? `1px solid ${state.btnTextColor}1A`
+            : '1px solid rgba(0,0,0,0.08)',
   };
 
   return (
@@ -104,10 +112,10 @@ export function ButtonsPanel({ state, setters }: Props) {
                   setters.setCornerIdx(preset.cornerIdx);
                   setters.setBtnShadow(preset.btnShadow);
                 }}
-                className={`rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition-colors ${
+                className={`rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary'
+                    ? 'border-stone-900 bg-stone-900 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-900'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500 hover:text-stone-900 dark:hover:text-white'
                 }`}
               >
                 {preset.label}
@@ -128,10 +136,10 @@ export function ButtonsPanel({ state, setters }: Props) {
                 key={s.id}
                 type="button"
                 onClick={() => setters.setButtonStyle(s.id)}
-                className={`rounded-xl border p-2 text-left transition-all ${
+                className={`rounded-xl border p-2 text-left transition-all cursor-pointer ${
                   active
-                    ? 'border-ink ring-1 ring-ink bg-surface-panel/40'
-                    : 'border-border-subtle bg-surface-card hover:border-border-default'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400'
                 }`}
               >
                 <div className="h-11 rounded-lg bg-surface-panel flex items-center justify-center mb-1.5">
@@ -179,10 +187,10 @@ export function ButtonsPanel({ state, setters }: Props) {
                 key={c.idx}
                 type="button"
                 onClick={() => setters.setCornerIdx(c.idx)}
-                className={`rounded-xl border p-2 flex flex-col items-center gap-1.5 transition-colors ${
+                className={`rounded-xl border p-2 flex flex-col items-center gap-1.5 transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink ring-1 ring-ink bg-surface-subtle text-text-primary'
-                    : 'border-border-subtle bg-surface-card text-text-muted hover:border-border-default hover:text-text-primary'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-stone-400'
                 }`}
               >
                 <span
@@ -207,10 +215,10 @@ export function ButtonsPanel({ state, setters }: Props) {
                 key={s.id}
                 type="button"
                 onClick={() => setters.setBtnShadow(s.id)}
-                className={`rounded-xl border p-2 flex flex-col items-center gap-1.5 transition-colors ${
+                className={`rounded-xl border p-2 flex flex-col items-center gap-1.5 transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink ring-1 ring-ink bg-surface-subtle text-text-primary'
-                    : 'border-border-subtle bg-surface-card text-text-muted hover:border-border-default hover:text-text-primary'
+                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-stone-400'
                 }`}
               >
                 <span
@@ -243,10 +251,10 @@ export function ButtonsPanel({ state, setters }: Props) {
                     setters.setBtnTextColor(combo.btnText);
                     setters.setBtnShadowColor?.(combo.shadow);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-ink bg-surface-subtle text-text-primary font-semibold'
-                      : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default'
+                      ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold'
+                      : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500'
                   }`}
                 >
                   <span className="flex -space-x-1">

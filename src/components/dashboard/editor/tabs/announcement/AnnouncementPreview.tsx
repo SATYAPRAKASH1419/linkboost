@@ -8,10 +8,9 @@ interface AnnouncementPreviewProps {
 }
 
 export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProps) {
-  const { enabled, text, badge, ctaLabel, bgColor, bgGradient, textColor, speed, align } = settings;
+  const { enabled, text, badge, ctaLabel, bgColor, bgGradient, textColor, align } = settings;
   const activeBg = bgGradient || bgColor;
   const displayText = text.trim() || 'NEW DROP · 1:1 BOOKINGS OPEN ·';
-  const durationSec = speed === 'slow' ? 20 : speed === 'fast' ? 8 : 14;
 
   return (
     <div className={`transition-opacity ${enabled ? 'opacity-100' : 'opacity-45'}`}>
@@ -20,10 +19,7 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
           className="overflow-hidden rounded-xl py-2.5 text-[11px] font-bold uppercase tracking-[0.14em]"
           style={{ background: activeBg, color: textColor }}
         >
-          <div
-            className="flex w-max gap-6 motion-safe:animate-[marquee_14s_linear_infinite]"
-            style={{ animationDuration: `${durationSec}s` }}
-          >
+          <div className="flex w-max gap-6 motion-safe:animate-[marquee_14s_linear_infinite]">
             <span>{displayText}</span>
             <span>{displayText}</span>
             <span>{displayText}</span>

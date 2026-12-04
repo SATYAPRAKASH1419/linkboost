@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import { AvatarEditorModal } from '../ui/AvatarEditorModal';
 import { AiBioModal } from '../ui/AiBioModal';
-import { BioExamplesModal } from '../ui/BioExamplesModal';
 import type {
   AdditionalProfileDetails,
   AvatarBorder,
@@ -165,7 +164,6 @@ export function HeaderBioTab(props: HeaderBioTabProps) {
 
   const [photoModalOpen, setPhotoModalOpen] = useState(false);
   const [aiModalOpen, setAiModalOpen] = useState(false);
-  const [examplesModalOpen, setExamplesModalOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [pendingLayout, setPendingLayout] = useState<HeaderLayout | null>(null);
   const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>([]);
@@ -292,14 +290,15 @@ export function HeaderBioTab(props: HeaderBioTabProps) {
         avatarShape={avatarShape}
         headerLayout={headerLayout}
         showHandle={showHandle}
+        details={details}
         displayNameRef={displayNameRef}
         bioRef={bioRef}
         onDisplayNameChange={onDisplayNameChange}
         onBioChange={onBioChange}
         onShowHandleChange={onShowHandleChange}
+        onDetailsChange={onDetailsChange}
         onOpenPhotoModal={() => setPhotoModalOpen(true)}
         onOpenAiModal={() => setAiModalOpen(true)}
-        onOpenExamplesModal={() => setExamplesModalOpen(true)}
       />
 
       <AdditionalDetailsSection
@@ -400,14 +399,6 @@ export function HeaderBioTab(props: HeaderBioTabProps) {
           maxLength={160}
           onClose={() => setAiModalOpen(false)}
           onApply={(nextBio) => onBioChange(nextBio)}
-          onOpenExamples={() => setExamplesModalOpen(true)}
-        />
-      )}
-
-      {examplesModalOpen && (
-        <BioExamplesModal
-          onClose={() => setExamplesModalOpen(false)}
-          onSelect={(example) => onBioChange(example)}
         />
       )}
     </div>

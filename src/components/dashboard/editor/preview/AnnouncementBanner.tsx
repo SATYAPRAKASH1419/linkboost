@@ -23,8 +23,6 @@ export function AnnouncementBanner({
 
   const activeAnnouncementBg = activeAnnouncement.bgGradient || activeAnnouncement.bgColor;
   const msg = activeAnnouncement.text.trim() || 'NEW DROP · 1:1 BOOKINGS OPEN ·';
-  const durationSec =
-    activeAnnouncement.speed === 'slow' ? 20 : activeAnnouncement.speed === 'fast' ? 8 : 14;
   const isTop = targetPosition === 'top';
   const topFullBleed = isTop
     ? publicPage
@@ -49,10 +47,7 @@ export function AnnouncementBanner({
           color: activeAnnouncement.textColor,
         }}
       >
-        <div
-          className="flex w-max gap-4 motion-safe:animate-[marquee_14s_linear_infinite]"
-          style={{ animationDuration: `${durationSec}s` }}
-        >
+        <div className="flex w-max gap-4 motion-safe:animate-[marquee_14s_linear_infinite]">
           {Array.from({ length: 6 }).map((_, i) => (
             <span key={i} className="whitespace-nowrap inline-flex items-center gap-1.5">
               {activeAnnouncement.badge !== 'none' && (

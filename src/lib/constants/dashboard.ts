@@ -40,13 +40,6 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     label: 'Page Studio',
     href: '/dashboard/editor',
     icon: 'page',
-    children: [
-      { id: 'editor', label: 'Blocks', href: '/dashboard/editor' },
-      { id: 'header', label: 'Identity', href: '/dashboard/editor?tab=header' },
-      { id: 'themes', label: 'Look & Feel', href: '/dashboard/editor?tab=themes' },
-      { id: 'ticker', label: 'Spotlight', href: '/dashboard/editor?tab=ticker' },
-      { id: 'share', label: 'Share Card', href: '/dashboard/editor?tab=share' },
-    ],
   },
   {
     id: 'leads',

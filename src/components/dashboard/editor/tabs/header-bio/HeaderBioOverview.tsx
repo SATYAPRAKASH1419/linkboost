@@ -27,38 +27,24 @@ interface HeaderBioOverviewProps {
 }
 
 export function HeaderBioOverview({
-  saveStatus,
   canUndo,
   canRedo,
   onUndo,
   onRedo,
-  essentialChecklist,
-  onChecklistClick,
   suggestions,
   onSuggestionAction,
   onDismissSuggestion,
 }: HeaderBioOverviewProps) {
-  const essentialDoneCount = essentialChecklist.filter((i) => i.done).length;
-  const essentialPct = Math.round((essentialDoneCount / essentialChecklist.length) * 100);
-
   return (
     <>
-      {/* Top Header + Save Status + Undo / Redo */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Top Header */}
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-semibold text-text-primary tracking-tight">
-              Header &amp; Bio
-            </h2>
-            <span
-              className="rounded-full border border-border-subtle bg-surface-panel px-2 py-0.5 text-[10px] font-medium text-text-muted"
-              aria-live="polite"
-            >
-              {saveStatus === 'saving' ? 'Saving...' : 'Saved locally'}
-            </span>
-          </div>
-          <p className="text-xs text-text-muted mt-0.5">
-            Simple by default — shape your first impression and preview changes live.
+          <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+            Identity &amp; Header
+          </h2>
+          <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
+            Shape your first impression — click any change to watch the stage respond.
           </p>
         </div>
 
@@ -92,52 +78,6 @@ export function HeaderBioOverview({
             </svg>
             <span className="hidden sm:inline">Redo</span>
           </button>
-        </div>
-      </div>
-
-      {/* Essential Setup Indicator (separates required setup from optional fields) */}
-      <div className="rounded-2xl border border-border-subtle bg-surface-panel/50 px-4 py-3.5 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold text-text-primary">
-            Essential setup: <span className="font-mono">{essentialPct}%</span>
-          </p>
-          <span className="text-[11px] text-text-muted">
-            {essentialDoneCount}/{essentialChecklist.length} core items
-          </span>
-        </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle">
-          <div
-            className="h-full rounded-full bg-ink transition-all duration-300"
-            style={{ width: `${essentialPct}%` }}
-          />
-        </div>
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
-          {essentialChecklist.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onChecklistClick(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
-                item.done
-                  ? 'border-border-subtle bg-surface-card text-text-muted'
-                  : 'border-border-default bg-surface-card text-text-primary hover:border-ink'
-              }`}
-            >
-              <span
-                className={`flex h-3.5 w-3.5 items-center justify-center rounded-full text-[9px] font-bold ${
-                  item.done
-                    ? 'bg-emerald-500/15 text-emerald-700'
-                    : 'bg-surface-panel text-text-subtle'
-                }`}
-                aria-hidden="true"
-              >
-                {item.done ? '✓' : '·'}
-              </span>
-              <span className={item.done ? 'line-through decoration-text-subtle/60' : 'font-medium'}>
-                {item.label}
-              </span>
-            </button>
-          ))}
         </div>
       </div>
 

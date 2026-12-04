@@ -127,6 +127,24 @@ export function useEditorBlocks(
     setBlocks((prev) => prev.filter((b) => b.id !== id));
   }
 
+  function reorderSocial(fromIndex: number, toIndex: number) {
+    if (
+      fromIndex === toIndex ||
+      fromIndex < 0 ||
+      toIndex < 0 ||
+      fromIndex >= socials.length ||
+      toIndex >= socials.length
+    ) {
+      return;
+    }
+    setSocials((prev) => {
+      const next = [...prev];
+      const [item] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, item);
+      return next;
+    });
+  }
+
   return {
     blocks,
     setBlocks,
@@ -140,6 +158,7 @@ export function useEditorBlocks(
     setHoveredBlockId,
     toggleSocial,
     updateSocialUrl,
+    reorderSocial,
     handleAddBlock,
     updateBlock,
     duplicateBlock,

@@ -42,7 +42,6 @@ export type AnnouncementStyle =
   | 'gradient_glow'
   | 'countdown';
 export type AnnouncementPosition = 'top' | 'below_header' | 'bottom';
-export type AnnouncementSpeed = 'slow' | 'normal' | 'fast';
 export type AnnouncementBadge = 'none' | 'NEW' | 'LIVE' | 'SALE' | 'LIMITED';
 
 export interface AnnouncementSettings {
@@ -56,7 +55,6 @@ export interface AnnouncementSettings {
   bgColor: string;
   bgGradient: string | null;
   textColor: string;
-  speed: AnnouncementSpeed;
   align: 'left' | 'center';
   scheduleEnabled: boolean;
   startsAt: string;
@@ -74,7 +72,6 @@ export const DEFAULT_ANNOUNCEMENT_SETTINGS: AnnouncementSettings = {
   bgColor: '#18181B',
   bgGradient: null,
   textColor: '#FFFFFF',
-  speed: 'normal',
   align: 'center',
   scheduleEnabled: false,
   startsAt: '',
@@ -559,11 +556,14 @@ export const THEME_CURATED: {
 ];
 
 export const PAGE_FONTS = [
+  'Plus Jakarta Sans',
   'Inter',
   'DM Sans',
+  'Outfit',
   'Playfair Display',
-  'Space Mono',
   'Lora',
+  'JetBrains Mono',
+  'Space Mono',
   'Raleway',
   'Nunito',
 ];

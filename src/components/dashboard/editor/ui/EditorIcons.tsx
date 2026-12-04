@@ -44,20 +44,21 @@ export function ColorPill({
   onChange: (v: string) => void;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border-subtle bg-surface-card px-3 py-2 hover:border-border-default transition-colors">
+    <div className="flex items-center gap-2 rounded-xl border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-900 px-3 py-2 hover:border-stone-400 dark:hover:border-zinc-600 transition-colors">
       <label className="flex items-center gap-2 cursor-pointer w-full">
-        <input
-          type="color"
-          value={hex}
-          onChange={(e) => onChange(e.target.value)}
-          className="sr-only"
-          aria-label={label}
-        />
         <span
-          className="h-5 w-5 rounded-[5px] border border-black/10 shrink-0"
+          className="relative h-5 w-5 rounded-[5px] border border-black/15 dark:border-white/15 shrink-0 overflow-hidden"
           style={{ backgroundColor: hex }}
-        />
-        <span className="font-mono text-xs text-text-secondary">
+        >
+          <input
+            type="color"
+            value={hex}
+            onChange={(e) => onChange(e.target.value)}
+            className="absolute inset-0 h-full w-full opacity-0 cursor-pointer"
+            aria-label={label}
+          />
+        </span>
+        <span className="font-mono-tabular text-xs text-stone-700 dark:text-zinc-300">
           {hex.toUpperCase()}
         </span>
       </label>

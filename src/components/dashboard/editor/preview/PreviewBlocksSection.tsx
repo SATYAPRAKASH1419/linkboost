@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
+import { ArrowDown, ArrowUp, LayoutGrid } from 'lucide-react';
 import type { ButtonStyle, PreviewBlock } from '../EditorPhonePreview';
 import type { ShadowStyle } from '../types';
 import { getButtonShadowCss, sanitizeExternalUrl } from './previewPalettes';
@@ -23,6 +24,11 @@ interface PreviewBlocksSectionProps {
   btnText: string;
   isLightBg: boolean;
   publicPage: boolean;
+  studioInteractive?: boolean;
+  selectedBlockId?: string | null;
+  onStudioSelectBlock?: (id: string) => void;
+  onStudioMoveBlock?: (id: string, dir: -1 | 1) => void;
+  onStudioCycleBlockLayout?: (id: string) => void;
 }
 
 export function PreviewBlocksSection({
@@ -39,6 +45,11 @@ export function PreviewBlocksSection({
   btnText,
   isLightBg,
   publicPage,
+  studioInteractive = false,
+  selectedBlockId,
+  onStudioSelectBlock,
+  onStudioMoveBlock,
+  onStudioCycleBlockLayout,
 }: PreviewBlocksSectionProps) {
   const shadowCss = getButtonShadowCss(btnShadow, btnShadowColor || textColor);
   const [submittedIds, setSubmittedIds] = useState<Record<string, boolean>>({});
@@ -50,38 +61,115 @@ export function PreviewBlocksSection({
           Enable or add a block to preview it here.
         </div>
       ) : (
-        blocks.map((block) => {
+        blocks.map((block, index) => {
+          const isSelected = !publicPage && studioInteractive && selectedBlockId === block.id;
           const isHighlighted = highlightedBlockId === block.id;
-          const highlightClass = isHighlighted
+          const highlightClass = isHighlighted && !isSelected
             ? 'ring-2 ring-brand ring-offset-1 ring-offset-transparent scale-[1.015]'
             : '';
 
+          const wrapInteractive = (node: ReactNode) => {
+            if (publicPage || !studioInteractive) return node;
+            const layoutLabel = block.layout ?? 'classic';
+            return (
+              <div
+                key={block.id}
+                data-studio-selectable="true"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onStudioSelectBlock?.(block.id);
+                }}
+                className={`relative cursor-pointer rounded-2xl transition-all ${
+                  isSelected
+                    ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
+                    : 'hover:ring-1 hover:ring-rose-500/50'
+                }`}
+              >
+                {isSelected && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute -top-8 right-1 z-30 flex items-center gap-0.5 px-1.5 py-1 rounded-lg bg-[#161514] text-white shadow-lg"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onStudioMoveBlock?.(block.id, -1)}
+                      disabled={index <= 0}
+                      title="Move up"
+                      aria-label="Move block up"
+                      className="p-1 rounded hover:bg-white/15 disabled:opacity-35 transition-colors cursor-pointer"
+                    >
+                      <ArrowUp className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onStudioMoveBlock?.(block.id, 1)}
+                      disabled={index >= blocks.length - 1}
+                      title="Move down"
+                      aria-label="Move block down"
+                      className="p-1 rounded hover:bg-white/15 disabled:opacity-35 transition-colors cursor-pointer"
+                    >
+                      <ArrowDown className="w-3 h-3" />
+                    </button>
+                    {block.type !== 'header' && (
+                      <button
+                        type="button"
+                        onClick={() => onStudioCycleBlockLayout?.(block.id)}
+                        title="Switch block layout"
+                        aria-label="Switch block layout"
+                        className="p-1 rounded hover:bg-white/15 transition-colors cursor-pointer flex items-center gap-1 text-[10px] px-1.5"
+                      >
+                        <LayoutGrid className="w-3 h-3" />
+                        <span className="capitalize">{layoutLabel}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+                {node}
+              </div>
+            );
+          };
+
           if (block.type === 'header') {
             const alignClass = block.meta?.align === 'left' ? 'text-left' : 'text-center';
-            return (
+            return wrapInteractive(
               <p
                 key={block.id}
                 className={`pt-2 pb-0.5 ${alignClass} text-[10.5px] font-bold uppercase tracking-[0.12em] opacity-75 transition-transform rounded-md ${highlightClass}`}
               >
                 {block.title}
-              </p>
+              </p>,
             );
           }
 
           let blockStyle: CSSProperties;
+          const effectiveShadowColor = btnShadowColor || btnText;
           if (buttonStyle === 'outline') {
-            blockStyle = { backgroundColor: 'transparent', color: textColor, borderColor: textColor };
-          } else if (buttonStyle === 'soft') {
             blockStyle = {
-              backgroundColor: isLightBg ? 'rgba(24, 24, 27, 0.08)' : 'rgba(255, 255, 255, 0.12)',
-              color: textColor,
-              borderColor: 'transparent',
+              backgroundColor: 'transparent',
+              color: btnText,
+              borderColor: btnText,
+            };
+          } else if (buttonStyle === 'soft') {
+            const glassBg = btnBg.startsWith('#') && btnBg.length === 7 ? `${btnBg}B8` : btnBg;
+            blockStyle = {
+              backgroundColor: glassBg,
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              color: btnText,
+              borderColor: btnText.startsWith('#') && btnText.length === 7 ? `${btnText}22` : 'rgba(255,255,255,0.18)',
             };
           } else {
             blockStyle = {
               backgroundColor: btnBg,
               color: btnText,
-              borderColor: isLightBg ? 'rgba(24,24,27,0.06)' : 'transparent',
+              borderColor:
+                btnShadow === 'hard'
+                  ? effectiveShadowColor
+                  : btnText.startsWith('#') && btnText.length === 7
+                    ? `${btnText}14`
+                    : isLightBg
+                      ? 'rgba(24,24,27,0.08)'
+                      : 'rgba(255,255,255,0.12)',
             };
           }
 
@@ -115,17 +203,19 @@ export function PreviewBlocksSection({
             onMarkSubmitted: (id) => setSubmittedIds((prev) => ({ ...prev, [id]: true })),
             wrapBlock,
           });
-          if (special) return special;
+          if (special) return wrapInteractive(special);
 
-          return renderLayoutBlock({
-            block,
-            layout,
-            blockStyle,
-            highlightClass,
-            radiusClass,
-            blockHref,
-            wrapBlock,
-          });
+          return wrapInteractive(
+            renderLayoutBlock({
+              block,
+              layout,
+              blockStyle,
+              highlightClass,
+              radiusClass,
+              blockHref,
+              wrapBlock,
+            }),
+          );
         })
       )}
     </div>

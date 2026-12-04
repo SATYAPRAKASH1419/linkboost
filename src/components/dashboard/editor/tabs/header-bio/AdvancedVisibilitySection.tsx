@@ -34,24 +34,25 @@ export function AdvancedVisibilitySection({
   const [confirmReset, setConfirmReset] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-surface-card overflow-hidden">
+    <div className="pb-4">
       <button
         type="button"
         aria-expanded={visibilityOpen}
         onClick={() => setVisibilityOpen((o) => !o)}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-surface-panel/40 transition-colors"
+        className="flex w-full items-center justify-between gap-3 py-1 text-left cursor-pointer group"
       >
-        <div className="flex items-center gap-2.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-subtle">05</span>
-          <span className="text-sm font-semibold text-text-primary">Advanced Visibility</span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold text-stone-800 dark:text-zinc-200 group-hover:text-rose-600 transition-colors">
+            Advanced visibility
+          </span>
           {!showHeader && (
-            <span className="rounded-full bg-surface-panel border border-border-subtle px-2 py-0.5 text-[10px] font-medium text-text-muted">
+            <span className="rounded-full bg-stone-100 dark:bg-zinc-900 px-2 py-0.5 text-[10px] font-medium text-stone-500 dark:text-zinc-400">
               Header hidden
             </span>
           )}
         </div>
         <svg
-          className={`w-4 h-4 text-text-muted transition-transform ${visibilityOpen ? 'rotate-180' : ''}`}
+          className={`w-4 h-4 text-stone-400 transition-transform ${visibilityOpen ? 'rotate-180' : ''}`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

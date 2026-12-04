@@ -58,9 +58,9 @@ export function TopPromoBanner() {
   const activePromo = PROMO_ADS[promoIndex];
 
   return (
-    <div className="relative z-30 shrink-0 flex h-14 sm:h-10 items-center justify-between gap-2 sm:gap-3 bg-linear-to-r from-[#4A0B15] via-[#6B1322] to-[#8C192D] px-3 sm:px-4 text-white border-b border-white/10 overflow-hidden">
+    <div className="relative z-30 shrink-0 flex h-14 sm:h-10 items-center justify-between gap-2 sm:gap-3 bg-gradient-deep-berry px-3 sm:px-4 text-white border-b border-white/10 overflow-hidden">
       <div className="hidden sm:flex items-center gap-2 shrink-0">
-        <span className="flex h-5 w-5 items-center justify-center rounded bg-[#FDEBED] text-[10px] font-display font-bold text-[#5C0F1B]">
+        <span className="flex h-5 w-5 items-center justify-center rounded bg-[#FFF5F2] text-[10px] font-display font-bold text-[#B92335]">
           LB
         </span>
       </div>
@@ -74,13 +74,13 @@ export function TopPromoBanner() {
             {activePromo.badge}
           </span>
         )}
-        <p className="text-[#FDEBED]/90 truncate max-w-[220px] sm:max-w-none">
+        <p className="text-[#FFF5F2]/95 truncate max-w-[220px] sm:max-w-none">
           <span className="font-semibold text-white">{activePromo.headline}</span>
-          <span className="hidden md:inline text-[#FDEBED]/80"> {activePromo.detail}</span>
+          <span className="hidden md:inline text-[#FFF5F2]/85"> {activePromo.detail}</span>
         </p>
         <Link
           href={activePromo.ctaHref}
-          className="shrink-0 inline-flex h-6 items-center gap-1 rounded-full bg-[#FDEBED] px-2.5 text-[10.5px] sm:text-[11px] font-semibold text-[#5C0F1B] shadow-xs hover:bg-white transition-colors"
+          className="shrink-0 inline-flex h-6 items-center gap-1 rounded-full bg-[#FFF5F2] px-2.5 text-[10.5px] sm:text-[11px] font-semibold text-[#B92335] shadow-xs hover:bg-white transition-colors"
         >
           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
