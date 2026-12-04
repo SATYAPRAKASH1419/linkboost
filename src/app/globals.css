@@ -1,35 +1,77 @@
 @import "tailwindcss";
+@import "../styles/sushi-colors.css";
 
-@theme {
-  --color-brand: #E23744;
-  --color-brand-hover: #CB202D;
-  --color-brand-muted: rgba(226, 55, 68, 0.08);
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
-  /* Cranberry family used for full-bleed landing sections */
-  --color-wine: #5C0F1B;
-  --color-wine-soft: #7A1826;
-  --color-blush: #FDEBED;
-  --color-blush-strong: #F8CDD2;
+@theme inline {
+  /* Sushi Design System — Tailwind v4 Color Mappings */
+  --color-sushi-brand: var(--sushi-brand-primary);
+  --color-sushi-brand-hover: var(--sushi-brand-hover);
+  --color-sushi-brand-pressed: var(--sushi-brand-pressed);
+  --color-sushi-brand-muted: var(--sushi-brand-muted);
 
-  --color-ink: #18181B;
-  --color-ink-soft: #27272A;
+  --color-sushi-surface-app: var(--sushi-surface-app);
+  --color-sushi-surface-panel: var(--sushi-surface-panel);
+  --color-sushi-surface-card: var(--sushi-surface-card);
+  --color-sushi-surface-subtle: var(--sushi-surface-subtle);
+  --color-sushi-surface-elevated: var(--sushi-surface-elevated);
+  --color-sushi-surface-selection: var(--sushi-surface-selection);
 
-  --color-surface-app: #FFFFFF;
-  --color-surface-panel: #F7F7F5;
-  --color-surface-card: #FFFFFF;
-  --color-surface-input: #FFFFFF;
-  --color-surface-subtle: #EEEEEC;
+  --color-sushi-text-primary: var(--sushi-text-primary);
+  --color-sushi-text-secondary: var(--sushi-text-secondary);
+  --color-sushi-text-tertiary: var(--sushi-text-tertiary);
+  --color-sushi-text-disabled: var(--sushi-text-disabled);
+  --color-sushi-text-brand: var(--sushi-text-brand);
+  --color-sushi-text-on-brand: var(--sushi-text-on-brand);
 
-  --color-border-subtle: #E8E8E5;
-  --color-border-default: #D8D8D4;
+  --color-sushi-border-subtle: var(--sushi-border-subtle);
+  --color-sushi-border-default: var(--sushi-border-default);
+  --color-sushi-border-strong: var(--sushi-border-strong);
+  --color-sushi-border-brand: var(--sushi-border-brand);
 
-  --color-text-primary: #18181B;
-  --color-text-secondary: #3F3F46;
-  --color-text-muted: #71717A;
-  --color-text-subtle: #A1A1AA;
+  --color-sushi-success: var(--sushi-success);
+  --color-sushi-success-bg: var(--sushi-success-bg);
+  --color-sushi-warning: var(--sushi-warning);
+  --color-sushi-warning-bg: var(--sushi-warning-bg);
+  --color-sushi-error: var(--sushi-error);
+  --color-sushi-error-bg: var(--sushi-error-bg);
+  --color-sushi-info: var(--sushi-info);
+  --color-sushi-info-bg: var(--sushi-info-bg);
+  --color-sushi-rating: var(--sushi-rating-star);
+
+  --color-brand: var(--app-brand);
+  --color-brand-hover: var(--app-brand-hover);
+  --color-brand-active: var(--app-brand-active);
+  --color-brand-light: var(--app-brand-light);
+  --color-brand-secondary: var(--app-brand-secondary);
+  --color-brand-muted: var(--app-brand-muted);
+
+  /* Cranberry, Deep Berry & Warm Blush family */
+  --color-wine: var(--app-wine);
+  --color-wine-soft: var(--app-wine-soft);
+  --color-blush: var(--app-blush);
+  --color-blush-strong: var(--app-blush-strong);
+  --color-peach: var(--app-peach);
+
+  --color-ink: var(--app-ink);
+  --color-ink-soft: var(--app-ink-soft);
+
+  --color-surface-app: var(--app-surface-app);
+  --color-surface-panel: var(--app-surface-panel);
+  --color-surface-card: var(--app-surface-card);
+  --color-surface-input: var(--app-surface-input);
+  --color-surface-subtle: var(--app-surface-subtle);
+
+  --color-border-subtle: var(--app-border-subtle);
+  --color-border-default: var(--app-border-default);
+
+  --color-text-primary: var(--app-text-primary);
+  --color-text-secondary: var(--app-text-secondary);
+  --color-text-muted: var(--app-text-muted);
+  --color-text-subtle: var(--app-text-subtle);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* One easing curve for every interactive transition */
@@ -90,8 +132,56 @@
 }
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #18181B;
+  --background: #FFF5F2;
+  --foreground: #292326;
+  --app-brand: #E23744;
+  --app-brand-hover: #B92335;
+  --app-brand-active: #B92335;
+  --app-brand-light: #F7C8C9;
+  --app-brand-secondary: #F4A58D;
+  --app-brand-muted: rgba(226, 55, 68, 0.08);
+  --app-wine: #B92335;
+  --app-wine-soft: #E23744;
+  --app-blush: #FFF5F2;
+  --app-blush-strong: #F7C8C9;
+  --app-peach: #F4A58D;
+  --app-ink: #292326;
+  --app-ink-soft: #433A3E;
+  --app-surface-app: #FFF5F2;
+  --app-surface-panel: #FFF5F2;
+  --app-surface-card: #FFFFFF;
+  --app-surface-input: #FFFFFF;
+  --app-surface-subtle: #FBF0ED;
+  --app-border-subtle: #F0DFDC;
+  --app-border-default: #D9C0BC;
+  --app-text-primary: #292326;
+  --app-text-secondary: #433A3E;
+  --app-text-muted: #63575C;
+  --app-text-subtle: #786B70;
+  color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #181315;
+  --foreground: #FFF5F2;
+  --app-brand-muted: rgba(226, 55, 68, 0.16);
+  --app-blush: #241B1E;
+  --app-blush-strong: #F7C8C9;
+  --app-ink: #FFF5F2;
+  --app-ink-soft: #E6D5D1;
+  --app-surface-app: #181315;
+  --app-surface-panel: #211A1D;
+  --app-surface-card: #292326;
+  --app-surface-input: #211A1D;
+  --app-surface-subtle: #332B2F;
+  --app-border-subtle: #3B3135;
+  --app-border-default: #4D4045;
+  --app-text-primary: #FFF5F2;
+  --app-text-secondary: #E6D5D1;
+  --app-text-muted: #B5A3A8;
+  --app-text-subtle: #7A6B70;
+  color-scheme: dark;
 }
 
 html {
@@ -101,11 +191,72 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  h2, h3 {
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  label,
+  input,
+  textarea,
+  select {
+    font-weight: 500;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 ::selection {
-  background-color: rgb(226 55 68 / 0.1);
+  background-color: rgb(226 55 68 / 0.14);
   color: var(--color-brand);
+}
+
+@utility bg-gradient-sunset-cranberry {
+  background-image: linear-gradient(135deg, #E23744 0%, #F4A58D 100%);
+}
+
+@utility bg-gradient-deep-berry {
+  background-image: linear-gradient(135deg, #B92335 0%, #E23744 100%);
+}
+
+@utility bg-gradient-soft-blush {
+  background-image: linear-gradient(135deg, #FFF5F2 0%, #F7C8C9 100%);
+}
+
+:is(.dark, [data-theme="dark"]) .bg-gradient-soft-blush {
+  background-image: linear-gradient(135deg, #292326 0%, #3A2227 100%);
+}
+
+/* Keep bg-ink surfaces dark charcoal in dark mode so paired text-white remains high-contrast */
+.dark .bg-ink,
+[data-theme="dark"] .bg-ink {
+  background-color: #362B30;
+}
+
+.dark .hover\:bg-ink:hover,
+.dark .hover\:bg-ink-soft:hover,
+[data-theme="dark"] .hover\:bg-ink:hover,
+[data-theme="dark"] .hover\:bg-ink-soft:hover {
+  background-color: #46383E;
 }
 
 /*
@@ -241,4 +392,225 @@ body {
 
 .animate-float-gentle {
   animation: floatGentle 3s ease-in-out infinite;
+}
+
+@keyframes qr-sweep {
+  0% {
+    transform: translateX(-14px);
+  }
+  58%,
+  100% {
+    transform: translateX(56px);
+  }
+}
+
+@keyframes qr-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.qr-shine-sweep {
+  animation: qr-sweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.qr-shine-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: qr-sparkle 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-shine-sweep {
+    animation: none;
+  }
+  .qr-shine-sparkle {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Styled native <progress> bar for dashboard setup completion */
+.lb-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  border-radius: 9999px;
+  background-color: var(--color-surface-subtle);
+}
+
+.lb-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.lb-progress::-webkit-progress-value {
+  background-color: var(--color-ink);
+  border-radius: 9999px;
+  transition: inline-size 0.35s var(--ease-out-quart);
+}
+
+.lb-progress::-moz-progress-bar {
+  background-color: var(--color-ink);
+  border-radius: 9999px;
+  transition: inline-size 0.35s var(--ease-out-quart);
+}
+
+@keyframes promo-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.promo-zoom-cycle {
+  animation: promo-zoom 10s ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-zoom-cycle {
+    animation: none;
+  }
+}
+
+/* ─── LinkBoost Atelier Studio Styles ────────────────────────────────────── */
+.font-mono-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-desk-light {
+  background-color: #f3f1ec;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(22, 21, 20, 0.11) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.studio-desk-dark {
+  background-color: #111113;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.085) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Studio Inspector Light & Darkroom Tokens (exact linkboost-studio surface & ink system) */
+.studio-darkroom .studio-inspector {
+  --app-brand: #e11d48;
+  --app-brand-hover: #be123c;
+  --app-ink: #161514;
+  --app-ink-soft: #292524;
+  --app-surface-app: #f3f1ec;
+  --app-surface-panel: #f5f5f4;
+  --app-surface-card: #ffffff;
+  --app-surface-input: #fafaf9;
+  --app-surface-subtle: #e7e5e4;
+  --app-border-subtle: rgba(231, 229, 228, 0.85);
+  --app-border-default: #d6d3d1;
+  --app-text-primary: #1c1917;
+  --app-text-secondary: #44403c;
+  --app-text-muted: #78716c;
+  --app-text-subtle: #a8a29e;
+}
+
+.studio-darkroom .studio-inspector :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]), textarea, select):focus {
+  border-color: #e11d48;
+  outline: none;
+}
+
+/* Studio Darkroom Palette (matches linkboost-studio obsidian/zinc dark mode) */
+.dark .studio-darkroom,
+[data-theme="dark"] .studio-darkroom,
+.dark .studio-darkroom .studio-inspector,
+[data-theme="dark"] .studio-darkroom .studio-inspector {
+  --background: #111113;
+  --foreground: #f4f4f5;
+  --app-brand: #e11d48;
+  --app-brand-hover: #f43f5e;
+  --app-ink: #f4f4f5;
+  --app-ink-soft: #d4d4d8;
+  --app-surface-app: #111113;
+  --app-surface-panel: #17171a;
+  --app-surface-card: #18181b;
+  --app-surface-input: #111113;
+  --app-surface-subtle: #27272a;
+  --app-border-subtle: #27272a;
+  --app-border-default: #3f3f46;
+  --app-text-primary: #f4f4f5;
+  --app-text-secondary: #d4d4d8;
+  --app-text-muted: #a1a1aa;
+  --app-text-subtle: #71717a;
+}
+
+.dark .studio-darkroom .bg-ink,
+[data-theme="dark"] .studio-darkroom .bg-ink {
+  background-color: #27272a;
+}
+
+.dark .studio-darkroom .hover\:bg-ink:hover,
+.dark .studio-darkroom .hover\:bg-ink-soft:hover,
+[data-theme="dark"] .studio-darkroom .hover\:bg-ink:hover,
+[data-theme="dark"] .studio-darkroom .hover\:bg-ink-soft:hover {
+  background-color: #3f3f46;
+}
+
+.studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 117, 110, 0.28) transparent;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 117, 110, 0.25);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 117, 110, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Native <dialog> modal scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

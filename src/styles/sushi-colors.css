@@ -1,0 +1,201 @@
+/* ==========================================================================
+ * Zomato Sushi Design System — Color System
+ * 3-Tier Token Architecture:
+ *   1. Primitives (Raw Sushi color ramps)
+ *   2. Semantic   (Role-based Light & Dark/Slate theme mappings)
+ *   3. Component  (UI element bindings)
+ * ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+   * TIER 1: PRIMITIVE TOKENS (Raw Palette — do not use directly in UI)
+   * ------------------------------------------------------------------------ */
+
+  /* Brand & Accent Cranberry (Primary CTA #E23744, Hover #B92335, Light #F7C8C9) */
+  --sushi-red-50: #FFF5F2;
+  --sushi-red-100: #FCE4E5;
+  --sushi-red-200: #F7C8C9;
+  --sushi-red-300: #F4A58D;
+  --sushi-red-400: #ED6B76;
+  --sushi-red-500: #E23744; /* Primary CTA Cranberry */
+  --sushi-red-600: #B92335; /* Hover / Active Deep Berry */
+  --sushi-red-700: #9E1B2B;
+  --sushi-red-800: #821523;
+  --sushi-red-900: #66101B;
+
+  /* Neutrals — Warm Cream & Charcoal (#FFF5F2, #FFFFFF, #F0DFDC, #292326) */
+  --sushi-white: #FFFFFF;
+  --sushi-black: #292326; /* Charcoal text */
+  --sushi-grey-50: #FFF5F2;
+  --sushi-grey-100: #FBF0ED;
+  --sushi-grey-200: #F0DFDC;
+  --sushi-grey-300: #D9C0BC;
+  --sushi-grey-400: #786B70;
+  --sushi-grey-500: #63575C;
+  --sushi-grey-600: #433A3E;
+  --sushi-grey-700: #383034;
+  --sushi-grey-800: #2F282B;
+  --sushi-grey-900: #292326;
+
+  /* Dark Mode Foundation — Warm Slate (prevents flat/clinical dark UI) */
+  --sushi-slate-50: #F2F4F7;
+  --sushi-slate-100: #E4E7EC;
+  --sushi-slate-200: #C8CDD6;
+  --sushi-slate-300: #9DA4B0;
+  --sushi-slate-400: #737B89;
+  --sushi-slate-500: #525866;
+  --sushi-slate-600: #383C47;
+  --sushi-slate-700: #282B33;
+  --sushi-slate-800: #1E2026;
+  --sushi-slate-900: #15171B;
+  --sushi-slate-950: #0E0F12;
+
+  /* Success / Veg / Positive Green */
+  --sushi-green-50: #EEFBF2;
+  --sushi-green-100: #D7F5E0;
+  --sushi-green-500: #24963F;
+  --sushi-green-600: #1D7E34;
+  --sushi-green-700: #166329;
+
+  /* Info / Interactive Blue */
+  --sushi-blue-50: #EFF6FF;
+  --sushi-blue-100: #DBEAFE;
+  --sushi-blue-500: #256FEF;
+  --sushi-blue-600: #1D5BD6;
+  --sushi-blue-700: #1747AB;
+
+  /* Warning / Gold / Rating Yellow-Amber */
+  --sushi-yellow-50: #FFFBEB;
+  --sushi-yellow-100: #FEF3C7;
+  --sushi-yellow-400: #F5B82E;
+  --sushi-yellow-500: #E59400;
+  --sushi-yellow-600: #C27803;
+
+  /* Alert / Highlight Orange */
+  --sushi-orange-50: #FFF5ED;
+  --sushi-orange-500: #EF6C00;
+  --sushi-orange-600: #D45B00;
+
+  /* Pro / Membership / Special Purple */
+  --sushi-purple-50: #F5F3FF;
+  --sushi-purple-500: #6D4AFF;
+  --sushi-purple-600: #5735E5;
+
+  /* ------------------------------------------------------------------------
+   * TIER 2: SEMANTIC TOKENS — LIGHT THEME (Default)
+   * ------------------------------------------------------------------------ */
+
+  /* Surfaces & Elevation (70% warm cream & white) */
+  --sushi-surface-app: var(--sushi-grey-50);
+  --sushi-surface-panel: var(--sushi-grey-50);
+  --sushi-surface-card: var(--sushi-white);
+  --sushi-surface-subtle: var(--sushi-grey-100);
+  --sushi-surface-elevated: var(--sushi-white);
+  --sushi-surface-selection: var(--sushi-red-200);
+  --sushi-surface-inverse: var(--sushi-grey-900);
+
+  /* Text & Iconography */
+  --sushi-text-primary: var(--sushi-grey-900);
+  --sushi-text-secondary: var(--sushi-grey-600);
+  --sushi-text-tertiary: var(--sushi-grey-500);
+  --sushi-text-disabled: var(--sushi-grey-400);
+  --sushi-text-brand: var(--sushi-red-500);
+  --sushi-text-on-brand: var(--sushi-white);
+  --sushi-text-inverse: var(--sushi-white);
+
+  /* Borders & Dividers */
+  --sushi-border-subtle: var(--sushi-grey-200);
+  --sushi-border-default: var(--sushi-grey-300);
+  --sushi-border-strong: var(--sushi-grey-400);
+  --sushi-border-brand: var(--sushi-red-500);
+  --sushi-border-selection: var(--sushi-red-500);
+
+  /* Brand Actions & Gradients */
+  --sushi-brand-primary: var(--sushi-red-500);
+  --sushi-brand-hover: var(--sushi-red-600);
+  --sushi-brand-pressed: var(--sushi-red-600);
+  --sushi-brand-light: var(--sushi-red-200);
+  --sushi-brand-secondary: var(--sushi-red-300);
+  --sushi-brand-muted: rgba(226, 55, 68, 0.08);
+  --sushi-gradient-sunset: linear-gradient(135deg, #E23744 0%, #F4A58D 100%);
+  --sushi-gradient-berry: linear-gradient(135deg, #B92335 0%, #E23744 100%);
+  --sushi-gradient-blush: linear-gradient(135deg, #FFF5F2 0%, #F7C8C9 100%);
+
+  /* Status & Feedback */
+  --sushi-success: var(--sushi-green-600);
+  --sushi-success-bg: var(--sushi-green-50);
+  --sushi-warning: var(--sushi-yellow-600);
+  --sushi-warning-bg: var(--sushi-yellow-50);
+  --sushi-error: var(--sushi-red-600);
+  --sushi-error-bg: var(--sushi-red-50);
+  --sushi-info: var(--sushi-blue-600);
+  --sushi-info-bg: var(--sushi-blue-50);
+  --sushi-rating-star: var(--sushi-yellow-400);
+
+  /* ------------------------------------------------------------------------
+   * TIER 3: COMPONENT TOKENS
+   * ------------------------------------------------------------------------ */
+  --sushi-btn-primary-bg: var(--sushi-brand-primary);
+  --sushi-btn-primary-bg-hover: var(--sushi-brand-hover);
+  --sushi-btn-primary-bg-active: var(--sushi-brand-pressed);
+  --sushi-btn-primary-text: var(--sushi-text-on-brand);
+
+  --sushi-btn-secondary-bg: var(--sushi-surface-card);
+  --sushi-btn-secondary-bg-hover: var(--sushi-surface-panel);
+  --sushi-btn-secondary-text: var(--sushi-text-brand);
+  --sushi-btn-secondary-border: var(--sushi-border-brand);
+
+  --sushi-input-bg: var(--sushi-surface-card);
+  --sushi-input-border: var(--sushi-border-default);
+  --sushi-input-border-focus: var(--sushi-border-brand);
+  --sushi-input-placeholder: var(--sushi-text-tertiary);
+
+  --sushi-card-bg: var(--sushi-surface-card);
+  --sushi-card-border: var(--sushi-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+ * TIER 2 OVERRIDE: SEMANTIC TOKENS — DARK THEME (Warm Charcoal & Cranberry)
+ * -------------------------------------------------------------------------- */
+[data-theme="dark"],
+.dark {
+  --sushi-surface-app: #181315;
+  --sushi-surface-panel: #211A1D;
+  --sushi-surface-card: #292326;
+  --sushi-surface-subtle: #332B2F;
+  --sushi-surface-elevated: #332B2F;
+  --sushi-surface-selection: rgba(226, 55, 68, 0.18);
+  --sushi-surface-inverse: #FFF5F2;
+
+  --sushi-text-primary: #FFF5F2;
+  --sushi-text-secondary: #E6D5D1;
+  --sushi-text-tertiary: #B5A3A8;
+  --sushi-text-disabled: #7A6B70;
+  --sushi-text-brand: #F4A58D;
+  --sushi-text-on-brand: #FFFFFF;
+  --sushi-text-inverse: #292326;
+
+  --sushi-border-subtle: #3B3135;
+  --sushi-border-default: #4D4045;
+  --sushi-border-strong: #635359;
+  --sushi-border-brand: #E23744;
+  --sushi-border-selection: #E23744;
+
+  --sushi-brand-primary: #E23744;
+  --sushi-brand-hover: #B92335;
+  --sushi-brand-pressed: #B92335;
+  --sushi-brand-light: #F7C8C9;
+  --sushi-brand-secondary: #F4A58D;
+  --sushi-brand-muted: rgba(226, 55, 68, 0.16);
+  --sushi-gradient-blush: linear-gradient(135deg, #292326 0%, #3A2227 100%);
+
+  --sushi-success: #4ADE80;
+  --sushi-success-bg: rgba(36, 150, 63, 0.16);
+  --sushi-warning: #FBBF24;
+  --sushi-warning-bg: rgba(229, 148, 0, 0.16);
+  --sushi-error: #F4A58D;
+  --sushi-error-bg: rgba(226, 55, 68, 0.16);
+  --sushi-info: #60A5FA;
+  --sushi-info-bg: rgba(37, 111, 239, 0.16);
+  --sushi-rating-star: var(--sushi-yellow-400);
+}

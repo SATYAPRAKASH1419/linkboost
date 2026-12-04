@@ -9,7 +9,7 @@ export function AboutFacts() {
           {ABOUT_COPY.facts.map((fact) => (
             <div key={fact.label} className="reveal flex flex-col-reverse gap-2 border-l border-white/15 pl-5 sm:pl-6">
               <dt className="text-blush/80">{fact.label}</dt>
-              <dd className="font-display text-5xl font-black tracking-[-0.04em] text-white sm:text-6xl">{fact.value}</dd>
+              <dd className="font-display text-[clamp(2.75rem,4vw,3.75rem)] font-extrabold tracking-[-0.035em] text-white">{fact.value}</dd>
             </div>
           ))}
         </dl>

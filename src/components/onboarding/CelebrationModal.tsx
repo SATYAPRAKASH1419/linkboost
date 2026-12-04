@@ -51,7 +51,7 @@ export function CelebrationModal({ username, onProceed }: CelebrationModalProps)
         <button
           type="button"
           onClick={onProceed}
-          className="w-full h-11 rounded-xl bg-[#E23744] hover:bg-[#CB202D] active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-[#E23744]/25 cursor-pointer flex items-center justify-center gap-2"
+          className="w-full h-11 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 cursor-pointer flex items-center justify-center gap-2"
         >
           <span>Enter Creator Studio</span>
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

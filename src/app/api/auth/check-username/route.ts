@@ -23,8 +23,9 @@ export const RESERVED_SLUGS = new Set([
 ]);
 
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+
   try {
-    const { searchParams } = new URL(request.url);
     const rawUserName = searchParams.get("username");
 
     if (!rawUserName) {

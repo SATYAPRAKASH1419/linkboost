@@ -37,7 +37,7 @@ export function Step1Username({
               ? 'border-red-400 bg-red-50/20 ring-2 ring-red-500/10'
               : usernameCheck.status === 'available'
               ? 'border-emerald-500 bg-emerald-50/20 ring-2 ring-emerald-500/10'
-              : 'border-zinc-300 focus-within:border-[#E23744] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#E23744]/10'
+              : 'border-zinc-300 focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/10'
           }`}
         >
           <span className="pl-3.5 pr-1 text-xs font-mono text-zinc-400 select-none">
@@ -76,7 +76,7 @@ export function Step1Username({
         </div>
 
         {usernameCheck.errorMessage && (
-          <p className="mt-1.5 text-xs font-medium text-[#E23744]">
+          <p className="mt-1.5 text-xs font-medium text-red-600">
             {usernameCheck.errorMessage}
           </p>
         )}
@@ -86,7 +86,7 @@ export function Step1Username({
         type="button"
         disabled={!usernameCheck.isAvailable || usernameCheck.isChecking}
         onClick={onNext}
-        className="w-full h-11 mt-2 rounded-xl bg-[#E23744] hover:bg-[#CB202D] active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-[#E23744]/25 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-1.5"
+        className="w-full h-11 mt-2 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-1.5"
       >
         <span>Continue to Profile</span>
         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

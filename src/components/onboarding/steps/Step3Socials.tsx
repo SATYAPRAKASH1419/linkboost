@@ -68,7 +68,7 @@ export function Step3Socials({
               onClick={() => setActivePlatform(platform)}
               className={`flex items-center gap-1.5 p-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer active:scale-[0.96] ${badgeColor} ${
                 isActive
-                  ? 'border-[#E23744] ring-2 ring-[#E23744]/15 bg-white text-zinc-900'
+                  ? 'border-brand ring-2 ring-brand/15 bg-white text-zinc-900'
                   : hasLink
                   ? 'border-emerald-400 bg-emerald-50/40 text-emerald-800'
                   : 'border-zinc-200 bg-zinc-50/80 text-zinc-700'
@@ -105,7 +105,7 @@ export function Step3Socials({
             value={currentUrl}
             onChange={(e) => onAddOrUpdateSocial(currentTarget.platform, e.target.value)}
             placeholder={currentTarget.placeholder}
-            className="w-full h-9 px-3 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-900 outline-none focus:border-[#E23744] focus:ring-2 focus:ring-[#E23744]/10 transition"
+            className="w-full h-9 px-3 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-900 outline-none focus:border-brand focus:ring-2 focus:ring-brand/10 transition"
             autoFocus
           />
         </div>
@@ -146,7 +146,7 @@ export function Step3Socials({
         <button
           type="button"
           onClick={onNext}
-          className="flex-1 h-10 rounded-xl bg-[#E23744] hover:bg-[#CB202D] active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-[#E23744]/25 cursor-pointer flex items-center justify-center gap-1.5"
+          className="flex-1 h-10 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 cursor-pointer flex items-center justify-center gap-1.5"
         >
           <span>Continue to Store & Docs</span>
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

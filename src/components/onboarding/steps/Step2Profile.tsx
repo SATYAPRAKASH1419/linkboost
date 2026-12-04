@@ -88,7 +88,7 @@ export function Step2Profile({
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Alex Morgan"
               maxLength={40}
-              className="w-full h-10 px-3 rounded-xl border border-zinc-300 text-xs font-medium text-zinc-900 focus:border-[#E23744] focus:ring-2 focus:ring-[#E23744]/10 outline-none transition"
+              className="w-full h-10 px-3 rounded-xl border border-zinc-300 text-xs font-medium text-zinc-900 focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none transition"
               autoFocus
             />
           </div>
@@ -103,14 +103,14 @@ export function Step2Profile({
               onClick={() => setIsCategoryOpen(!isCategoryOpen)}
               className={`w-full h-10 px-3 rounded-xl border bg-white text-xs font-medium text-zinc-900 flex items-center justify-between transition-all cursor-pointer ${
                 isCategoryOpen
-                  ? 'border-[#E23744] ring-2 ring-[#E23744]/10'
+                  ? 'border-brand ring-2 ring-brand/10'
                   : 'border-zinc-300 hover:border-zinc-400'
               }`}
             >
               <span>{category || 'Select category'}</span>
               <svg
                 className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
-                  isCategoryOpen ? 'rotate-180 text-[#E23744]' : ''
+                  isCategoryOpen ? 'rotate-180 text-brand' : ''
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -136,13 +136,13 @@ export function Step2Profile({
                       }}
                       className={`w-full px-2.5 py-1.5 text-left text-xs font-medium rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? 'bg-[#E23744]/10 text-[#E23744] font-semibold'
+                          ? 'bg-brand/10 text-brand font-semibold'
                           : 'text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900'
                       }`}
                     >
                       <span>{cat}</span>
                       {isSelected && (
-                        <svg className="w-3.5 h-3.5 text-[#E23744]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <svg className="w-3.5 h-3.5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                       )}
@@ -168,7 +168,7 @@ export function Step2Profile({
             maxLength={160}
             rows={2}
             placeholder="Building digital products & sharing daily tech tips."
-            className="w-full p-2.5 rounded-xl border border-zinc-300 text-xs text-zinc-900 focus:border-[#E23744] focus:ring-2 focus:ring-[#E23744]/10 outline-none transition resize-none"
+            className="w-full p-2.5 rounded-xl border border-zinc-300 text-xs text-zinc-900 focus:border-brand focus:ring-2 focus:ring-brand/10 outline-none transition resize-none"
           />
         </div>
 
@@ -192,7 +192,7 @@ export function Step2Profile({
                   onClick={() => toggleKeyword(kw)}
                   className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all cursor-pointer active:scale-[0.96] flex items-center gap-1 ${
                     isSelected
-                      ? 'bg-[#E23744] text-white border-[#E23744] shadow-2xs'
+                      ? 'bg-brand text-white border-brand shadow-2xs'
                       : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100'
                   }`}
                 >
@@ -211,7 +211,7 @@ export function Step2Profile({
               onChange={(e) => setCustomKeywordInput(e.target.value)}
               onKeyDown={onAddCustomKeyword}
               placeholder="Add custom keyword and press Enter..."
-              className="flex-1 h-8.5 px-3 rounded-lg border border-zinc-200 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-[#E23744] outline-none"
+              className="flex-1 h-8.5 px-3 rounded-lg border border-zinc-200 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-brand outline-none"
             />
           </div>
 
@@ -253,7 +253,7 @@ export function Step2Profile({
         <button
           type="button"
           onClick={onNext}
-          className="flex-1 h-10 rounded-xl bg-[#E23744] hover:bg-[#CB202D] active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-[#E23744]/25 cursor-pointer flex items-center justify-center gap-1.5"
+          className="flex-1 h-10 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 cursor-pointer flex items-center justify-center gap-1.5"
         >
           <span>Continue to Socials</span>
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

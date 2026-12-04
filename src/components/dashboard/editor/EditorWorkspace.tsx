@@ -1,0 +1,898 @@
+'use client';
+
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Check, GripVertical } from 'lucide-react';
+
+import type { SavedPageConfig } from '@/lib/publicPageConfig';
+import {
+  getServerThemeSnapshot,
+  getThemeSnapshot,
+  subscribeTheme,
+  toggleAppTheme,
+} from '@/lib/theme/themeStore';
+import { EditorPhonePreview } from './EditorPhonePreview';
+import { StudioHeader } from './studio/StudioHeader';
+import { StudioToolRail } from './studio/StudioToolRail';
+import { StudioBottomBar, type StudioDeviceMode } from './studio/StudioBottomBar';
+import { StudioPreviewModal } from './studio/StudioPreviewModal';
+import { useHistoryLocalStorage, usePageConfigSync } from './hooks/useEditorPersistence';
+import { useEditorBlocks } from './hooks/useEditorBlocks';
+import { useEditorTheme } from './hooks/useEditorTheme';
+import { BlocksTab } from './tabs/BlocksTab';
+import { HeaderBioTab } from './tabs/HeaderBioTab';
+import { DropTickerTab } from './tabs/DropTickerTab';
+import { ShareTab } from './tabs/ShareTab';
+import { ThemeGalleryPanel } from './panels/ThemeGalleryPanel';
+import { WallpaperPanel } from './panels/WallpaperPanel';
+import { ButtonsPanel } from './panels/ButtonsPanel';
+import { TextPanel } from './panels/TextPanel';
+import { ColorsPanel } from './panels/ColorsPanel';
+import { CURATED_THEME_PRESETS } from './panels/themeUtils';
+
+import {
+  DEFAULT_AVATAR_TRANSFORM,
+  DEFAULT_ADDITIONAL_DETAILS,
+  DEFAULT_ANNOUNCEMENT_SETTINGS,
+  DEFAULT_QR_SETTINGS,
+  DEFAULT_WALLPAPER_OPTIONS,
+  DEFAULT_WALLPAPER_TRANSFORM,
+  createDefaultHeaderBioSettings,
+  type AnnouncementSettings,
+  type AnnouncementStyle,
+  type DesignPanel,
+  type EditorTab,
+  type HeaderBioSettings,
+  type HeaderLayout,
+  type QrCodeSettings,
+  type UserPlan,
+  type CornerIdx,
+  type CornerStyle,
+} from './types';
+
+function cornerStyleFromIdx(idx: CornerIdx): CornerStyle {
+  return idx >= 3 ? 'pill' : 'rounded';
+}
+
+interface EditorWorkspaceProps {
+  username: string;
+  displayName: string;
+  bio: string;
+  initialPageConfig?: Partial<SavedPageConfig> | null;
+  userPlan?: UserPlan;
+}
+
+export function EditorWorkspace({
+  username,
+  displayName: initialDisplayName,
+  bio: initialBio,
+  initialPageConfig,
+  userPlan = 'free',
+}: EditorWorkspaceProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const rawTab = searchParams.get('tab');
+  const activeTab: EditorTab =
+    rawTab === 'header' || rawTab === 'themes' || rawTab === 'ticker' || rawTab === 'announcement' || rawTab === 'share'
+      ? rawTab === 'announcement'
+        ? 'ticker'
+        : rawTab
+      : 'blocks';
+
+  const DEFAULT_STUDIO_ZOOM = 0.95;
+  const [device, setDevice] = useState<StudioDeviceMode>('mobile');
+  const [zoom, setZoom] = useState(DEFAULT_STUDIO_ZOOM);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isDraggingDevice, setIsDraggingDevice] = useState(false);
+  const dragOriginRef = useRef<{ pointerX: number; pointerY: number; originX: number; originY: number } | null>(null);
+  const appTheme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const studioDeskDark = appTheme === 'dark';
+  const [mobilePane, setMobilePane] = useState<'canvas' | 'inspector'>('inspector');
+  const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
+
+  const DEFAULT_INSPECTOR_WIDTH = 400;
+  const MIN_INSPECTOR_WIDTH = 340;
+  const workspaceRef = useRef<HTMLDivElement | null>(null);
+  const [inspectorWidth, setInspectorWidth] = useState(DEFAULT_INSPECTOR_WIDTH);
+  const [isResizingInspector, setIsResizingInspector] = useState(false);
+  const resizeOriginRef = useRef<{ pointerX: number; startWidth: number } | null>(null);
+
+  function getInspectorBounds(targetDevice: StudioDeviceMode, containerWidth: number) {
+    const minStageWidth =
+      targetDevice === 'desktop' ? 760 : targetDevice === 'tablet' ? 560 : 380;
+    const deviceMax =
+      targetDevice === 'desktop' ? 460 : targetDevice === 'tablet' ? 560 : 640;
+    const max = Math.max(
+      MIN_INSPECTOR_WIDTH,
+      Math.min(deviceMax, containerWidth - minStageWidth),
+    );
+    return { min: MIN_INSPECTOR_WIDTH, max };
+  }
+
+  const deviceMaxInspector =
+    device === 'desktop' ? 460 : device === 'tablet' ? 560 : 640;
+  const effectiveInspectorWidth = Math.max(
+    MIN_INSPECTOR_WIDTH,
+    Math.min(inspectorWidth, deviceMaxInspector),
+  );
+
+  function handleDividerPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    resizeOriginRef.current = {
+      pointerX: e.clientX,
+      startWidth: effectiveInspectorWidth,
+    };
+    setIsResizingInspector(true);
+  }
+
+  function handleDividerPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const origin = resizeOriginRef.current;
+    if (!origin) return;
+    const containerWidth = workspaceRef.current?.clientWidth ?? window.innerWidth;
+    const { min, max } = getInspectorBounds(device, containerWidth);
+    const delta = origin.pointerX - e.clientX;
+    const next = Math.max(min, Math.min(max, origin.startWidth + delta));
+    setInspectorWidth(next);
+  }
+
+  function handleDividerPointerEnd(e: React.PointerEvent<HTMLDivElement>) {
+    if (!resizeOriginRef.current) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    resizeOriginRef.current = null;
+    setIsResizingInspector(false);
+  }
+
+  function handleDividerKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    const containerWidth = workspaceRef.current?.clientWidth ?? window.innerWidth;
+    const { min, max } = getInspectorBounds(device, containerWidth);
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setInspectorWidth(Math.min(max, effectiveInspectorWidth + 16));
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setInspectorWidth(Math.max(min, effectiveInspectorWidth - 16));
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setInspectorWidth(DEFAULT_INSPECTOR_WIDTH);
+    }
+  }
+
+  const canResetViewport =
+    pan.x !== 0 || pan.y !== 0 || Math.abs(zoom - DEFAULT_STUDIO_ZOOM) > 0.001;
+
+  function handleResetViewport() {
+    setPan({ x: 0, y: 0 });
+    setZoom(DEFAULT_STUDIO_ZOOM);
+  }
+
+  function handleDevicePointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('button, a, input, textarea, select, label, [data-studio-selectable]')) {
+      return;
+    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragOriginRef.current = {
+      pointerX: e.clientX,
+      pointerY: e.clientY,
+      originX: pan.x,
+      originY: pan.y,
+    };
+    setIsDraggingDevice(true);
+  }
+
+  function handleDevicePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const origin = dragOriginRef.current;
+    if (!origin) return;
+    setPan({
+      x: origin.originX + (e.clientX - origin.pointerX),
+      y: origin.originY + (e.clientY - origin.pointerY),
+    });
+  }
+
+  function handleDevicePointerEnd(e: React.PointerEvent<HTMLDivElement>) {
+    if (!dragOriginRef.current) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    dragOriginRef.current = null;
+    setIsDraggingDevice(false);
+  }
+
+  // ── Profile & Header ─────────────────────────────────────────────────────
+  const initialHeaderBio = useMemo(() => {
+    const defaults = createDefaultHeaderBioSettings(initialDisplayName, initialBio);
+    if (!initialPageConfig?.headerBio) return defaults;
+    return {
+      ...defaults,
+      ...initialPageConfig.headerBio,
+      avatarTransform: {
+        ...DEFAULT_AVATAR_TRANSFORM,
+        ...(initialPageConfig.headerBio.avatarTransform ?? {}),
+      },
+      details: {
+        ...DEFAULT_ADDITIONAL_DETAILS,
+        ...(initialPageConfig.headerBio.details ?? {}),
+      },
+    };
+  }, [initialDisplayName, initialBio, initialPageConfig]);
+
+  const headerBioState = useHistoryLocalStorage<HeaderBioSettings>(
+    `linkboost:header-bio:${username || 'default'}`,
+    initialHeaderBio,
+    (parsed, prev) => ({
+      ...prev,
+      ...parsed,
+      avatarTransform: {
+        ...DEFAULT_AVATAR_TRANSFORM,
+        ...(parsed.avatarTransform ?? {}),
+      },
+      details: {
+        ...DEFAULT_ADDITIONAL_DETAILS,
+        ...(parsed.details ?? {}),
+      },
+    }),
+    Boolean(initialPageConfig?.headerBio),
+  );
+  const headerBio = headerBioState.value;
+
+  function handleResetAppearance() {
+    headerBioState.update((prev) => ({
+      ...createDefaultHeaderBioSettings(prev.displayName, prev.bio),
+      displayName: prev.displayName,
+      bio: prev.bio,
+      avatarUrl: prev.avatarUrl,
+      avatarTransform: prev.avatarTransform,
+      details: prev.details,
+    }));
+  }
+
+  function handleResetAvatarStyling() {
+    headerBioState.update((prev) => ({
+      ...prev,
+      avatarSize: 'md',
+      avatarShape: 'circle',
+      avatarBorder: 'none',
+      avatarBorderWidth: 2,
+    }));
+  }
+
+  // ── Announcement & QR ────────────────────────────────────────────────────
+  const initialAnnouncement = useMemo(
+    () => ({ ...DEFAULT_ANNOUNCEMENT_SETTINGS, ...(initialPageConfig?.announcement ?? {}) }),
+    [initialPageConfig],
+  );
+  const announcementState = useHistoryLocalStorage<AnnouncementSettings>(
+    `linkboost:announcement:${username || 'default'}`,
+    initialAnnouncement,
+    undefined,
+    Boolean(initialPageConfig?.announcement),
+  );
+  const announcement = announcementState.value;
+
+  const initialQrSettings = useMemo(
+    () => ({ ...DEFAULT_QR_SETTINGS, ...(initialPageConfig?.qrSettings ?? {}) }),
+    [initialPageConfig],
+  );
+  const qrState = useHistoryLocalStorage<QrCodeSettings>(
+    `linkboost:qr:${username || 'default'}`,
+    initialQrSettings,
+    undefined,
+    Boolean(initialPageConfig?.qrSettings),
+  );
+  const qrSettings = qrState.value;
+
+  // ── UI & Preview state ───────────────────────────────────────────────────
+  const [shareFlipped, setShareFlipped] = useState(activeTab === 'share');
+  const [lastSyncedTab, setLastSyncedTab] = useState(activeTab);
+  if (lastSyncedTab !== activeTab) {
+    setLastSyncedTab(activeTab);
+    setShareFlipped(activeTab === 'share');
+  }
+
+  const [publicPageModalOpen, setPublicPageModalOpen] = useState(false);
+  const [previewHeaderLayout, setPreviewHeaderLayout] = useState<HeaderLayout | null>(null);
+  const [previewAnnouncementStyle, setPreviewAnnouncementStyle] = useState<AnnouncementStyle | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [publishStatus, setPublishStatus] = useState<'idle' | 'publishing' | 'published' | 'error'>('idle');
+
+  // ── Blocks & Theme hooks ─────────────────────────────────────────────────
+  const blocksCtrl = useEditorBlocks(initialPageConfig?.blocks, initialPageConfig?.socials);
+  const { designPanel, themeState, designState, designSetters, handleResetTheme } = useEditorTheme(
+    username,
+    initialPageConfig,
+    headerBio,
+    headerBioState.update,
+  );
+  const theme = themeState.value;
+
+  // ── Full page config persistence ─────────────────────────────────────────
+  const pageConfigPayload: SavedPageConfig = useMemo(
+    () => ({
+      headerBio,
+      announcement,
+      blocks: blocksCtrl.blocks,
+      socials: blocksCtrl.socials,
+      ...theme,
+      qrSettings,
+    }),
+    [headerBio, announcement, blocksCtrl.blocks, blocksCtrl.socials, theme, qrSettings],
+  );
+
+  usePageConfigSync(username, pageConfigPayload, initialPageConfig, (parsed) => {
+    if (Array.isArray(parsed.blocks)) blocksCtrl.setBlocks(parsed.blocks);
+    if (Array.isArray(parsed.socials)) blocksCtrl.setSocials(parsed.socials);
+    themeState.update((prev) => ({
+      selectedTheme: parsed.selectedTheme ?? prev.selectedTheme,
+      wallpaperStyle: parsed.wallpaperStyle ?? prev.wallpaperStyle,
+      wallpaperImageUrl: parsed.wallpaperImageUrl ?? prev.wallpaperImageUrl,
+      wallpaperVideoUrl: parsed.wallpaperVideoUrl ?? prev.wallpaperVideoUrl,
+      wallpaperTransform: {
+        ...DEFAULT_WALLPAPER_TRANSFORM,
+        ...(parsed.wallpaperTransform ?? prev.wallpaperTransform),
+      },
+      wallpaperOptions: {
+        ...DEFAULT_WALLPAPER_OPTIONS,
+        ...(parsed.wallpaperOptions ?? prev.wallpaperOptions),
+      },
+      bgColor: parsed.bgColor ?? prev.bgColor,
+      buttonStyle: parsed.buttonStyle ?? prev.buttonStyle,
+      cornerIdx: parsed.cornerIdx ?? prev.cornerIdx,
+      btnShadow: parsed.btnShadow ?? prev.btnShadow,
+      btnShadowColor: parsed.btnShadowColor ?? prev.btnShadowColor,
+      btnColor: parsed.btnColor ?? prev.btnColor,
+      btnTextColor: parsed.btnTextColor ?? prev.btnTextColor,
+      pageFont: parsed.pageFont ?? prev.pageFont,
+      pageTextColor: parsed.pageTextColor ?? prev.pageTextColor,
+    }));
+    if (parsed.qrSettings) {
+      qrState.update((prev) => ({ ...prev, ...parsed.qrSettings }));
+    }
+  });
+
+  // ── Derived URL & Actions ────────────────────────────────────────────────
+  const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => '');
+  const baseUrl = origin || process.env.NEXT_PUBLIC_SITE_URL || 'https://linkboost.bio';
+  const pageUrl = username ? `${baseUrl}/${username}` : baseUrl;
+
+  async function handleCopy() {
+    if (!username) return;
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  }
+
+  async function handlePublish() {
+    if (publishStatus === 'publishing') return;
+    setPublishStatus('publishing');
+    try {
+      window.localStorage.setItem(
+        `linkboost:page-config:${username || 'default'}`,
+        JSON.stringify(pageConfigPayload),
+      );
+      if (username) {
+        const res = await fetch('/api/editor/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pageConfig: pageConfigPayload }),
+        });
+        if (!res.ok) throw new Error('Failed to publish');
+      }
+      setPublishStatus('published');
+      setTimeout(() => setPublishStatus('idle'), 2500);
+    } catch {
+      setPublishStatus('error');
+      setTimeout(() => setPublishStatus('idle'), 3000);
+    }
+  }
+
+  function renderDesignPanel() {
+    switch (designPanel) {
+      case 'wallpaper': return <WallpaperPanel state={designState} setters={designSetters} userPlan={userPlan} />;
+      case 'buttons': return <ButtonsPanel state={designState} setters={designSetters} />;
+      case 'text': return <TextPanel state={designState} setters={designSetters} />;
+      case 'colors': return <ColorsPanel state={designState} setters={designSetters} />;
+      default: return <ThemeGalleryPanel state={designState} setters={designSetters} />;
+    }
+  }
+
+  const previewProps = {
+    username,
+    displayName: headerBio.displayName,
+    bio: headerBio.bio,
+    avatarUrl: headerBio.avatarUrl,
+    avatarTransform: headerBio.avatarTransform,
+    headerLayout: previewHeaderLayout ?? headerBio.headerLayout,
+    frameShape: headerBio.frameShape,
+    headerBannerColor: headerBio.headerBannerColor,
+    announcement: previewAnnouncementStyle
+      ? { ...announcement, style: previewAnnouncementStyle }
+      : announcement,
+    showHandle: headerBio.showHandle,
+    showHeader: headerBio.showHeader,
+    showAvatar: headerBio.showAvatar,
+    showDisplayName: headerBio.showDisplayName,
+    showBio: headerBio.showBio,
+    showDetails: headerBio.showDetails,
+    avatarSize: headerBio.avatarSize,
+    avatarShape: headerBio.avatarShape,
+    avatarBorder: headerBio.avatarBorder,
+    avatarBorderWidth: headerBio.avatarBorderWidth,
+    titleStyle: headerBio.titleStyle,
+    titleLogoUrl: headerBio.titleLogoUrl,
+    titleLogoAlt: headerBio.titleLogoAlt,
+    showTitleLogo: headerBio.showTitleLogo,
+    titleLogoWidth: headerBio.titleLogoWidth,
+    titleLogoAlign: headerBio.titleLogoAlign,
+    altTitleFont: headerBio.altTitleFont,
+    customTitleColor: headerBio.titleColor,
+    details: headerBio.details,
+    themeId: theme.selectedTheme,
+    wallpaperStyle: theme.wallpaperStyle,
+    wallpaperImageUrl: theme.wallpaperImageUrl,
+    wallpaperVideoUrl: theme.wallpaperVideoUrl,
+    wallpaperTransform: theme.wallpaperTransform,
+    wallpaperOptions: theme.wallpaperOptions,
+    buttonStyle: theme.buttonStyle,
+    cornerStyle: cornerStyleFromIdx(theme.cornerIdx),
+    cornerIdx: theme.cornerIdx,
+    btnShadow: theme.btnShadow,
+    btnShadowColor: theme.btnShadowColor,
+    blocks: blocksCtrl.blocks,
+    socials: blocksCtrl.socials,
+    highlightedBlockId: blocksCtrl.hoveredBlockId,
+    customBgColor: theme.bgColor,
+    customBtnColor: theme.btnColor,
+    customBtnTextColor: theme.btnTextColor,
+    customPageTextColor: theme.pageTextColor,
+    customPageFont: theme.pageFont,
+    qrSettings,
+    isShareFlipped: shareFlipped,
+    onShareFlipChange: setShareFlipped,
+  };
+
+  function handleSelectTab(tab: EditorTab) {
+    setShareFlipped(tab === 'share');
+    if (tab !== 'blocks') {
+      setSelectedBlockId(null);
+    }
+    router.replace(tab === 'blocks' ? '/dashboard/editor' : `/dashboard/editor?tab=${tab}`, {
+      scroll: false,
+    });
+  }
+
+  function handleStudioSelectBlock(blockId: string | null) {
+    setSelectedBlockId(blockId);
+    if (blockId) {
+      blocksCtrl.setFilter('all');
+      if (activeTab !== 'blocks') {
+        handleSelectTab('blocks');
+      }
+      setMobilePane('inspector');
+    }
+  }
+
+  function handleStudioMoveBlock(blockId: string, dir: -1 | 1) {
+    const idx = blocksCtrl.blocks.findIndex((b) => b.id === blockId);
+    if (idx !== -1) {
+      blocksCtrl.reorderBlock(idx, idx + dir);
+    }
+  }
+
+  function handleStudioCycleBlockLayout(blockId: string) {
+    const order = ['classic', 'featured', 'youtube', 'poster'] as const;
+    const block = blocksCtrl.blocks.find((b) => b.id === blockId);
+    if (!block) return;
+    const current = block.layout ?? 'classic';
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    blocksCtrl.updateBlock(blockId, { layout: next });
+  }
+
+  function handleSurpriseMe() {
+    const pool = CURATED_THEME_PRESETS.filter(
+      (t) =>
+        !(
+          theme.selectedTheme === t.themeId &&
+          theme.bgColor.toUpperCase() === t.bg.toUpperCase() &&
+          theme.btnColor.toUpperCase() === t.btn.toUpperCase()
+        ),
+    );
+    const next = pool[Math.floor(Math.random() * pool.length)] ?? CURATED_THEME_PRESETS[0];
+    designSetters.setSelectedTheme(next.themeId);
+    designSetters.setBgColor(next.bg);
+    designSetters.setBtnColor(next.btn);
+    designSetters.setBtnTextColor(next.btnText);
+    designSetters.setPageTextColor(next.text);
+    designSetters.setTitleColor(next.titleColor);
+    designSetters.setBtnShadowColor?.(next.btnShadowColor);
+    designSetters.setWallpaperStyle(next.wallpaperStyle);
+    if (next.wallpaperImageUrl) {
+      designSetters.setWallpaperImageUrl?.(next.wallpaperImageUrl);
+    }
+    if (next.gradientEndColor || next.ambientColor1 || next.ambientColor2 || next.patternType) {
+      designSetters.setWallpaperOptions?.({
+        ...(next.gradientEndColor ? { gradientEndColor: next.gradientEndColor } : {}),
+        ...(next.ambientColor1 ? { ambientColor1: next.ambientColor1 } : {}),
+        ...(next.ambientColor2 ? { ambientColor2: next.ambientColor2 } : {}),
+        ...(next.patternType ? { patternType: next.patternType } : {}),
+      });
+    }
+    designSetters.setButtonStyle(next.buttonStyle);
+    designSetters.setCornerIdx(next.cornerIdx);
+    designSetters.setBtnShadow(next.btnShadow);
+    designSetters.setPageFont(next.pageFont);
+    designSetters.setAltTitleFont(next.altTitleFont);
+  }
+
+  function handleRailAddBlock() {
+    if (activeTab !== 'blocks') {
+      handleSelectTab('blocks');
+    }
+    setMobilePane('inspector');
+    blocksCtrl.setShowAddBar(true);
+  }
+
+  const activeHistory =
+    activeTab === 'header'
+      ? headerBioState
+      : activeTab === 'themes'
+        ? themeState
+        : activeTab === 'ticker'
+          ? announcementState
+          : activeTab === 'share'
+            ? qrState
+            : null;
+
+  return (
+    <div className="studio-darkroom h-dvh w-screen flex flex-col bg-[#F3F1EC] dark:bg-[#111113] text-stone-900 dark:text-stone-100 overflow-hidden">
+      {/* CLEAN 3-ZONE TOP BAR */}
+      <StudioHeader
+        activeTab={activeTab}
+        publishStatus={publishStatus}
+        mobilePane={mobilePane}
+        onSelectTab={handleSelectTab}
+        onPublish={handlePublish}
+        onToggleMobilePane={() => setMobilePane((p) => (p === 'canvas' ? 'inspector' : 'canvas'))}
+      />
+
+      {/* MAIN STUDIO ATELIER WORKSPACE */}
+      <div
+        ref={workspaceRef}
+        className={`flex-1 min-h-0 flex relative overflow-hidden ${isResizingInspector ? 'select-none cursor-col-resize' : ''}`}
+      >
+        {/* CENTER DRAFTING DESK CANVAS + FLOATING ATELIER DOCKS */}
+        <main
+          className={`flex-1 min-w-0 relative flex-col items-center justify-center overflow-hidden transition-colors duration-300 ${
+            mobilePane === 'canvas' ? 'flex' : 'hidden lg:flex'
+          } ${studioDeskDark ? 'studio-desk-dark' : 'studio-desk-light'}`}
+        >
+          <StudioToolRail
+            isFlipped={shareFlipped}
+            canUndo={Boolean(activeHistory?.canUndo)}
+            canRedo={Boolean(activeHistory?.canRedo)}
+            studioDeskDark={studioDeskDark}
+            onAddBlock={handleRailAddBlock}
+            onSurpriseMe={handleSurpriseMe}
+            onToggleFlip={() => setShareFlipped((f) => !f)}
+            onUndo={() => activeHistory?.undo()}
+            onRedo={() => activeHistory?.redo()}
+            onToggleDeskDark={() => {
+              toggleAppTheme();
+            }}
+            onOpenPreview={() => setPublicPageModalOpen(true)}
+          />
+
+          {/* Top Canvas Status (Left) & Helper Hint (Right) */}
+          <div className="absolute top-4 left-5 z-10 hidden md:flex items-center gap-2 text-xs text-stone-500 dark:text-zinc-400 whitespace-nowrap">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+            <span>Saved locally</span>
+          </div>
+
+          <div className="absolute top-4 right-5 z-10 hidden md:flex items-center text-xs text-stone-500 dark:text-zinc-400 whitespace-nowrap">
+            <span>Click any element on the page to edit directly</span>
+          </div>
+
+          {/* LIVE INTERACTIVE ARTIFACT STAGE */}
+          <div className="flex-1 w-full flex items-center justify-center overflow-hidden p-6 pb-24">
+            <div
+              onPointerDown={handleDevicePointerDown}
+              onPointerMove={handleDevicePointerMove}
+              onPointerUp={handleDevicePointerEnd}
+              onPointerCancel={handleDevicePointerEnd}
+              className={`inline-flex justify-center origin-center select-none touch-none ${
+                isDraggingDevice
+                  ? 'cursor-grabbing'
+                  : 'cursor-grab transition-transform duration-200 ease-out'
+              }`}
+              style={{
+                transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+              }}
+            >
+              <EditorPhonePreview
+                {...previewProps}
+                previewMode={device}
+                fullscreenDesktop={device === 'desktop'}
+                studioInteractive
+                studioActiveTab={activeTab}
+                selectedBlockId={selectedBlockId}
+                onStudioSelectTab={(tab) => {
+                  setSelectedBlockId(null);
+                  handleSelectTab(tab);
+                  setMobilePane('inspector');
+                }}
+                onStudioSelectBlock={handleStudioSelectBlock}
+                onStudioMoveBlock={handleStudioMoveBlock}
+                onStudioCycleBlockLayout={handleStudioCycleBlockLayout}
+              />
+            </div>
+          </div>
+
+          <StudioBottomBar
+            device={device}
+            zoom={zoom}
+            canResetViewport={canResetViewport}
+            onDeviceChange={setDevice}
+            onZoomChange={setZoom}
+            onResetViewport={handleResetViewport}
+            onOpenPreview={() => setPublicPageModalOpen(true)}
+          />
+        </main>
+
+        {/* RESIZABLE DIVIDER (Device-aware limits on lg+) */}
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label="Resize inspector panel"
+          aria-valuemin={MIN_INSPECTOR_WIDTH}
+          aria-valuemax={deviceMaxInspector}
+          aria-valuenow={effectiveInspectorWidth}
+          title="Drag to resize inspector (double-click to reset)"
+          onPointerDown={handleDividerPointerDown}
+          onPointerMove={handleDividerPointerMove}
+          onPointerUp={handleDividerPointerEnd}
+          onPointerCancel={handleDividerPointerEnd}
+          onKeyDown={handleDividerKeyDown}
+          onDoubleClick={() => setInspectorWidth(DEFAULT_INSPECTOR_WIDTH)}
+          className="hidden lg:flex w-2 -ml-1 shrink-0 cursor-col-resize items-center justify-center group z-20 touch-none focus:outline-none"
+        >
+          <span
+            className={`w-[2px] h-full transition-colors ${
+              isResizingInspector
+                ? 'bg-rose-600'
+                : 'bg-transparent group-hover:bg-rose-500/70 group-focus-visible:bg-rose-500'
+            }`}
+          />
+          <span
+            aria-hidden="true"
+            className={`absolute top-1/2 -translate-y-1/2 flex h-7 w-4 items-center justify-center rounded-full border shadow-xs transition-colors ${
+              isResizingInspector
+                ? 'border-rose-600 bg-rose-600 text-white'
+                : 'border-stone-200 dark:border-zinc-700 bg-white dark:bg-[#18181B] text-stone-400 dark:text-zinc-500 group-hover:border-rose-500 group-hover:text-rose-600'
+            }`}
+          >
+            <GripVertical className="w-3 h-3" />
+          </span>
+        </div>
+
+        {/* FLOATING RIGHT ATELIER INSPECTOR PANEL */}
+        <aside
+          style={{ '--inspector-w': `${effectiveInspectorWidth}px` } as React.CSSProperties}
+          className={`studio-inspector w-full lg:w-[var(--inspector-w)] shrink-0 bg-white dark:bg-[#17171A] border-l border-stone-200/80 dark:border-zinc-800 flex-col min-h-0 z-20 ${
+            mobilePane === 'inspector' ? 'flex' : 'hidden lg:flex'
+          }`}
+        >
+          <div className="flex-1 overflow-y-auto studio-scroll p-5 sm:p-6">
+          {activeTab === 'blocks' && (
+            <BlocksTab
+              blocks={blocksCtrl.blocks}
+              socials={blocksCtrl.socials}
+              filter={blocksCtrl.filter}
+              showAddBar={blocksCtrl.showAddBar}
+              selectedBlockId={selectedBlockId}
+              onSelectBlock={setSelectedBlockId}
+              onFilterChange={blocksCtrl.setFilter}
+              onOpenAddBar={() => blocksCtrl.setShowAddBar(true)}
+              onCloseAddBar={() => blocksCtrl.setShowAddBar(false)}
+              onAddBlock={blocksCtrl.handleAddBlock}
+              onUpdateBlock={blocksCtrl.updateBlock}
+              onDuplicateBlock={blocksCtrl.duplicateBlock}
+              onToggle={blocksCtrl.toggleBlock}
+              onMove={(index, direction) => blocksCtrl.reorderBlock(index, index + direction)}
+              onReorder={blocksCtrl.reorderBlock}
+              onRemove={blocksCtrl.removeBlock}
+              onHoverBlock={blocksCtrl.setHoveredBlockId}
+              onToggleSocial={blocksCtrl.toggleSocial}
+              onUpdateSocialUrl={blocksCtrl.updateSocialUrl}
+              onReorderSocial={blocksCtrl.reorderSocial}
+            />
+          )}
+
+          {activeTab === 'header' && (
+            <HeaderBioTab
+              username={username}
+              userPlan={userPlan}
+              saveStatus={headerBioState.saveStatus}
+              displayName={headerBio.displayName}
+              bio={headerBio.bio}
+              avatarUrl={headerBio.avatarUrl}
+              avatarTransform={headerBio.avatarTransform}
+              headerLayout={headerBio.headerLayout}
+              previewHeaderLayout={previewHeaderLayout}
+              frameShape={headerBio.frameShape}
+              headerBannerColor={headerBio.headerBannerColor}
+              showHandle={headerBio.showHandle}
+              showHeader={headerBio.showHeader}
+              showAvatar={headerBio.showAvatar}
+              showDisplayName={headerBio.showDisplayName}
+              showBio={headerBio.showBio}
+              showDetails={headerBio.showDetails}
+              avatarSize={headerBio.avatarSize}
+              avatarShape={headerBio.avatarShape}
+              avatarBorder={headerBio.avatarBorder}
+              avatarBorderWidth={headerBio.avatarBorderWidth}
+              titleStyle={headerBio.titleStyle}
+              titleLogoUrl={headerBio.titleLogoUrl}
+              titleLogoAlt={headerBio.titleLogoAlt}
+              showTitleLogo={headerBio.showTitleLogo}
+              titleLogoWidth={headerBio.titleLogoWidth}
+              titleLogoAlign={headerBio.titleLogoAlign}
+              altTitleFont={headerBio.altTitleFont}
+              titleColor={headerBio.titleColor}
+              details={headerBio.details}
+              canUndo={headerBioState.canUndo}
+              canRedo={headerBioState.canRedo}
+              onUndo={headerBioState.undo}
+              onRedo={headerBioState.redo}
+              onResetAppearance={handleResetAppearance}
+              onResetAvatarStyling={handleResetAvatarStyling}
+              onDisplayNameChange={(v) => headerBioState.update((p) => ({ ...p, displayName: v }))}
+              onBioChange={(v) => headerBioState.update((p) => ({ ...p, bio: v }))}
+              onAvatarChange={(url, nextTransform) =>
+                headerBioState.update((p) => ({
+                  ...p,
+                  avatarUrl: url,
+                  avatarTransform: nextTransform ?? (!url ? DEFAULT_AVATAR_TRANSFORM : p.avatarTransform),
+                }))
+              }
+              onHeaderLayoutChange={(layout) => headerBioState.update((p) => ({ ...p, headerLayout: layout }))}
+              onPreviewHeaderLayoutChange={setPreviewHeaderLayout}
+              onFrameShapeChange={(shape) => headerBioState.update((p) => ({ ...p, frameShape: shape }))}
+              onHeaderBannerColorChange={(color) => headerBioState.update((p) => ({ ...p, headerBannerColor: color }))}
+              onShowHandleChange={(show) => headerBioState.update((p) => ({ ...p, showHandle: show }))}
+              onShowHeaderChange={(show) => headerBioState.update((p) => ({ ...p, showHeader: show }))}
+              onShowAvatarChange={(show) => headerBioState.update((p) => ({ ...p, showAvatar: show }))}
+              onShowDisplayNameChange={(show) => headerBioState.update((p) => ({ ...p, showDisplayName: show }))}
+              onShowBioChange={(show) => headerBioState.update((p) => ({ ...p, showBio: show }))}
+              onShowDetailsChange={(show) => headerBioState.update((p) => ({ ...p, showDetails: show }))}
+              onAvatarSizeChange={(size) => headerBioState.update((p) => ({ ...p, avatarSize: size }))}
+              onAvatarShapeChange={(shape) => headerBioState.update((p) => ({ ...p, avatarShape: shape }))}
+              onAvatarBorderChange={(border) => headerBioState.update((p) => ({ ...p, avatarBorder: border }))}
+              onAvatarBorderWidthChange={(width) => headerBioState.update((p) => ({ ...p, avatarBorderWidth: width }))}
+              onTitleStyleChange={(style) => headerBioState.update((p) => ({ ...p, titleStyle: style }))}
+              onTitleLogoChange={(url) => headerBioState.update((p) => ({ ...p, titleLogoUrl: url }))}
+              onTitleLogoAltChange={(alt) => headerBioState.update((p) => ({ ...p, titleLogoAlt: alt }))}
+              onShowTitleLogoChange={(show) => headerBioState.update((p) => ({ ...p, showTitleLogo: show }))}
+              onTitleLogoWidthChange={(width) => headerBioState.update((p) => ({ ...p, titleLogoWidth: width }))}
+              onTitleLogoAlignChange={(align) => headerBioState.update((p) => ({ ...p, titleLogoAlign: align }))}
+              onAltTitleFontChange={(v) => headerBioState.update((p) => ({ ...p, altTitleFont: v }))}
+              onTitleColorChange={(c) => headerBioState.update((p) => ({ ...p, titleColor: c }))}
+              onDetailsChange={(patch) =>
+                headerBioState.update((p) => ({ ...p, details: { ...p.details, ...patch } }))
+              }
+            />
+          )}
+
+          {activeTab === 'themes' && (
+            <div className="space-y-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+                    Look &amp; Feel
+                  </h2>
+                  <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
+                    Materials, lighting, button physics, and editorial type.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleResetTheme}
+                  className="text-xs font-medium text-stone-500 hover:text-stone-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer whitespace-nowrap"
+                >
+                  Reset
+                </button>
+              </div>
+
+              {/* Sub-Section Segmented Strip */}
+              <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900">
+                {(
+                  [
+                    { id: 'theme', label: 'Themes' },
+                    { id: 'wallpaper', label: 'Canvas' },
+                    { id: 'buttons', label: 'Buttons' },
+                    { id: 'text', label: 'Type' },
+                    { id: 'colors', label: 'Tokens' },
+                  ] as { id: DesignPanel; label: string }[]
+                ).map((sub) => (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => designSetters.setDesignPanel(sub.id)}
+                    className={`py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      designPanel === sub.id
+                        ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
+                        : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="min-w-0">{renderDesignPanel()}</div>
+            </div>
+          )}
+
+          {activeTab === 'ticker' && (
+            <DropTickerTab
+              userPlan={userPlan}
+              settings={announcement}
+              previewStyle={previewAnnouncementStyle}
+              saveStatus={announcementState.saveStatus}
+              canUndo={announcementState.canUndo}
+              canRedo={announcementState.canRedo}
+              onUndo={announcementState.undo}
+              onRedo={announcementState.redo}
+              onReset={() => announcementState.update(() => DEFAULT_ANNOUNCEMENT_SETTINGS)}
+              onPreviewStyleChange={setPreviewAnnouncementStyle}
+              onChange={(patch) => announcementState.update((p) => ({ ...p, ...patch }))}
+            />
+          )}
+
+          {activeTab === 'share' && (
+            <ShareTab
+              pageUrl={pageUrl}
+              username={username}
+              displayName={headerBio.displayName}
+              copied={copied}
+              onCopy={handleCopy}
+              qrSettings={qrSettings}
+              onChange={(patch) => qrState.update((p) => ({ ...p, ...patch }))}
+              onReset={() => qrState.update(() => DEFAULT_QR_SETTINGS)}
+              saveStatus={qrState.saveStatus}
+              canUndo={qrState.canUndo}
+              canRedo={qrState.canRedo}
+              onUndo={qrState.undo}
+              onRedo={qrState.redo}
+            />
+          )}
+          </div>
+        </aside>
+      </div>
+
+      {/* Publish Confirmation Toast */}
+      {publishStatus === 'published' && (
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-xl flex items-center gap-2.5 text-xs font-medium">
+          <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+          <span>Changes published live to linkboost.bio/{username || 'yourname'}</span>
+        </div>
+      )}
+
+      {/* Full-Screen Presentation Preview Modal */}
+      <StudioPreviewModal
+        open={publicPageModalOpen}
+        pageUrl={pageUrl}
+        initialDevice={device}
+        previewProps={previewProps}
+        onClose={() => setPublicPageModalOpen(false)}
+      />
+    </div>
+  );
+}

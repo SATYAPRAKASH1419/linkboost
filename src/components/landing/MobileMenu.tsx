@@ -4,7 +4,11 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { LANDING_COPY, LANDING_NAV } from '@/lib/constants/landing'
 
-export function MobileMenu() {
+interface MobileMenuProps {
+  isLoggedIn: boolean
+}
+
+export function MobileMenu({ isLoggedIn }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
 
@@ -46,13 +50,33 @@ export function MobileMenu() {
               </li>
             ))}
             <li className="mt-2 border-t border-border-subtle pt-3">
-              <Link
-                href={LANDING_COPY.header.login.href}
-                onClick={close}
-                className="fill-hover block rounded-2xl px-4 py-3 text-lg font-medium text-ink [--fill:var(--color-blush)]"
-              >
-                {LANDING_COPY.header.login.label}
-              </Link>
+              {isLoggedIn ? (
+                <>
+                  <Link
+                    href="/dashboard"
+                    onClick={close}
+                    className="fill-hover block rounded-2xl px-4 py-3 text-lg font-medium text-ink [--fill:var(--color-blush)]"
+                  >
+                    Dashboard
+                  </Link>
+                  <form action="/api/auth/signout" method="POST" className="mt-1">
+                    <button
+                      type="submit"
+                      className="fill-hover w-full rounded-2xl px-4 py-3 text-left text-lg font-medium text-brand [--fill:var(--color-blush)]"
+                    >
+                      Log out
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <Link
+                  href={LANDING_COPY.header.login.href}
+                  onClick={close}
+                  className="fill-hover block rounded-2xl px-4 py-3 text-lg font-medium text-ink [--fill:var(--color-blush)]"
+                >
+                  {LANDING_COPY.header.login.label}
+                </Link>
+              )}
             </li>
           </ul>
         </div>

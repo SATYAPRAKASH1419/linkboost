@@ -8,3 +8,5 @@
 - currently for phase 4 it is making svg to put in the demo
 but as per the image it should be provided with small images and it will use it
 - in celebration modal no confetti right now
+- sell the template
+
