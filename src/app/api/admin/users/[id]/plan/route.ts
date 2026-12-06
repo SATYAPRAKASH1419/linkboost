@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { logAdminAction, requireAdminApi } from '@/lib/admin/auth';
+import { apiError, apiOk, parseJsonBody } from '@/lib/api/http';
 
 const planSchema = z.object({
   plan: z.enum(['free', 'creator', 'pro']),
@@ -14,39 +14,23 @@ export async function PATCH(
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  const body = await request.json().catch(() => null);
-  const parsed = planSchema.safeParse(body);
-
-  if (!parsed.success) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: { code: 'VALIDATION_ERROR', message: 'Invalid plan value.' },
-      },
-      { status: 400 },
-    );
-  }
+  const bodyResult = await parseJsonBody(request, planSchema, 'Invalid plan value.');
+  if (!bodyResult.ok) return bodyResult.response;
 
   const { admin, supabaseAdmin } = auth;
   const { data: updated, error } = await supabaseAdmin
     .from('profiles')
-    .update({ plan: parsed.data.plan })
+    .update({ plan: bodyResult.data.plan })
     .eq('id', id)
     .select('id, username, plan')
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json(
-      { success: false, error: { code: 'DB_ERROR', message: error.message } },
-      { status: 500 },
-    );
+    return apiError('DB_ERROR', error.message, 500);
   }
 
   if (!updated) {
-    return NextResponse.json(
-      { success: false, error: { code: 'NOT_FOUND', message: 'User profile not found.' } },
-      { status: 404 },
-    );
+    return apiError('NOT_FOUND', 'User profile not found.', 404);
   }
 
   await logAdminAction(supabaseAdmin, {
@@ -55,8 +39,8 @@ export async function PATCH(
     targetType: 'user',
     targetId: id,
     targetLabel: updated.username ?? id,
-    metadata: { plan: parsed.data.plan },
+    metadata: { plan: bodyResult.data.plan },
   });
 
-  return NextResponse.json({ success: true, data: updated });
+  return apiOk({ data: updated });
 }

@@ -1,7 +1,9 @@
 'use client'
 
 import React from 'react'
+import { Loader2 } from 'lucide-react'
 import { UseUsernameAvailabilityReturn } from '@/lib/hooks/useUsernameAvailability'
+import { sanitizeUsernameInput } from '@/lib/validation/authValidation'
 
 interface Step1UsernameProps {
   username: string
@@ -41,13 +43,13 @@ export function Step1Username({
           }`}
         >
           <span className="pl-3.5 pr-1 text-xs font-mono text-zinc-400 select-none">
-            linkboost.bio/
+            crowdup.bio/
           </span>
           <input
             type="text"
             value={username}
             onChange={(e) => {
-              const clean = e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '')
+              const clean = sanitizeUsernameInput(e.target.value)
               setUsername(clean)
             }}
             placeholder="yourname"
@@ -57,10 +59,7 @@ export function Step1Username({
 
           <div className="absolute right-3 flex items-center">
             {usernameCheck.isChecking && (
-              <svg className="w-3.5 h-3.5 text-zinc-400 animate-spin" viewBox="0 0 24 24" fill="none">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
+              <Loader2 className="w-3.5 h-3.5 text-zinc-400 animate-spin" />
             )}
             {usernameCheck.status === 'available' && (
               <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-100/70 px-2 py-0.5 rounded-full">

@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { SettingsSection } from '../shared/SettingsSection';
 import { SettingsRow } from '../shared/SettingsRow';
+import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
+import { SITE_DOMAIN } from '@/lib/constants/site';
 
 export function SourceAttributionSection() {
   const [srcTag, setSrcTag] = useState('');
@@ -31,26 +33,20 @@ export function SourceAttributionSection() {
         </div>
         {srcTag && (
           <p className="mt-1 font-mono text-xs text-text-muted">
-            Preview: yourpage.bio/handle?src={srcTag}
+            Preview: {SITE_DOMAIN}/handle?src={srcTag}
           </p>
         )}
       </SettingsRow>
 
       <SettingsRow
         label="Auto-append UTM parameters"
-        description="Adds ?utm_source=linkboost&utm_medium=bio to outbound links on your page."
+        description="Adds ?utm_source=crowdup&utm_medium=bio to outbound links on your page."
       >
-        <button
-          type="button"
-          role="switch"
-          aria-checked={autoUtm}
-          onClick={() => setAutoUtm((v) => !v)}
-          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${autoUtm ? 'bg-brand' : 'bg-border-default'}`}
-        >
-          <span
-            className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition-transform ${autoUtm ? 'translate-x-4' : 'translate-x-0.5'}`}
-          />
-        </button>
+        <ToggleSwitch
+          checked={autoUtm}
+          onChange={setAutoUtm}
+          ariaLabel="Auto-append UTM parameters"
+        />
       </SettingsRow>
 
       <div className="flex justify-end px-6 py-4">

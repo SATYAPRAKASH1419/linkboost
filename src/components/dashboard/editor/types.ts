@@ -377,13 +377,14 @@ export interface QrCodeSettings {
   caption: string;
   showShareButton: boolean;
   showDownloadQr: boolean;
+  showShareActions: boolean;
 }
 
 export interface QrStylePreset {
   id: Exclude<QrStyleId, 'custom'>;
   name: string;
   pro?: boolean;
-  settings: Omit<QrCodeSettings, 'style' | 'caption' | 'showShareButton' | 'showDownloadQr'>;
+  settings: Omit<QrCodeSettings, 'style' | 'caption' | 'showShareButton' | 'showDownloadQr' | 'showShareActions'>;
 }
 
 export const QR_STYLE_PRESETS: QrStylePreset[] = [
@@ -507,6 +508,7 @@ export const DEFAULT_QR_SETTINGS: QrCodeSettings = {
   caption: 'Scan to open my page',
   showShareButton: true,
   showDownloadQr: true,
+  showShareActions: true,
 };
 
 export interface DesignSetters {

@@ -78,7 +78,7 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
               : 'border-zinc-300 focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/10 hover:border-zinc-400'
           }`}
         >
-          {/* Prefix (e.g., linkboost.bio/) */}
+          {/* Prefix (e.g., crowdup.bio/) */}
           {prefixElement && (
             <div className="pl-3.5 pr-0.5 flex items-center select-none text-sm text-zinc-400 font-mono cursor-text shrink-0">
               {prefixElement}

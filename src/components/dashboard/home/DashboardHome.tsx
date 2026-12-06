@@ -3,6 +3,16 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  Eye,
+  LayoutGrid,
+  MousePointerClick,
+  Palette,
+  QrCode,
+  TrendingUp,
+  UserCircle2,
+  Users,
+} from 'lucide-react';
+import {
   CheckIcon,
   ChevronRightIcon,
   CopyIcon,
@@ -70,7 +80,7 @@ export function DashboardHome({
     setGreeting(getGreeting());
   }, []);
   const nameToShow = displayName || username || 'Creator';
-  const pagePath = username ? `linkboost.bio/${username}` : 'linkboost.bio';
+  const pagePath = username ? `crowdup.bio/${username}` : 'crowdup.bio';
   const fullPageUrl = `https://${pagePath}`;
 
   const activeTag = (customTag.trim() || selectedTag)
@@ -80,6 +90,10 @@ export function DashboardHome({
 
   const isLive = hasSavedConfig || blockCount > 0;
   const activeStats = RANGE_METRICS[range];
+  const hasAnyStats =
+    activeStats.views !== '0' ||
+    activeStats.clicks !== '0' ||
+    activeStats.leads !== '0';
 
   const checklist = [
     {
@@ -106,7 +120,7 @@ export function DashboardHome({
     {
       id: 'share',
       title: 'Share your page link',
-      detail: 'Add your LinkBoost URL to your social bios.',
+      detail: 'Add your CrowdUp URL to your social bios.',
       href: '/dashboard/editor?tab=share',
       completed: sharedOnce || isLive,
     },
@@ -118,7 +132,7 @@ export function DashboardHome({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
-      if (key === 'header' || key === 'card') {
+      if (key === 'header' || key === 'builder') {
         setSharedOnce(true);
       }
       setTimeout(() => setCopiedKey(null), 1800);
@@ -161,7 +175,7 @@ export function DashboardHome({
             <span className="h-2 w-2 rounded-full bg-brand" />
             <span className="font-mono text-[11px]">{pagePath}</span>
             {copiedKey === 'header' ? (
-              <CheckIcon className="w-3.5 h-3.5 text-emerald-600" />
+              <CheckIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             ) : (
               <CopyIcon className="w-3.5 h-3.5 text-text-muted" />
             )}
@@ -185,7 +199,7 @@ export function DashboardHome({
       <div className="grid gap-6 lg:grid-cols-[336px_1fr] items-start">
         {/* 2/5 Phone Mockup Card */}
         <div className="rounded-2xl border border-border-subtle bg-surface-card p-5 flex flex-col justify-between gap-4">
-          <div className="relative h-[272px] overflow-hidden rounded-xl border border-border-subtle bg-surface-panel pt-4">
+          <div className="relative h-[272px] overflow-hidden rounded-xl border border-border-subtle studio-desk-light pt-4">
               <div className="pointer-events-none select-none flex justify-center">
                 <div className="origin-top scale-[0.76]">
                   <EditorPhonePreview
@@ -241,77 +255,176 @@ export function DashboardHome({
               </div>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface-panel via-surface-panel/75 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#f3f1ec] via-[#f3f1ec]/80 dark:from-[#111113] dark:via-[#111113]/80 to-transparent"
               />
           </div>
 
-          <Link
-            href="/dashboard/editor"
-            className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-ink px-4 text-xs font-semibold text-white transition-colors hover:bg-ink-soft"
-          >
-            Edit page
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/dashboard/editor"
+              className="inline-flex h-9 flex-1 items-center justify-center rounded-xl bg-[#161514] dark:bg-white px-4 text-xs font-semibold text-white dark:text-[#161514] transition-colors hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white"
+            >
+              Open in Studio
+            </Link>
+            <Link
+              href="/dashboard/editor?tab=share"
+              title="Open QR Share Card"
+              aria-label="Open QR Share Card"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-default bg-surface-panel text-text-primary transition-colors hover:bg-surface-subtle"
+            >
+              <QrCode className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
-        {/* Setup Checklist */}
-        <section className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
-                Finish setting up your page
-              </h2>
-              <p className="mt-0.5 text-xs text-text-muted">
-                Complete these steps to start capturing clicks and leads.
-              </p>
+        {/* Setup Checklist or Page Ready Snapshot */}
+        {completedCount === checklist.length ? (
+          <section className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
+                  Your bio page is set up
+                </h2>
+                <p className="mt-0.5 text-xs text-text-muted">
+                  Jump directly into a Studio section to refine blocks, identity, or share cards.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-text-muted">
+                <span className="rounded-lg border border-border-subtle bg-surface-panel px-2.5 py-1 font-mono-tabular">
+                  {blockCount} {blockCount === 1 ? 'block' : 'blocks'}
+                </span>
+                <span className="rounded-lg border border-border-subtle bg-surface-panel px-2.5 py-1 font-mono-tabular">
+                  {socialCount} {socialCount === 1 ? 'social' : 'socials'}
+                </span>
+              </div>
             </div>
-            <span className="font-mono text-xs font-medium tabular-nums text-text-secondary shrink-0">
-              {completedCount}/4
-            </span>
-          </div>
 
-          <progress
-            className="lb-progress mt-3.5 h-1.5 w-full block"
-            value={completedCount}
-            max={4}
-            aria-label="Page setup completion"
-          />
-
-          <ol className="mt-4 divide-y divide-border-subtle">
-            {checklist.map((step, index) => (
-              <li key={step.id}>
-                <Link
-                  href={step.href}
-                  className="flex items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-lg transition-colors hover:bg-surface-panel"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    {step.completed ? (
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
-                        <CheckIcon className="w-3.5 h-3.5" />
-                      </span>
-                    ) : (
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border-default bg-surface-panel font-mono text-[11px] font-medium text-text-secondary">
-                        {index + 1}
-                      </span>
-                    )}
-                    <div className="min-w-0">
-                      <p
-                        className={`text-sm font-medium ${
-                          step.completed ? 'text-text-muted line-through' : 'text-text-primary'
-                        }`}
-                      >
-                        {step.title}
-                      </p>
-                      <p className="mt-0.5 text-xs text-text-muted truncate">
-                        {step.detail}
-                      </p>
-                    </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <Link
+                href="/dashboard/editor"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                    <LayoutGrid className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-text-primary">Manage Blocks</p>
+                    <p className="text-[11px] text-text-muted truncate">Links, offers &amp; embeds</p>
                   </div>
-                  <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
+                </div>
+                <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
+              </Link>
+
+              <Link
+                href="/dashboard/editor?tab=header"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-stone-900/5 dark:bg-white/10 text-text-primary">
+                    <UserCircle2 className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-text-primary">Identity &amp; Bio</p>
+                    <p className="text-[11px] text-text-muted truncate">Avatar, header &amp; title</p>
+                  </div>
+                </div>
+                <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
+              </Link>
+
+              <Link
+                href="/dashboard/editor?tab=themes"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-stone-900/5 dark:bg-white/10 text-text-primary">
+                    <Palette className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-text-primary">Appearance</p>
+                    <p className="text-[11px] text-text-muted truncate capitalize">{pageData.themeId} theme</p>
+                  </div>
+                </div>
+                <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
+              </Link>
+
+              <Link
+                href="/dashboard/editor?tab=share"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-stone-900/5 dark:bg-white/10 text-text-primary">
+                    <QrCode className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-text-primary">Share Card &amp; QR</p>
+                    <p className="text-[11px] text-text-muted truncate">Download or print QR</p>
+                  </div>
+                </div>
+                <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <section className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
+                  Finish setting up your page
+                </h2>
+                <p className="mt-0.5 text-xs text-text-muted">
+                  Complete these steps to start capturing clicks and leads.
+                </p>
+              </div>
+              <span className="font-mono text-xs font-medium tabular-nums text-text-secondary shrink-0">
+                {completedCount}/4
+              </span>
+            </div>
+
+            <progress
+              className="lb-progress mt-3.5 h-1.5 w-full block"
+              value={completedCount}
+              max={4}
+              aria-label="Page setup completion"
+            />
+
+            <ol className="mt-4 divide-y divide-border-subtle">
+              {checklist.map((step, index) => (
+                <li key={step.id}>
+                  <Link
+                    href={step.href}
+                    className="flex items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-lg transition-colors hover:bg-surface-panel"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {step.completed ? (
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                          <CheckIcon className="w-3.5 h-3.5" />
+                        </span>
+                      ) : (
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border-default bg-surface-panel font-mono text-[11px] font-medium text-text-secondary">
+                          {index + 1}
+                        </span>
+                      )}
+                      <div className="min-w-0">
+                        <p
+                          className={`text-sm font-medium ${
+                            step.completed ? 'text-text-muted line-through' : 'text-text-primary'
+                          }`}
+                        >
+                          {step.title}
+                        </p>
+                        <p className="mt-0.5 text-xs text-text-muted truncate">
+                          {step.detail}
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </div>
 
       {/* Analytics Summary */}
@@ -339,13 +452,20 @@ export function DashboardHome({
             </div>
           </div>
 
-          <Link
-            href="/dashboard/analytics"
-            className="inline-flex items-center gap-1 text-xs font-medium text-text-muted transition-colors hover:text-text-primary"
-          >
-            <span>View full analytics</span>
-            <ChevronRightIcon className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex items-center gap-3">
+            {!hasAnyStats && (
+              <span className="hidden sm:inline-flex items-center rounded-full border border-border-subtle bg-surface-panel px-2.5 py-0.5 text-[11px] text-text-muted">
+                Share your link to start tracking
+              </span>
+            )}
+            <Link
+              href="/dashboard/analytics"
+              className="inline-flex items-center gap-1 text-xs font-medium text-text-muted transition-colors hover:text-text-primary"
+            >
+              <span>View full analytics</span>
+              <ChevronRightIcon className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -353,18 +473,28 @@ export function DashboardHome({
             href="/dashboard/analytics"
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
-            <p className="text-xs font-medium text-text-muted">Page views</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-text-muted">Page views</p>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+                <Eye className="w-3.5 h-3.5" />
+              </span>
+            </div>
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.views}
             </p>
-            <p className="mt-1 text-[11px] text-text-muted">Unique & repeat visits</p>
+            <p className="mt-1 text-[11px] text-text-muted">Unique &amp; repeat visits</p>
           </Link>
 
           <Link
             href="/dashboard/analytics"
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
-            <p className="text-xs font-medium text-text-muted">Link clicks</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-text-muted">Link clicks</p>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+                <MousePointerClick className="w-3.5 h-3.5" />
+              </span>
+            </div>
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.clicks}
             </p>
@@ -375,7 +505,12 @@ export function DashboardHome({
             href="/dashboard/analytics"
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
-            <p className="text-xs font-medium text-text-muted">Click rate</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-text-muted">Click rate</p>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+                <TrendingUp className="w-3.5 h-3.5" />
+              </span>
+            </div>
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.ctr}
             </p>
@@ -386,7 +521,12 @@ export function DashboardHome({
             href="/dashboard/leads"
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
-            <p className="text-xs font-medium text-text-muted">Leads captured</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-text-muted">Leads captured</p>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+                <Users className="w-3.5 h-3.5" />
+              </span>
+            </div>
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.leads}
             </p>
@@ -418,9 +558,9 @@ export function DashboardHome({
                     setSelectedTag(preset.tag);
                     setCustomTag('');
                   }}
-                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-ink text-white'
+                      ? 'bg-[#161514] dark:bg-white text-white dark:text-[#161514]'
                       : 'border border-border-subtle bg-surface-panel text-text-secondary hover:text-text-primary'
                   }`}
                 >
@@ -452,8 +592,8 @@ export function DashboardHome({
           >
             {copiedKey === 'builder' ? (
               <>
-                <CheckIcon className="w-3.5 h-3.5 text-emerald-600" />
-                <span className="text-emerald-700">Copied</span>
+                <CheckIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-emerald-700 dark:text-emerald-400">Copied</span>
               </>
             ) : (
               <>

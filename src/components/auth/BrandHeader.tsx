@@ -5,12 +5,7 @@ interface BrandHeaderProps {
 export function BrandHeader({ className = 'mb-4' }: BrandHeaderProps) {
   return (
     <div className={`flex items-center justify-center shrink-0 ${className}`}>
-      <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-brand flex items-center justify-center font-bold text-white text-sm shadow-sm shadow-brand/20">
-          L
-        </div>
-        <span className="font-bold text-lg tracking-tight text-zinc-950">LinkBoost</span>
-      </div>
+      <img src="/brand/logo-horizontal-light.svg" alt="CrowdUp" className="h-8 w-auto" />
     </div>
   )
 }

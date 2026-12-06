@@ -69,6 +69,7 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     icon: 'settings',
     children: [
       { id: 'account', label: 'Account', href: '/dashboard/settings/account' },
+      { id: 'billing', label: 'Billing & Plan', href: '/dashboard/settings/billing' },
       { id: 'payments', label: 'Payments', href: '/dashboard/settings/payments' },
       { id: 'integrations', label: 'Tracking & Pixels', href: '/dashboard/settings/integrations' },
       { id: 'files', label: 'File Manager', href: '/dashboard/settings/files' },

@@ -56,7 +56,7 @@ export function PhonePreview({
     : 'Your Name'
 
   const initial = (activeName.replace(/^@/, '')[0] || 'C').toUpperCase()
-  const displayHandle = hasUsername ? `linkboost.bio/${username.trim()}` : 'linkboost.bio/yourhandle'
+  const displayHandle = hasUsername ? `crowdup.bio/${username.trim()}` : 'crowdup.bio/yourhandle'
 
   return (
     <div className="relative flex items-center justify-center w-full select-none">
@@ -372,12 +372,12 @@ export function PhonePreview({
             </div>
           </div>
 
-          {/* 4. Bottom Footer Pill inside Phone: "Powered by LinkBoost" */}
+          {/* 4. Bottom Footer Pill inside Phone: "Powered by CrowdUp" */}
           <div className="pt-2 pb-0.5 flex justify-center shrink-0">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAE5DE] shadow-2xs text-zinc-700">
               <BeaconsLogoIcon className="w-2.5 h-2.5 text-zinc-700" />
               <span className="text-[9px] font-semibold tracking-tight">
-                Powered by LinkBoost
+                Powered by CrowdUp
               </span>
             </div>
           </div>

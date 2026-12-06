@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import { VerifiedBadgeIcon } from './BrandIcons'
+import { useCopyToClipboard } from '@/lib/hooks/useCopyToClipboard'
 
 interface CelebrationModalProps {
   username: string
@@ -9,13 +10,11 @@ interface CelebrationModalProps {
 }
 
 export function CelebrationModal({ username, onProceed }: CelebrationModalProps) {
-  const [isCopied, setIsCopied] = useState(false)
+  const { copied: isCopied, copy } = useCopyToClipboard(2000)
 
   function copyPublicLink() {
     const link = `${window.location.origin}/u/${username.toLowerCase().trim() || 'me'}`
-    navigator.clipboard.writeText(link)
-    setIsCopied(true)
-    setTimeout(() => setIsCopied(false), 2000)
+    void copy(link)
   }
 
   return (
@@ -36,7 +35,7 @@ export function CelebrationModal({ username, onProceed }: CelebrationModalProps)
           <div className="text-left overflow-hidden mr-2">
             <span className="block text-[9px] uppercase font-bold text-zinc-400">Public Link</span>
             <span className="text-xs font-mono font-bold text-zinc-800 truncate block">
-              linkboost.bio/{username.toLowerCase().trim() || 'you'}
+              crowdup.bio/{username.toLowerCase().trim() || 'you'}
             </span>
           </div>
           <button

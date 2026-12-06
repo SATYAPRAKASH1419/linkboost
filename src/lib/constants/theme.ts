@@ -1,5 +1,5 @@
 /**
- * LinkBoost Brand Identity & Design Tokens
+ * CrowdUp Brand Identity & Design Tokens
  * Warm Cream, Charcoal & Cranberry System (70% Warm Cream & White / 20% Charcoal & Neutrals / 10% Cranberry)
  */
 

@@ -87,7 +87,7 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
 
   return (
     <div className="space-y-5">
-      {/* Surface Material (exact linkboost-studio 3-col grid) */}
+      {/* Surface Material (exact crowdup-studio 3-col grid) */}
       <div>
         <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200 mb-2">
           Surface material

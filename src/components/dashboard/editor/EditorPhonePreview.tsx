@@ -489,29 +489,57 @@ export function EditorPhonePreview({
             href="/"
             className="mt-8 text-[11px] font-semibold opacity-60 hover:opacity-100 transition-opacity"
           >
-            Made with LinkBoost.
+            Made with CrowdUp.
           </Link>
         ) : (
-          <p className="mt-[16px] text-[10.5px] font-semibold opacity-60">Made with LinkBoost.</p>
+          <p className="mt-[16px] text-[10.5px] font-semibold opacity-60">Made with CrowdUp.</p>
         )}
       </div>
     </div>
   );
 
-  const shareTriggerButton = qrSettings.showShareButton ? (
-    <button
-      type="button"
-      onClick={() => setFlipped(true)}
-      aria-label="Share page"
-      className="absolute top-3.5 right-3.5 z-20 grid h-9 w-9 place-items-center rounded-full shadow-md transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2"
-      style={{ backgroundColor: btnBg, color: btnText }}
+  const useDarkFrostedBadge = Boolean(headerBannerColor) || !isLightBg;
+  const frostedPillClass = `z-20 grid h-9 w-9 place-items-center rounded-full backdrop-blur-md border transition-transform ${
+    useDarkFrostedBadge
+      ? 'bg-black/30 border-white/15 text-white'
+      : 'bg-black/5 border-black/10 text-[#111111]'
+  }`;
+  const brandBadgeSrc = useDarkFrostedBadge
+    ? '/brand/symbol-white.svg'
+    : '/brand/symbol-cranberry.svg';
+
+  const brandCornerBadge = publicPage ? (
+    <Link
+      href="/"
+      aria-label="Powered by CrowdUp"
+      className={`absolute top-3.5 left-3.5 ${frostedPillClass} hover:scale-105 active:scale-95`}
     >
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 15V3M7 8l5-5 5 5" />
-        <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
-      </svg>
-    </button>
-  ) : null;
+      <img src={brandBadgeSrc} alt="CrowdUp" className="h-3.5 w-auto" />
+    </Link>
+  ) : (
+    <span aria-hidden="true" className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}>
+      <img src={brandBadgeSrc} alt="" className="h-3.5 w-auto" />
+    </span>
+  );
+
+  const shareTriggerButton = (
+    <>
+      {brandCornerBadge}
+      {qrSettings.showShareButton ? (
+        <button
+          type="button"
+          onClick={() => setFlipped(true)}
+          aria-label="Share page"
+          className={`absolute top-3.5 right-3.5 ${frostedPillClass} hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2`}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 15V3M7 8l5-5 5 5" />
+            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+          </svg>
+        </button>
+      ) : null}
+    </>
+  );
 
   const qrFaceBase = {
     username,
@@ -572,9 +600,9 @@ export function EditorPhonePreview({
 
   if (previewMode === 'tablet') {
     return (
-      <div className="flex w-full justify-center select-none">
+      <div className="flex w-full max-w-full justify-center select-none">
         <div
-          className="relative w-[min(460px,calc(100vw-48px))] h-[min(660px,calc(100vh-140px))] rounded-[28px] bg-[#17110f] p-[11px]"
+          className="relative w-[460px] max-w-full h-[min(660px,calc(100dvh-210px))] rounded-[28px] bg-[#17110f] p-[11px]"
           style={{
             boxShadow: '0 30px 60px -24px rgba(15, 23, 42, 0.55), inset 0 0 0 1.5px #3a2c29',
           }}
@@ -597,11 +625,11 @@ export function EditorPhonePreview({
 
   if (previewMode === 'desktop') {
     return (
-      <div className="flex w-full justify-center select-none">
+      <div className="flex w-full max-w-full justify-center select-none">
         <div
           className={`overflow-hidden rounded-[18px] border border-border-default bg-surface-card shadow-xl ${
             fullscreenDesktop
-              ? 'w-[min(680px,calc(100vw-48px))] h-[min(640px,calc(100vh-140px))] flex flex-col'
+              ? 'w-[680px] max-w-full h-[min(640px,calc(100dvh-210px))] flex flex-col'
               : 'w-full max-w-[300px] h-[min(520px,calc(100vh-140px))] flex flex-col'
           }`}
         >
@@ -612,7 +640,7 @@ export function EditorPhonePreview({
               <span className="h-2 w-2 rounded-full bg-border-default" />
             </div>
             <div className="flex-1 truncate rounded-md bg-surface-card border border-border-subtle px-2 py-0.5 text-center font-mono text-[10px] text-text-muted">
-              linkboost.bio/{username || 'username'}
+              crowdup.bio/{username || 'username'}
             </div>
           </div>
           <PreviewFlipContainer

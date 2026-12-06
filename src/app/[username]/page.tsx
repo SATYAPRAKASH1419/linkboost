@@ -1,9 +1,10 @@
 import { Suspense } from 'react';
+import { CrowdUpLoadingScreen } from '@/components/ui/CrowdUpLoader';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { createClient as createSupabaseAdmin } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
-import { RESERVED_SLUGS } from '@/app/api/auth/check-username/route';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin';
+import { RESERVED_SLUGS } from '@/lib/validation/authValidation';
 import {
   buildPublicPageData,
   type ProfileRecord,
@@ -16,18 +17,7 @@ async function fetchPublicProfile(rawUsername: string): Promise<ProfileRecord | 
     return null;
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!supabaseUrl) {
-    return null;
-  }
-
-  const supabase = serviceRoleKey
-    ? createSupabaseAdmin(supabaseUrl, serviceRoleKey, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      })
-    : await createClient();
+  const supabase = createSupabaseAdminClient() ?? (await createClient());
 
   const fullQuery = await supabase
     .from('profiles')
@@ -109,22 +99,22 @@ export async function generateMetadata({
 
   if (!profile) {
     return {
-      title: 'Page not found | LinkBoost',
+      title: 'Page not found | CrowdUp',
     };
   }
 
   if ((profile as { status?: string | null }).status === 'suspended') {
     return {
-      title: 'Page suspended | LinkBoost',
+      title: 'Page suspended | CrowdUp',
     };
   }
 
   const displayName = profile.display_name?.trim() || `@${profile.username}`;
   const description =
-    profile.bio?.trim() || `Check out ${displayName}'s links and products on LinkBoost.`;
+    profile.bio?.trim() || `Check out ${displayName}'s links and products on CrowdUp.`;
 
   return {
-    title: `${displayName} (@${profile.username}) | LinkBoost`,
+    title: `${displayName} (@${profile.username}) | CrowdUp`,
     description,
     openGraph: {
       title: `${displayName} (@${profile.username})`,
@@ -176,7 +166,14 @@ export default function PublicUsernamePage({
   params: Promise<{ username: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen w-full bg-[#FAF8F5]" />}>
+    <Suspense
+      fallback={
+        <CrowdUpLoadingScreen
+          size={64}
+          className="min-h-screen w-full bg-[#FAF8F5]"
+        />
+      }
+    >
       <PublicUsernameContent params={params} />
     </Suspense>
   );

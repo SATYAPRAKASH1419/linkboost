@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { CrowdUpLoadingScreen } from '@/components/ui/CrowdUpLoader';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
@@ -68,9 +69,11 @@ export default function AdminLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-surface-panel flex items-center justify-center text-sm text-text-muted">
-          Loading admin console…
-        </div>
+        <CrowdUpLoadingScreen
+          size={64}
+          caption="Loading admin console…"
+          className="min-h-screen bg-surface-panel"
+        />
       }
     >
       <AdminLayoutContent>{children}</AdminLayoutContent>

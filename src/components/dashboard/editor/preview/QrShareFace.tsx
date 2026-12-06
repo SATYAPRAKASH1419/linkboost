@@ -47,15 +47,15 @@ export function QrShareFace({
   const [copied, setCopied] = useState(false);
 
   const cleanHandle = username.trim() || 'username';
-  const shortUrl = `linkboost.bio/${cleanHandle}`;
+  const shortUrl = `crowdup.bio/${cleanHandle}`;
   const origin = useSyncExternalStore(
     () => () => {},
     () => window.location.origin,
-    () => process.env.NEXT_PUBLIC_SITE_URL || 'https://linkboost.bio',
+    () => process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio',
   );
   const fullUrl = username.trim()
     ? `${origin}/${cleanHandle}`
-    : process.env.NEXT_PUBLIC_SITE_URL || 'https://linkboost.bio';
+    : process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio';
 
   const initialChar = (displayName.trim() || cleanHandle || 'L').replace(/^@/, '')[0] || 'L';
   const cardTextColor = isLightColor(qrSettings.bgColor, true) ? '#111111' : '#FFFFFF';
@@ -71,7 +71,7 @@ export function QrShareFace({
   }
 
   function handleWhatsApp() {
-    const shareText = `Check out ${displayName.trim() || `@${cleanHandle}`} on LinkBoost: ${fullUrl}`;
+    const shareText = `Check out ${displayName.trim() || `@${cleanHandle}`} on CrowdUp: ${fullUrl}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(shareText)}`,
       '_blank',
@@ -120,6 +120,7 @@ export function QrShareFace({
   }
 
   const showDownloadQr = qrSettings.showDownloadQr ?? true;
+  const showShareActions = qrSettings.showShareActions ?? true;
 
   const shadowCss = getButtonShadowCss(btnShadow, btnShadowColor || textColor);
   const themedBtnStyle: React.CSSProperties =
@@ -151,6 +152,12 @@ export function QrShareFace({
             ...(shadowCss ? { boxShadow: shadowCss } : {}),
           };
 
+  const frostedPillClass = `z-20 grid h-9 w-9 place-items-center rounded-full backdrop-blur-md border transition-transform ${
+    isLightBg
+      ? 'bg-black/5 border-black/10 text-[#111111]'
+      : 'bg-black/30 border-white/15 text-white'
+  }`;
+
   return (
     <div
       className={`relative z-10 flex h-full w-full flex-col items-center overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-center ${
@@ -162,15 +169,19 @@ export function QrShareFace({
         fontFamily,
       }}
     >
+      <span aria-hidden="true" className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}>
+        <img
+          src={isLightBg ? '/brand/symbol-cranberry.svg' : '/brand/symbol-white.svg'}
+          alt=""
+          className="h-3.5 w-auto"
+        />
+      </span>
+
       <button
         type="button"
         onClick={onClose}
         aria-label="Back to page"
-        className="absolute top-3.5 right-3.5 z-20 grid h-9 w-9 place-items-center rounded-full shadow-md transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2"
-        style={{
-          backgroundColor: btnBg,
-          color: btnText,
-        }}
+        className={`absolute top-3.5 right-3.5 ${frostedPillClass} hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2`}
       >
         <svg
           width="15"
@@ -220,44 +231,46 @@ export function QrShareFace({
         {shortUrl}
       </p>
 
-      <div className={`flex w-full gap-1.5 ${compact ? 'max-w-[224px]' : 'max-w-[300px]'}`}>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className={`flex-1 whitespace-nowrap py-2 px-2 ${
-            compact ? 'text-[10.5px]' : 'text-[12px]'
-          } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-            cornerRadiusPx ? '' : radiusClass
-          }`}
-          style={themedBtnStyle}
-        >
-          {copied ? 'Copied!' : 'Copy link'}
-        </button>
-        <button
-          type="button"
-          onClick={handleWhatsApp}
-          className={`flex-1 whitespace-nowrap py-2 px-2 ${
-            compact ? 'text-[10.5px]' : 'text-[12px]'
-          } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-            cornerRadiusPx ? '' : radiusClass
-          }`}
-          style={themedBtnStyle}
-        >
-          WhatsApp
-        </button>
-        <button
-          type="button"
-          onClick={handleMore}
-          className={`flex-1 whitespace-nowrap py-2 px-2 ${
-            compact ? 'text-[10.5px]' : 'text-[12px]'
-          } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-            cornerRadiusPx ? '' : radiusClass
-          }`}
-          style={themedBtnStyle}
-        >
-          More
-        </button>
-      </div>
+      {showShareActions && (
+        <div className={`flex w-full gap-1.5 ${compact ? 'max-w-[224px]' : 'max-w-[300px]'}`}>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className={`flex-1 whitespace-nowrap py-2 px-2 ${
+              compact ? 'text-[10.5px]' : 'text-[12px]'
+            } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
+              cornerRadiusPx ? '' : radiusClass
+            }`}
+            style={themedBtnStyle}
+          >
+            {copied ? 'Copied!' : 'Copy link'}
+          </button>
+          <button
+            type="button"
+            onClick={handleWhatsApp}
+            className={`flex-1 whitespace-nowrap py-2 px-2 ${
+              compact ? 'text-[10.5px]' : 'text-[12px]'
+            } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
+              cornerRadiusPx ? '' : radiusClass
+            }`}
+            style={themedBtnStyle}
+          >
+            WhatsApp
+          </button>
+          <button
+            type="button"
+            onClick={handleMore}
+            className={`flex-1 whitespace-nowrap py-2 px-2 ${
+              compact ? 'text-[10.5px]' : 'text-[12px]'
+            } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
+              cornerRadiusPx ? '' : radiusClass
+            }`}
+            style={themedBtnStyle}
+          >
+            More
+          </button>
+        </div>
+      )}
 
       {showDownloadQr && (
         <button

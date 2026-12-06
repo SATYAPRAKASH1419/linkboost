@@ -2,9 +2,19 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Check, GripVertical } from 'lucide-react';
+import { Check, GripVertical, Moon, Redo2, RotateCw, Shuffle, Sun, Undo2 } from 'lucide-react';
 
 import type { SavedPageConfig } from '@/lib/publicPageConfig';
+import {
+  STUDIO_COPY,
+  STUDIO_DESIGN_SUBTABS,
+  STUDIO_INSPECTOR_BOUNDS,
+  STUDIO_LIMITS,
+  STUDIO_ROUTES,
+  getStudioInspectorBounds,
+  type PublishStatus,
+  type StudioDeviceMode,
+} from '@/lib/constants/studio';
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
@@ -14,7 +24,7 @@ import {
 import { EditorPhonePreview } from './EditorPhonePreview';
 import { StudioHeader } from './studio/StudioHeader';
 import { StudioToolRail } from './studio/StudioToolRail';
-import { StudioBottomBar, type StudioDeviceMode } from './studio/StudioBottomBar';
+import { StudioBottomBar } from './studio/StudioBottomBar';
 import { StudioPreviewModal } from './studio/StudioPreviewModal';
 import { useHistoryLocalStorage, usePageConfigSync } from './hooks/useEditorPersistence';
 import { useEditorBlocks } from './hooks/useEditorBlocks';
@@ -80,9 +90,8 @@ export function EditorWorkspace({
         : rawTab
       : 'blocks';
 
-  const DEFAULT_STUDIO_ZOOM = 0.95;
   const [device, setDevice] = useState<StudioDeviceMode>('mobile');
-  const [zoom, setZoom] = useState(DEFAULT_STUDIO_ZOOM);
+  const [zoom, setZoom] = useState<number>(STUDIO_LIMITS.defaultZoom);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDraggingDevice, setIsDraggingDevice] = useState(false);
   const dragOriginRef = useRef<{ pointerX: number; pointerY: number; originX: number; originY: number } | null>(null);
@@ -91,29 +100,14 @@ export function EditorWorkspace({
   const [mobilePane, setMobilePane] = useState<'canvas' | 'inspector'>('inspector');
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
 
-  const DEFAULT_INSPECTOR_WIDTH = 400;
-  const MIN_INSPECTOR_WIDTH = 340;
   const workspaceRef = useRef<HTMLDivElement | null>(null);
-  const [inspectorWidth, setInspectorWidth] = useState(DEFAULT_INSPECTOR_WIDTH);
+  const [inspectorWidth, setInspectorWidth] = useState<number>(STUDIO_LIMITS.defaultInspectorWidth);
   const [isResizingInspector, setIsResizingInspector] = useState(false);
   const resizeOriginRef = useRef<{ pointerX: number; startWidth: number } | null>(null);
 
-  function getInspectorBounds(targetDevice: StudioDeviceMode, containerWidth: number) {
-    const minStageWidth =
-      targetDevice === 'desktop' ? 760 : targetDevice === 'tablet' ? 560 : 380;
-    const deviceMax =
-      targetDevice === 'desktop' ? 460 : targetDevice === 'tablet' ? 560 : 640;
-    const max = Math.max(
-      MIN_INSPECTOR_WIDTH,
-      Math.min(deviceMax, containerWidth - minStageWidth),
-    );
-    return { min: MIN_INSPECTOR_WIDTH, max };
-  }
-
-  const deviceMaxInspector =
-    device === 'desktop' ? 460 : device === 'tablet' ? 560 : 640;
+  const deviceMaxInspector = STUDIO_INSPECTOR_BOUNDS[device].maxInspector;
   const effectiveInspectorWidth = Math.max(
-    MIN_INSPECTOR_WIDTH,
+    STUDIO_LIMITS.minInspectorWidth,
     Math.min(inspectorWidth, deviceMaxInspector),
   );
 
@@ -131,7 +125,7 @@ export function EditorWorkspace({
     const origin = resizeOriginRef.current;
     if (!origin) return;
     const containerWidth = workspaceRef.current?.clientWidth ?? window.innerWidth;
-    const { min, max } = getInspectorBounds(device, containerWidth);
+    const { min, max } = getStudioInspectorBounds(device, containerWidth);
     const delta = origin.pointerX - e.clientX;
     const next = Math.max(min, Math.min(max, origin.startWidth + delta));
     setInspectorWidth(next);
@@ -148,25 +142,25 @@ export function EditorWorkspace({
 
   function handleDividerKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
     const containerWidth = workspaceRef.current?.clientWidth ?? window.innerWidth;
-    const { min, max } = getInspectorBounds(device, containerWidth);
+    const { min, max } = getStudioInspectorBounds(device, containerWidth);
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setInspectorWidth(Math.min(max, effectiveInspectorWidth + 16));
+      setInspectorWidth(Math.min(max, effectiveInspectorWidth + STUDIO_LIMITS.inspectorKeyStep));
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setInspectorWidth(Math.max(min, effectiveInspectorWidth - 16));
+      setInspectorWidth(Math.max(min, effectiveInspectorWidth - STUDIO_LIMITS.inspectorKeyStep));
     } else if (e.key === 'Home') {
       e.preventDefault();
-      setInspectorWidth(DEFAULT_INSPECTOR_WIDTH);
+      setInspectorWidth(STUDIO_LIMITS.defaultInspectorWidth);
     }
   }
 
   const canResetViewport =
-    pan.x !== 0 || pan.y !== 0 || Math.abs(zoom - DEFAULT_STUDIO_ZOOM) > 0.001;
+    pan.x !== 0 || pan.y !== 0 || Math.abs(zoom - STUDIO_LIMITS.defaultZoom) > 0.001;
 
   function handleResetViewport() {
     setPan({ x: 0, y: 0 });
-    setZoom(DEFAULT_STUDIO_ZOOM);
+    setZoom(STUDIO_LIMITS.defaultZoom);
   }
 
   function handleDevicePointerDown(e: React.PointerEvent<HTMLDivElement>) {
@@ -221,7 +215,7 @@ export function EditorWorkspace({
   }, [initialDisplayName, initialBio, initialPageConfig]);
 
   const headerBioState = useHistoryLocalStorage<HeaderBioSettings>(
-    `linkboost:header-bio:${username || 'default'}`,
+    `crowdup:header-bio:${username || 'default'}`,
     initialHeaderBio,
     (parsed, prev) => ({
       ...prev,
@@ -266,7 +260,7 @@ export function EditorWorkspace({
     [initialPageConfig],
   );
   const announcementState = useHistoryLocalStorage<AnnouncementSettings>(
-    `linkboost:announcement:${username || 'default'}`,
+    `crowdup:announcement:${username || 'default'}`,
     initialAnnouncement,
     undefined,
     Boolean(initialPageConfig?.announcement),
@@ -278,7 +272,7 @@ export function EditorWorkspace({
     [initialPageConfig],
   );
   const qrState = useHistoryLocalStorage<QrCodeSettings>(
-    `linkboost:qr:${username || 'default'}`,
+    `crowdup:qr:${username || 'default'}`,
     initialQrSettings,
     undefined,
     Boolean(initialPageConfig?.qrSettings),
@@ -297,7 +291,8 @@ export function EditorWorkspace({
   const [previewHeaderLayout, setPreviewHeaderLayout] = useState<HeaderLayout | null>(null);
   const [previewAnnouncementStyle, setPreviewAnnouncementStyle] = useState<AnnouncementStyle | null>(null);
   const [copied, setCopied] = useState(false);
-  const [publishStatus, setPublishStatus] = useState<'idle' | 'publishing' | 'published' | 'error'>('idle');
+  const [publishStatus, setPublishStatus] = useState<PublishStatus>('idle');
+  const [historyTargetTab, setHistoryTargetTab] = useState<EditorTab | null>(null);
 
   // ── Blocks & Theme hooks ─────────────────────────────────────────────────
   const blocksCtrl = useEditorBlocks(initialPageConfig?.blocks, initialPageConfig?.socials);
@@ -355,7 +350,7 @@ export function EditorWorkspace({
 
   // ── Derived URL & Actions ────────────────────────────────────────────────
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => '');
-  const baseUrl = origin || process.env.NEXT_PUBLIC_SITE_URL || 'https://linkboost.bio';
+  const baseUrl = origin || process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio';
   const pageUrl = username ? `${baseUrl}/${username}` : baseUrl;
 
   async function handleCopy() {
@@ -363,7 +358,7 @@ export function EditorWorkspace({
     try {
       await navigator.clipboard.writeText(pageUrl);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), STUDIO_LIMITS.clipboardFeedbackMs);
     } catch {
       // Clipboard unavailable
     }
@@ -374,7 +369,7 @@ export function EditorWorkspace({
     setPublishStatus('publishing');
     try {
       window.localStorage.setItem(
-        `linkboost:page-config:${username || 'default'}`,
+        `crowdup:page-config:${username || 'default'}`,
         JSON.stringify(pageConfigPayload),
       );
       if (username) {
@@ -386,10 +381,10 @@ export function EditorWorkspace({
         if (!res.ok) throw new Error('Failed to publish');
       }
       setPublishStatus('published');
-      setTimeout(() => setPublishStatus('idle'), 2500);
+      setTimeout(() => setPublishStatus('idle'), STUDIO_LIMITS.publishResetMs);
     } catch {
       setPublishStatus('error');
-      setTimeout(() => setPublishStatus('idle'), 3000);
+      setTimeout(() => setPublishStatus('idle'), STUDIO_LIMITS.publishErrorResetMs);
     }
   }
 
@@ -459,16 +454,18 @@ export function EditorWorkspace({
   };
 
   function handleSelectTab(tab: EditorTab) {
+    setHistoryTargetTab(null);
     setShareFlipped(tab === 'share');
     if (tab !== 'blocks') {
       setSelectedBlockId(null);
     }
-    router.replace(tab === 'blocks' ? '/dashboard/editor' : `/dashboard/editor?tab=${tab}`, {
+    router.replace(tab === 'blocks' ? STUDIO_ROUTES.editor : `${STUDIO_ROUTES.editor}?tab=${tab}`, {
       scroll: false,
     });
   }
 
   function handleStudioSelectBlock(blockId: string | null) {
+    setHistoryTargetTab(null);
     setSelectedBlockId(blockId);
     if (blockId) {
       blocksCtrl.setFilter('all');
@@ -480,6 +477,7 @@ export function EditorWorkspace({
   }
 
   function handleStudioMoveBlock(blockId: string, dir: -1 | 1) {
+    setHistoryTargetTab(null);
     const idx = blocksCtrl.blocks.findIndex((b) => b.id === blockId);
     if (idx !== -1) {
       blocksCtrl.reorderBlock(idx, idx + dir);
@@ -487,6 +485,7 @@ export function EditorWorkspace({
   }
 
   function handleStudioCycleBlockLayout(blockId: string) {
+    setHistoryTargetTab(null);
     const order = ['classic', 'featured', 'youtube', 'poster'] as const;
     const block = blocksCtrl.blocks.find((b) => b.id === blockId);
     if (!block) return;
@@ -496,6 +495,7 @@ export function EditorWorkspace({
   }
 
   function handleSurpriseMe() {
+    setHistoryTargetTab('themes');
     const pool = CURATED_THEME_PRESETS.filter(
       (t) =>
         !(
@@ -532,6 +532,7 @@ export function EditorWorkspace({
   }
 
   function handleRailAddBlock() {
+    setHistoryTargetTab(null);
     if (activeTab !== 'blocks') {
       handleSelectTab('blocks');
     }
@@ -539,16 +540,36 @@ export function EditorWorkspace({
     blocksCtrl.setShowAddBar(true);
   }
 
+  const resolvedHistoryTab = historyTargetTab ?? activeTab;
   const activeHistory =
-    activeTab === 'header'
-      ? headerBioState
-      : activeTab === 'themes'
-        ? themeState
-        : activeTab === 'ticker'
-          ? announcementState
-          : activeTab === 'share'
-            ? qrState
-            : null;
+    resolvedHistoryTab === 'blocks'
+      ? blocksCtrl
+      : resolvedHistoryTab === 'header'
+        ? headerBioState
+        : resolvedHistoryTab === 'themes'
+          ? themeState
+          : resolvedHistoryTab === 'ticker'
+            ? announcementState
+            : resolvedHistoryTab === 'share'
+              ? qrState
+              : null;
+
+  const isLocalSaving =
+    headerBioState.saveStatus === 'saving' ||
+    themeState.saveStatus === 'saving' ||
+    announcementState.saveStatus === 'saving' ||
+    qrState.saveStatus === 'saving';
+
+  const statusPill =
+    publishStatus === 'publishing'
+      ? { dot: 'bg-amber-500 animate-pulse', label: STUDIO_COPY.canvas.status.publishing }
+      : publishStatus === 'error'
+        ? { dot: 'bg-rose-500', label: STUDIO_COPY.canvas.status.error }
+        : publishStatus === 'published'
+          ? { dot: 'bg-emerald-500', label: STUDIO_COPY.canvas.status.published }
+          : isLocalSaving
+            ? { dot: 'bg-amber-500 animate-pulse', label: STUDIO_COPY.canvas.status.saving }
+            : { dot: 'bg-emerald-500', label: STUDIO_COPY.canvas.status.saved };
 
   return (
     <div className="studio-darkroom h-dvh w-screen flex flex-col bg-[#F3F1EC] dark:bg-[#111113] text-stone-900 dark:text-stone-100 overflow-hidden">
@@ -586,27 +607,83 @@ export function EditorWorkspace({
             onToggleDeskDark={() => {
               toggleAppTheme();
             }}
-            onOpenPreview={() => setPublicPageModalOpen(true)}
           />
 
+          {/* Mobile-only Compact Canvas Action Strip (< sm) */}
+          <div className="sm:hidden w-full px-3 pt-3 z-20 flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-zinc-400">
+              <span className={`h-2 w-2 rounded-full shrink-0 ${statusPill.dot}`} aria-hidden="true" />
+              <span>{statusPill.label}</span>
+            </div>
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border border-stone-200/80 dark:border-zinc-800 shadow-xs">
+              <button
+                type="button"
+                onClick={() => activeHistory?.undo()}
+                disabled={!activeHistory?.canUndo}
+                aria-label={STUDIO_COPY.rail.undo}
+                className="p-1.5 rounded-lg text-stone-600 dark:text-zinc-300 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+              >
+                <Undo2 className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => activeHistory?.redo()}
+                disabled={!activeHistory?.canRedo}
+                aria-label={STUDIO_COPY.rail.redo}
+                className="p-1.5 rounded-lg text-stone-600 dark:text-zinc-300 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+              >
+                <Redo2 className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleSurpriseMe}
+                aria-label={STUDIO_COPY.rail.surpriseMe}
+                className="p-1.5 rounded-lg text-stone-600 dark:text-zinc-300 hover:text-rose-600 cursor-pointer"
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setShareFlipped((f) => !f)}
+                aria-label={STUDIO_COPY.rail.flipQrAria}
+                aria-pressed={shareFlipped}
+                className={`p-1.5 rounded-lg cursor-pointer ${
+                  shareFlipped
+                    ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+                    : 'text-stone-600 dark:text-zinc-300'
+                }`}
+              >
+                <RotateCw className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleAppTheme()}
+                aria-label={studioDeskDark ? STUDIO_COPY.rail.themeLight : STUDIO_COPY.rail.themeDark}
+                className="p-1.5 rounded-lg text-stone-600 dark:text-zinc-300 cursor-pointer"
+              >
+                {studioDeskDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+          </div>
+
           {/* Top Canvas Status (Left) & Helper Hint (Right) */}
-          <div className="absolute top-4 left-5 z-10 hidden md:flex items-center gap-2 text-xs text-stone-500 dark:text-zinc-400 whitespace-nowrap">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-            <span>Saved locally</span>
+          <div className="absolute top-4 left-5 z-10 hidden sm:flex items-center gap-2 text-xs text-stone-500 dark:text-zinc-400 whitespace-nowrap">
+            <span className={`h-2 w-2 rounded-full shrink-0 ${statusPill.dot}`} aria-hidden="true" />
+            <span>{statusPill.label}</span>
           </div>
 
           <div className="absolute top-4 right-5 z-10 hidden md:flex items-center text-xs text-stone-500 dark:text-zinc-400 whitespace-nowrap">
-            <span>Click any element on the page to edit directly</span>
+            <span>{STUDIO_COPY.canvas.helperHint}</span>
           </div>
 
           {/* LIVE INTERACTIVE ARTIFACT STAGE */}
-          <div className="flex-1 w-full flex items-center justify-center overflow-hidden p-6 pb-24">
+          <div className="flex-1 w-full flex items-center justify-center overflow-hidden p-4 sm:p-6 sm:pl-20 pb-20 sm:pb-24">
             <div
               onPointerDown={handleDevicePointerDown}
               onPointerMove={handleDevicePointerMove}
               onPointerUp={handleDevicePointerEnd}
               onPointerCancel={handleDevicePointerEnd}
-              className={`inline-flex justify-center origin-center select-none touch-none ${
+              className={`inline-flex max-w-full justify-center origin-center select-none touch-none ${
                 isDraggingDevice
                   ? 'cursor-grabbing'
                   : 'cursor-grab transition-transform duration-200 ease-out'
@@ -650,17 +727,17 @@ export function EditorWorkspace({
           role="separator"
           tabIndex={0}
           aria-orientation="vertical"
-          aria-label="Resize inspector panel"
-          aria-valuemin={MIN_INSPECTOR_WIDTH}
+          aria-label={STUDIO_COPY.canvas.dividerAria}
+          aria-valuemin={STUDIO_LIMITS.minInspectorWidth}
           aria-valuemax={deviceMaxInspector}
           aria-valuenow={effectiveInspectorWidth}
-          title="Drag to resize inspector (double-click to reset)"
+          title={STUDIO_COPY.canvas.dividerTitle}
           onPointerDown={handleDividerPointerDown}
           onPointerMove={handleDividerPointerMove}
           onPointerUp={handleDividerPointerEnd}
           onPointerCancel={handleDividerPointerEnd}
           onKeyDown={handleDividerKeyDown}
-          onDoubleClick={() => setInspectorWidth(DEFAULT_INSPECTOR_WIDTH)}
+          onDoubleClick={() => setInspectorWidth(STUDIO_LIMITS.defaultInspectorWidth)}
           className="hidden lg:flex w-2 -ml-1 shrink-0 cursor-col-resize items-center justify-center group z-20 touch-none focus:outline-none"
         >
           <span
@@ -795,10 +872,10 @@ export function EditorWorkspace({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
-                    Look &amp; Feel
+                    {STUDIO_COPY.inspector.appearanceTitle}
                   </h2>
                   <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
-                    Materials, lighting, button physics, and editorial type.
+                    {STUDIO_COPY.inspector.appearanceSubtitle}
                   </p>
                 </div>
                 <button
@@ -806,21 +883,13 @@ export function EditorWorkspace({
                   onClick={handleResetTheme}
                   className="text-xs font-medium text-stone-500 hover:text-stone-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer whitespace-nowrap"
                 >
-                  Reset
+                  {STUDIO_COPY.inspector.reset}
                 </button>
               </div>
 
               {/* Sub-Section Segmented Strip */}
               <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900">
-                {(
-                  [
-                    { id: 'theme', label: 'Themes' },
-                    { id: 'wallpaper', label: 'Canvas' },
-                    { id: 'buttons', label: 'Buttons' },
-                    { id: 'text', label: 'Type' },
-                    { id: 'colors', label: 'Tokens' },
-                  ] as { id: DesignPanel; label: string }[]
-                ).map((sub) => (
+                {STUDIO_DESIGN_SUBTABS.map((sub) => (
                   <button
                     key={sub.id}
                     type="button"
@@ -881,7 +950,7 @@ export function EditorWorkspace({
       {publishStatus === 'published' && (
         <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-xl flex items-center gap-2.5 text-xs font-medium">
           <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
-          <span>Changes published live to linkboost.bio/{username || 'yourname'}</span>
+          <span>{STUDIO_COPY.canvas.publishedToastPrefix}{username || 'yourname'}</span>
         </div>
       )}
 

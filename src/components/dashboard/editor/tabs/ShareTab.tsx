@@ -40,7 +40,7 @@ export function ShareTab({
 }: ShareTabProps) {
   const [scanState, setScanState] = useState<'checking' | 'ok' | 'warn' | 'unavailable'>('checking');
 
-  const fullUrl = username.trim() ? pageUrl : process.env.NEXT_PUBLIC_SITE_URL || 'https://linkboost.bio';
+  const fullUrl = username.trim() ? pageUrl : process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio';
   const initialChar = (displayName.trim() || username.trim() || 'L').replace(/^@/, '')[0] || 'L';
 
   useEffect(() => {
@@ -66,7 +66,7 @@ export function ShareTab({
     const objectUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = objectUrl;
-    a.download = `${username || 'linkboost'}-qr.svg`;
+    a.download = `${username || 'crowdup'}-qr.svg`;
     a.click();
     URL.revokeObjectURL(objectUrl);
   }
@@ -87,7 +87,7 @@ export function ShareTab({
         const objectUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = objectUrl;
-        a.download = `${username || 'linkboost'}-qr.png`;
+        a.download = `${username || 'crowdup'}-qr.png`;
         a.click();
         URL.revokeObjectURL(objectUrl);
       }, 'image/png');
@@ -158,6 +158,11 @@ export function ShareTab({
           label="Show download QR on share card"
           checked={qrSettings.showDownloadQr ?? true}
           onToggle={() => onChange({ showDownloadQr: !(qrSettings.showDownloadQr ?? true) })}
+        />
+        <ToggleRow
+          label="Show share actions on share card"
+          checked={qrSettings.showShareActions ?? true}
+          onToggle={() => onChange({ showShareActions: !(qrSettings.showShareActions ?? true) })}
         />
       </div>
 

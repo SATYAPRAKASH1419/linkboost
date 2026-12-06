@@ -1,0 +1,7 @@
+:root{
+  --sushi-red-500:#E23744; --sushi-red-600:#B92335; --sushi-red-700:#9E1B2B; --sushi-red-300:#F4A58D;
+  --sushi-grey-900:#292326; --sushi-white:#FFFFFF; --sushi-slate-50:#F2F4F7;
+  --crowdup-cream:#FFF5F2; --crowdup-dark:#0E0F12; --crowdup-dark-2:#15171B;
+  --sushi-gradient-app: linear-gradient(135deg,#E23744 0%,#B92335 100%);
+  --sushi-gradient-sunset: linear-gradient(135deg,#E23744 0%,#F4A58D 100%);
+}

@@ -5,16 +5,10 @@ interface LogoProps {
 }
 
 export function Logo({ tone = 'dark' }: LogoProps) {
+  const src = tone === 'dark' ? '/brand/logo-horizontal-light.svg' : '/brand/logo-horizontal-dark.svg'
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="LinkBoost home">
-      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">
-        L
-      </span>
-      <span
-        className={`font-display text-lg font-bold tracking-tight ${tone === 'dark' ? 'text-ink' : 'text-white'}`}
-      >
-        LinkBoost
-      </span>
+    <Link href="/" className="flex items-center" aria-label="CrowdUp home">
+      <img src={src} alt="CrowdUp" className="h-8 w-auto" />
     </Link>
   )
 }

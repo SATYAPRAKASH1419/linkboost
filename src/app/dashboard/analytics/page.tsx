@@ -7,21 +7,24 @@ import {
 import { buildPublicPageData } from '@/lib/publicPageConfig';
 import { AnalyticsWorkspace } from '@/components/dashboard/analytics/AnalyticsWorkspace';
 import type { ActiveBlockSummary } from '@/components/dashboard/analytics/types';
+import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
 
 function AnalyticsSkeleton() {
   return (
-    <div className="space-y-6 animate-pulse">
-      <div className="h-10 w-72 rounded-xl bg-surface-card border border-border-subtle" />
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div
-            key={i}
-            className="h-28 rounded-xl border border-border-subtle bg-surface-card"
-          />
-        ))}
+    <CrowdUpSkeletonOverlay size={48}>
+      <div className="space-y-6 animate-pulse">
+        <div className="h-10 w-72 rounded-xl bg-surface-card border border-border-subtle" />
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-28 rounded-xl border border-border-subtle bg-surface-card"
+            />
+          ))}
+        </div>
+        <div className="h-72 rounded-xl border border-border-subtle bg-surface-card" />
       </div>
-      <div className="h-72 rounded-xl border border-border-subtle bg-surface-card" />
-    </div>
+    </CrowdUpSkeletonOverlay>
   );
 }
 

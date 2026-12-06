@@ -92,7 +92,7 @@ export interface CuratedThemePreset {
 }
 
 export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
-  // ── Existing LinkBoost Themes ───────────────────────────────────────────
+  // ── Existing CrowdUp Themes ───────────────────────────────────────────
   {
     id: 'porcelain',
     themeId: 'porcelain',
@@ -254,7 +254,7 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     altTitleFont: false,
   },
 
-  // ── LinkBoost Studio Presets ────────────────────────────────────────────
+  // ── CrowdUp Studio Presets ────────────────────────────────────────────
   {
     id: 'studio-blush-aura',
     themeId: 'blush',

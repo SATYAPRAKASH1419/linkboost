@@ -4,11 +4,11 @@
 
 export const ABOUT_COPY = {
   meta: {
-    title: 'About us · LinkBoost',
-    description: 'LinkBoost is the link in bio that sells, captures leads and shows what works. Built in India for creators, influencers, innovators and sellers everywhere.',
+    title: 'About us · CrowdUp',
+    description: 'CrowdUp is the link in bio that sells, captures leads and shows what works. Built in India for creators, influencers, innovators and sellers everywhere.',
   },
   hero: {
-    eyebrow: 'About LinkBoost',
+    eyebrow: 'About CrowdUp',
     titleLines: ['Built for people', 'who build audiences.'],
     lead: 'Every day, millions of people say “link in bio”. We think that one link should work as hard as the person behind it.',
   },
@@ -22,7 +22,7 @@ export const ABOUT_COPY = {
     title: 'Most link-in-bio clicks quietly disappear',
     paragraphs: [
       'A follower taps your link, glances at a list of buttons and leaves. No email captured, no idea which post sent them, no way to reach them again.',
-      'We started LinkBoost in India, where creators sell over UPI, close deals in DMs and grow on five platforms at once. The tools they had were built for a different market and treated analytics as an afterthought.',
+      'We started CrowdUp in India, where creators sell over UPI, close deals in DMs and grow on five platforms at once. The tools they had were built for a different market and treated analytics as an afterthought.',
       'So we built one link that showcases your work, captures leads and tells you exactly which post, video, thread or episode brought every follower in, wherever your audience lives.',
     ],
   },

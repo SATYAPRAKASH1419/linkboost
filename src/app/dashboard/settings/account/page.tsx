@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
 import { connection } from 'next/server';
 import { getDashboardProfile } from '@/lib/dashboard/getDashboardProfile';
 import { ProfileIdentityForm } from '@/components/dashboard/settings/account/ProfileIdentityForm';
@@ -39,14 +40,16 @@ export default function AccountSettingsPage() {
   return (
     <Suspense
       fallback={
-        <div className="space-y-5">
-          {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              className="h-40 animate-pulse rounded-xl bg-surface-panel"
-            />
-          ))}
-        </div>
+        <CrowdUpSkeletonOverlay size={48}>
+          <div className="space-y-5">
+            {[...Array(4)].map((_, i) => (
+              <div
+                key={i}
+                className="h-40 animate-pulse rounded-xl bg-surface-panel"
+              />
+            ))}
+          </div>
+        </CrowdUpSkeletonOverlay>
       }
     >
       <AccountSettingsContent />

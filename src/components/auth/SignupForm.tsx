@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AUTH_COPY } from '@/lib/constants/auth';
@@ -250,7 +251,7 @@ export function SignupForm() {
             value={username}
             onChange={handleUsernameChange}
             placeholder="yourname"
-            prefixElement="linkboost.bio/"
+            prefixElement="crowdup.bio/"
             error={
               usernameCheck.status === 'taken'
                 ? 'This handle is already taken'
@@ -266,10 +267,7 @@ export function SignupForm() {
             <div>
               {usernameCheck.isChecking && (
                 <span className="text-zinc-500 flex items-center gap-1 font-medium">
-                  <svg className="w-3 h-3 animate-spin" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                  </svg>
+                  <Loader2 className="w-3 h-3 animate-spin" />
                   Checking...
                 </span>
               )}
@@ -320,10 +318,7 @@ export function SignupForm() {
         >
           {loading ? (
             <>
-              <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
+              <Loader2 className="w-4 h-4 animate-spin" />
               <span>{AUTH_COPY.signup.loadingCta}</span>
             </>
           ) : (

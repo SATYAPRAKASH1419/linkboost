@@ -109,7 +109,7 @@ export function GrowthOffersSection({
               Revenue by Offer Type
             </h2>
             <p className="mt-0.5 text-xs text-text-muted">
-              Breakdown across your LinkBoost commerce blocks.
+              Breakdown across your CrowdUp commerce blocks.
             </p>
           </div>
 

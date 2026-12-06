@@ -1,3 +1,4 @@
+import { Eye, MousePointerClick, TrendingUp, Users } from 'lucide-react';
 import { formatCompact, formatINR } from '../formatters';
 import type { ProfileAnalyticsData } from '../types';
 
@@ -11,9 +12,14 @@ export function ProfilePulseStrip({
   return (
     <section className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
       <div className="rounded-xl border border-border-subtle bg-surface-card p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-          Profile Views
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+            Profile Views
+          </p>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+            <Eye className="w-3.5 h-3.5" />
+          </span>
+        </div>
         <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-text-primary tabular-nums">
           {formatCompact(data.views)}
         </p>
@@ -23,9 +29,14 @@ export function ProfilePulseStrip({
       </div>
 
       <div className="rounded-xl border border-border-subtle bg-surface-card p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-          Block Clicks
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+            Block Clicks
+          </p>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+            <MousePointerClick className="w-3.5 h-3.5" />
+          </span>
+        </div>
         <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-text-primary tabular-nums">
           {formatCompact(data.clicks)}
         </p>
@@ -35,9 +46,14 @@ export function ProfilePulseStrip({
       </div>
 
       <div className="rounded-xl border border-border-subtle bg-surface-card p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-          Click-Through Rate
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+            Click-Through Rate
+          </p>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+            <TrendingUp className="w-3.5 h-3.5" />
+          </span>
+        </div>
         <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-text-primary tabular-nums">
           {data.ctr}%
         </p>
@@ -47,9 +63,14 @@ export function ProfilePulseStrip({
       </div>
 
       <div className="rounded-xl border border-border-subtle bg-surface-card p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-          Leads &amp; Sales
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+            Leads &amp; Sales
+          </p>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
+            <Users className="w-3.5 h-3.5" />
+          </span>
+        </div>
         <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-text-primary tabular-nums">
           {formatCompact(data.leadsAndSales)}
         </p>

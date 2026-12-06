@@ -7,25 +7,29 @@ import {
 import { buildPublicPageData } from '@/lib/publicPageConfig';
 import { LeadsWorkspace } from '@/components/dashboard/leads/LeadsWorkspace';
 import {
-  formatCaptureKindLabel,
-  isCaptureBlockKind,
-} from '@/components/dashboard/leads/sampleData';
+  formatResponseKindLabel,
+  getResponseBlockMeta,
+  isResponseBlockKind,
+} from '@/lib/constants/leads';
 import type { CaptureBlockMetric } from '@/components/dashboard/leads/types';
+import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
 
 function LeadsSkeleton() {
   return (
-    <div className="space-y-6 animate-pulse">
-      <div className="h-10 w-64 rounded-xl bg-surface-card border border-border-subtle" />
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div
-            key={i}
-            className="h-24 rounded-xl border border-border-subtle bg-surface-card"
-          />
-        ))}
+    <CrowdUpSkeletonOverlay size={48}>
+      <div className="space-y-6 animate-pulse">
+        <div className="h-10 w-64 rounded-xl bg-surface-card border border-border-subtle" />
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-24 rounded-xl border border-border-subtle bg-surface-card"
+            />
+          ))}
+        </div>
+        <div className="h-72 rounded-xl border border-border-subtle bg-surface-card" />
       </div>
-      <div className="h-72 rounded-xl border border-border-subtle bg-surface-card" />
-    </div>
+    </CrowdUpSkeletonOverlay>
   );
 }
 
@@ -45,14 +49,16 @@ async function LeadsContent() {
   });
 
   const configuredBlocks: CaptureBlockMetric[] = pageData.blocks
-    .filter((b) => b.enabled && isCaptureBlockKind(b.kind))
+    .filter((b) => b.enabled && isResponseBlockKind(b.kind))
     .map((b) => {
       const kind = b.kind as CaptureBlockMetric['kind'];
+      const metaEntry = getResponseBlockMeta(kind);
       return {
         id: b.id,
-        title: b.title || formatCaptureKindLabel(kind),
+        title: b.title || formatResponseKindLabel(kind),
         kind,
-        kindLabel: formatCaptureKindLabel(kind),
+        kindLabel: formatResponseKindLabel(kind),
+        category: metaEntry?.category ?? 'Lead Capture',
         leadsCount: 0,
         conversionRate: 0,
         lastCapturedAt: null,

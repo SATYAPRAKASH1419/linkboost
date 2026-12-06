@@ -1,6 +1,6 @@
 export type AppTheme = 'light' | 'dark';
 
-export const THEME_STORAGE_KEY = 'linkboost-theme';
+export const THEME_STORAGE_KEY = 'crowdup-theme';
 
 const listeners = new Set<() => void>();
 

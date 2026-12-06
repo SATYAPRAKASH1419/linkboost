@@ -48,7 +48,7 @@ export function ProfileAudienceSection({
             Audience Locations
           </h2>
           <p className="mt-0.5 text-xs text-text-muted">
-            Top countries and cities visiting your LinkBoost page.
+            Top countries and cities visiting your CrowdUp page.
           </p>
         </div>
 

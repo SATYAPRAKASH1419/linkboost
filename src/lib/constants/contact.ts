@@ -4,18 +4,18 @@
 
 // Confirm these inboxes exist before launch
 export const CONTACT_EMAILS = {
-  general: 'hello@linkboost.bio',
-  support: 'support@linkboost.bio',
-  partnerships: 'partners@linkboost.bio',
-  press: 'press@linkboost.bio',
+  general: 'hello@crowdup.bio',
+  support: 'support@crowdup.bio',
+  partnerships: 'partners@crowdup.bio',
+  press: 'press@crowdup.bio',
 } as const
 
 export type ContactTopic = keyof typeof CONTACT_EMAILS
 
 export const CONTACT_COPY = {
   meta: {
-    title: 'Contact us · LinkBoost',
-    description: 'Questions, feedback or partnership ideas? Get in touch with the LinkBoost team.',
+    title: 'Contact us · CrowdUp',
+    description: 'Questions, feedback or partnership ideas? Get in touch with the CrowdUp team.',
   },
   hero: {
     eyebrow: 'Contact us',

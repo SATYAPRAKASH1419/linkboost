@@ -3,7 +3,7 @@ import { Container } from '../landing/ui/Container'
 
 export function AboutFacts() {
   return (
-    <section aria-label="LinkBoost in numbers" className="selection-inverse bg-wine py-16 sm:py-20">
+    <section aria-label="CrowdUp in numbers" className="selection-inverse bg-wine py-16 sm:py-20">
       <Container>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {ABOUT_COPY.facts.map((fact) => (

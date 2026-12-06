@@ -32,16 +32,16 @@ export function PublicProfileView({ initialData }: PublicProfileViewProps) {
       if (cancelled) return;
       try {
         const pageRaw = window.localStorage.getItem(
-          `linkboost:page-config:${initialData.username}`,
+          `crowdup:page-config:${initialData.username}`,
         );
         const headerRaw = window.localStorage.getItem(
-          `linkboost:header-bio:${initialData.username}`,
+          `crowdup:header-bio:${initialData.username}`,
         );
         const announcementRaw = window.localStorage.getItem(
-          `linkboost:announcement:${initialData.username}`,
+          `crowdup:announcement:${initialData.username}`,
         );
         const qrRaw = window.localStorage.getItem(
-          `linkboost:qr:${initialData.username}`,
+          `crowdup:qr:${initialData.username}`,
         );
 
         if (!pageRaw && !headerRaw && !announcementRaw && !qrRaw) return;

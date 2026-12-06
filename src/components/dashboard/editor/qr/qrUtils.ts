@@ -1,6 +1,11 @@
 import qrcode from 'qrcode-generator';
 import jsQR from 'jsqr';
 import type { QrCodeSettings } from '../types';
+import {
+  CROWDUP_SYMBOL_INNER_TRANSFORM,
+  CROWDUP_SYMBOL_PATH,
+  getCrowdUpBadgeTransform,
+} from './crowdupMark';
 
 const CORNER_COLORS = ['#E23744', '#2563EB', '#16A34A'] as const;
 
@@ -10,7 +15,7 @@ export interface QrMatrix {
 }
 
 export function getQrMatrix(text: string): QrMatrix {
-  const safeText = text.trim() || 'https://linkboost.bio';
+  const safeText = text.trim() || 'https://crowdup.bio';
   try {
     const qr = qrcode(0, 'H');
     qr.addData(safeText);
@@ -167,11 +172,10 @@ export function buildQrSvgString(
   let badgeSvg = '';
   if (hasBadge) {
     const cx = pad + n / 2;
-    const s0 = (badgeSize * 0.62) / 32;
     const innerBadge =
       q.badge === 'mark'
-        ? `<g transform="translate(${cx - 16 * s0} ${cx - 16 * s0}) scale(${s0})" fill="none" stroke="${q.fgColor}" stroke-width="3.6" stroke-linecap="round"><path d="M13.5 18.5l-2.2 2.2a3.3 3.3 0 0 1-4.7-4.7l3.6-3.6a3.3 3.3 0 0 1 4.7 0"/><path d="M18.5 13.5l2.2-2.2a3.3 3.3 0 0 1 4.7 4.7l-3.6 3.6a3.3 3.3 0 0 1-4.7 0"/></g>`
-        : `<text x="${cx}" y="${cx}" dy=".35em" text-anchor="middle" font-size="${badgeSize * 0.78}" font-family="Georgia,serif" fill="${q.fgColor}">${escapeXml((initialChar || 'L').charAt(0).toUpperCase())}</text>`;
+        ? `<g transform="${getCrowdUpBadgeTransform(cx, badgeSize)}"><path transform="${CROWDUP_SYMBOL_INNER_TRANSFORM}" fill="${q.fgColor}" fill-rule="evenodd" d="${CROWDUP_SYMBOL_PATH}"/></g>`
+        : `<text x="${cx}" y="${cx}" dy=".35em" text-anchor="middle" font-size="${badgeSize * 0.78}" font-family="Georgia,serif" fill="${q.fgColor}">${escapeXml((initialChar || 'C').charAt(0).toUpperCase())}</text>`;
     badgeSvg = `<circle cx="${cx}" cy="${cx}" r="${badgeSize / 2 + 0.2}" fill="${q.bgColor}"/>${innerBadge}`;
   }
 
