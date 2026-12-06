@@ -114,7 +114,7 @@ export function usePageConfigSync(
   initialPageConfig: Partial<SavedPageConfig> | null | undefined,
   onHydrateFromStorage: (parsed: Partial<SavedPageConfig>) => void,
 ) {
-  const storageKey = `linkboost:page-config:${username || 'default'}`;
+  const storageKey = `crowdup:page-config:${username || 'default'}`;
   const hydratedRef = useRef(false);
   const hydrateCallbackRef = useRef(onHydrateFromStorage);
 

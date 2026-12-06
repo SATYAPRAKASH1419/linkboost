@@ -22,10 +22,10 @@ export default function SupportSettingsPage() {
               Reach us directly for account, billing, or technical issues.
             </p>
             <a
-              href="mailto:support@linkboost.bio"
+              href="mailto:support@crowdup.bio"
               className="mt-3 inline-block font-mono text-xs font-medium text-brand hover:underline"
             >
-              support@linkboost.bio
+              support@crowdup.bio
             </a>
           </div>
 

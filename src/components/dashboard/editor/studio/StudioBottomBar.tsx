@@ -1,8 +1,14 @@
 'use client';
 
-import { Eye, LocateFixed, Minus, Monitor, Plus, Smartphone, Tablet } from 'lucide-react';
+import { Eye, LocateFixed, Minus, Monitor, Plus, Smartphone, Tablet, type LucideIcon } from 'lucide-react';
+import {
+  STUDIO_COPY,
+  STUDIO_DEVICES,
+  stepStudioZoom,
+  type StudioDeviceMode,
+} from '@/lib/constants/studio';
 
-export type StudioDeviceMode = 'mobile' | 'tablet' | 'desktop';
+export type { StudioDeviceMode };
 
 interface StudioBottomBarProps {
   device: StudioDeviceMode;
@@ -14,11 +20,11 @@ interface StudioBottomBarProps {
   onOpenPreview: () => void;
 }
 
-const DEVICES = [
-  { id: 'mobile', label: 'Mobile', icon: Smartphone },
-  { id: 'tablet', label: 'Tablet', icon: Tablet },
-  { id: 'desktop', label: 'Desktop', icon: Monitor },
-] as const;
+const DEVICE_ICONS: Record<StudioDeviceMode, LucideIcon> = {
+  mobile: Smartphone,
+  tablet: Tablet,
+  desktop: Monitor,
+};
 
 export function StudioBottomBar({
   device,
@@ -30,10 +36,10 @@ export function StudioBottomBar({
   onOpenPreview,
 }: StudioBottomBarProps) {
   return (
-    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 p-1.5 rounded-2xl bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border border-stone-200/80 dark:border-zinc-800 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.25)]">
-      <div className="flex items-center gap-0.5" role="radiogroup" aria-label="Canvas device frame">
-        {DEVICES.map((d) => {
-          const Icon = d.icon;
+    <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100%-24px)] overflow-x-auto no-scrollbar flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border border-stone-200/80 dark:border-zinc-800 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.25)]">
+      <div className="flex items-center gap-0.5" role="radiogroup" aria-label={STUDIO_COPY.bottomBar.deviceGroupAria}>
+        {STUDIO_DEVICES.map((d) => {
+          const Icon = DEVICE_ICONS[d.id];
           const active = device === d.id;
           return (
             <button
@@ -61,8 +67,8 @@ export function StudioBottomBar({
       <div className="flex items-center gap-1 px-1">
         <button
           type="button"
-          onClick={() => onZoomChange(Math.max(0.75, Number((zoom - 0.1).toFixed(2))))}
-          aria-label="Zoom out"
+          onClick={() => onZoomChange(stepStudioZoom(zoom, -1))}
+          aria-label={STUDIO_COPY.bottomBar.zoomOut}
           className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 dark:hover:text-white cursor-pointer"
         >
           <Minus className="w-3.5 h-3.5" />
@@ -72,8 +78,8 @@ export function StudioBottomBar({
         </span>
         <button
           type="button"
-          onClick={() => onZoomChange(Math.min(1.15, Number((zoom + 0.1).toFixed(2))))}
-          aria-label="Zoom in"
+          onClick={() => onZoomChange(stepStudioZoom(zoom, 1))}
+          aria-label={STUDIO_COPY.bottomBar.zoomIn}
           className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 dark:hover:text-white cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -86,22 +92,23 @@ export function StudioBottomBar({
         type="button"
         onClick={onResetViewport}
         disabled={!canResetViewport}
-        title="Bring device back into viewport at default size"
+        title={STUDIO_COPY.bottomBar.resetViewportTitle}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-stone-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:hover:bg-transparent disabled:cursor-default whitespace-nowrap cursor-pointer transition-colors"
       >
         <LocateFixed className="w-3.5 h-3.5" />
-        <span className="hidden md:inline">Bring into viewport</span>
+        <span className="hidden md:inline">{STUDIO_COPY.bottomBar.resetViewport}</span>
       </button>
 
-      <div className="w-px h-5 bg-stone-200 dark:bg-zinc-800 hidden sm:block" />
+      <div className="w-px h-5 bg-stone-200 dark:bg-zinc-800 shrink-0" />
 
       <button
         type="button"
         onClick={onOpenPreview}
-        className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-stone-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800 whitespace-nowrap cursor-pointer"
+        title={STUDIO_COPY.bottomBar.previewTitle}
+        className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-stone-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800 whitespace-nowrap cursor-pointer shrink-0"
       >
         <Eye className="w-3.5 h-3.5" />
-        <span>Preview</span>
+        <span className="hidden sm:inline">{STUDIO_COPY.bottomBar.preview}</span>
       </button>
     </div>
   );

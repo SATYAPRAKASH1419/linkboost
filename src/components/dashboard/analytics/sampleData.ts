@@ -48,15 +48,48 @@ export function getEmptyGrowthData(
   };
 }
 
-export function getSampleGrowthData(): GrowthAnalyticsData {
+export function getSampleGrowthData(
+  activeBlocks: ActiveBlockSummary[] = [],
+): GrowthAnalyticsData {
+  const sampleStats = [
+    { clicks: 412, conversions: 48, revenue: 47952 },
+    { clicks: 684, conversions: 72, revenue: 35928 },
+    { clicks: 1205, conversions: 540, revenue: 0 },
+    { clicks: 289, conversions: 24, revenue: 47976 },
+    { clicks: 164, conversions: 20, revenue: 16644 },
+  ];
+
+  const liveTopOffers =
+    activeBlocks.length > 0
+      ? activeBlocks.slice(0, 5).map((b, idx) => {
+          const stat = sampleStats[idx % sampleStats.length];
+          return {
+            id: b.id,
+            title: b.title,
+            kindLabel: b.kind,
+            clicks: stat.clicks,
+            conversions: stat.conversions,
+            revenue: stat.revenue,
+          };
+        })
+      : [
+          { id: '1', title: '1:1 Portfolio & Career Review', kindLabel: 'Coaching', clicks: 412, conversions: 48, revenue: 47952 },
+          { id: '2', title: 'Creator Notion OS Template', kindLabel: 'Digital product', clicks: 684, conversions: 72, revenue: 35928 },
+          { id: '3', title: 'Short-Form Hooks Playbook (PDF)', kindLabel: 'Gated PDF', clicks: 1205, conversions: 540, revenue: 0 },
+          { id: '4', title: 'Full-Stack Reels Workshop', kindLabel: 'Course', clicks: 289, conversions: 24, revenue: 47976 },
+          { id: '5', title: 'Creator Starter Bundle', kindLabel: 'Bundle', clicks: 164, conversions: 20, revenue: 16644 },
+        ];
+
   return {
     directRevenue: 148500,
     ordersAndBookings: 164,
     leadsCaptured: 835,
     bestMonthLabel: 'Nov 2026',
     bestMonthDetail: '₹54,200 across 58 orders',
-    topOfferTitle: '1:1 Portfolio & Career Review',
-    topOfferDetail: 'Coaching · 48 bookings',
+    topOfferTitle: liveTopOffers[0]?.title ?? '1:1 Portfolio & Career Review',
+    topOfferDetail: liveTopOffers[0]
+      ? `${liveTopOffers[0].kindLabel} · ${liveTopOffers[0].conversions} conversions`
+      : 'Coaching · 48 bookings',
     weeklyRevenue: {
       label: 'Revenue',
       currentTotal: 18400,
@@ -115,13 +148,7 @@ export function getSampleGrowthData(): GrowthAnalyticsData {
         { label: 'Nov', primary: 54200, secondary: 512 },
       ],
     },
-    topOffers: [
-      { id: '1', title: '1:1 Portfolio & Career Review', kindLabel: 'Coaching', clicks: 412, conversions: 48, revenue: 47952 },
-      { id: '2', title: 'Creator Notion OS Template', kindLabel: 'Digital product', clicks: 684, conversions: 72, revenue: 35928 },
-      { id: '3', title: 'Short-Form Hooks Playbook (PDF)', kindLabel: 'Gated PDF', clicks: 1205, conversions: 540, revenue: 0 },
-      { id: '4', title: 'Full-Stack Reels Workshop', kindLabel: 'Course', clicks: 289, conversions: 24, revenue: 47976 },
-      { id: '5', title: 'Creator Starter Bundle', kindLabel: 'Bundle', clicks: 164, conversions: 20, revenue: 16644 },
-    ],
+    topOffers: liveTopOffers,
     revenueByType: {
       lifetime: [
         { type: 'Courses', revenue: 47976, orders: 24, sharePercent: 32 },

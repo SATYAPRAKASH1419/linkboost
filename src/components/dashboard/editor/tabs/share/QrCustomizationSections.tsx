@@ -155,7 +155,7 @@ export function QrCustomizationSections({
           options={[
             { id: 'none', label: 'None' },
             { id: 'initial', label: 'Initial' },
-            { id: 'mark', label: 'LinkBoost' },
+            { id: 'mark', label: 'CrowdUp' },
           ]}
           onSelect={(badge) => onChange({ badge, style: 'custom' })}
         />

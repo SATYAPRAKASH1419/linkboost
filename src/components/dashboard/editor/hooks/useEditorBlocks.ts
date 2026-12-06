@@ -35,16 +35,60 @@ export function useEditorBlocks(
   const [socials, setSocials] = useState<SocialLinkItem[]>(() =>
     Array.isArray(initialSocials) ? initialSocials : INITIAL_SOCIALS,
   );
+  const [past, setPast] = useState<{ blocks: EditorBlock[]; socials: SocialLinkItem[] }[]>([]);
+  const [future, setFuture] = useState<{ blocks: EditorBlock[]; socials: SocialLinkItem[] }[]>([]);
   const [filter, setFilter] = useState<BlockFilter>('all');
   const [showAddBar, setShowAddBar] = useState(false);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
 
+  function commitBlocks(updater: (prev: EditorBlock[]) => EditorBlock[]) {
+    setBlocks((prev) => {
+      const next = updater(prev);
+      if (next === prev) return prev;
+      setPast((p) => [...p.slice(-24), { blocks: prev, socials }]);
+      setFuture([]);
+      return next;
+    });
+  }
+
+  function commitSocials(updater: (prev: SocialLinkItem[]) => SocialLinkItem[]) {
+    setSocials((prev) => {
+      const next = updater(prev);
+      if (next === prev) return prev;
+      setPast((p) => [...p.slice(-24), { blocks, socials: prev }]);
+      setFuture([]);
+      return next;
+    });
+  }
+
+  function undo() {
+    setPast((p) => {
+      if (p.length === 0) return p;
+      const previous = p[p.length - 1];
+      setFuture((f) => [{ blocks, socials }, ...f]);
+      setBlocks(previous.blocks);
+      setSocials(previous.socials);
+      return p.slice(0, -1);
+    });
+  }
+
+  function redo() {
+    setFuture((f) => {
+      if (f.length === 0) return f;
+      const [next, ...rest] = f;
+      setPast((p) => [...p.slice(-24), { blocks, socials }]);
+      setBlocks(next.blocks);
+      setSocials(next.socials);
+      return rest;
+    });
+  }
+
   function toggleSocial(id: SocialPlatform) {
-    setSocials((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
+    commitSocials((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
   }
 
   function updateSocialUrl(id: SocialPlatform, url: string) {
-    setSocials((prev) => prev.map((s) => (s.id === id ? { ...s, url } : s)));
+    commitSocials((prev) => prev.map((s) => (s.id === id ? { ...s, url } : s)));
   }
 
   function handleAddBlock(input: AddBlockInput) {
@@ -59,7 +103,7 @@ export function useEditorBlocks(
       header: 'Section header',
     };
 
-    setBlocks((prev) => [
+    commitBlocks((prev) => [
       ...prev,
       {
         id: `block-${Date.now()}`,
@@ -81,11 +125,11 @@ export function useEditorBlocks(
   }
 
   function updateBlock(id: string, patch: Partial<EditorBlock>) {
-    setBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)));
+    commitBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)));
   }
 
   function duplicateBlock(id: string) {
-    setBlocks((prev) => {
+    commitBlocks((prev) => {
       const idx = prev.findIndex((b) => b.id === id);
       if (idx === -1) return prev;
       const source = prev[idx];
@@ -102,7 +146,7 @@ export function useEditorBlocks(
   }
 
   function toggleBlock(id: string) {
-    setBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, enabled: !b.enabled } : b)));
+    commitBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, enabled: !b.enabled } : b)));
   }
 
   function reorderBlock(fromIndex: number, toIndex: number) {
@@ -115,7 +159,7 @@ export function useEditorBlocks(
     ) {
       return;
     }
-    setBlocks((prev) => {
+    commitBlocks((prev) => {
       const next = [...prev];
       const [item] = next.splice(fromIndex, 1);
       next.splice(toIndex, 0, item);
@@ -124,7 +168,7 @@ export function useEditorBlocks(
   }
 
   function removeBlock(id: string) {
-    setBlocks((prev) => prev.filter((b) => b.id !== id));
+    commitBlocks((prev) => prev.filter((b) => b.id !== id));
   }
 
   function reorderSocial(fromIndex: number, toIndex: number) {
@@ -137,7 +181,7 @@ export function useEditorBlocks(
     ) {
       return;
     }
-    setSocials((prev) => {
+    commitSocials((prev) => {
       const next = [...prev];
       const [item] = next.splice(fromIndex, 1);
       next.splice(toIndex, 0, item);
@@ -150,6 +194,10 @@ export function useEditorBlocks(
     setBlocks,
     socials,
     setSocials,
+    canUndo: past.length > 0,
+    canRedo: future.length > 0,
+    undo,
+    redo,
     filter,
     setFilter,
     showAddBar,

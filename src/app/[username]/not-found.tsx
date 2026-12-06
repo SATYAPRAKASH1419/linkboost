@@ -5,7 +5,7 @@ export default function PublicProfileNotFound() {
     <main className="min-h-screen w-full bg-[#FAF8F5] text-[#18181B] flex flex-col items-center justify-center px-6 py-16 text-center">
       <div className="max-w-md space-y-5">
         <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-black/70">
-          LinkBoost
+          CrowdUp
         </span>
         <h1 className="text-3xl font-bold tracking-tight">
           This page doesn&apos;t exist yet

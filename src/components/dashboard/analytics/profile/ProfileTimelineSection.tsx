@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { AnalyticsChart } from '../AnalyticsChart';
 import { EmptyStateBox } from '../shared/EmptyStateBox';
 import { formatCompact } from '../formatters';
+import { getPublicProfileUrl } from '@/lib/constants/site';
 import type { ProfileGranularity, TrendPoint } from '../types';
 
 const QUICK_SOURCE_TAGS = [
@@ -24,9 +25,7 @@ export function ProfileTimelineSection({
 }) {
   const [copiedTag, setCopiedTag] = useState<string | null>(null);
 
-  const pageUrl = username
-    ? `https://linkboost.bio/${username}`
-    : 'https://linkboost.bio';
+  const pageUrl = getPublicProfileUrl(username);
 
   async function copyTaggedLink(tag: string) {
     try {

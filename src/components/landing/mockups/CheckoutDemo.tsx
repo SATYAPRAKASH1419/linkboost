@@ -235,7 +235,7 @@ function HostedPanel({ method }: { method: Method }) {
         </div>
       </div>
       <p className="text-xs leading-relaxed text-text-muted">
-        Already sell on {method.label}? Paste your checkout link and it opens right from your LinkBoost page.
+        Already sell on {method.label}? Paste your checkout link and it opens right from your CrowdUp page.
       </p>
     </div>
   )

@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { RESERVED_SLUGS } from '@/app/api/auth/check-username/route'
-import { validateUsername } from '@/lib/validation/authValidation'
+import { RESERVED_SLUGS, validateUsername } from '@/lib/validation/authValidation'
 import { z } from 'zod'
 
 const socialLinkSchema = z.object({

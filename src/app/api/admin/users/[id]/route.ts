@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
 import { logAdminAction, requireAdminApi } from '@/lib/admin/auth';
+import { apiError, apiOk } from '@/lib/api/http';
 
 export async function DELETE(
   _request: Request,
@@ -12,15 +12,10 @@ export async function DELETE(
   const { admin, supabaseAdmin } = auth;
 
   if (id === admin.id) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: {
-          code: 'SELF_DELETE_FORBIDDEN',
-          message: 'You cannot delete your own admin account from here.',
-        },
-      },
-      { status: 400 },
+    return apiError(
+      'SELF_DELETE_FORBIDDEN',
+      'You cannot delete your own admin account from here.',
+      400,
     );
   }
 
@@ -32,13 +27,7 @@ export async function DELETE(
 
   const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(id);
   if (deleteError) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: { code: 'AUTH_DELETE_ERROR', message: deleteError.message },
-      },
-      { status: 500 },
-    );
+    return apiError('AUTH_DELETE_ERROR', deleteError.message, 500);
   }
 
   // Clean up profile row in case cascade is not configured
@@ -52,5 +41,5 @@ export async function DELETE(
     targetLabel: existing?.username ?? id,
   });
 
-  return NextResponse.json({ success: true, data: { id } });
+  return apiOk({ data: { id } });
 }

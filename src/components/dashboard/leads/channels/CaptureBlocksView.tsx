@@ -5,24 +5,29 @@ import Link from 'next/link';
 import { FilterDropdown } from '../shared/FilterDropdown';
 import type { CaptureBlockMetric, LeadRecord } from '../types';
 
-const CAPTURE_TYPE_OPTIONS = [
-  { value: 'all', label: 'All block types' },
-  { value: 'pdf_display', label: 'Gated PDF' },
-  { value: 'email_signup', label: 'Email Signup' },
-  { value: 'contact_form', label: 'Contact Form' },
-  { value: 'event', label: 'Event / RSVP' },
-];
-
 export function CaptureBlocksView({
   blocks,
   leads,
+  onSelectLead,
 }: {
   blocks: CaptureBlockMetric[];
   leads: LeadRecord[];
+  onSelectLead: (lead: LeadRecord) => void;
 }) {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [expandedBlockId, setExpandedBlockId] = useState<string | null>(null);
+
+  const captureTypeOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const b of blocks) {
+      if (!seen.has(b.kind)) seen.set(b.kind, b.kindLabel);
+    }
+    return [
+      { value: 'all', label: 'All live block types' },
+      ...[...seen.entries()].map(([value, label]) => ({ value, label })),
+    ];
+  }, [blocks]);
 
   const filteredBlocks = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -45,21 +50,23 @@ export function CaptureBlocksView({
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search capture blocks..."
+              placeholder="Search live capture blocks..."
               aria-label="Search capture blocks"
               className="h-9 w-56 rounded-lg border border-border-default bg-surface-input px-3 text-xs text-text-primary placeholder:text-text-subtle focus:border-brand focus:outline-none"
             />
-            <FilterDropdown
-              label="Block Type"
-              value={typeFilter}
-              options={CAPTURE_TYPE_OPTIONS}
-              onChange={setTypeFilter}
-            />
+            {captureTypeOptions.length > 2 && (
+              <FilterDropdown
+                label="Block Type"
+                value={typeFilter}
+                options={captureTypeOptions}
+                onChange={setTypeFilter}
+              />
+            )}
           </div>
 
           <Link
             href="/dashboard/editor"
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-3.5 text-xs font-medium text-white transition-colors hover:bg-brand-hover"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-[#161514] dark:bg-white px-3.5 text-xs font-semibold text-white dark:text-[#161514] transition-colors hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white"
           >
             Open Page Studio
           </Link>
@@ -69,9 +76,8 @@ export function CaptureBlocksView({
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {filteredBlocks.map((block) => {
               const isExpanded = expandedBlockId === block.id;
-              const matchingLeads = leads.filter(
-                (l) =>
-                  l.blockKind === block.kind || l.blockTitle === block.title,
+              const matchingLeads = leads.filter((l) =>
+                l.blockId ? l.blockId === block.id : l.blockKind === block.kind,
               );
 
               return (
@@ -131,22 +137,24 @@ export function CaptureBlocksView({
                       {matchingLeads.length > 0 ? (
                         <div className="divide-y divide-border-subtle">
                           {matchingLeads.map((item) => (
-                            <div
+                            <button
                               key={item.id}
-                              className="flex items-center justify-between gap-2 py-2 first:pt-0 last:pb-0 text-xs"
+                              type="button"
+                              onClick={() => onSelectLead(item)}
+                              className="w-full text-left flex items-center justify-between gap-2 py-2 first:pt-0 last:pb-0 text-xs hover:opacity-80 cursor-pointer"
                             >
                               <div className="min-w-0">
                                 <p className="truncate font-medium text-text-primary">
                                   {item.name || item.email}
                                 </p>
                                 <p className="truncate font-mono text-[11px] text-text-muted">
-                                  {item.email}
+                                  {item.response?.summary ?? item.email}
                                 </p>
                               </div>
                               <code className="shrink-0 rounded bg-surface-panel px-1.5 py-0.5 font-mono text-[10px] text-text-secondary">
                                 ?src={item.sourceTag}
                               </code>
-                            </div>
+                            </button>
                           ))}
                         </div>
                       ) : (

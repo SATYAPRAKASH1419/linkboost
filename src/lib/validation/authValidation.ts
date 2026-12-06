@@ -1,5 +1,5 @@
 /**
- * LinkBoost Authentication Validation Engine
+ * CrowdUp Authentication Validation Engine
  * Reusable client-side validation rules & password strength metrics.
  */
 
@@ -47,6 +47,33 @@ export function validatePassword(password: string, mode: 'login' | 'signup' = 'l
     mode === 'signup' ? signupPasswordSchema : loginPasswordSchema,
     password,
   )
+}
+
+export const RESERVED_SLUGS = new Set([
+  'admin',
+  'api',
+  'app',
+  'auth',
+  'dashboard',
+  'explore',
+  'help',
+  'login',
+  'logout',
+  'pricing',
+  'privacy',
+  'settings',
+  'signup',
+  'terms',
+  'u',
+  'user',
+]);
+
+export function normalizeUsername(raw: string): string {
+  return raw.toLowerCase().trim();
+}
+
+export function sanitizeUsernameInput(raw: string): string {
+  return raw.toLowerCase().replace(/[^a-z0-9_-]/g, '');
 }
 
 export function validateUsername(username: string): string | null {

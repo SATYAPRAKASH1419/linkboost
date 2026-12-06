@@ -110,7 +110,7 @@ export function CreatorPagePhone() {
             </li>
           </ul>
 
-          <p className="mt-4 text-center text-[10px] text-text-subtle">Made with LinkBoost</p>
+          <p className="mt-4 text-center text-[10px] text-text-subtle">Made with CrowdUp</p>
         </div>
 
         <div className="border-t border-black/5 bg-white/90 px-4 pb-4 pt-2.5">
@@ -118,7 +118,7 @@ export function CreatorPagePhone() {
             <svg viewBox="0 0 24 24" className="h-3 w-3 text-text-muted" fill="currentColor" aria-hidden="true">
               <path d="M17 10V7A5 5 0 0 0 7 7v3H5v12h14V10h-2zM9 7a3 3 0 0 1 6 0v3H9V7z" />
             </svg>
-            linkboost.bio/ananya
+            crowdup.bio/ananya
           </div>
           <span aria-hidden="true" className="mx-auto mt-3 block h-1 w-28 rounded-full bg-ink" />
         </div>

@@ -26,12 +26,14 @@ export function AdminShell({
     <div className="flex flex-col h-full bg-surface-card border-r border-border-subtle">
       <div className="h-14 px-4 flex items-center justify-between border-b border-border-subtle">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <span className="h-7 w-7 rounded-lg bg-brand text-white flex items-center justify-center text-xs font-bold tracking-tight">
-            LB
-          </span>
+          <img
+            src="/brand/app-icon-gradient.svg"
+            alt=""
+            className="h-7 w-7 shrink-0 rounded-lg"
+          />
           <div>
             <span className="text-sm font-semibold text-text-primary block leading-none">
-              LinkBoost
+              CrowdUp
             </span>
             <span className="text-[11px] font-medium text-brand uppercase tracking-wider">
               Admin Console
@@ -120,7 +122,7 @@ export function AdminShell({
             Menu
           </button>
           <span className="text-sm font-semibold text-text-primary">
-            LinkBoost Admin
+            CrowdUp Admin
           </span>
           <Link
             href="/dashboard"

@@ -1,26 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
-import { validateUsername } from "@/lib/validation/authValidation";
+import {
+  RESERVED_SLUGS,
+  normalizeUsername,
+  validateUsername,
+} from "@/lib/validation/authValidation";
 import { NextResponse } from "next/server";
 
-// Block reserved keywords from being claimed as vanity URLs
-export const RESERVED_SLUGS = new Set([
-  "admin",
-  "api",
-  "app",
-  "auth",
-  "dashboard",
-  "explore",
-  "help",
-  "login",
-  "logout",
-  "pricing",
-  "privacy",
-  "settings",
-  "signup",
-  "terms",
-  "u",
-  "user",
-]);
+export { RESERVED_SLUGS };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -35,7 +21,7 @@ export async function GET(request: Request) {
       );
     }
 
-    const username = rawUserName.toLocaleLowerCase().trim();
+    const username = normalizeUsername(rawUserName);
     const validationError = validateUsername(username);
     if (validationError) {
       return NextResponse.json(

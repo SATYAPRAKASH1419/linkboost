@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
+import { getBillingPlan } from '@/lib/constants/billing';
+import { formatINR } from '@/lib/utils/format';
 import Link from 'next/link';
 import type { AdminOverviewStats } from '@/lib/admin/types';
 
@@ -34,14 +37,16 @@ export function AdminOverviewClient() {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className="h-28 rounded-2xl bg-surface-card border border-border-subtle animate-pulse"
-          />
-        ))}
-      </div>
+      <CrowdUpSkeletonOverlay size={44}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className="h-28 rounded-2xl bg-surface-card border border-border-subtle animate-pulse"
+            />
+          ))}
+        </div>
+      </CrowdUpSkeletonOverlay>
     );
   }
 
@@ -121,13 +126,21 @@ export function AdminOverviewClient() {
           <div className="space-y-3">
             {(
               [
-                { key: 'free', label: 'Free (₹0/mo)', count: stats.planBreakdown.free },
+                {
+                  key: 'free',
+                  label: `Free (${formatINR(getBillingPlan('free').monthlyPriceInr)}/mo)`,
+                  count: stats.planBreakdown.free,
+                },
                 {
                   key: 'creator',
-                  label: 'Creator (₹299/mo)',
+                  label: `Creator (${formatINR(getBillingPlan('creator').monthlyPriceInr)}/mo)`,
                   count: stats.planBreakdown.creator,
                 },
-                { key: 'pro', label: 'Pro (₹499/mo)', count: stats.planBreakdown.pro },
+                {
+                  key: 'pro',
+                  label: `Pro (${formatINR(getBillingPlan('pro').monthlyPriceInr)}/mo)`,
+                  count: stats.planBreakdown.pro,
+                },
               ] as const
             ).map((row) => {
               const pct =

@@ -3,6 +3,11 @@
 import { useId, useMemo } from 'react';
 import type { QrCodeSettings } from '../types';
 import { computeQrGeometry } from './qrUtils';
+import {
+  CROWDUP_SYMBOL_INNER_TRANSFORM,
+  CROWDUP_SYMBOL_PATH,
+  getCrowdUpBadgeTransform,
+} from './crowdupMark';
 
 interface QrCodeSvgProps {
   settings: QrCodeSettings;
@@ -58,7 +63,6 @@ export function QrCodeSvg({
   }, [still, settings.shine, settings.shineStrength, darkPoints]);
 
   const badgeCenter = pad + n / 2;
-  const markScale = (badgeSize * 0.62) / 32;
 
   const innerContent = (
     <>
@@ -191,15 +195,13 @@ export function QrCodeSvg({
             fill={settings.bgColor}
           />
           {settings.badge === 'mark' ? (
-            <g
-              transform={`translate(${badgeCenter - 16 * markScale} ${badgeCenter - 16 * markScale}) scale(${markScale})`}
-              fill="none"
-              stroke={settings.fgColor}
-              strokeWidth={3.6}
-              strokeLinecap="round"
-            >
-              <path d="M13.5 18.5l-2.2 2.2a3.3 3.3 0 0 1-4.7-4.7l3.6-3.6a3.3 3.3 0 0 1 4.7 0" />
-              <path d="M18.5 13.5l2.2-2.2a3.3 3.3 0 0 1 4.7 4.7l-3.6 3.6a3.3 3.3 0 0 1-4.7 0" />
+            <g transform={getCrowdUpBadgeTransform(badgeCenter, badgeSize)}>
+              <path
+                transform={CROWDUP_SYMBOL_INNER_TRANSFORM}
+                fill={settings.fgColor}
+                fillRule="evenodd"
+                d={CROWDUP_SYMBOL_PATH}
+              />
             </g>
           ) : (
             <text

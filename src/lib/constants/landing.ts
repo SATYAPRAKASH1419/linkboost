@@ -31,10 +31,10 @@ export const LANDING_COPY = {
     },
   },
   claim: {
-    prefix: 'linkboost.bio/',
+    prefix: 'crowdup.bio/',
     placeholder: 'yourname',
     cta: 'Claim your link',
-    inputLabel: 'Choose your LinkBoost username',
+    inputLabel: 'Choose your CrowdUp username',
   },
   marquee: [
     'Creators',
@@ -56,8 +56,8 @@ export const LANDING_COPY = {
   platforms: {
     eyebrow: 'Works everywhere',
     title: 'One link. Every platform.',
-    body: 'Your audience lives in more than one app. Put your LinkBoost link wherever they are, and every platform gets its own source tag so you know where your people really come from.',
-    hubLabel: 'linkboost.bio/you',
+    body: 'Your audience lives in more than one app. Put your CrowdUp link wherever they are, and every platform gets its own source tag so you know where your people really come from.',
+    hubLabel: 'crowdup.bio/you',
     feedTitle: 'Live sources',
     items: [
       { platform: 'instagram', where: 'Bio & stories' },
@@ -78,7 +78,7 @@ export const LANDING_COPY = {
   audience: {
     eyebrow: 'Who it’s for',
     title: 'If you have an audience, you have a business',
-    body: 'Whether you post reels, ship products or pitch ideas, LinkBoost turns attention into something you own.',
+    body: 'Whether you post reels, ship products or pitch ideas, CrowdUp turns attention into something you own.',
     items: [
       {
         title: 'Creators',
@@ -119,8 +119,8 @@ export const LANDING_COPY = {
       {
         number: '01',
         title: 'Claim your link',
-        body: 'Grab linkboost.bio/yourname and stack your links, products, a free download and your UPI. No code, no designer.',
-        tag: 'linkboost.bio/yourname',
+        body: 'Grab crowdup.bio/yourname and stack your links, products, a free download and your UPI. No code, no designer.',
+        tag: 'crowdup.bio/yourname',
       },
       {
         number: '02',
@@ -177,7 +177,7 @@ export const LANDING_COPY = {
     body: 'Claim your link, build your page and start capturing leads without paying a thing. Upgrade only when you need more.',
     stackTitle: 'One link instead of five tools',
     stack: [
-      { tool: 'Link-in-bio app', replacedBy: 'Your LinkBoost page' },
+      { tool: 'Link-in-bio app', replacedBy: 'Your CrowdUp page' },
       { tool: 'Form builder & email collector', replacedBy: 'Built-in lead capture' },
       { tool: 'Drive folder for freebies', replacedBy: 'Private, self-expiring PDFs' },
       { tool: 'Payment page builder', replacedBy: 'UPI & checkout blocks' },
@@ -216,27 +216,27 @@ export const LANDING_COPY = {
     contact: { text: 'Still curious? A real human will answer.', cta: 'Ask us anything', href: '/contact' },
     items: [
       {
-        question: 'Who is LinkBoost for?',
-        answer: 'Anyone who shares a link with an audience: creators, influencers, coaches, educators, founders, freelancers and sellers. If people click your link, LinkBoost helps you turn those clicks into leads and sales.',
+        question: 'Who is CrowdUp for?',
+        answer: 'Anyone who shares a link with an audience: creators, influencers, coaches, educators, founders, freelancers and sellers. If people click your link, CrowdUp helps you turn those clicks into leads and sales.',
       },
       {
         question: 'Is it only for Instagram?',
         answer: 'Not at all. Use your link on Instagram, YouTube, X, Spotify, WhatsApp, Threads, Facebook, Telegram, Discord, Twitch, Pinterest, Substack, LinkedIn or anywhere a link fits. Add social icons for all of them on your page.',
       },
       {
-        question: 'Is LinkBoost only for India?',
-        answer: 'No. We are launching in India first, so UPI and Indian checkouts are first-class from day one. Creators anywhere can use LinkBoost with Stripe, PayPal, Gumroad or any checkout link.',
+        question: 'Is CrowdUp only for India?',
+        answer: 'No. We are launching in India first, so UPI and Indian checkouts are first-class from day one. Creators anywhere can use CrowdUp with Stripe, PayPal, Gumroad or any checkout link.',
       },
       {
         question: 'How do I accept UPI payments?',
         answer: 'Add a payment block with your UPI details or your existing checkout link (Razorpay, Instamojo, Cashfree and others). Buyers pay with GPay, PhonePe, Paytm or any UPI app they already use.',
       },
       {
-        question: 'How much does LinkBoost cost?',
+        question: 'How much does CrowdUp cost?',
         answer: 'You can start free, with no card needed. Paid plans with more lead magnets and deeper analytics are coming, and pricing will always be shown clearly before you pay.',
       },
       {
-        question: 'How does LinkBoost know which post a buyer came from?',
+        question: 'How does CrowdUp know which post a buyer came from?',
         answer: 'Each link you share can carry a source tag, like “ig-reel-meal-prep”, “yt-review” or “spotify-ep-12”. Every view, click and lead from that link is saved with the tag, so you see exactly what content performs.',
       },
       {
@@ -251,7 +251,7 @@ export const LANDING_COPY = {
   },
   finalCta: {
     title: 'Your audience is already clicking. Make it count.',
-    body: 'Claim linkboost.bio/yourname before someone else does.',
+    body: 'Claim crowdup.bio/yourname before someone else does.',
   },
   footer: {
     tagline: 'Share once. Grow everywhere.',

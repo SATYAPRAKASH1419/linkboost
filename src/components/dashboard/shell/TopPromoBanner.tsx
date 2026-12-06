@@ -19,14 +19,14 @@ const PROMO_ADS: PromoAd[] = [
     headline: '50% off Creator & Pro plans',
     detail: '— lock in annual pricing before the sale ends.',
     ctaLabel: 'Claim 50% off',
-    ctaHref: '/dashboard/settings/payments',
+    ctaHref: '/dashboard/settings/billing',
   },
   {
     id: 'pro-trial',
     headline: 'Try Pro for free',
     detail: '— unlock custom domains, advanced analytics, and zero-fee digital sales.',
     ctaLabel: 'Upgrade',
-    ctaHref: '/dashboard/settings/payments',
+    ctaHref: '/dashboard/settings/billing',
   },
   {
     id: 'zero-fee',
@@ -39,7 +39,7 @@ const PROMO_ADS: PromoAd[] = [
   {
     id: 'custom-domain',
     headline: 'Go live on your own domain',
-    detail: '— connect yourname.com and remove LinkBoost branding.',
+    detail: '— connect yourname.com and remove CrowdUp branding.',
     ctaLabel: 'Connect domain',
     ctaHref: '/dashboard/settings/account',
   },
@@ -60,9 +60,7 @@ export function TopPromoBanner() {
   return (
     <div className="relative z-30 shrink-0 flex h-14 sm:h-10 items-center justify-between gap-2 sm:gap-3 bg-gradient-deep-berry px-3 sm:px-4 text-white border-b border-white/10 overflow-hidden">
       <div className="hidden sm:flex items-center gap-2 shrink-0">
-        <span className="flex h-5 w-5 items-center justify-center rounded bg-[#FFF5F2] text-[10px] font-display font-bold text-[#B92335]">
-          LB
-        </span>
+        <img src="/brand/symbol-white.svg" alt="CrowdUp" className="h-5 w-5" />
       </div>
 
       <div

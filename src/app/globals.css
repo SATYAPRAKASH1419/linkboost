@@ -494,7 +494,7 @@ body {
   }
 }
 
-/* ─── LinkBoost Atelier Studio Styles ────────────────────────────────────── */
+/* ─── CrowdUp Atelier Studio Styles ────────────────────────────────────── */
 .font-mono-tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -506,14 +506,16 @@ body {
   background-size: 22px 22px;
 }
 
-.studio-desk-dark {
+.studio-desk-dark,
+.dark .studio-desk-light,
+[data-theme="dark"] .studio-desk-light {
   background-color: #111113;
   background-image:
     radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.085) 1px, transparent 0);
   background-size: 22px 22px;
 }
 
-/* Studio Inspector Light & Darkroom Tokens (exact linkboost-studio surface & ink system) */
+/* Studio Inspector Light & Darkroom Tokens (exact crowdup-studio surface & ink system) */
 .studio-darkroom .studio-inspector {
   --app-brand: #e11d48;
   --app-brand-hover: #be123c;
@@ -537,7 +539,7 @@ body {
   outline: none;
 }
 
-/* Studio Darkroom Palette (matches linkboost-studio obsidian/zinc dark mode) */
+/* Studio Darkroom Palette (matches crowdup-studio obsidian/zinc dark mode) */
 .dark .studio-darkroom,
 [data-theme="dark"] .studio-darkroom,
 .dark .studio-darkroom .studio-inspector,

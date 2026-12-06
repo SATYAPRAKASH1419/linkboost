@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { logAdminAction, requireAdminApi } from '@/lib/admin/auth';
+import { apiError, apiOk, parseJsonBody } from '@/lib/api/http';
 
 const suspendSchema = z.object({
   reason: z.string().trim().min(3, 'Reason must be at least 3 characters').max(500),
@@ -17,36 +17,21 @@ export async function POST(
   const { admin, supabaseAdmin } = auth;
 
   if (id === admin.id) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: { code: 'SELF_SUSPEND_FORBIDDEN', message: 'Cannot suspend your own account.' },
-      },
-      { status: 400 },
-    );
+    return apiError('SELF_SUSPEND_FORBIDDEN', 'Cannot suspend your own account.', 400);
   }
 
-  const body = await request.json().catch(() => null);
-  const parsed = suspendSchema.safeParse(body);
-
-  if (!parsed.success) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: {
-          code: 'VALIDATION_ERROR',
-          message: parsed.error.issues[0]?.message ?? 'Suspension reason is required.',
-        },
-      },
-      { status: 400 },
-    );
-  }
+  const bodyResult = await parseJsonBody(
+    request,
+    suspendSchema,
+    'Suspension reason is required.',
+  );
+  if (!bodyResult.ok) return bodyResult.response;
 
   const { data: updated, error } = await supabaseAdmin
     .from('profiles')
     .update({
       status: 'suspended',
-      suspended_reason: parsed.data.reason,
+      suspended_reason: bodyResult.data.reason,
       suspended_at: new Date().toISOString(),
     })
     .eq('id', id)
@@ -54,17 +39,11 @@ export async function POST(
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json(
-      { success: false, error: { code: 'DB_ERROR', message: error.message } },
-      { status: 500 },
-    );
+    return apiError('DB_ERROR', error.message, 500);
   }
 
   if (!updated) {
-    return NextResponse.json(
-      { success: false, error: { code: 'NOT_FOUND', message: 'Page/profile not found.' } },
-      { status: 404 },
-    );
+    return apiError('NOT_FOUND', 'Page/profile not found.', 404);
   }
 
   await logAdminAction(supabaseAdmin, {
@@ -73,8 +52,8 @@ export async function POST(
     targetType: 'page',
     targetId: id,
     targetLabel: updated.username ?? id,
-    metadata: { reason: parsed.data.reason },
+    metadata: { reason: bodyResult.data.reason },
   });
 
-  return NextResponse.json({ success: true, data: updated });
+  return apiOk({ data: updated });
 }

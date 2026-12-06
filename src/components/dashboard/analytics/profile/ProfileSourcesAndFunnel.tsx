@@ -95,7 +95,7 @@ export function ProfileSourcesAndFunnel({
         ) : (
           <EmptyStateBox
             title="No source attribution data yet"
-            description="Append ?src=ig-reel or ?src=yt-video to your LinkBoost URL to see which channel drives the most leads and sales."
+            description="Append ?src=ig-reel or ?src=yt-video to your CrowdUp URL to see which channel drives the most leads and sales."
           />
         )}
       </div>

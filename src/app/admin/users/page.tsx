@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
 import { AdminUsersClient } from '@/components/admin/AdminUsersClient';
 
 async function UsersContent({
@@ -33,7 +34,9 @@ export default function AdminUsersPage({
       </div>
       <Suspense
         fallback={
-          <div className="h-64 rounded-2xl bg-surface-card border border-border-subtle animate-pulse" />
+          <CrowdUpSkeletonOverlay size={44}>
+            <div className="h-64 rounded-2xl bg-surface-card border border-border-subtle animate-pulse" />
+          </CrowdUpSkeletonOverlay>
         }
       >
         <UsersContent searchParams={searchParams} />

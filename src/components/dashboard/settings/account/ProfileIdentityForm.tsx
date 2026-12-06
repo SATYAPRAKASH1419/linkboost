@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
+import { ExternalLink, SlidersHorizontal } from 'lucide-react';
 import { SettingsSection } from '../shared/SettingsSection';
 import { SettingsRow } from '../shared/SettingsRow';
 
@@ -17,23 +18,28 @@ export function ProfileIdentityForm({
   bio,
   avatarUrl,
 }: ProfileIdentityFormProps) {
-  const [name, setName] = useState(displayName);
-  const [bioText, setBioText] = useState(bio);
-
   return (
     <SettingsSection
-      title="Profile Identity"
-      description="Your public display name, handle, bio, and avatar."
+      title="Public Profile"
+      description="Your public display name, handle, bio, and avatar are managed live in Page Studio."
+      action={
+        <Link
+          href="/dashboard/editor?tab=header"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#161514] dark:bg-white px-3.5 py-2 text-xs font-semibold text-white dark:text-[#161514] transition-colors hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white"
+        >
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+          <span>Edit in Studio</span>
+        </Link>
+      }
     >
-      {/* Avatar */}
-      <SettingsRow label="Avatar" description="JPG or PNG, max 2 MB.">
+      <SettingsRow label="Creator" description="Shown at the top of your CrowdUp page.">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 overflow-hidden rounded-full bg-surface-panel ring-1 ring-border-subtle">
+          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-surface-panel ring-1 ring-border-subtle">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={avatarUrl}
-                alt="Avatar"
+                alt={displayName}
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -42,57 +48,39 @@ export function ProfileIdentityForm({
               </div>
             )}
           </div>
-          <button
-            type="button"
-            className="rounded-lg border border-border-default bg-surface-card px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel"
-          >
-            Change
-          </button>
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-text-primary truncate">{displayName}</p>
+            <p className="font-mono text-xs text-text-muted truncate">
+              @{username || 'yourname'}
+            </p>
+          </div>
         </div>
       </SettingsRow>
 
-      {/* Display name */}
-      <SettingsRow label="Display name" stacked>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={60}
-          className="w-full rounded-lg border border-border-default bg-surface-panel px-3 py-2 text-sm text-text-primary placeholder:text-text-subtle focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
-        />
-      </SettingsRow>
-
-      {/* Handle */}
       <SettingsRow
-        label="Username handle"
-        description="Your public URL slug. Contact support to change it."
+        label="Public URL"
+        description="Share this link in your social bios."
       >
-        <span className="font-mono text-xs text-text-muted">@{username}</span>
+        {username ? (
+          <Link
+            href={`/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-text-primary hover:text-brand"
+          >
+            <span>crowdup.bio/{username}</span>
+            <ExternalLink className="w-3.5 h-3.5 text-text-muted" />
+          </Link>
+        ) : (
+          <span className="font-mono text-xs text-text-muted">Not set</span>
+        )}
       </SettingsRow>
 
-      {/* Bio */}
-      <SettingsRow label="Short bio" stacked>
-        <textarea
-          value={bioText}
-          onChange={(e) => setBioText(e.target.value.slice(0, 160))}
-          rows={3}
-          className="w-full resize-none rounded-lg border border-border-default bg-surface-panel px-3 py-2 text-sm text-text-primary placeholder:text-text-subtle focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
-          placeholder="Tell visitors what you do…"
-        />
-        <p className="mt-1 text-right text-xs text-text-subtle">
-          {bioText.length}/160
-        </p>
-      </SettingsRow>
-
-      {/* Save */}
-      <div className="flex justify-end px-6 py-4">
-        <button
-          type="button"
-          className="rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
-        >
-          Save changes
-        </button>
-      </div>
+      {bio.trim() && (
+        <SettingsRow label="Bio" stacked>
+          <p className="text-xs text-text-secondary leading-relaxed">{bio}</p>
+        </SettingsRow>
+      )}
     </SettingsSection>
   );
 }

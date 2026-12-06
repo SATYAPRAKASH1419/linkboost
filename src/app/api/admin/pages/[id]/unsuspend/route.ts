@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
 import { logAdminAction, requireAdminApi } from '@/lib/admin/auth';
+import { apiError, apiOk } from '@/lib/api/http';
 
 export async function POST(
   _request: Request,
@@ -23,17 +23,11 @@ export async function POST(
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json(
-      { success: false, error: { code: 'DB_ERROR', message: error.message } },
-      { status: 500 },
-    );
+    return apiError('DB_ERROR', error.message, 500);
   }
 
   if (!updated) {
-    return NextResponse.json(
-      { success: false, error: { code: 'NOT_FOUND', message: 'Page/profile not found.' } },
-      { status: 404 },
-    );
+    return apiError('NOT_FOUND', 'Page/profile not found.', 404);
   }
 
   await logAdminAction(supabaseAdmin, {
@@ -44,5 +38,5 @@ export async function POST(
     targetLabel: updated.username ?? id,
   });
 
-  return NextResponse.json({ success: true, data: updated });
+  return apiOk({ data: updated });
 }

@@ -1,9 +1,14 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, Copy, Monitor, RotateCw, Smartphone, Tablet, X } from 'lucide-react';
+import { Check, Copy, Monitor, RotateCw, Smartphone, Tablet, X, type LucideIcon } from 'lucide-react';
+import {
+  STUDIO_COPY,
+  STUDIO_DEVICES,
+  STUDIO_LIMITS,
+  type StudioDeviceMode,
+} from '@/lib/constants/studio';
 import { EditorPhonePreview, type EditorPhonePreviewProps } from '../EditorPhonePreview';
-import type { StudioDeviceMode } from './StudioBottomBar';
 
 interface StudioPreviewModalProps {
   open: boolean;
@@ -13,11 +18,11 @@ interface StudioPreviewModalProps {
   onClose: () => void;
 }
 
-const DEVICES = [
-  { id: 'mobile', label: 'Mobile', icon: Smartphone },
-  { id: 'tablet', label: 'Tablet', icon: Tablet },
-  { id: 'desktop', label: 'Desktop', icon: Monitor },
-] as const;
+const DEVICE_ICONS: Record<StudioDeviceMode, LucideIcon> = {
+  mobile: Smartphone,
+  tablet: Tablet,
+  desktop: Monitor,
+};
 
 export function StudioPreviewModal({
   open,
@@ -87,7 +92,7 @@ export function StudioPreviewModal({
     try {
       await navigator.clipboard.writeText(pageUrl);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), STUDIO_LIMITS.clipboardFeedbackMs);
     } catch {
       // Clipboard unavailable
     }
@@ -105,7 +110,7 @@ export function StudioPreviewModal({
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-[#121214]/94 text-white backdrop-blur-md p-0 border-0 backdrop:bg-black/60 open:flex open:flex-col"
     >
       <h1 id={titleId} className="sr-only">
-        Full-screen page preview
+        {STUDIO_COPY.previewModal.srTitle}
       </h1>
 
       {/* Top Preview Bar */}
@@ -123,9 +128,9 @@ export function StudioPreviewModal({
           )}
         </button>
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/10" role="radiogroup" aria-label="Preview device">
-          {DEVICES.map((d) => {
-            const Icon = d.icon;
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/10" role="radiogroup" aria-label={STUDIO_COPY.previewModal.deviceGroupAria}>
+          {STUDIO_DEVICES.map((d) => {
+            const Icon = DEVICE_ICONS[d.id];
             const active = device === d.id;
             return (
               <button
@@ -152,7 +157,7 @@ export function StudioPreviewModal({
             className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <RotateCw className="w-3.5 h-3.5" />
-            <span>{flipped ? 'Show Page' : 'Flip QR'}</span>
+            <span>{flipped ? STUDIO_COPY.previewModal.showPage : STUDIO_COPY.previewModal.flipQr}</span>
           </button>
           <button
             type="button"
@@ -160,7 +165,7 @@ export function StudioPreviewModal({
             className="px-4 py-2 rounded-xl bg-white text-stone-900 hover:bg-stone-100 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
-            <span>Close</span>
+            <span>{STUDIO_COPY.previewModal.close}</span>
           </button>
         </div>
       </div>

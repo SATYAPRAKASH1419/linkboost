@@ -7,6 +7,7 @@ import { AuthHeroShowcase } from './AuthHeroShowcase';
 import { BrandHeader } from './BrandHeader';
 import { GoogleAuthButton } from './GoogleAuthButton';
 import { AuthDivider } from './AuthDivider';
+import { CrowdUpLoadingScreen } from '@/components/ui/CrowdUpLoader';
 
 interface AuthPageShellProps {
   title: string;
@@ -25,11 +26,7 @@ interface AuthPageShellProps {
 }
 
 export function AuthLoadingScreen() {
-  return (
-    <div className="h-screen w-screen bg-surface-app flex items-center justify-center">
-      <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
-    </div>
-  );
+  return <CrowdUpLoadingScreen size={52} className="h-screen w-screen bg-surface-app" />;
 }
 
 export function AuthPageShell({

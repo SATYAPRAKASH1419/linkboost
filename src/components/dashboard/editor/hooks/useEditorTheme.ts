@@ -90,7 +90,7 @@ export function useEditorTheme(
 
   const [designPanel, setDesignPanel] = useState<DesignPanel>('theme');
   const themeState = useHistoryLocalStorage<ThemeSettings>(
-    `linkboost:theme:${username || 'default'}`,
+    `crowdup:theme:${username || 'default'}`,
     initialThemeSettings,
     undefined,
     Boolean(initialPageConfig?.selectedTheme),

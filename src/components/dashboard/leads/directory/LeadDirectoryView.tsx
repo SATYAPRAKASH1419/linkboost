@@ -2,18 +2,9 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { LEAD_STATUS_META, formatResponseKindLabel, type LeadReviewStatus } from '@/lib/constants/leads';
 import { FilterDropdown } from '../shared/FilterDropdown';
-import { formatCaptureKindLabel } from '../sampleData';
-import type { LeadRecord } from '../types';
-
-const BLOCK_TYPE_OPTIONS = [
-  { value: 'all', label: 'All blocks' },
-  { value: 'pdf_display', label: 'Gated PDF' },
-  { value: 'email_signup', label: 'Email Signup' },
-  { value: 'contact_form', label: 'Contact Form' },
-  { value: 'digital_product', label: 'Digital Product' },
-  { value: 'coaching', label: '1:1 Coaching' },
-];
+import type { CaptureBlockMetric, LeadRecord } from '../types';
 
 const SOURCE_TAG_OPTIONS = [
   { value: 'all', label: 'All sources' },
@@ -23,14 +14,16 @@ const SOURCE_TAG_OPTIONS = [
   { value: 'x-post', label: '?src=x-post' },
 ];
 
-export function exportLeadsCsv(leads: LeadRecord[], filename = 'linkboost-leads.csv') {
-  const header = ['Name', 'Email', 'WhatsApp / Phone', 'Capture Block', 'Block Type', 'Source Tag', 'Consent', 'Location', 'Captured On'];
+export function exportLeadsCsv(leads: LeadRecord[], filename = 'crowdup-leads.csv') {
+  const header = ['Name', 'Email', 'WhatsApp / Phone', 'Capture Block', 'Block Type', 'Status', 'Response', 'Source Tag', 'Consent', 'Location', 'Captured On'];
   const rows = leads.map((l) => [
     l.name ?? '',
     l.email,
     l.phone ?? '',
     l.blockTitle,
-    formatCaptureKindLabel(l.blockKind),
+    formatResponseKindLabel(l.blockKind),
+    LEAD_STATUS_META[l.status].label,
+    l.response?.summary ?? '',
     `?src=${l.sourceTag}`,
     l.consented ? 'Opted in' : 'Transactional',
     `${l.city}, ${l.country}`,
@@ -50,25 +43,50 @@ export function exportLeadsCsv(leads: LeadRecord[], filename = 'linkboost-leads.
   URL.revokeObjectURL(url);
 }
 
-export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
+export function LeadDirectoryView({
+  leads,
+  visibleBlocks,
+  onSelectLead,
+}: {
+  leads: LeadRecord[];
+  visibleBlocks: CaptureBlockMetric[];
+  onSelectLead: (lead: LeadRecord) => void;
+}) {
   const [search, setSearch] = useState('');
   const [blockFilter, setBlockFilter] = useState('all');
   const [sourceFilter, setSourceFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | LeadReviewStatus>('all');
+
+  const blockTypeOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const b of visibleBlocks) {
+      if (!seen.has(b.kind)) seen.set(b.kind, b.kindLabel);
+    }
+    for (const l of leads) {
+      if (!seen.has(l.blockKind)) seen.set(l.blockKind, formatResponseKindLabel(l.blockKind));
+    }
+    return [
+      { value: 'all', label: 'All live blocks' },
+      ...[...seen.entries()].map(([value, label]) => ({ value, label })),
+    ];
+  }, [visibleBlocks, leads]);
 
   const filteredLeads = useMemo(() => {
     const query = search.trim().toLowerCase();
     return leads.filter((lead) => {
       if (blockFilter !== 'all' && lead.blockKind !== blockFilter) return false;
       if (sourceFilter !== 'all' && lead.sourceTag !== sourceFilter) return false;
+      if (statusFilter !== 'all' && lead.status !== statusFilter) return false;
       if (!query) return true;
       return (
         lead.email.toLowerCase().includes(query) ||
         (lead.name?.toLowerCase().includes(query) ?? false) ||
         lead.blockTitle.toLowerCase().includes(query) ||
+        (lead.response?.summary.toLowerCase().includes(query) ?? false) ||
         lead.city.toLowerCase().includes(query)
       );
     });
-  }, [leads, search, blockFilter, sourceFilter]);
+  }, [leads, search, blockFilter, sourceFilter, statusFilter]);
 
   const phoneCount = leads.filter((l) => Boolean(l.phone)).length;
   const consentedCount = leads.filter((l) => l.consented).length;
@@ -85,7 +103,7 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
 
   return (
     <div className="space-y-6">
-      {/* LinkBoost 4-Card Lead Pulse */}
+      {/* CrowdUp 4-Card Lead Pulse */}
       <section className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-border-subtle bg-surface-card p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
@@ -151,7 +169,7 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
             <FilterDropdown
               label="Block"
               value={blockFilter}
-              options={BLOCK_TYPE_OPTIONS}
+              options={blockTypeOptions}
               onChange={setBlockFilter}
             />
             <FilterDropdown
@@ -160,6 +178,22 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
               options={SOURCE_TAG_OPTIONS}
               onChange={setSourceFilter}
             />
+            <div className="inline-flex rounded-lg border border-border-subtle bg-surface-panel p-0.5 text-[11px]">
+              {(['all', 'new', 'reviewed', 'replied'] as const).map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setStatusFilter(status)}
+                  className={`rounded-md px-2.5 py-1 font-medium capitalize transition-colors cursor-pointer ${
+                    statusFilter === status
+                      ? 'bg-surface-card text-text-primary shadow-2xs'
+                      : 'text-text-muted hover:text-text-primary'
+                  }`}
+                >
+                  {status === 'all' ? 'All' : LEAD_STATUS_META[status].label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -173,9 +207,9 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
             </button>
             <Link
               href="/dashboard/editor"
-              className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-3.5 text-xs font-medium text-white transition-colors hover:bg-brand-hover"
+              className="inline-flex h-9 items-center justify-center rounded-lg bg-[#161514] dark:bg-white px-3.5 text-xs font-semibold text-white dark:text-[#161514] transition-colors hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white"
             >
-              Add Lead Block
+              Add Block
             </Link>
           </div>
         </div>
@@ -186,15 +220,19 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
               <thead>
                 <tr className="border-y border-border-subtle bg-surface-panel/60 text-[11px] uppercase tracking-wider text-text-muted">
                   <th className="px-3 py-2.5 font-medium">Lead</th>
-                  <th className="px-3 py-2.5 font-medium">Capture Block</th>
+                  <th className="px-3 py-2.5 font-medium">Block &amp; Response</th>
                   <th className="px-3 py-2.5 font-medium">Source Tag</th>
-                  <th className="px-3 py-2.5 font-medium">Consent</th>
+                  <th className="px-3 py-2.5 font-medium">Status</th>
                   <th className="px-3 py-2.5 text-right font-medium">Captured</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">
                 {filteredLeads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-surface-panel/40">
+                  <tr
+                    key={lead.id}
+                    onClick={() => onSelectLead(lead)}
+                    className="hover:bg-surface-panel/50 cursor-pointer transition-colors"
+                  >
                     <td className="px-3 py-3">
                       <p className="font-medium text-text-primary">
                         {lead.name || lead.email}
@@ -204,12 +242,15 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
                         {lead.phone ? ` · ${lead.phone}` : ''}
                       </p>
                     </td>
-                    <td className="px-3 py-3">
-                      <p className="font-medium text-text-primary">
-                        {lead.blockTitle}
+                    <td className="px-3 py-3 max-w-[260px]">
+                      <p className="font-medium text-text-primary truncate">
+                        {lead.blockTitle}{' '}
+                        <span className="font-normal text-text-muted">
+                          · {formatResponseKindLabel(lead.blockKind)}
+                        </span>
                       </p>
-                      <p className="text-[11px] text-text-muted">
-                        {formatCaptureKindLabel(lead.blockKind)}
+                      <p className="text-[11px] text-text-muted truncate">
+                        {lead.response?.summary ?? 'Click to review response'}
                       </p>
                     </td>
                     <td className="px-3 py-3">
@@ -219,13 +260,9 @@ export function LeadDirectoryView({ leads }: { leads: LeadRecord[] }) {
                     </td>
                     <td className="px-3 py-3">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                          lead.consented
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-surface-panel text-text-muted'
-                        }`}
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${LEAD_STATUS_META[lead.status].badgeClass}`}
                       >
-                        {lead.consented ? 'Opted in' : 'Transactional'}
+                        {LEAD_STATUS_META[lead.status].label}
                       </span>
                     </td>
                     <td className="px-3 py-3 text-right">

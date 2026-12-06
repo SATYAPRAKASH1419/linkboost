@@ -96,16 +96,20 @@ export function DashboardSidebar({
         {!isCollapsed && (
           <Link
             href="/dashboard"
-            className="flex items-center gap-2.5 min-w-0 focus:outline-none"
+            className="flex items-center min-w-0 focus:outline-none"
             onClick={onCloseMobile}
-            title="LinkBoost Home"
+            title="CrowdUp Home"
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-white text-[11px] font-display font-semibold tracking-tight">
-              LB
-            </span>
-            <span className="font-display text-sm font-semibold tracking-tight text-text-primary">
-              LinkBoost
-            </span>
+            <img
+              src="/brand/logo-horizontal-light.svg"
+              alt="CrowdUp"
+              className="h-7 w-auto dark:hidden"
+            />
+            <img
+              src="/brand/logo-horizontal-dark.svg"
+              alt="CrowdUp"
+              className="hidden h-7 w-auto dark:block"
+            />
           </Link>
         )}
 
@@ -133,7 +137,7 @@ export function DashboardSidebar({
 
       <nav
         aria-label="Dashboard navigation"
-        className={`flex-1 space-y-1 py-4 overflow-y-auto ${isCollapsed ? 'px-2' : 'px-3'}`}
+        className={`flex-1 space-y-1 py-3 overflow-y-auto no-scrollbar ${isCollapsed ? 'px-2' : 'px-3'}`}
       >
         {DASHBOARD_NAV.map((item) => {
           const hasChildren = Boolean(item.children?.length);
@@ -215,30 +219,70 @@ export function DashboardSidebar({
         })}
       </nav>
 
+      {/* Compact Sidebar Upgrade + Refer Strip (Expanded only) */}
+      {!isCollapsed && (
+        <div className="px-3 pb-2.5 space-y-1.5">
+          {user.plan === 'free' && (
+            <div className="rounded-xl border border-border-subtle bg-surface-panel/70 p-2.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-text-primary">Free plan</span>
+                <span className="text-[10px] font-medium text-text-muted">7-day Pro trial</span>
+              </div>
+              <Link
+                href="/dashboard/settings/billing"
+                onClick={onCloseMobile}
+                className="flex h-7 w-full items-center justify-center rounded-lg bg-rose-600 text-[11px] font-semibold text-white transition-colors hover:bg-rose-700"
+              >
+                Upgrade to Pro
+              </Link>
+            </div>
+          )}
+
+          <Link
+            href="/dashboard/refer"
+            onClick={onCloseMobile}
+            className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 transition-colors ${
+              pathname === '/dashboard/refer'
+                ? 'border-rose-500/50 bg-rose-500/12'
+                : 'border-rose-500/20 bg-rose-500/[0.05] hover:border-rose-500/40'
+            }`}
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400">
+              <GiftIcon className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-xs font-semibold text-text-primary truncate flex-1">
+              Refer &amp; Earn
+            </span>
+            <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-semibold text-white leading-none shrink-0">
+              New
+            </span>
+          </Link>
+        </div>
+      )}
+
       <div className="border-t border-border-subtle p-2.5 space-y-2">
         <ThemeToggle variant="sidebar" collapsed={isCollapsed} />
 
-        <Link
-          href="/dashboard/refer"
-          onClick={onCloseMobile}
-          title="Refer & Earn"
-          className={`flex items-center rounded-lg py-2 text-xs font-medium transition-colors ${
-            isCollapsed ? 'justify-center px-2' : 'gap-2 px-2.5'
-          } ${
-            pathname === '/dashboard/refer'
-              ? 'bg-surface-subtle text-text-primary font-semibold'
-              : 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
-          }`}
-        >
-          <GiftIcon className="w-3.5 h-3.5 shrink-0 text-text-muted" />
-          {!isCollapsed && <span>Refer &amp; Earn</span>}
-        </Link>
+        {isCollapsed && (
+          <Link
+            href="/dashboard/refer"
+            onClick={onCloseMobile}
+            title="Refer & Earn"
+            className={`flex items-center justify-center rounded-lg px-2 py-2 text-xs font-medium transition-colors ${
+              pathname === '/dashboard/refer'
+                ? 'bg-surface-subtle text-text-primary font-semibold'
+                : 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
+            }`}
+          >
+            <GiftIcon className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+          </Link>
+        )}
 
         {isCollapsed ? (
           <div className="flex flex-col items-center gap-2">
             <div
               title={`${displayName} (${user.plan})`}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#161514] dark:bg-white text-[11px] font-semibold text-white dark:text-[#161514]"
             >
               {initials}
             </div>
@@ -256,7 +300,7 @@ export function DashboardSidebar({
         ) : (
           <div className="flex items-center justify-between gap-2 rounded-lg bg-surface-panel px-2.5 py-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-white">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#161514] dark:bg-white text-[11px] font-semibold text-white dark:text-[#161514]">
                 {initials}
               </div>
               <div className="min-w-0">

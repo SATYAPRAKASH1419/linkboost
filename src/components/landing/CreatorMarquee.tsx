@@ -4,7 +4,7 @@ export function CreatorMarquee() {
   const items = LANDING_COPY.marquee
 
   return (
-    <section aria-label="Who LinkBoost is for" className="selection-inverse overflow-hidden bg-ink py-6">
+    <section aria-label="Who CrowdUp is for" className="selection-inverse overflow-hidden bg-ink py-6">
       <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">

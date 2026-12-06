@@ -1,36 +1,70 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { SettingsSection } from '../shared/SettingsSection';
+import { downloadBlob } from '@/lib/utils/format';
 
 export function DangerZoneSection() {
   const [showConfirm, setShowConfirm] = useState(false);
 
+  function handleExportData() {
+    const dump: Record<string, unknown> = {
+      exportedAt: new Date().toISOString(),
+      storage: {},
+    };
+    try {
+      const storageDump: Record<string, unknown> = {};
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (key && key.startsWith('crowdup:')) {
+          const val = window.localStorage.getItem(key);
+          try {
+            storageDump[key] = val ? JSON.parse(val) : null;
+          } catch {
+            storageDump[key] = val;
+          }
+        }
+      }
+      dump.storage = storageDump;
+    } catch {
+      // Storage unavailable
+    }
+
+    const blob = new Blob([JSON.stringify(dump, null, 2)], {
+      type: 'application/json;charset=utf-8;',
+    });
+    downloadBlob(blob, 'crowdup-workspace-export.json');
+  }
+
   return (
     <SettingsSection
       title="Data & Privacy"
-      description="Export your data or permanently delete your LinkBoost account."
+      description="Export your workspace configuration or request account deletion."
     >
       <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
         <div>
           <p className="text-sm font-medium text-text-primary">
-            Export account data
+            Export workspace data
           </p>
           <p className="mt-0.5 text-xs text-text-muted">
-            Download a JSON file of your profile, leads, and blocks.
+            Download a JSON backup of your Studio configuration and preferences.
           </p>
         </div>
         <button
           type="button"
-          className="rounded-lg border border-border-default bg-surface-card px-4 py-2 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel"
+          onClick={handleExportData}
+          className="rounded-lg border border-border-default bg-surface-card px-4 py-2 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel cursor-pointer"
         >
-          Export data
+          Export JSON
         </button>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
         <div>
-          <p className="text-sm font-medium text-brand">Delete account</p>
+          <p className="text-sm font-medium text-rose-600 dark:text-rose-400">
+            Delete account
+          </p>
           <p className="mt-0.5 text-xs text-text-muted">
             Permanently removes your page, leads, and all data. Irreversible.
           </p>
@@ -39,26 +73,25 @@ export function DangerZoneSection() {
           <button
             type="button"
             onClick={() => setShowConfirm(true)}
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs font-medium text-brand transition-colors hover:bg-red-100"
+            className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 transition-colors hover:bg-rose-500/20 cursor-pointer"
           >
             Delete account
           </button>
         ) : (
           <div className="flex items-center gap-2">
-            <p className="text-xs text-text-muted">Are you sure?</p>
             <button
               type="button"
               onClick={() => setShowConfirm(false)}
-              className="rounded-lg border border-border-default bg-surface-card px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel"
+              className="rounded-lg border border-border-default bg-surface-card px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel cursor-pointer"
             >
               Cancel
             </button>
-            <button
-              type="button"
-              className="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+            <Link
+              href="/contact?topic=delete-account"
+              className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-rose-700"
             >
-              Yes, delete
-            </button>
+              Request deletion →
+            </Link>
           </div>
         )}
       </div>
