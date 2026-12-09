@@ -1,6 +1,6 @@
-import { Suspense } from 'react';
-import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
-import { AdminUsersClient } from '@/components/admin/AdminUsersClient';
+import { Suspense } from "react";
+import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
+import { AdminUsersClient } from "@/components/admin/AdminUsersClient";
 
 async function UsersContent({
   searchParams,
@@ -9,9 +9,9 @@ async function UsersContent({
 }) {
   const params = await searchParams;
   const initialStatus =
-    params.status === 'active' || params.status === 'suspended'
+    params.status === "active" || params.status === "suspended"
       ? params.status
-      : 'all';
+      : "all";
 
   return <AdminUsersClient initialStatus={initialStatus} />;
 }
@@ -28,8 +28,8 @@ export default function AdminUsersPage({
           Creators &amp; Plans
         </h1>
         <p className="text-sm text-text-secondary mt-1">
-          Search creator accounts, adjust subscription plans, and suspend or restore public
-          pages.
+          Search creator accounts, adjust subscription plans, and suspend or
+          restore public pages.
         </p>
       </div>
       <Suspense

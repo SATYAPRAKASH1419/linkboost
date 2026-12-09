@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface EmptyStateBoxProps {
   title: string;
@@ -11,7 +11,7 @@ export function EmptyStateBox({
   title,
   description,
   children,
-  className = 'mt-5',
+  className = "mt-5",
 }: EmptyStateBoxProps) {
   return (
     <div

@@ -1,6 +1,10 @@
-export type { FieldType, BlockFieldDef, BlockCatalogItem } from './catalogTypes';
-export { MODAL_CATEGORIES, QUICK_ADD_CARDS } from './catalogTypes';
-export { BLOCK_CATALOG } from './catalogData';
+export type {
+  FieldType,
+  BlockFieldDef,
+  BlockCatalogItem,
+} from "./catalogTypes";
+export { MODAL_CATEGORIES, QUICK_ADD_CARDS } from "./catalogTypes";
+export { BLOCK_CATALOG } from "./catalogData";
 export {
   V1_CATALOG,
   getCatalogItem,
@@ -10,4 +14,4 @@ export {
   detectBlockFromUrl,
   buildBlockSubtitle,
   isBlockSetupIncomplete,
-} from './catalogHelpers';
+} from "./catalogHelpers";

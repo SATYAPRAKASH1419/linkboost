@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+dist
+.turbo
+.vercel
+.agents
+coverage
+package-lock.json
+next-env.d.ts
+tsconfig.tsbuildinfo
+docs
+public

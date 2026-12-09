@@ -1,20 +1,35 @@
-'use client';
+"use client";
 
-import { useEffect, useId, useRef, useState } from 'react';
-import { Check, Copy, Monitor, RotateCw, Smartphone, Tablet, X, type LucideIcon } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from "react";
+import {
+  Check,
+  Copy,
+  Monitor,
+  RotateCw,
+  Smartphone,
+  Tablet,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import {
   STUDIO_COPY,
   STUDIO_DEVICES,
   STUDIO_LIMITS,
   type StudioDeviceMode,
-} from '@/lib/constants/studio';
-import { EditorPhonePreview, type EditorPhonePreviewProps } from '../EditorPhonePreview';
+} from "@/lib/constants/studio";
+import {
+  EditorPhonePreview,
+  type EditorPhonePreviewProps,
+} from "../EditorPhonePreview";
 
 interface StudioPreviewModalProps {
   open: boolean;
   pageUrl: string;
   initialDevice: StudioDeviceMode;
-  previewProps: Omit<EditorPhonePreviewProps, 'previewMode' | 'fullscreenDesktop'>;
+  previewProps: Omit<
+    EditorPhonePreviewProps,
+    "previewMode" | "fullscreenDesktop"
+  >;
   onClose: () => void;
 }
 
@@ -63,12 +78,17 @@ export function StudioPreviewModal({
   // Progressive enhancement light-dismiss fallback where `closedby="any"` is unsupported
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
 
     let pressedOutside = false;
     const isOutside = (e: PointerEvent) => {
       const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
     };
 
     const onDown = (e: PointerEvent) => {
@@ -80,11 +100,11 @@ export function StudioPreviewModal({
       }
     };
 
-    dialog.addEventListener('pointerdown', onDown);
-    dialog.addEventListener('pointerup', onUp);
+    dialog.addEventListener("pointerdown", onDown);
+    dialog.addEventListener("pointerup", onUp);
     return () => {
-      dialog.removeEventListener('pointerdown', onDown);
-      dialog.removeEventListener('pointerup', onUp);
+      dialog.removeEventListener("pointerdown", onDown);
+      dialog.removeEventListener("pointerup", onUp);
     };
   }, []);
 
@@ -101,10 +121,10 @@ export function StudioPreviewModal({
   return (
     <dialog
       ref={dialogRef}
-      {...({ closedby: 'any' } as Record<string, string>)}
+      {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby={titleId}
       onClose={() => {
-        if (dialogRef.current) dialogRef.current.returnValue = '';
+        if (dialogRef.current) dialogRef.current.returnValue = "";
         onClose();
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-[#121214]/94 text-white backdrop-blur-md p-0 border-0 backdrop:bg-black/60 open:flex open:flex-col"
@@ -128,7 +148,11 @@ export function StudioPreviewModal({
           )}
         </button>
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/10" role="radiogroup" aria-label={STUDIO_COPY.previewModal.deviceGroupAria}>
+        <div
+          className="flex items-center gap-1 p-1 rounded-xl bg-white/10"
+          role="radiogroup"
+          aria-label={STUDIO_COPY.previewModal.deviceGroupAria}
+        >
           {STUDIO_DEVICES.map((d) => {
             const Icon = DEVICE_ICONS[d.id];
             const active = device === d.id;
@@ -140,7 +164,9 @@ export function StudioPreviewModal({
                 aria-checked={active}
                 onClick={() => setDevice(d.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
-                  active ? 'bg-white text-stone-900' : 'text-zinc-300 hover:text-white'
+                  active
+                    ? "bg-white text-stone-900"
+                    : "text-zinc-300 hover:text-white"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -157,7 +183,11 @@ export function StudioPreviewModal({
             className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <RotateCw className="w-3.5 h-3.5" />
-            <span>{flipped ? STUDIO_COPY.previewModal.showPage : STUDIO_COPY.previewModal.flipQr}</span>
+            <span>
+              {flipped
+                ? STUDIO_COPY.previewModal.showPage
+                : STUDIO_COPY.previewModal.flipQr}
+            </span>
           </button>
           <button
             type="button"
@@ -175,7 +205,7 @@ export function StudioPreviewModal({
         <EditorPhonePreview
           {...previewProps}
           previewMode={device}
-          fullscreenDesktop={device === 'desktop'}
+          fullscreenDesktop={device === "desktop"}
           isShareFlipped={flipped}
           onShareFlipChange={setFlipped}
         />

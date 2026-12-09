@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDownIcon } from '@/components/dashboard/shell/DashboardIcons';
+import { useEffect, useRef, useState } from "react";
+import { ChevronDownIcon } from "@/components/dashboard/shell/DashboardIcons";
 
 export interface FilterOption {
   value: string;
@@ -33,12 +33,12 @@ export function FilterDropdown({
         setOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
   const activeOption = options.find((opt) => opt.value === value);
-  const isFiltered = value !== 'all';
+  const isFiltered = value !== "all";
 
   return (
     <div ref={containerRef} className="relative">
@@ -48,16 +48,18 @@ export function FilterDropdown({
         aria-expanded={open}
         className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium transition-colors ${
           isFiltered
-            ? 'border-ink bg-ink text-white'
-            : 'border-border-default bg-surface-card text-text-primary hover:bg-surface-panel'
+            ? "border-ink bg-ink text-white"
+            : "border-border-default bg-surface-card text-text-primary hover:bg-surface-panel"
         }`}
       >
         <span>
-          {isFiltered && activeOption ? `${label}: ${activeOption.label}` : label}
+          {isFiltered && activeOption
+            ? `${label}: ${activeOption.label}`
+            : label}
         </span>
         <ChevronDownIcon
           className={`h-3.5 w-3.5 transition-transform ${
-            open ? 'rotate-180' : ''
+            open ? "rotate-180" : ""
           }`}
         />
       </button>
@@ -76,8 +78,8 @@ export function FilterDropdown({
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-xs transition-colors ${
                   selected
-                    ? 'bg-surface-panel font-semibold text-text-primary'
-                    : 'text-text-secondary hover:bg-surface-panel/70 hover:text-text-primary'
+                    ? "bg-surface-panel font-semibold text-text-primary"
+                    : "text-text-secondary hover:bg-surface-panel/70 hover:text-text-primary"
                 }`}
               >
                 <span>{option.label}</span>

@@ -1,13 +1,18 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowUp, Copy, Trash2 } from 'lucide-react';
-import { PlusIcon } from '@/components/dashboard/shell/DashboardIcons';
-import { AddBlockModal, type AddBlockPayload } from '../blocks/AddBlockModal';
-import { BlockCard } from '../blocks/BlockCard';
-import { BlockCardInlineEditor } from '../blocks/BlockCardInlineEditor';
-import { SocialIconsBar } from '../blocks/SocialIconsBar';
-import type { EditorBlock, BlockFilter, SocialLinkItem, SocialPlatform } from '../types';
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowLeft, ArrowUp, Copy, Trash2 } from "lucide-react";
+import { PlusIcon } from "@/components/dashboard/shell/DashboardIcons";
+import { AddBlockModal, type AddBlockPayload } from "../blocks/AddBlockModal";
+import { BlockCard } from "../blocks/BlockCard";
+import { BlockCardInlineEditor } from "../blocks/BlockCardInlineEditor";
+import { SocialIconsBar } from "../blocks/SocialIconsBar";
+import type {
+  EditorBlock,
+  BlockFilter,
+  SocialLinkItem,
+  SocialPlatform,
+} from "../types";
 
 interface BlocksTabProps {
   blocks: EditorBlock[];
@@ -33,10 +38,10 @@ interface BlocksTabProps {
 }
 
 const FILTER_PILLS: { id: BlockFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'link', label: 'Links' },
-  { id: 'product_card', label: 'Products' },
-  { id: 'header', label: 'Headers' },
+  { id: "all", label: "All" },
+  { id: "link", label: "Links" },
+  { id: "product_card", label: "Products" },
+  { id: "header", label: "Headers" },
 ];
 
 export function BlocksTab({
@@ -62,11 +67,15 @@ export function BlocksTab({
   onReorderSocial,
 }: BlocksTabProps) {
   const filteredBlocks = blocks.filter((b) =>
-    filter === 'all' ? true : b.type === filter,
+    filter === "all" ? true : b.type === filter,
   );
-  const canReorder = filter === 'all';
-  const firstEnabledId = blocks.find((b) => b.enabled && b.type !== 'header')?.id;
-  const enabledCount = blocks.filter((b) => b.enabled && b.type !== 'header').length;
+  const canReorder = filter === "all";
+  const firstEnabledId = blocks.find(
+    (b) => b.enabled && b.type !== "header",
+  )?.id;
+  const enabledCount = blocks.filter(
+    (b) => b.enabled && b.type !== "header",
+  ).length;
   const totalClicks = blocks.reduce((sum, b) => sum + b.clicks, 0);
 
   // ── Refs for layout-midpoint drag & drop ──────────────────────────────────
@@ -87,10 +96,10 @@ export function BlocksTab({
   // ── Keyboard grab-move-drop state ─────────────────────────────────────────
   const [grabbedId, setGrabbedId] = useState<string | null>(null);
   const [grabOriginIndex, setGrabOriginIndex] = useState<number | null>(null);
-  const [announcement, setAnnouncement] = useState('');
+  const [announcement, setAnnouncement] = useState("");
 
   function announce(msg: string) {
-    setAnnouncement('');
+    setAnnouncement("");
     requestAnimationFrame(() => setAnnouncement(msg));
   }
 
@@ -115,7 +124,7 @@ export function BlocksTab({
     if (!selectedBlockId) return;
     const el = itemRefs.current[selectedBlockId];
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }, [selectedBlockId]);
 
@@ -140,7 +149,9 @@ export function BlocksTab({
           const movedBlock = blocks[fromIndex];
           onReorder(fromIndex, targetIndex);
           if (movedBlock) {
-            announce(`${movedBlock.title} moved to position ${targetIndex + 1} of ${blocks.length}.`);
+            announce(
+              `${movedBlock.title} moved to position ${targetIndex + 1} of ${blocks.length}.`,
+            );
           }
           requestAnimationFrame(() => {
             handleRefs.current[id]?.focus({ preventScroll: true });
@@ -164,21 +175,21 @@ export function BlocksTab({
     }
 
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         e.preventDefault();
         finishDrag(false);
       }
     }
 
-    window.addEventListener('pointermove', handlePointerMove);
-    window.addEventListener('pointerup', handlePointerUp);
-    window.addEventListener('pointercancel', handlePointerCancel);
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerCancel);
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', handlePointerUp);
-      window.removeEventListener('pointercancel', handlePointerCancel);
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerCancel);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   });
 
@@ -212,12 +223,14 @@ export function BlocksTab({
   ) {
     if (!canReorder) return;
 
-    if (e.key === ' ' || e.key === 'Enter') {
+    if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (grabbedId === block.id) {
         setGrabbedId(null);
         setGrabOriginIndex(null);
-        announce(`${block.title} dropped at position ${index + 1} of ${blocks.length}.`);
+        announce(
+          `${block.title} dropped at position ${index + 1} of ${blocks.length}.`,
+        );
       } else {
         setGrabbedId(block.id);
         setGrabOriginIndex(index);
@@ -230,7 +243,7 @@ export function BlocksTab({
 
     if (grabbedId !== block.id) return;
 
-    if (e.key === 'Escape') {
+    if (e.key === "Escape") {
       e.preventDefault();
       if (grabOriginIndex !== null && grabOriginIndex !== index) {
         onReorder(index, grabOriginIndex);
@@ -244,27 +257,37 @@ export function BlocksTab({
       return;
     }
 
-    if (e.key === 'ArrowUp' && index > 0) {
+    if (e.key === "ArrowUp" && index > 0) {
       e.preventDefault();
       onMove(index, -1);
-      announce(`${block.title} moved to position ${index} of ${blocks.length}.`);
+      announce(
+        `${block.title} moved to position ${index} of ${blocks.length}.`,
+      );
       requestAnimationFrame(() => {
-        itemRefs.current[block.id]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        itemRefs.current[block.id]?.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+        });
         handleRefs.current[block.id]?.focus({ preventScroll: true });
       });
-    } else if (e.key === 'ArrowDown' && index < blocks.length - 1) {
+    } else if (e.key === "ArrowDown" && index < blocks.length - 1) {
       e.preventDefault();
       onMove(index, 1);
-      announce(`${block.title} moved to position ${index + 2} of ${blocks.length}.`);
+      announce(
+        `${block.title} moved to position ${index + 2} of ${blocks.length}.`,
+      );
       requestAnimationFrame(() => {
-        itemRefs.current[block.id]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        itemRefs.current[block.id]?.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+        });
         handleRefs.current[block.id]?.focus({ preventScroll: true });
       });
     }
   }
 
   function countForFilter(id: BlockFilter) {
-    if (id === 'all') return blocks.length;
+    if (id === "all") return blocks.length;
     return blocks.filter((b) => b.type === id).length;
   }
 
@@ -281,17 +304,17 @@ export function BlocksTab({
   };
 
   const selectedBlock = selectedBlockId
-    ? blocks.find((b) => b.id === selectedBlockId) ?? null
+    ? (blocks.find((b) => b.id === selectedBlockId) ?? null)
     : null;
 
   if (selectedBlock) {
     const idx = blocks.findIndex((b) => b.id === selectedBlock.id);
     const typeLabel =
-      selectedBlock.type === 'product_card'
-        ? 'Product'
-        : selectedBlock.type === 'header'
-          ? 'Header'
-          : 'Link';
+      selectedBlock.type === "product_card"
+        ? "Product"
+        : selectedBlock.type === "header"
+          ? "Header"
+          : "Link";
 
     return (
       <div className="space-y-5">
@@ -352,10 +375,13 @@ export function BlocksTab({
 
         <div>
           <p className="text-xs text-stone-500 dark:text-zinc-400">
-            Editing {typeLabel} · <span className="font-mono-tabular">{selectedBlock.clicks} clicks</span>
+            Editing {typeLabel} ·{" "}
+            <span className="font-mono-tabular">
+              {selectedBlock.clicks} clicks
+            </span>
           </p>
           <h3 className="font-display text-base font-bold text-stone-900 dark:text-stone-100 mt-0.5 truncate">
-            {selectedBlock.title || 'Untitled block'}
+            {selectedBlock.title || "Untitled block"}
           </h3>
         </div>
 
@@ -385,12 +411,14 @@ export function BlocksTab({
             aria-label={`Show ${selectedBlock.title} on page`}
             onClick={() => onToggle(selectedBlock.id)}
             className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer ${
-              selectedBlock.enabled ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
+              selectedBlock.enabled
+                ? "bg-stone-900 dark:bg-rose-600"
+                : "bg-stone-300 dark:bg-zinc-700"
             }`}
           >
             <span
               className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                selectedBlock.enabled ? 'translate-x-5' : 'translate-x-0'
+                selectedBlock.enabled ? "translate-x-5" : "translate-x-0"
               }`}
             />
           </button>
@@ -400,7 +428,9 @@ export function BlocksTab({
   }
 
   return (
-    <div className={`space-y-4 ${dragState ? 'cursor-grabbing select-none' : ''}`}>
+    <div
+      className={`space-y-4 ${dragState ? "cursor-grabbing select-none" : ""}`}
+    >
       {/* Screen-reader live region for reorder announcements */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
@@ -422,8 +452,10 @@ export function BlocksTab({
           onClick={() => (showAddBar ? onCloseAddBar() : onOpenAddBar())}
           className="px-3.5 py-2 rounded-xl bg-[#161514] dark:bg-white text-white dark:text-[#161514] text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <PlusIcon className={`w-3.5 h-3.5 transition-transform ${showAddBar ? 'rotate-45' : ''}`} />
-          <span>{showAddBar ? 'Close' : 'Add block'}</span>
+          <PlusIcon
+            className={`w-3.5 h-3.5 transition-transform ${showAddBar ? "rotate-45" : ""}`}
+          />
+          <span>{showAddBar ? "Close" : "Add block"}</span>
         </button>
       </div>
 
@@ -454,11 +486,11 @@ export function BlocksTab({
                 onClick={() => onFilterChange(pill.id)}
                 className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                    ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                    : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                 }`}
               >
-                {pill.id === 'all' ? `All (${count})` : pill.label}
+                {pill.id === "all" ? `All (${count})` : pill.label}
               </button>
             );
           })}
@@ -466,17 +498,22 @@ export function BlocksTab({
 
         {!canReorder && filteredBlocks.length > 1 && (
           <p className="text-[11px] text-stone-500 dark:text-zinc-400">
-            Switch to <button type="button" onClick={() => onFilterChange('all')} className="font-semibold text-stone-900 dark:text-white underline underline-offset-2 cursor-pointer">All</button> to reorder
+            Switch to{" "}
+            <button
+              type="button"
+              onClick={() => onFilterChange("all")}
+              className="font-semibold text-stone-900 dark:text-white underline underline-offset-2 cursor-pointer"
+            >
+              All
+            </button>{" "}
+            to reorder
           </p>
         )}
       </div>
 
       {/* Rich Add Block Modal */}
       {showAddBar && (
-        <AddBlockModal
-          onAdd={onAddBlock}
-          onClose={onCloseAddBar}
-        />
+        <AddBlockModal onAdd={onAddBlock} onClose={onCloseAddBar} />
       )}
 
       {/* Block List */}
@@ -486,12 +523,14 @@ export function BlocksTab({
             <PlusIcon className="w-4 h-4" />
           </div>
           <p className="text-sm font-semibold text-text-primary">
-            {blocks.length === 0 ? 'Your page has no blocks yet' : 'No matching blocks'}
+            {blocks.length === 0
+              ? "Your page has no blocks yet"
+              : "No matching blocks"}
           </p>
           <p className="mt-1 text-xs text-text-muted max-w-xs mx-auto">
             {blocks.length === 0
-              ? 'Add a link or product card to start building your bio page.'
-              : 'Add a new block of this type or switch the filter back to All.'}
+              ? "Add a link or product card to start building your bio page."
+              : "Add a new block of this type or switch the filter back to All."}
           </p>
           <div className="mt-4 flex items-center justify-center gap-2">
             <button
@@ -502,10 +541,10 @@ export function BlocksTab({
               <PlusIcon className="w-3.5 h-3.5" />
               <span>Add block</span>
             </button>
-            {filter !== 'all' && (
+            {filter !== "all" && (
               <button
                 type="button"
-                onClick={() => onFilterChange('all')}
+                onClick={() => onFilterChange("all")}
                 className="inline-flex h-8 items-center rounded-lg border border-border-default bg-surface-card px-3 text-xs font-medium text-text-secondary hover:text-text-primary"
               >
                 Show all ({blocks.length})
@@ -514,7 +553,10 @@ export function BlocksTab({
           </div>
         </div>
       ) : (
-        <div ref={listRef} className="relative divide-y divide-stone-200/70 dark:divide-zinc-800/80">
+        <div
+          ref={listRef}
+          className="relative divide-y divide-stone-200/70 dark:divide-zinc-800/80"
+        >
           {filteredBlocks.map((block, visibleIdx) => {
             const fullIndex = blocks.findIndex((b) => b.id === block.id);
             const isDragging = dragState?.id === block.id;
@@ -539,7 +581,9 @@ export function BlocksTab({
                   isFeatured={block.id === firstEnabledId}
                   canReorder={canReorder}
                   isDragging={isDragging}
-                  dragTranslateY={isDragging && dragState ? dragState.translateY : 0}
+                  dragTranslateY={
+                    isDragging && dragState ? dragState.translateY : 0
+                  }
                   isKeyboardGrabbed={grabbedId === block.id}
                   itemRef={(el) => {
                     itemRefs.current[block.id] = el;
@@ -547,8 +591,12 @@ export function BlocksTab({
                   handleRef={(el) => {
                     handleRefs.current[block.id] = el;
                   }}
-                  onPointerDownHandle={(e) => startPointerDrag(e, block.id, fullIndex)}
-                  onKeyboardHandleKeyDown={(e) => handleKeyboardReorder(e, block, fullIndex)}
+                  onPointerDownHandle={(e) =>
+                    startPointerDrag(e, block.id, fullIndex)
+                  }
+                  onKeyboardHandleKeyDown={(e) =>
+                    handleKeyboardReorder(e, block, fullIndex)
+                  }
                   onKeyboardHandleBlur={() => {
                     if (grabbedId === block.id) {
                       setGrabbedId(null);

@@ -1,54 +1,54 @@
-'use client'
+"use client";
 
-import React from 'react'
-import { Loader2 } from 'lucide-react'
-import { StoreDocItem } from '@/lib/types/onboarding'
+import React from "react";
+import { Loader2 } from "lucide-react";
+import { StoreDocItem } from "@/lib/types/onboarding";
 import {
   DocumentIcon,
   CalendarIcon,
   ProductIcon,
   AffiliateIcon,
   ShareIcon,
-} from '../BrandIcons'
+} from "../BrandIcons";
 
 export interface PresetItem {
-  type: StoreDocItem['type']
-  title: string
-  price?: string
-  label: string
+  type: StoreDocItem["type"];
+  title: string;
+  price?: string;
+  label: string;
 }
 
 interface Step4StoreProps {
-  storeItems: StoreDocItem[]
-  newItemType: StoreDocItem['type']
-  setNewItemType: (t: StoreDocItem['type']) => void
-  newItemTitle: string
-  setNewItemTitle: (t: string) => void
-  newItemUrl: string
-  setNewItemUrl: (u: string) => void
-  newItemPrice: string
-  setNewItemPrice: (p: string) => void
-  presets: PresetItem[]
-  onApplyPreset: (p: PresetItem) => void
-  onAddItem: () => void
-  onRemoveItem: (id: string) => void
-  onFinish: () => void
-  onPrev: () => void
-  isSubmitting: boolean
+  storeItems: StoreDocItem[];
+  newItemType: StoreDocItem["type"];
+  setNewItemType: (t: StoreDocItem["type"]) => void;
+  newItemTitle: string;
+  setNewItemTitle: (t: string) => void;
+  newItemUrl: string;
+  setNewItemUrl: (u: string) => void;
+  newItemPrice: string;
+  setNewItemPrice: (p: string) => void;
+  presets: PresetItem[];
+  onApplyPreset: (p: PresetItem) => void;
+  onAddItem: () => void;
+  onRemoveItem: (id: string) => void;
+  onFinish: () => void;
+  onPrev: () => void;
+  isSubmitting: boolean;
 }
 
-function getPresetIcon(type: StoreDocItem['type']) {
+function getPresetIcon(type: StoreDocItem["type"]) {
   switch (type) {
-    case 'document':
-      return <DocumentIcon className="w-4 h-4 text-brand shrink-0" />
-    case 'service':
-      return <CalendarIcon className="w-4 h-4 text-brand shrink-0" />
-    case 'product':
-      return <ProductIcon className="w-4 h-4 text-brand shrink-0" />
-    case 'affiliate':
-      return <AffiliateIcon className="w-4 h-4 text-brand shrink-0" />
+    case "document":
+      return <DocumentIcon className="w-4 h-4 text-brand shrink-0" />;
+    case "service":
+      return <CalendarIcon className="w-4 h-4 text-brand shrink-0" />;
+    case "product":
+      return <ProductIcon className="w-4 h-4 text-brand shrink-0" />;
+    case "affiliate":
+      return <AffiliateIcon className="w-4 h-4 text-brand shrink-0" />;
     default:
-      return <ShareIcon className="w-4 h-4 text-brand shrink-0" />
+      return <ShareIcon className="w-4 h-4 text-brand shrink-0" />;
   }
 }
 
@@ -128,20 +128,22 @@ export function Step4Store({
       {/* Item Input Box */}
       <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
         <div className="flex gap-1.5">
-          {(['product', 'document', 'affiliate', 'service'] as const).map((type) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => setNewItemType(type)}
-              className={`text-[10px] font-semibold px-2 py-0.5 rounded-md capitalize transition cursor-pointer ${
-                newItemType === type
-                  ? 'bg-brand text-white shadow-2xs'
-                  : 'bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-100'
-              }`}
-            >
-              {type}
-            </button>
-          ))}
+          {(["product", "document", "affiliate", "service"] as const).map(
+            (type) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => setNewItemType(type)}
+                className={`text-[10px] font-semibold px-2 py-0.5 rounded-md capitalize transition cursor-pointer ${
+                  newItemType === type
+                    ? "bg-brand text-white shadow-2xs"
+                    : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-100"
+                }`}
+              >
+                {type}
+              </button>
+            ),
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -193,7 +195,9 @@ export function Step4Store({
                   <span className="capitalize px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-600 font-mono text-[9px]">
                     {item.type}
                   </span>
-                  <span className="font-semibold text-zinc-800 text-[11px] truncate">{item.title}</span>
+                  <span className="font-semibold text-zinc-800 text-[11px] truncate">
+                    {item.title}
+                  </span>
                   {item.price && (
                     <span className="text-emerald-600 font-medium text-[10px]">
                       {item.price}
@@ -235,13 +239,23 @@ export function Step4Store({
           ) : (
             <>
               <span>Complete & Launch</span>
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              <svg
+                className="w-3.5 h-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </>
           )}
         </button>
       </div>
     </div>
-  )
+  );
 }

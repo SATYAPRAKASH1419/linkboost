@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useRef } from 'react';
+import { useRef } from "react";
 
 interface FileUploadZoneProps {
   onUpload?: (file: File) => void;
@@ -12,12 +12,12 @@ export function FileUploadZone({ onUpload }: FileUploadZoneProps) {
   function handleFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
     const file = files[0];
-    if (file.type !== 'application/pdf') {
-      alert('Only PDF files are supported.');
+    if (file.type !== "application/pdf") {
+      alert("Only PDF files are supported.");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      alert('File size must be under 10 MB.');
+      alert("File size must be under 10 MB.");
       return;
     }
     onUpload?.(file);
@@ -33,13 +33,23 @@ export function FileUploadZone({ onUpload }: FileUploadZoneProps) {
       }}
     >
       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-card text-text-muted">
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        <svg
+          className="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
+          />
         </svg>
       </div>
       <div className="text-center">
         <p className="text-sm font-medium text-text-primary">
-          Drop a PDF here, or{' '}
+          Drop a PDF here, or{" "}
           <button
             type="button"
             onClick={() => inputRef.current?.click()}

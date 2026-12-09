@@ -12,74 +12,74 @@
    * ------------------------------------------------------------------------ */
 
   /* Brand & Accent Cranberry (Primary CTA #E23744, Hover #B92335, Light #F7C8C9) */
-  --sushi-red-50: #FFF5F2;
-  --sushi-red-100: #FCE4E5;
-  --sushi-red-200: #F7C8C9;
-  --sushi-red-300: #F4A58D;
-  --sushi-red-400: #ED6B76;
-  --sushi-red-500: #E23744; /* Primary CTA Cranberry */
-  --sushi-red-600: #B92335; /* Hover / Active Deep Berry */
-  --sushi-red-700: #9E1B2B;
+  --sushi-red-50: #fff5f2;
+  --sushi-red-100: #fce4e5;
+  --sushi-red-200: #f7c8c9;
+  --sushi-red-300: #f4a58d;
+  --sushi-red-400: #ed6b76;
+  --sushi-red-500: #e23744; /* Primary CTA Cranberry */
+  --sushi-red-600: #b92335; /* Hover / Active Deep Berry */
+  --sushi-red-700: #9e1b2b;
   --sushi-red-800: #821523;
-  --sushi-red-900: #66101B;
+  --sushi-red-900: #66101b;
 
   /* Neutrals — Warm Cream & Charcoal (#FFF5F2, #FFFFFF, #F0DFDC, #292326) */
-  --sushi-white: #FFFFFF;
+  --sushi-white: #ffffff;
   --sushi-black: #292326; /* Charcoal text */
-  --sushi-grey-50: #FFF5F2;
-  --sushi-grey-100: #FBF0ED;
-  --sushi-grey-200: #F0DFDC;
-  --sushi-grey-300: #D9C0BC;
-  --sushi-grey-400: #786B70;
-  --sushi-grey-500: #63575C;
-  --sushi-grey-600: #433A3E;
+  --sushi-grey-50: #fff5f2;
+  --sushi-grey-100: #fbf0ed;
+  --sushi-grey-200: #f0dfdc;
+  --sushi-grey-300: #d9c0bc;
+  --sushi-grey-400: #786b70;
+  --sushi-grey-500: #63575c;
+  --sushi-grey-600: #433a3e;
   --sushi-grey-700: #383034;
-  --sushi-grey-800: #2F282B;
+  --sushi-grey-800: #2f282b;
   --sushi-grey-900: #292326;
 
   /* Dark Mode Foundation — Warm Slate (prevents flat/clinical dark UI) */
-  --sushi-slate-50: #F2F4F7;
-  --sushi-slate-100: #E4E7EC;
-  --sushi-slate-200: #C8CDD6;
-  --sushi-slate-300: #9DA4B0;
-  --sushi-slate-400: #737B89;
+  --sushi-slate-50: #f2f4f7;
+  --sushi-slate-100: #e4e7ec;
+  --sushi-slate-200: #c8cdd6;
+  --sushi-slate-300: #9da4b0;
+  --sushi-slate-400: #737b89;
   --sushi-slate-500: #525866;
-  --sushi-slate-600: #383C47;
-  --sushi-slate-700: #282B33;
-  --sushi-slate-800: #1E2026;
-  --sushi-slate-900: #15171B;
-  --sushi-slate-950: #0E0F12;
+  --sushi-slate-600: #383c47;
+  --sushi-slate-700: #282b33;
+  --sushi-slate-800: #1e2026;
+  --sushi-slate-900: #15171b;
+  --sushi-slate-950: #0e0f12;
 
   /* Success / Veg / Positive Green */
-  --sushi-green-50: #EEFBF2;
-  --sushi-green-100: #D7F5E0;
-  --sushi-green-500: #24963F;
-  --sushi-green-600: #1D7E34;
+  --sushi-green-50: #eefbf2;
+  --sushi-green-100: #d7f5e0;
+  --sushi-green-500: #24963f;
+  --sushi-green-600: #1d7e34;
   --sushi-green-700: #166329;
 
   /* Info / Interactive Blue */
-  --sushi-blue-50: #EFF6FF;
-  --sushi-blue-100: #DBEAFE;
-  --sushi-blue-500: #256FEF;
-  --sushi-blue-600: #1D5BD6;
-  --sushi-blue-700: #1747AB;
+  --sushi-blue-50: #eff6ff;
+  --sushi-blue-100: #dbeafe;
+  --sushi-blue-500: #256fef;
+  --sushi-blue-600: #1d5bd6;
+  --sushi-blue-700: #1747ab;
 
   /* Warning / Gold / Rating Yellow-Amber */
-  --sushi-yellow-50: #FFFBEB;
-  --sushi-yellow-100: #FEF3C7;
-  --sushi-yellow-400: #F5B82E;
-  --sushi-yellow-500: #E59400;
-  --sushi-yellow-600: #C27803;
+  --sushi-yellow-50: #fffbeb;
+  --sushi-yellow-100: #fef3c7;
+  --sushi-yellow-400: #f5b82e;
+  --sushi-yellow-500: #e59400;
+  --sushi-yellow-600: #c27803;
 
   /* Alert / Highlight Orange */
-  --sushi-orange-50: #FFF5ED;
-  --sushi-orange-500: #EF6C00;
-  --sushi-orange-600: #D45B00;
+  --sushi-orange-50: #fff5ed;
+  --sushi-orange-500: #ef6c00;
+  --sushi-orange-600: #d45b00;
 
   /* Pro / Membership / Special Purple */
-  --sushi-purple-50: #F5F3FF;
-  --sushi-purple-500: #6D4AFF;
-  --sushi-purple-600: #5735E5;
+  --sushi-purple-50: #f5f3ff;
+  --sushi-purple-500: #6d4aff;
+  --sushi-purple-600: #5735e5;
 
   /* ------------------------------------------------------------------------
    * TIER 2: SEMANTIC TOKENS — LIGHT THEME (Default)
@@ -117,9 +117,9 @@
   --sushi-brand-light: var(--sushi-red-200);
   --sushi-brand-secondary: var(--sushi-red-300);
   --sushi-brand-muted: rgba(226, 55, 68, 0.08);
-  --sushi-gradient-sunset: linear-gradient(135deg, #E23744 0%, #F4A58D 100%);
-  --sushi-gradient-berry: linear-gradient(135deg, #B92335 0%, #E23744 100%);
-  --sushi-gradient-blush: linear-gradient(135deg, #FFF5F2 0%, #F7C8C9 100%);
+  --sushi-gradient-sunset: linear-gradient(135deg, #e23744 0%, #f4a58d 100%);
+  --sushi-gradient-berry: linear-gradient(135deg, #b92335 0%, #e23744 100%);
+  --sushi-gradient-blush: linear-gradient(135deg, #fff5f2 0%, #f7c8c9 100%);
 
   /* Status & Feedback */
   --sushi-success: var(--sushi-green-600);
@@ -160,42 +160,42 @@
 [data-theme="dark"],
 .dark {
   --sushi-surface-app: #181315;
-  --sushi-surface-panel: #211A1D;
+  --sushi-surface-panel: #211a1d;
   --sushi-surface-card: #292326;
-  --sushi-surface-subtle: #332B2F;
-  --sushi-surface-elevated: #332B2F;
+  --sushi-surface-subtle: #332b2f;
+  --sushi-surface-elevated: #332b2f;
   --sushi-surface-selection: rgba(226, 55, 68, 0.18);
-  --sushi-surface-inverse: #FFF5F2;
+  --sushi-surface-inverse: #fff5f2;
 
-  --sushi-text-primary: #FFF5F2;
-  --sushi-text-secondary: #E6D5D1;
-  --sushi-text-tertiary: #B5A3A8;
-  --sushi-text-disabled: #7A6B70;
-  --sushi-text-brand: #F4A58D;
-  --sushi-text-on-brand: #FFFFFF;
+  --sushi-text-primary: #fff5f2;
+  --sushi-text-secondary: #e6d5d1;
+  --sushi-text-tertiary: #b5a3a8;
+  --sushi-text-disabled: #7a6b70;
+  --sushi-text-brand: #f4a58d;
+  --sushi-text-on-brand: #ffffff;
   --sushi-text-inverse: #292326;
 
-  --sushi-border-subtle: #3B3135;
-  --sushi-border-default: #4D4045;
+  --sushi-border-subtle: #3b3135;
+  --sushi-border-default: #4d4045;
   --sushi-border-strong: #635359;
-  --sushi-border-brand: #E23744;
-  --sushi-border-selection: #E23744;
+  --sushi-border-brand: #e23744;
+  --sushi-border-selection: #e23744;
 
-  --sushi-brand-primary: #E23744;
-  --sushi-brand-hover: #B92335;
-  --sushi-brand-pressed: #B92335;
-  --sushi-brand-light: #F7C8C9;
-  --sushi-brand-secondary: #F4A58D;
+  --sushi-brand-primary: #e23744;
+  --sushi-brand-hover: #b92335;
+  --sushi-brand-pressed: #b92335;
+  --sushi-brand-light: #f7c8c9;
+  --sushi-brand-secondary: #f4a58d;
   --sushi-brand-muted: rgba(226, 55, 68, 0.16);
-  --sushi-gradient-blush: linear-gradient(135deg, #292326 0%, #3A2227 100%);
+  --sushi-gradient-blush: linear-gradient(135deg, #292326 0%, #3a2227 100%);
 
-  --sushi-success: #4ADE80;
+  --sushi-success: #4ade80;
   --sushi-success-bg: rgba(36, 150, 63, 0.16);
-  --sushi-warning: #FBBF24;
+  --sushi-warning: #fbbf24;
   --sushi-warning-bg: rgba(229, 148, 0, 0.16);
-  --sushi-error: #F4A58D;
+  --sushi-error: #f4a58d;
   --sushi-error-bg: rgba(226, 55, 68, 0.16);
-  --sushi-info: #60A5FA;
+  --sushi-info: #60a5fa;
   --sushi-info-bg: rgba(37, 111, 239, 0.16);
   --sushi-rating-star: var(--sushi-yellow-400);
 }

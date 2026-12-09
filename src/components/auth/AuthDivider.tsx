@@ -1,8 +1,8 @@
 interface AuthDividerProps {
-  label?: string
+  label?: string;
 }
 
-export function AuthDivider({ label = 'or with' }: AuthDividerProps) {
+export function AuthDivider({ label = "or with" }: AuthDividerProps) {
   return (
     <div className="relative my-4 flex items-center">
       <div className="w-full border-t border-zinc-200/80" />
@@ -11,5 +11,5 @@ export function AuthDivider({ label = 'or with' }: AuthDividerProps) {
       </span>
       <div className="w-full border-t border-zinc-200/80" />
     </div>
-  )
+  );
 }

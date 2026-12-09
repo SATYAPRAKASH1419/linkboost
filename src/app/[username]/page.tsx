@@ -1,17 +1,19 @@
-import { Suspense } from 'react';
-import { CrowdUpLoadingScreen } from '@/components/ui/CrowdUpLoader';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { createSupabaseAdminClient } from '@/lib/supabase/admin';
-import { RESERVED_SLUGS } from '@/lib/validation/authValidation';
+import { Suspense } from "react";
+import { CrowdUpLoadingScreen } from "@/components/ui/CrowdUpLoader";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { RESERVED_SLUGS } from "@/lib/validation/authValidation";
 import {
   buildPublicPageData,
   type ProfileRecord,
-} from '@/lib/publicPageConfig';
-import { PublicProfileView } from '@/components/public/PublicProfileView';
+} from "@/lib/publicPageConfig";
+import { PublicProfileView } from "@/components/public/PublicProfileView";
 
-async function fetchPublicProfile(rawUsername: string): Promise<ProfileRecord | null> {
+async function fetchPublicProfile(
+  rawUsername: string,
+): Promise<ProfileRecord | null> {
   const cleanUsername = decodeURIComponent(rawUsername).toLowerCase().trim();
   if (!cleanUsername || RESERVED_SLUGS.has(cleanUsername)) {
     return null;
@@ -20,11 +22,11 @@ async function fetchPublicProfile(rawUsername: string): Promise<ProfileRecord | 
   const supabase = createSupabaseAdminClient() ?? (await createClient());
 
   const fullQuery = await supabase
-    .from('profiles')
+    .from("profiles")
     .select(
-      'id, username, display_name, bio, category, social_links, store_items, page_config, status',
+      "id, username, display_name, bio, category, social_links, store_items, page_config, status",
     )
-    .eq('username', cleanUsername)
+    .eq("username", cleanUsername)
     .maybeSingle();
 
   if (fullQuery.data) {
@@ -33,9 +35,11 @@ async function fetchPublicProfile(rawUsername: string): Promise<ProfileRecord | 
 
   if (fullQuery.error) {
     const fallbackQuery = await supabase
-      .from('profiles')
-      .select('id, username, display_name, bio, category, social_links, store_items')
-      .eq('username', cleanUsername)
+      .from("profiles")
+      .select(
+        "id, username, display_name, bio, category, social_links, store_items",
+      )
+      .eq("username", cleanUsername)
       .maybeSingle();
 
     if (fallbackQuery.data) {
@@ -44,9 +48,9 @@ async function fetchPublicProfile(rawUsername: string): Promise<ProfileRecord | 
 
     if (fallbackQuery.error) {
       const minimalQuery = await supabase
-        .from('profiles')
-        .select('id, username, display_name, bio')
-        .eq('username', cleanUsername)
+        .from("profiles")
+        .select("id, username, display_name, bio")
+        .eq("username", cleanUsername)
         .maybeSingle();
       if (minimalQuery.data) {
         return minimalQuery.data as ProfileRecord;
@@ -62,23 +66,29 @@ async function fetchPublicProfile(rawUsername: string): Promise<ProfileRecord | 
     } = await authSupabase.auth.getUser();
     const meta = user?.user_metadata ?? {};
     const metaUsername =
-      typeof meta.username === 'string' ? meta.username.toLowerCase().trim() : '';
+      typeof meta.username === "string"
+        ? meta.username.toLowerCase().trim()
+        : "";
 
     if (user && metaUsername === cleanUsername) {
       return {
         id: user.id,
         username: cleanUsername,
         display_name:
-          (typeof meta.full_name === 'string' && meta.full_name) ||
-          (typeof meta.display_name === 'string' && meta.display_name) ||
+          (typeof meta.full_name === "string" && meta.full_name) ||
+          (typeof meta.display_name === "string" && meta.display_name) ||
           cleanUsername,
-        bio: typeof meta.bio === 'string' ? meta.bio : '',
-        category: typeof meta.category === 'string' ? meta.category : undefined,
-        social_links: Array.isArray(meta.social_links) ? meta.social_links : undefined,
-        store_items: Array.isArray(meta.store_items) ? meta.store_items : undefined,
+        bio: typeof meta.bio === "string" ? meta.bio : "",
+        category: typeof meta.category === "string" ? meta.category : undefined,
+        social_links: Array.isArray(meta.social_links)
+          ? meta.social_links
+          : undefined,
+        store_items: Array.isArray(meta.store_items)
+          ? meta.store_items
+          : undefined,
         page_config:
-          meta.page_config && typeof meta.page_config === 'object'
-            ? (meta.page_config as ProfileRecord['page_config'])
+          meta.page_config && typeof meta.page_config === "object"
+            ? (meta.page_config as ProfileRecord["page_config"])
             : undefined,
       };
     }
@@ -99,19 +109,20 @@ export async function generateMetadata({
 
   if (!profile) {
     return {
-      title: 'Page not found | CrowdUp',
+      title: "Page not found | CrowdUp",
     };
   }
 
-  if ((profile as { status?: string | null }).status === 'suspended') {
+  if ((profile as { status?: string | null }).status === "suspended") {
     return {
-      title: 'Page suspended | CrowdUp',
+      title: "Page suspended | CrowdUp",
     };
   }
 
   const displayName = profile.display_name?.trim() || `@${profile.username}`;
   const description =
-    profile.bio?.trim() || `Check out ${displayName}'s links and products on CrowdUp.`;
+    profile.bio?.trim() ||
+    `Check out ${displayName}'s links and products on CrowdUp.`;
 
   return {
     title: `${displayName} (@${profile.username}) | CrowdUp`,
@@ -119,7 +130,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${displayName} (@${profile.username})`,
       description,
-      type: 'profile',
+      type: "profile",
     },
   };
 }
@@ -136,7 +147,7 @@ async function PublicUsernameContent({
     notFound();
   }
 
-  if ((profile as { status?: string | null }).status === 'suspended') {
+  if ((profile as { status?: string | null }).status === "suspended") {
     return (
       <div className="min-h-screen w-full bg-surface-panel flex items-center justify-center p-4">
         <div className="max-w-md w-full rounded-2xl bg-surface-card border border-border-subtle p-6 text-center space-y-3 shadow-sm">
@@ -147,8 +158,8 @@ async function PublicUsernameContent({
             @{profile.username} is unavailable
           </h1>
           <p className="text-sm text-text-secondary">
-            This creator page has been suspended by platform moderation for violating
-            community guidelines.
+            This creator page has been suspended by platform moderation for
+            violating community guidelines.
           </p>
         </div>
       </div>

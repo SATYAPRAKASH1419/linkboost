@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { usePathname } from 'next/navigation';
-import { DASHBOARD_NAV, type DashboardUser } from '@/lib/constants/dashboard';
-import { TopPromoBanner } from './TopPromoBanner';
-import { MobileHeader } from './MobileHeader';
-import { DashboardSidebar } from './DashboardSidebar';
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { DASHBOARD_NAV, type DashboardUser } from "@/lib/constants/dashboard";
+import { TopPromoBanner } from "./TopPromoBanner";
+import { MobileHeader } from "./MobileHeader";
+import { DashboardSidebar } from "./DashboardSidebar";
 
 interface DashboardShellProps {
   user: DashboardUser;
@@ -17,34 +17,40 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    page: pathname.startsWith('/dashboard/editor'),
-    leads: pathname.startsWith('/dashboard/leads'),
-    analytics: pathname.startsWith('/dashboard/analytics'),
-    settings: pathname.startsWith('/dashboard/settings'),
+    page: pathname.startsWith("/dashboard/editor"),
+    leads: pathname.startsWith("/dashboard/leads"),
+    analytics: pathname.startsWith("/dashboard/analytics"),
+    settings: pathname.startsWith("/dashboard/settings"),
   });
   const [lastPathname, setLastPathname] = useState(pathname);
 
   if (lastPathname !== pathname) {
     setLastPathname(pathname);
-    if (pathname.startsWith('/dashboard/editor') && !openGroups.page) {
+    if (pathname.startsWith("/dashboard/editor") && !openGroups.page) {
       setOpenGroups((prev) => ({ ...prev, page: true }));
-    } else if (pathname.startsWith('/dashboard/leads') && !openGroups.leads) {
+    } else if (pathname.startsWith("/dashboard/leads") && !openGroups.leads) {
       setOpenGroups((prev) => ({ ...prev, leads: true }));
-    } else if (pathname.startsWith('/dashboard/analytics') && !openGroups.analytics) {
+    } else if (
+      pathname.startsWith("/dashboard/analytics") &&
+      !openGroups.analytics
+    ) {
       setOpenGroups((prev) => ({ ...prev, analytics: true }));
-    } else if (pathname.startsWith('/dashboard/settings') && !openGroups.settings) {
+    } else if (
+      pathname.startsWith("/dashboard/settings") &&
+      !openGroups.settings
+    ) {
       setOpenGroups((prev) => ({ ...prev, settings: true }));
     }
   }
 
   const activeNav =
     DASHBOARD_NAV.find((item) =>
-      item.href === '/dashboard'
-        ? pathname === '/dashboard'
+      item.href === "/dashboard"
+        ? pathname === "/dashboard"
         : pathname.startsWith(item.href),
     ) ?? DASHBOARD_NAV[0];
 
-  const displayName = user.displayName || user.username || 'Creator';
+  const displayName = user.displayName || user.username || "Creator";
   const initials = displayName.trim().charAt(0).toUpperCase();
 
   function toggleGroup(id: string) {
@@ -68,7 +74,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
     onToggleGroup: toggleGroup,
   };
 
-  const isStudioRoute = pathname.startsWith('/dashboard/editor');
+  const isStudioRoute = pathname.startsWith("/dashboard/editor");
 
   if (isStudioRoute) {
     return (
@@ -85,7 +91,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
       <div className="flex-1 flex min-h-0">
         <aside
           className={`hidden lg:block lg:shrink-0 h-full transition-[width] duration-200 ${
-            desktopCollapsed ? 'lg:w-16' : 'lg:w-60'
+            desktopCollapsed ? "lg:w-16" : "lg:w-60"
           }`}
         >
           <DashboardSidebar {...sidebarProps} isCollapsed={desktopCollapsed} />
@@ -106,7 +112,9 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
 
         <div className="flex-1 min-w-0 min-h-0 flex flex-col">
           <MobileHeader
-            title={pathname === '/dashboard/refer' ? 'Refer & Earn' : activeNav.label}
+            title={
+              pathname === "/dashboard/refer" ? "Refer & Earn" : activeNav.label
+            }
             pathname={pathname}
             displayName={displayName}
             initials={initials}

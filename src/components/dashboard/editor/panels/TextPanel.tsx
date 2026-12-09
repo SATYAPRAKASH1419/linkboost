@@ -1,16 +1,16 @@
 // ─── Text & Typography sub-panel ──────────────────────────────────────────────
 
-import { ColorPill } from '../ui/EditorIcons';
-import { getPageFontFamily } from '@/lib/pageFonts';
-import { PAGE_FONTS } from './themeConstants';
-import type { DesignState, DesignSetters } from '../types';
+import { ColorPill } from "../ui/EditorIcons";
+import { getPageFontFamily } from "@/lib/pageFonts";
+import { PAGE_FONTS } from "./themeConstants";
+import type { DesignState, DesignSetters } from "../types";
 import {
   FONT_METADATA,
   FONT_PAIRING_PRESETS,
   getContrastBadge,
   getContrastRatio,
   pickAccessibleTextColor,
-} from './themeUtils';
+} from "./themeUtils";
 
 interface Props {
   state: DesignState;
@@ -47,7 +47,7 @@ export function TextPanel({ state, setters }: Props) {
           style={{
             color: state.titleColor,
             fontFamily: state.altTitleFont
-              ? getPageFontFamily('Playfair Display')
+              ? getPageFontFamily("Playfair Display")
               : getPageFontFamily(state.pageFont),
           }}
         >
@@ -63,11 +63,14 @@ export function TextPanel({ state, setters }: Props) {
 
       {/* Quick Font Pairings */}
       <div>
-        <p className="text-xs font-semibold text-text-secondary mb-2.5">Quick pairings</p>
+        <p className="text-xs font-semibold text-text-secondary mb-2.5">
+          Quick pairings
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {FONT_PAIRING_PRESETS.map((pair) => {
             const active =
-              state.pageFont === pair.pageFont && state.altTitleFont === pair.altTitleFont;
+              state.pageFont === pair.pageFont &&
+              state.altTitleFont === pair.altTitleFont;
             return (
               <button
                 key={pair.id}
@@ -78,21 +81,23 @@ export function TextPanel({ state, setters }: Props) {
                 }}
                 className={`rounded-xl border p-2.5 text-left transition-colors cursor-pointer ${
                   active
-                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
-                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400'
+                    ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
+                    : "border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400"
                 }`}
               >
                 <p
                   className="text-xs font-bold text-text-primary"
                   style={{
                     fontFamily: pair.altTitleFont
-                      ? getPageFontFamily('Playfair Display')
+                      ? getPageFontFamily("Playfair Display")
                       : getPageFontFamily(pair.pageFont),
                   }}
                 >
                   {pair.label}
                 </p>
-                <p className="text-[10.5px] text-text-muted mt-0.5">{pair.desc}</p>
+                <p className="text-[10.5px] text-text-muted mt-0.5">
+                  {pair.desc}
+                </p>
               </button>
             );
           })}
@@ -101,10 +106,15 @@ export function TextPanel({ state, setters }: Props) {
 
       {/* Visual Page Font Picker */}
       <div>
-        <p className="text-xs font-semibold text-text-secondary mb-2.5">Page font</p>
+        <p className="text-xs font-semibold text-text-secondary mb-2.5">
+          Page font
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {PAGE_FONTS.map((font) => {
-            const meta = FONT_METADATA[font] ?? { role: 'Custom font', sample: 'Preview text' };
+            const meta = FONT_METADATA[font] ?? {
+              role: "Custom font",
+              sample: "Preview text",
+            };
             const active = state.pageFont === font;
             return (
               <button
@@ -113,8 +123,8 @@ export function TextPanel({ state, setters }: Props) {
                 onClick={() => setters.setPageFont(font)}
                 className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer ${
                   active
-                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
-                    : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400'
+                    ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
+                    : "border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400"
                 }`}
               >
                 <div className="min-w-0">
@@ -124,7 +134,9 @@ export function TextPanel({ state, setters }: Props) {
                   >
                     {font}
                   </p>
-                  <p className="text-[10.5px] text-text-muted truncate">{meta.role}</p>
+                  <p className="text-[10.5px] text-text-muted truncate">
+                    {meta.role}
+                  </p>
                 </div>
                 <span
                   className="text-base font-bold text-text-secondary shrink-0"
@@ -141,7 +153,9 @@ export function TextPanel({ state, setters }: Props) {
       {/* Alternative title font toggle */}
       <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/40 px-3.5 py-3">
         <div>
-          <p className="text-xs font-semibold text-text-primary">Editorial serif title</p>
+          <p className="text-xs font-semibold text-text-primary">
+            Editorial serif title
+          </p>
           <p className="text-[11px] text-text-muted mt-0.5">
             Renders your display name in Playfair Display
           </p>
@@ -153,12 +167,14 @@ export function TextPanel({ state, setters }: Props) {
           aria-label="Toggle editorial serif title font"
           onClick={() => setters.setAltTitleFont(!state.altTitleFont)}
           className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
-            state.altTitleFont ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
+            state.altTitleFont
+              ? "bg-stone-900 dark:bg-rose-600"
+              : "bg-stone-300 dark:bg-zinc-700"
           }`}
         >
           <span
             className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-              state.altTitleFont ? 'translate-x-5' : 'translate-x-0'
+              state.altTitleFont ? "translate-x-5" : "translate-x-0"
             }`}
           />
         </button>
@@ -167,7 +183,9 @@ export function TextPanel({ state, setters }: Props) {
       {/* Text colors + readability */}
       <div className="rounded-xl border border-border-subtle bg-surface-panel/40 p-3.5 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-text-primary">Page text color</span>
+          <span className="text-xs font-semibold text-text-primary">
+            Page text color
+          </span>
           <ColorPill
             hex={state.pageTextColor}
             label="Page text color"
@@ -176,8 +194,11 @@ export function TextPanel({ state, setters }: Props) {
         </div>
         <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-subtle">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-text-primary">Title color</span>
-            {state.titleColor.toUpperCase() !== state.pageTextColor.toUpperCase() && (
+            <span className="text-xs font-semibold text-text-primary">
+              Title color
+            </span>
+            {state.titleColor.toUpperCase() !==
+              state.pageTextColor.toUpperCase() && (
               <button
                 type="button"
                 onClick={() => setters.setTitleColor(state.pageTextColor)}
@@ -196,26 +217,28 @@ export function TextPanel({ state, setters }: Props) {
 
         <div className="flex items-center justify-between pt-1 text-[11px]">
           <span className="text-text-muted">
-            Readability:{' '}
+            Readability:{" "}
             <strong
               className={
-                pageContrast.tone === 'good' && titleContrast.tone === 'good'
-                  ? 'text-emerald-700'
-                  : pageContrast.tone === 'poor' || titleContrast.tone === 'poor'
-                    ? 'text-brand'
-                    : 'text-amber-700'
+                pageContrast.tone === "good" && titleContrast.tone === "good"
+                  ? "text-emerald-700"
+                  : pageContrast.tone === "poor" ||
+                      titleContrast.tone === "poor"
+                    ? "text-brand"
+                    : "text-amber-700"
               }
             >
               {pageContrast.ratioText} ({pageContrast.label})
             </strong>
           </span>
-          {(pageContrast.tone === 'poor' || titleContrast.tone === 'poor') && (
+          {(pageContrast.tone === "poor" || titleContrast.tone === "poor") && (
             <button
               type="button"
               onClick={() => {
                 const fixed = pickAccessibleTextColor(state.bgColor);
-                if (pageContrast.tone === 'poor') setters.setPageTextColor(fixed);
-                if (titleContrast.tone === 'poor') setters.setTitleColor(fixed);
+                if (pageContrast.tone === "poor")
+                  setters.setPageTextColor(fixed);
+                if (titleContrast.tone === "poor") setters.setTitleColor(fixed);
               }}
               className="font-semibold text-brand hover:underline"
             >

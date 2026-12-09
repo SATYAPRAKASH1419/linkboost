@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { SettingsSection } from '../shared/SettingsSection';
+import { useState } from "react";
+import { SettingsSection } from "../shared/SettingsSection";
 
 interface Gateway {
   id: string;
@@ -13,52 +13,52 @@ interface Gateway {
 
 const GATEWAYS: Gateway[] = [
   {
-    id: 'razorpay',
-    label: 'Razorpay',
-    hint: 'rzp.io/l/…',
-    placeholder: 'https://rzp.io/l/your-link',
-    flag: '🇮🇳',
+    id: "razorpay",
+    label: "Razorpay",
+    hint: "rzp.io/l/…",
+    placeholder: "https://rzp.io/l/your-link",
+    flag: "🇮🇳",
   },
   {
-    id: 'instamojo',
-    label: 'Instamojo',
-    hint: 'imjo.in/…',
-    placeholder: 'https://imjo.in/your-link',
-    flag: '🇮🇳',
+    id: "instamojo",
+    label: "Instamojo",
+    hint: "imjo.in/…",
+    placeholder: "https://imjo.in/your-link",
+    flag: "🇮🇳",
   },
   {
-    id: 'cashfree',
-    label: 'Cashfree',
-    hint: 'payments.cashfree.com/…',
-    placeholder: 'https://payments.cashfree.com/forms/your-link',
-    flag: '🇮🇳',
+    id: "cashfree",
+    label: "Cashfree",
+    hint: "payments.cashfree.com/…",
+    placeholder: "https://payments.cashfree.com/forms/your-link",
+    flag: "🇮🇳",
   },
   {
-    id: 'stripe',
-    label: 'Stripe',
-    hint: 'buy.stripe.com/…',
-    placeholder: 'https://buy.stripe.com/your-link',
-    flag: '🌐',
+    id: "stripe",
+    label: "Stripe",
+    hint: "buy.stripe.com/…",
+    placeholder: "https://buy.stripe.com/your-link",
+    flag: "🌐",
   },
   {
-    id: 'paypal',
-    label: 'PayPal',
-    hint: 'paypal.me/…',
-    placeholder: 'https://paypal.me/yourname',
-    flag: '🌐',
+    id: "paypal",
+    label: "PayPal",
+    hint: "paypal.me/…",
+    placeholder: "https://paypal.me/yourname",
+    flag: "🌐",
   },
   {
-    id: 'gumroad',
-    label: 'Gumroad',
-    hint: 'gumroad.com/l/…',
-    placeholder: 'https://gumroad.com/l/your-product',
-    flag: '🌐',
+    id: "gumroad",
+    label: "Gumroad",
+    hint: "gumroad.com/l/…",
+    placeholder: "https://gumroad.com/l/your-product",
+    flag: "🌐",
   },
 ];
 
 export function GatewayLinksSection() {
   const [links, setLinks] = useState<Record<string, string>>(
-    Object.fromEntries(GATEWAYS.map((g) => [g.id, ''])),
+    Object.fromEntries(GATEWAYS.map((g) => [g.id, ""])),
   );
   const [active, setActive] = useState<Record<string, boolean>>(
     Object.fromEntries(GATEWAYS.map((g) => [g.id, false])),
@@ -98,10 +98,10 @@ export function GatewayLinksSection() {
                   role="switch"
                   aria-checked={active[gw.id]}
                   onClick={() => toggleActive(gw.id)}
-                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${active[gw.id] ? 'bg-brand' : 'bg-border-default'}`}
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${active[gw.id] ? "bg-brand" : "bg-border-default"}`}
                 >
                   <span
-                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition-transform ${active[gw.id] ? 'translate-x-4' : 'translate-x-0.5'}`}
+                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition-transform ${active[gw.id] ? "translate-x-4" : "translate-x-0.5"}`}
                   />
                 </button>
               )}

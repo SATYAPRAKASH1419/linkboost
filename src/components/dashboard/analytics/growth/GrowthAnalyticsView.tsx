@@ -1,8 +1,8 @@
-import type { GrowthAnalyticsData } from '../types';
-import { GrowthMilestones } from './GrowthMilestones';
-import { GrowthMomentumSection } from './GrowthMomentumSection';
-import { GrowthTrendSection } from './GrowthTrendSection';
-import { GrowthOffersSection } from './GrowthOffersSection';
+import type { GrowthAnalyticsData } from "../types";
+import { GrowthMilestones } from "./GrowthMilestones";
+import { GrowthMomentumSection } from "./GrowthMomentumSection";
+import { GrowthTrendSection } from "./GrowthTrendSection";
+import { GrowthOffersSection } from "./GrowthOffersSection";
 
 interface GrowthAnalyticsViewProps {
   data: GrowthAnalyticsData;

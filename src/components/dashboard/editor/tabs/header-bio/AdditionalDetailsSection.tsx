@@ -1,13 +1,10 @@
-'use client';
+"use client";
 
-import { useState, type RefObject } from 'react';
-import { ChevronDown } from 'lucide-react';
-import type { AdditionalProfileDetails } from '../../types';
-import {
-  BADGE_LABELS,
-  PRONOUN_SUGGESTIONS,
-} from './headerBioConstants';
-import { HiddenFieldPrompt, ToggleSwitch } from './HeaderBioWireframes';
+import { useState, type RefObject } from "react";
+import { ChevronDown } from "lucide-react";
+import type { AdditionalProfileDetails } from "../../types";
+import { BADGE_LABELS, PRONOUN_SUGGESTIONS } from "./headerBioConstants";
+import { HiddenFieldPrompt, ToggleSwitch } from "./HeaderBioWireframes";
 
 interface AdditionalDetailsSectionProps {
   details: AdditionalProfileDetails;
@@ -56,7 +53,7 @@ export function AdditionalDetailsSection({
           )}
         </div>
         <ChevronDown
-          className={`w-4 h-4 text-stone-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`w-4 h-4 text-stone-400 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -115,7 +112,7 @@ export function AdditionalDetailsSection({
               </div>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-stone-400 transition-transform ${
-                  personalGroupOpen ? 'rotate-180' : ''
+                  personalGroupOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
@@ -141,7 +138,9 @@ export function AdditionalDetailsSection({
                     type="text"
                     maxLength={40}
                     value={details.location}
-                    onChange={(e) => onDetailsChange({ location: e.target.value })}
+                    onChange={(e) =>
+                      onDetailsChange({ location: e.target.value })
+                    }
                     placeholder="e.g. Bengaluru, India"
                     className="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:border-rose-600"
                   />
@@ -171,7 +170,9 @@ export function AdditionalDetailsSection({
                     type="text"
                     maxLength={24}
                     value={details.pronouns}
-                    onChange={(e) => onDetailsChange({ pronouns: e.target.value })}
+                    onChange={(e) =>
+                      onDetailsChange({ pronouns: e.target.value })
+                    }
                     placeholder="e.g. They/Them"
                     className="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:border-rose-600"
                   />
@@ -183,8 +184,8 @@ export function AdditionalDetailsSection({
                         onClick={() => onDetailsChange({ pronouns: p })}
                         className={`rounded-lg px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                           details.pronouns === p
-                            ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
-                            : 'bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                            ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900"
+                            : "bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                         }`}
                       >
                         {p}
@@ -221,7 +222,7 @@ export function AdditionalDetailsSection({
               </div>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-stone-400 transition-transform ${
-                  badgeGroupOpen ? 'rotate-180' : ''
+                  badgeGroupOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
@@ -261,8 +262,8 @@ export function AdditionalDetailsSection({
                           onClick={() => onDetailsChange({ badgeLabel: label })}
                           className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                             active
-                              ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
-                              : 'bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                              ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900"
+                              : "bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                           }`}
                         >
                           {label}

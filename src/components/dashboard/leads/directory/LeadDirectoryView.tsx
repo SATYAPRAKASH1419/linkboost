@@ -1,42 +1,63 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { LEAD_STATUS_META, formatResponseKindLabel, type LeadReviewStatus } from '@/lib/constants/leads';
-import { FilterDropdown } from '../shared/FilterDropdown';
-import type { CaptureBlockMetric, LeadRecord } from '../types';
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  LEAD_STATUS_META,
+  formatResponseKindLabel,
+  type LeadReviewStatus,
+} from "@/lib/constants/leads";
+import { FilterDropdown } from "../shared/FilterDropdown";
+import type { CaptureBlockMetric, LeadRecord } from "../types";
 
 const SOURCE_TAG_OPTIONS = [
-  { value: 'all', label: 'All sources' },
-  { value: 'ig-reel', label: '?src=ig-reel' },
-  { value: 'yt-video', label: '?src=yt-video' },
-  { value: 'wa-dm', label: '?src=wa-dm' },
-  { value: 'x-post', label: '?src=x-post' },
+  { value: "all", label: "All sources" },
+  { value: "ig-reel", label: "?src=ig-reel" },
+  { value: "yt-video", label: "?src=yt-video" },
+  { value: "wa-dm", label: "?src=wa-dm" },
+  { value: "x-post", label: "?src=x-post" },
 ];
 
-export function exportLeadsCsv(leads: LeadRecord[], filename = 'crowdup-leads.csv') {
-  const header = ['Name', 'Email', 'WhatsApp / Phone', 'Capture Block', 'Block Type', 'Status', 'Response', 'Source Tag', 'Consent', 'Location', 'Captured On'];
+export function exportLeadsCsv(
+  leads: LeadRecord[],
+  filename = "crowdup-leads.csv",
+) {
+  const header = [
+    "Name",
+    "Email",
+    "WhatsApp / Phone",
+    "Capture Block",
+    "Block Type",
+    "Status",
+    "Response",
+    "Source Tag",
+    "Consent",
+    "Location",
+    "Captured On",
+  ];
   const rows = leads.map((l) => [
-    l.name ?? '',
+    l.name ?? "",
     l.email,
-    l.phone ?? '',
+    l.phone ?? "",
     l.blockTitle,
     formatResponseKindLabel(l.blockKind),
     LEAD_STATUS_META[l.status].label,
-    l.response?.summary ?? '',
+    l.response?.summary ?? "",
     `?src=${l.sourceTag}`,
-    l.consented ? 'Opted in' : 'Transactional',
+    l.consented ? "Opted in" : "Transactional",
     `${l.city}, ${l.country}`,
     l.capturedAt,
   ]);
 
   const csv = [header, ...rows]
-    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-    .join('\n');
+    .map((row) =>
+      row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","),
+    )
+    .join("\n");
 
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = url;
   link.download = filename;
   link.click();
@@ -52,10 +73,12 @@ export function LeadDirectoryView({
   visibleBlocks: CaptureBlockMetric[];
   onSelectLead: (lead: LeadRecord) => void;
 }) {
-  const [search, setSearch] = useState('');
-  const [blockFilter, setBlockFilter] = useState('all');
-  const [sourceFilter, setSourceFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | LeadReviewStatus>('all');
+  const [search, setSearch] = useState("");
+  const [blockFilter, setBlockFilter] = useState("all");
+  const [sourceFilter, setSourceFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | LeadReviewStatus>(
+    "all",
+  );
 
   const blockTypeOptions = useMemo(() => {
     const seen = new Map<string, string>();
@@ -63,10 +86,11 @@ export function LeadDirectoryView({
       if (!seen.has(b.kind)) seen.set(b.kind, b.kindLabel);
     }
     for (const l of leads) {
-      if (!seen.has(l.blockKind)) seen.set(l.blockKind, formatResponseKindLabel(l.blockKind));
+      if (!seen.has(l.blockKind))
+        seen.set(l.blockKind, formatResponseKindLabel(l.blockKind));
     }
     return [
-      { value: 'all', label: 'All live blocks' },
+      { value: "all", label: "All live blocks" },
       ...[...seen.entries()].map(([value, label]) => ({ value, label })),
     ];
   }, [visibleBlocks, leads]);
@@ -74,9 +98,10 @@ export function LeadDirectoryView({
   const filteredLeads = useMemo(() => {
     const query = search.trim().toLowerCase();
     return leads.filter((lead) => {
-      if (blockFilter !== 'all' && lead.blockKind !== blockFilter) return false;
-      if (sourceFilter !== 'all' && lead.sourceTag !== sourceFilter) return false;
-      if (statusFilter !== 'all' && lead.status !== statusFilter) return false;
+      if (blockFilter !== "all" && lead.blockKind !== blockFilter) return false;
+      if (sourceFilter !== "all" && lead.sourceTag !== sourceFilter)
+        return false;
+      if (statusFilter !== "all" && lead.status !== statusFilter) return false;
       if (!query) return true;
       return (
         lead.email.toLowerCase().includes(query) ||
@@ -92,13 +117,13 @@ export function LeadDirectoryView({
   const consentedCount = leads.filter((l) => l.consented).length;
 
   const topSource = useMemo(() => {
-    if (leads.length === 0) return '—';
+    if (leads.length === 0) return "—";
     const counts = new Map<string, number>();
     for (const l of leads) {
       counts.set(l.sourceTag, (counts.get(l.sourceTag) ?? 0) + 1);
     }
     const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-    return sorted[0] ? `?src=${sorted[0][0]}` : '—';
+    return sorted[0] ? `?src=${sorted[0][0]}` : "—";
   }, [leads]);
 
   return (
@@ -148,9 +173,7 @@ export function LeadDirectoryView({
           <p className="mt-2 font-mono text-xl font-semibold tracking-tight text-text-primary">
             {topSource}
           </p>
-          <p className="mt-1 text-xs text-text-muted">
-            Highest-converting tag
-          </p>
+          <p className="mt-1 text-xs text-text-muted">Highest-converting tag</p>
         </div>
       </section>
 
@@ -179,20 +202,22 @@ export function LeadDirectoryView({
               onChange={setSourceFilter}
             />
             <div className="inline-flex rounded-lg border border-border-subtle bg-surface-panel p-0.5 text-[11px]">
-              {(['all', 'new', 'reviewed', 'replied'] as const).map((status) => (
-                <button
-                  key={status}
-                  type="button"
-                  onClick={() => setStatusFilter(status)}
-                  className={`rounded-md px-2.5 py-1 font-medium capitalize transition-colors cursor-pointer ${
-                    statusFilter === status
-                      ? 'bg-surface-card text-text-primary shadow-2xs'
-                      : 'text-text-muted hover:text-text-primary'
-                  }`}
-                >
-                  {status === 'all' ? 'All' : LEAD_STATUS_META[status].label}
-                </button>
-              ))}
+              {(["all", "new", "reviewed", "replied"] as const).map(
+                (status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setStatusFilter(status)}
+                    className={`rounded-md px-2.5 py-1 font-medium capitalize transition-colors cursor-pointer ${
+                      statusFilter === status
+                        ? "bg-surface-card text-text-primary shadow-2xs"
+                        : "text-text-muted hover:text-text-primary"
+                    }`}
+                  >
+                    {status === "all" ? "All" : LEAD_STATUS_META[status].label}
+                  </button>
+                ),
+              )}
             </div>
           </div>
 
@@ -220,10 +245,14 @@ export function LeadDirectoryView({
               <thead>
                 <tr className="border-y border-border-subtle bg-surface-panel/60 text-[11px] uppercase tracking-wider text-text-muted">
                   <th className="px-3 py-2.5 font-medium">Lead</th>
-                  <th className="px-3 py-2.5 font-medium">Block &amp; Response</th>
+                  <th className="px-3 py-2.5 font-medium">
+                    Block &amp; Response
+                  </th>
                   <th className="px-3 py-2.5 font-medium">Source Tag</th>
                   <th className="px-3 py-2.5 font-medium">Status</th>
-                  <th className="px-3 py-2.5 text-right font-medium">Captured</th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    Captured
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">
@@ -239,18 +268,18 @@ export function LeadDirectoryView({
                       </p>
                       <p className="font-mono text-[11px] text-text-muted">
                         {lead.email}
-                        {lead.phone ? ` · ${lead.phone}` : ''}
+                        {lead.phone ? ` · ${lead.phone}` : ""}
                       </p>
                     </td>
                     <td className="px-3 py-3 max-w-[260px]">
                       <p className="font-medium text-text-primary truncate">
-                        {lead.blockTitle}{' '}
+                        {lead.blockTitle}{" "}
                         <span className="font-normal text-text-muted">
                           · {formatResponseKindLabel(lead.blockKind)}
                         </span>
                       </p>
                       <p className="text-[11px] text-text-muted truncate">
-                        {lead.response?.summary ?? 'Click to review response'}
+                        {lead.response?.summary ?? "Click to review response"}
                       </p>
                     </td>
                     <td className="px-3 py-3">
@@ -282,13 +311,13 @@ export function LeadDirectoryView({
           <div className="mt-6 rounded-lg border border-dashed border-border-default bg-surface-panel p-8 text-center">
             <p className="text-sm font-medium text-text-primary">
               {leads.length === 0
-                ? 'No leads captured yet'
-                : 'No leads match your current filters'}
+                ? "No leads captured yet"
+                : "No leads match your current filters"}
             </p>
             <p className="mx-auto mt-1 max-w-md text-xs text-text-muted">
               {leads.length === 0
-                ? 'Publish a Gated PDF, Email Signup, or Contact Form in Page Studio to collect emails and WhatsApp numbers with ?src= source tags.'
-                : 'Clear your search or dropdown filters to view all captured leads.'}
+                ? "Publish a Gated PDF, Email Signup, or Contact Form in Page Studio to collect emails and WhatsApp numbers with ?src= source tags."
+                : "Clear your search or dropdown filters to view all captured leads."}
             </p>
           </div>
         )}

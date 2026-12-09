@@ -1,4 +1,4 @@
-import { AdminReportsClient } from '@/components/admin/AdminReportsClient';
+import { AdminReportsClient } from "@/components/admin/AdminReportsClient";
 
 export default function AdminReportsPage() {
   return (
@@ -8,7 +8,8 @@ export default function AdminReportsPage() {
           Abuse Reports
         </h1>
         <p className="text-sm text-text-secondary mt-1">
-          Review flagged creator pages and suspend or dismiss reports with audit tracking.
+          Review flagged creator pages and suspend or dismiss reports with audit
+          tracking.
         </p>
       </div>
       <AdminReportsClient />

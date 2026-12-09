@@ -1,5 +1,5 @@
-import { logAdminAction, requireAdminApi } from '@/lib/admin/auth';
-import { apiError, apiOk } from '@/lib/api/http';
+import { logAdminAction, requireAdminApi } from "@/lib/admin/auth";
+import { apiError, apiOk } from "@/lib/api/http";
 
 export async function DELETE(
   _request: Request,
@@ -13,30 +13,30 @@ export async function DELETE(
 
   if (id === admin.id) {
     return apiError(
-      'SELF_DELETE_FORBIDDEN',
-      'You cannot delete your own admin account from here.',
+      "SELF_DELETE_FORBIDDEN",
+      "You cannot delete your own admin account from here.",
       400,
     );
   }
 
   const { data: existing } = await supabaseAdmin
-    .from('profiles')
-    .select('username')
-    .eq('id', id)
+    .from("profiles")
+    .select("username")
+    .eq("id", id)
     .maybeSingle();
 
   const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(id);
   if (deleteError) {
-    return apiError('AUTH_DELETE_ERROR', deleteError.message, 500);
+    return apiError("AUTH_DELETE_ERROR", deleteError.message, 500);
   }
 
   // Clean up profile row in case cascade is not configured
-  await supabaseAdmin.from('profiles').delete().eq('id', id);
+  await supabaseAdmin.from("profiles").delete().eq("id", id);
 
   await logAdminAction(supabaseAdmin, {
     admin,
-    action: 'delete_user',
-    targetType: 'user',
+    action: "delete_user",
+    targetType: "user",
     targetId: id,
     targetLabel: existing?.username ?? id,
   });

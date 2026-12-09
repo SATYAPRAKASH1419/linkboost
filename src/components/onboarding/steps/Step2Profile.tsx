@@ -1,35 +1,35 @@
-'use client'
+"use client";
 
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect } from "react";
 
 export const CREATOR_CATEGORIES = [
-  'Creator',
-  'Tech & Dev',
-  'Design',
-  'Fitness & Health',
-  'Startup & Business',
-  'Music & Audio',
-  'Education',
-  'Other',
-]
+  "Creator",
+  "Tech & Dev",
+  "Design",
+  "Fitness & Health",
+  "Startup & Business",
+  "Music & Audio",
+  "Education",
+  "Other",
+];
 
 interface Step2ProfileProps {
-  displayName: string
-  setDisplayName: (val: string) => void
-  bio: string
-  setBio: (val: string) => void
-  category: string
-  setCategory: (val: string) => void
-  keywords: string[]
-  toggleKeyword: (kw: string) => void
-  removeKeyword: (kw: string) => void
-  customKeywordInput: string
-  setCustomKeywordInput: (val: string) => void
-  onAddCustomKeyword: (e: React.KeyboardEvent<HTMLInputElement>) => void
-  presetKeywords: string[]
-  isOAuthUser: boolean
-  onNext: () => void
-  onPrev: () => void
+  displayName: string;
+  setDisplayName: (val: string) => void;
+  bio: string;
+  setBio: (val: string) => void;
+  category: string;
+  setCategory: (val: string) => void;
+  keywords: string[];
+  toggleKeyword: (kw: string) => void;
+  removeKeyword: (kw: string) => void;
+  customKeywordInput: string;
+  setCustomKeywordInput: (val: string) => void;
+  onAddCustomKeyword: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  presetKeywords: string[];
+  isOAuthUser: boolean;
+  onNext: () => void;
+  onPrev: () => void;
 }
 
 export function Step2Profile({
@@ -50,19 +50,22 @@ export function Step2Profile({
   onNext,
   onPrev,
 }: Step2ProfileProps) {
-  const [isCategoryOpen, setIsCategoryOpen] = useState(false)
-  const categoryRef = useRef<HTMLDivElement>(null)
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const categoryRef = useRef<HTMLDivElement>(null);
 
   // Close custom dropdown on click outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (categoryRef.current && !categoryRef.current.contains(event.target as Node)) {
-        setIsCategoryOpen(false)
+      if (
+        categoryRef.current &&
+        !categoryRef.current.contains(event.target as Node)
+      ) {
+        setIsCategoryOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className="space-y-3.5 animate-slide-down-fade">
@@ -103,21 +106,25 @@ export function Step2Profile({
               onClick={() => setIsCategoryOpen(!isCategoryOpen)}
               className={`w-full h-10 px-3 rounded-xl border bg-white text-xs font-medium text-zinc-900 flex items-center justify-between transition-all cursor-pointer ${
                 isCategoryOpen
-                  ? 'border-brand ring-2 ring-brand/10'
-                  : 'border-zinc-300 hover:border-zinc-400'
+                  ? "border-brand ring-2 ring-brand/10"
+                  : "border-zinc-300 hover:border-zinc-400"
               }`}
             >
-              <span>{category || 'Select category'}</span>
+              <span>{category || "Select category"}</span>
               <svg
                 className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
-                  isCategoryOpen ? 'rotate-180 text-brand' : ''
+                  isCategoryOpen ? "rotate-180 text-brand" : ""
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 strokeWidth={2}
               >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
               </svg>
             </button>
 
@@ -125,29 +132,39 @@ export function Step2Profile({
             {isCategoryOpen && (
               <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-zinc-200 rounded-xl shadow-lg shadow-zinc-900/10 p-1.5 animate-slide-down-fade max-h-48 overflow-y-auto">
                 {CREATOR_CATEGORIES.map((cat) => {
-                  const isSelected = category === cat
+                  const isSelected = category === cat;
                   return (
                     <button
                       key={cat}
                       type="button"
                       onClick={() => {
-                        setCategory(cat)
-                        setIsCategoryOpen(false)
+                        setCategory(cat);
+                        setIsCategoryOpen(false);
                       }}
                       className={`w-full px-2.5 py-1.5 text-left text-xs font-medium rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? 'bg-brand/10 text-brand font-semibold'
-                          : 'text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900'
+                          ? "bg-brand/10 text-brand font-semibold"
+                          : "text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900"
                       }`}
                     >
                       <span>{cat}</span>
                       {isSelected && (
-                        <svg className="w-3.5 h-3.5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        <svg
+                          className="w-3.5 h-3.5 text-brand"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2.5}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M5 13l4 4L19 7"
+                          />
                         </svg>
                       )}
                     </button>
-                  )
+                  );
                 })}
               </div>
             )}
@@ -160,7 +177,9 @@ export function Step2Profile({
             <label className="text-[11px] font-semibold text-zinc-700 uppercase tracking-wider">
               Bio / Headline
             </label>
-            <span className="text-[10px] text-zinc-400 font-mono">{bio.length}/160</span>
+            <span className="text-[10px] text-zinc-400 font-mono">
+              {bio.length}/160
+            </span>
           </div>
           <textarea
             value={bio}
@@ -178,13 +197,15 @@ export function Step2Profile({
             <label className="text-[11px] font-semibold text-zinc-700 uppercase tracking-wider">
               Keywords ({keywords.length}/6)
             </label>
-            <span className="text-[10px] text-zinc-400">Click to select or remove</span>
+            <span className="text-[10px] text-zinc-400">
+              Click to select or remove
+            </span>
           </div>
 
           {/* Preset tags */}
           <div className="flex flex-wrap gap-1.5 mb-2">
             {presetKeywords.map((kw) => {
-              const isSelected = keywords.includes(kw)
+              const isSelected = keywords.includes(kw);
               return (
                 <button
                   key={kw}
@@ -192,14 +213,16 @@ export function Step2Profile({
                   onClick={() => toggleKeyword(kw)}
                   className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all cursor-pointer active:scale-[0.96] flex items-center gap-1 ${
                     isSelected
-                      ? 'bg-brand text-white border-brand shadow-2xs'
-                      : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100'
+                      ? "bg-brand text-white border-brand shadow-2xs"
+                      : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100"
                   }`}
                 >
                   <span>#{kw}</span>
-                  {isSelected && <span className="text-[10px] opacity-80">✕</span>}
+                  {isSelected && (
+                    <span className="text-[10px] opacity-80">✕</span>
+                  )}
                 </button>
-              )
+              );
             })}
           </div>
 
@@ -256,11 +279,21 @@ export function Step2Profile({
           className="flex-1 h-10 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 cursor-pointer flex items-center justify-center gap-1.5"
         >
           <span>Continue to Socials</span>
-          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          <svg
+            className="w-3.5 h-3.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
+            />
           </svg>
         </button>
       </div>
     </div>
-  )
+  );
 }

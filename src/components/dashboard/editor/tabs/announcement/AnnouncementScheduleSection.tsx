@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import type { AnnouncementSettings } from '../../types';
+import type { AnnouncementSettings } from "../../types";
 
 interface AnnouncementScheduleSectionProps {
   scheduleEnabled: boolean;
@@ -17,11 +17,11 @@ export function AnnouncementScheduleSection({
 }: AnnouncementScheduleSectionProps) {
   const scheduleRangeInvalid = Boolean(
     scheduleEnabled &&
-      startsAt &&
-      endsAt &&
-      !Number.isNaN(new Date(startsAt).getTime()) &&
-      !Number.isNaN(new Date(endsAt).getTime()) &&
-      new Date(endsAt) <= new Date(startsAt),
+    startsAt &&
+    endsAt &&
+    !Number.isNaN(new Date(startsAt).getTime()) &&
+    !Number.isNaN(new Date(endsAt).getTime()) &&
+    new Date(endsAt) <= new Date(startsAt),
   );
 
   const scheduleStatus = (() => {
@@ -29,20 +29,21 @@ export function AnnouncementScheduleSection({
     const now = new Date();
     const start = startsAt ? new Date(startsAt) : null;
     const end = endsAt ? new Date(endsAt) : null;
-    if (scheduleRangeInvalid) return { label: 'Invalid date range', tone: 'error' as const };
+    if (scheduleRangeInvalid)
+      return { label: "Invalid date range", tone: "error" as const };
     if (start && !Number.isNaN(start.getTime()) && now < start) {
       return {
-        label: `Scheduled · Hidden until ${start.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`,
-        tone: 'pending' as const,
+        label: `Scheduled · Hidden until ${start.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}`,
+        tone: "pending" as const,
       };
     }
     if (end && !Number.isNaN(end.getTime()) && now > end) {
-      return { label: 'Ended · Hidden on public page', tone: 'muted' as const };
+      return { label: "Ended · Hidden on public page", tone: "muted" as const };
     }
     if (start || end) {
-      return { label: 'Active now', tone: 'active' as const };
+      return { label: "Active now", tone: "active" as const };
     }
-    return { label: 'Always active (no dates set)', tone: 'muted' as const };
+    return { label: "Always active (no dates set)", tone: "muted" as const };
   })();
 
   return (
@@ -63,12 +64,14 @@ export function AnnouncementScheduleSection({
           aria-label="Schedule announcement start and end time"
           onClick={() => onChange({ scheduleEnabled: !scheduleEnabled })}
           className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
-            scheduleEnabled ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
+            scheduleEnabled
+              ? "bg-stone-900 dark:bg-rose-600"
+              : "bg-stone-300 dark:bg-zinc-700"
           }`}
         >
           <span
             className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-              scheduleEnabled ? 'translate-x-5' : 'translate-x-0'
+              scheduleEnabled ? "translate-x-5" : "translate-x-0"
             }`}
           />
         </button>
@@ -79,13 +82,16 @@ export function AnnouncementScheduleSection({
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="announcement-starts-at" className="text-[11px] font-medium text-text-secondary">
+                <label
+                  htmlFor="announcement-starts-at"
+                  className="text-[11px] font-medium text-text-secondary"
+                >
                   Start date &amp; time
                 </label>
                 {startsAt && (
                   <button
                     type="button"
-                    onClick={() => onChange({ startsAt: '' })}
+                    onClick={() => onChange({ startsAt: "" })}
                     className="text-[10px] font-medium text-text-muted hover:text-text-primary underline underline-offset-2"
                   >
                     Clear
@@ -103,13 +109,16 @@ export function AnnouncementScheduleSection({
 
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="announcement-ends-at" className="text-[11px] font-medium text-text-secondary">
+                <label
+                  htmlFor="announcement-ends-at"
+                  className="text-[11px] font-medium text-text-secondary"
+                >
                   End date &amp; time
                 </label>
                 {endsAt && (
                   <button
                     type="button"
-                    onClick={() => onChange({ endsAt: '' })}
+                    onClick={() => onChange({ endsAt: "" })}
                     className="text-[10px] font-medium text-text-muted hover:text-text-primary underline underline-offset-2"
                   >
                     Clear
@@ -125,8 +134,8 @@ export function AnnouncementScheduleSection({
                 aria-invalid={scheduleRangeInvalid}
                 className={`h-9 w-full rounded-xl border bg-surface-panel/40 px-3 text-xs text-text-primary focus:bg-surface-card focus:outline-none ${
                   scheduleRangeInvalid
-                    ? 'border-brand focus:border-brand'
-                    : 'border-border-default focus:border-ink'
+                    ? "border-brand focus:border-brand"
+                    : "border-border-default focus:border-ink"
                 }`}
               />
             </div>
@@ -140,11 +149,11 @@ export function AnnouncementScheduleSection({
             scheduleStatus && (
               <p
                 className={`text-[11px] font-medium ${
-                  scheduleStatus.tone === 'active'
-                    ? 'text-emerald-700'
-                    : scheduleStatus.tone === 'pending'
-                      ? 'text-amber-700'
-                      : 'text-text-muted'
+                  scheduleStatus.tone === "active"
+                    ? "text-emerald-700"
+                    : scheduleStatus.tone === "pending"
+                      ? "text-amber-700"
+                      : "text-text-muted"
                 }`}
               >
                 {scheduleStatus.label}

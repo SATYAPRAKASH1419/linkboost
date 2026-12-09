@@ -1,22 +1,26 @@
-import { Suspense } from 'react';
-import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
-import { connection } from 'next/server';
-import { getDashboardProfile } from '@/lib/dashboard/getDashboardProfile';
-import { ProfileIdentityForm } from '@/components/dashboard/settings/account/ProfileIdentityForm';
-import { LoginSecuritySection } from '@/components/dashboard/settings/account/LoginSecuritySection';
-import { NotificationsSection } from '@/components/dashboard/settings/account/NotificationsSection';
-import { DangerZoneSection } from '@/components/dashboard/settings/account/DangerZoneSection';
+import { Suspense } from "react";
+import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
+import { connection } from "next/server";
+import { getDashboardProfile } from "@/lib/dashboard/getDashboardProfile";
+import { ProfileIdentityForm } from "@/components/dashboard/settings/account/ProfileIdentityForm";
+import { LoginSecuritySection } from "@/components/dashboard/settings/account/LoginSecuritySection";
+import { NotificationsSection } from "@/components/dashboard/settings/account/NotificationsSection";
+import { DangerZoneSection } from "@/components/dashboard/settings/account/DangerZoneSection";
 
 async function AccountSettingsContent() {
   await connection();
   const { user, profile } = await getDashboardProfile();
 
-  const displayName = profile?.display_name ?? user?.email?.split('@')[0] ?? 'Creator';
-  const username = profile?.username ?? '';
-  const bio = profile?.bio ?? '';
+  const displayName =
+    profile?.display_name ?? user?.email?.split("@")[0] ?? "Creator";
+  const username = profile?.username ?? "";
+  const bio = profile?.bio ?? "";
   const avatarUrl = profile?.avatar_url ?? null;
-  const email = user?.email ?? '';
-  const isGoogle = !!(user?.user_metadata?.provider === 'google' || user?.user_metadata?.avatar_url);
+  const email = user?.email ?? "";
+  const isGoogle = !!(
+    user?.user_metadata?.provider === "google" ||
+    user?.user_metadata?.avatar_url
+  );
 
   return (
     <div className="space-y-5">
@@ -28,7 +32,7 @@ async function AccountSettingsContent() {
       />
       <LoginSecuritySection
         email={email}
-        loginMethod={isGoogle ? 'google' : 'email'}
+        loginMethod={isGoogle ? "google" : "email"}
       />
       <NotificationsSection />
       <DangerZoneSection />

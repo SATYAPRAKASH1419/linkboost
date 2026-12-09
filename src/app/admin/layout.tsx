@@ -1,21 +1,17 @@
-import { Suspense } from 'react';
-import { CrowdUpLoadingScreen } from '@/components/ui/CrowdUpLoader';
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { connection } from 'next/server';
-import { getAdminSession } from '@/lib/admin/auth';
-import { AdminShell } from '@/components/admin/AdminShell';
+import { Suspense } from "react";
+import { CrowdUpLoadingScreen } from "@/components/ui/CrowdUpLoader";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { getAdminSession } from "@/lib/admin/auth";
+import { AdminShell } from "@/components/admin/AdminShell";
 
-async function AdminLayoutContent({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function AdminLayoutContent({ children }: { children: React.ReactNode }) {
   await connection();
   const { user, isAdmin } = await getAdminSession();
 
   if (!user) {
-    redirect('/login?next=/admin');
+    redirect("/login?next=/admin");
   }
 
   if (!isAdmin) {
@@ -29,13 +25,15 @@ async function AdminLayoutContent({
             Admin access required
           </h1>
           <p className="text-sm text-text-secondary leading-relaxed">
-            Your account (<span className="font-mono text-xs">{user.email}</span>) does not
-            have admin privileges. To grant access, set{' '}
+            Your account (
+            <span className="font-mono text-xs">{user.email}</span>) does not
+            have admin privileges. To grant access, set{" "}
             <code className="px-1.5 py-0.5 rounded bg-surface-subtle text-xs font-mono">
               role = &apos;admin&apos;
-            </code>{' '}
-            on your row in <code className="font-mono text-xs">profiles</code> or add your
-            email to <code className="font-mono text-xs">ADMIN_EMAILS</code>.
+            </code>{" "}
+            on your row in <code className="font-mono text-xs">profiles</code>{" "}
+            or add your email to{" "}
+            <code className="font-mono text-xs">ADMIN_EMAILS</code>.
           </p>
           <div className="flex items-center gap-3 pt-2">
             <Link

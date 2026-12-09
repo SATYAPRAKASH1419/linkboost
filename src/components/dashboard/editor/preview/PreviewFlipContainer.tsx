@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import type { CSSProperties, ReactNode } from 'react';
-import type { QrCodeSettings, ShadowStyle } from '../types';
-import type { ButtonStyle } from '../EditorPhonePreview';
-import { QrShareFace } from './QrShareFace';
+import type { CSSProperties, ReactNode } from "react";
+import type { QrCodeSettings, ShadowStyle } from "../types";
+import type { ButtonStyle } from "../EditorPhonePreview";
+import { QrShareFace } from "./QrShareFace";
 
 interface PreviewFlipContainerProps {
   flipped: boolean;
@@ -34,8 +34,8 @@ interface PreviewFlipContainerProps {
 }
 
 const FLIP_STYLE_BASE: CSSProperties = {
-  transformStyle: 'preserve-3d',
-  transition: 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)',
+  transformStyle: "preserve-3d",
+  transition: "transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)",
 };
 
 export function PreviewFlipContainer({
@@ -51,11 +51,11 @@ export function PreviewFlipContainer({
 }: PreviewFlipContainerProps) {
   const flipStyle: CSSProperties = {
     ...FLIP_STYLE_BASE,
-    transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+    transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
   };
 
   const frontPosClass = useGridLayout
-    ? 'col-start-1 row-start-1 flex flex-col items-center relative'
+    ? "col-start-1 row-start-1 flex flex-col items-center relative"
     : `absolute inset-0 overflow-hidden ${faceClassName}`;
 
   const backPosClass = useGridLayout
@@ -63,14 +63,21 @@ export function PreviewFlipContainer({
     : `absolute inset-0 overflow-hidden ${faceClassName}`;
 
   return (
-    <div className={outerClassName} style={{ perspective: '1300px' }}>
+    <div className={outerClassName} style={{ perspective: "1300px" }}>
       <div
-        className={useGridLayout ? 'relative w-full flex-1 grid' : 'relative h-full w-full'}
+        className={
+          useGridLayout
+            ? "relative w-full flex-1 grid"
+            : "relative h-full w-full"
+        }
         style={flipStyle}
       >
         <div
           className={frontPosClass}
-          style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+          }}
           inert={flipped ? true : undefined}
         >
           {wallpaperMediaLayer}
@@ -80,9 +87,9 @@ export function PreviewFlipContainer({
         <div
           className={backPosClass}
           style={{
-            backfaceVisibility: 'hidden',
-            WebkitBackfaceVisibility: 'hidden',
-            transform: 'rotateY(180deg)',
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
           }}
           inert={!flipped ? true : undefined}
         >

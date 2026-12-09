@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import type { AnnouncementStyle } from '../../types';
-import { PRO_STYLES, STANDARD_STYLES } from './announcementConstants';
-import { StyleWireframe } from './AnnouncementWireframes';
+import { useState } from "react";
+import Link from "next/link";
+import type { AnnouncementStyle } from "../../types";
+import { PRO_STYLES, STANDARD_STYLES } from "./announcementConstants";
+import { StyleWireframe } from "./AnnouncementWireframes";
 
 interface AnnouncementStyleSectionProps {
   style: AnnouncementStyle;
@@ -24,13 +24,14 @@ export function AnnouncementStyleSection({
   onPreviewStyleChange,
 }: AnnouncementStyleSectionProps) {
   const isProSelected = PRO_STYLES.some((s) => s.id === style);
-  const [styleTier, setStyleTier] = useState<'standard' | 'pro'>(
-    isProSelected ? 'pro' : 'standard',
+  const [styleTier, setStyleTier] = useState<"standard" | "pro">(
+    isProSelected ? "pro" : "standard",
   );
 
-  const visibleStyles = styleTier === 'pro' ? PRO_STYLES : STANDARD_STYLES;
+  const visibleStyles = styleTier === "pro" ? PRO_STYLES : STANDARD_STYLES;
   const isPreviewingPro = Boolean(previewStyle && !isProUser);
-  const previewStyleLabel = PRO_STYLES.find((s) => s.id === previewStyle)?.label ?? null;
+  const previewStyleLabel =
+    PRO_STYLES.find((s) => s.id === previewStyle)?.label ?? null;
 
   return (
     <div className="border-t border-border-subtle pt-6 space-y-4">
@@ -39,7 +40,9 @@ export function AnnouncementStyleSection({
           <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
             03 · Announcement Style
           </p>
-          <p className="text-sm font-semibold text-text-primary mt-0.5">Choose a format</p>
+          <p className="text-sm font-semibold text-text-primary mt-0.5">
+            Choose a format
+          </p>
         </div>
 
         <div
@@ -50,12 +53,12 @@ export function AnnouncementStyleSection({
           <button
             type="button"
             role="tab"
-            aria-selected={styleTier === 'standard'}
-            onClick={() => setStyleTier('standard')}
+            aria-selected={styleTier === "standard"}
+            onClick={() => setStyleTier("standard")}
             className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${
-              styleTier === 'standard'
-                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+              styleTier === "standard"
+                ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
             Standard
@@ -63,12 +66,12 @@ export function AnnouncementStyleSection({
           <button
             type="button"
             role="tab"
-            aria-selected={styleTier === 'pro'}
-            onClick={() => setStyleTier('pro')}
+            aria-selected={styleTier === "pro"}
+            onClick={() => setStyleTier("pro")}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${
-              styleTier === 'pro'
-                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+              styleTier === "pro"
+                ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
             <span>Signature Pro</span>
@@ -82,7 +85,9 @@ export function AnnouncementStyleSection({
       {isPreviewingPro && previewStyleLabel && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-wine/20 bg-blush/50 px-3.5 py-2.5 text-xs">
           <p className="text-text-primary">
-            Previewing <span className="font-semibold">{previewStyleLabel}</span> · Upgrade to Pro to publish this style.
+            Previewing{" "}
+            <span className="font-semibold">{previewStyleLabel}</span> · Upgrade
+            to Pro to publish this style.
           </p>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -102,10 +107,14 @@ export function AnnouncementStyleSection({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="radiogroup" aria-label="Announcement style">
+      <div
+        className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+        role="radiogroup"
+        aria-label="Announcement style"
+      >
         {visibleStyles.map((opt) => {
           const active = style === opt.id;
-          const locked = styleTier === 'pro' && !isProUser;
+          const locked = styleTier === "pro" && !isProUser;
           return (
             <button
               key={opt.id}
@@ -115,10 +124,10 @@ export function AnnouncementStyleSection({
               onClick={() => onSelectStyle(opt.id)}
               className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                  ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
                   : locked
-                    ? 'border-stone-200 dark:border-zinc-800 bg-stone-50/50 dark:bg-zinc-900/40 hover:border-stone-400 opacity-90'
-                    : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300'
+                    ? "border-stone-200 dark:border-zinc-800 bg-stone-50/50 dark:bg-zinc-900/40 hover:border-stone-400 opacity-90"
+                    : "border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300"
               }`}
             >
               {active && (
@@ -131,7 +140,16 @@ export function AnnouncementStyleSection({
               )}
               {!active && locked && (
                 <span className="absolute top-2 right-2 z-10 inline-flex items-center gap-0.5 rounded-full bg-wine px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blush">
-                  <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="w-2.5 h-2.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
@@ -139,7 +157,11 @@ export function AnnouncementStyleSection({
                 </span>
               )}
               <div className="flex h-14 w-full items-center justify-center rounded-lg bg-surface-panel px-2">
-                <StyleWireframe style={opt.id} active={active} bgColor={bgColor} />
+                <StyleWireframe
+                  style={opt.id}
+                  active={active}
+                  bgColor={bgColor}
+                />
               </div>
               <div className="min-w-0 w-full">
                 <span className="block text-xs font-semibold text-text-primary leading-tight">

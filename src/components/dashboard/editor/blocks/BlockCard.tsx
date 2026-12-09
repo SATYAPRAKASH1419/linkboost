@@ -1,32 +1,59 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
-import { BLOCK_BADGE } from '../constants';
-import { BLOCK_LAYOUT_OPTIONS } from './BlockViewPicker';
-import { BlockKindIcon } from './BlockKindIcon';
-import { BlockCardInlineEditor } from './BlockCardInlineEditor';
-import { getCatalogItem, isBlockSetupIncomplete } from './blockCatalog';
-import type { EditorBlock } from '../types';
+import { useEffect, useRef, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { BLOCK_BADGE } from "../constants";
+import { BLOCK_LAYOUT_OPTIONS } from "./BlockViewPicker";
+import { BlockKindIcon } from "./BlockKindIcon";
+import { BlockCardInlineEditor } from "./BlockCardInlineEditor";
+import { getCatalogItem, isBlockSetupIncomplete } from "./blockCatalog";
+import type { EditorBlock } from "../types";
 
-function BlockGlyph({ type }: { type: EditorBlock['type'] }) {
-  if (type === 'header') {
+function BlockGlyph({ type }: { type: EditorBlock["type"] }) {
+  if (type === "header") {
     return (
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M4 6h16" />
         <path d="M4 12h10" />
       </svg>
     );
   }
-  if (type === 'product_card') {
+  if (type === "product_card") {
     return (
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M6 3h12l3 5-9 13L3 8z" />
       </svg>
     );
   }
   return (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
       <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
     </svg>
@@ -35,7 +62,12 @@ function BlockGlyph({ type }: { type: EditorBlock['type'] }) {
 
 function GripIcon() {
   return (
-    <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <circle cx="5.5" cy="3.5" r="1.2" />
       <circle cx="10.5" cy="3.5" r="1.2" />
       <circle cx="5.5" cy="8" r="1.2" />
@@ -108,9 +140,13 @@ export function BlockCard({
   const meta = BLOCK_BADGE[block.type];
   const catalogItem = getCatalogItem(block.kind);
   const needsSetup = isBlockSetupIncomplete(block);
-  const activeLayout = block.layout ?? 'classic';
-  const isWideLayout = block.type !== 'header' && (activeLayout === 'youtube' || activeLayout === 'poster');
-  const layoutLabel = BLOCK_LAYOUT_OPTIONS.find((o) => o.id === activeLayout)?.label;
+  const activeLayout = block.layout ?? "classic";
+  const isWideLayout =
+    block.type !== "header" &&
+    (activeLayout === "youtube" || activeLayout === "poster");
+  const layoutLabel = BLOCK_LAYOUT_OPTIONS.find(
+    (o) => o.id === activeLayout,
+  )?.label;
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -120,13 +156,13 @@ export function BlockCard({
       }
     }
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === "Escape") setMenuOpen(false);
     }
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('keydown', handleEsc);
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEsc);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('keydown', handleEsc);
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEsc);
     };
   }, [menuOpen]);
 
@@ -162,24 +198,24 @@ export function BlockCard({
           : undefined
       }
       className={`group relative transition-[border-color,box-shadow,background-color] ${
-        onSelect ? 'cursor-pointer' : ''
+        onSelect ? "cursor-pointer" : ""
       } ${
         isDragging
-          ? 'z-30 rounded-xl bg-white dark:bg-zinc-900 border border-rose-500/50 scale-[1.01] shadow-xl pointer-events-none'
+          ? "z-30 rounded-xl bg-white dark:bg-zinc-900 border border-rose-500/50 scale-[1.01] shadow-xl pointer-events-none"
           : isKeyboardGrabbed
-            ? 'z-20 rounded-xl bg-white dark:bg-zinc-900 border border-rose-600 ring-2 ring-rose-500/20 shadow-md'
+            ? "z-20 rounded-xl bg-white dark:bg-zinc-900 border border-rose-600 ring-2 ring-rose-500/20 shadow-md"
             : isEditing
-              ? 'my-2 rounded-2xl border border-stone-200 dark:border-zinc-700 bg-stone-50/70 dark:bg-zinc-900/70 shadow-xs'
-              : 'bg-transparent hover:bg-stone-50/60 dark:hover:bg-zinc-900/40'
+              ? "my-2 rounded-2xl border border-stone-200 dark:border-zinc-700 bg-stone-50/70 dark:bg-zinc-900/70 shadow-xs"
+              : "bg-transparent hover:bg-stone-50/60 dark:hover:bg-zinc-900/40"
       }`}
     >
       <div
         className={`grid items-center gap-3 px-3 sm:px-3.5 ${
-          block.type === 'header'
-            ? 'grid-cols-[24px_minmax(0,1fr)_auto] py-2.5'
+          block.type === "header"
+            ? "grid-cols-[24px_minmax(0,1fr)_auto] py-2.5"
             : isWideLayout
-              ? 'grid-cols-[24px_56px_minmax(0,1fr)_auto] py-3'
-              : 'grid-cols-[24px_40px_minmax(0,1fr)_auto] py-3'
+              ? "grid-cols-[24px_56px_minmax(0,1fr)_auto] py-3"
+              : "grid-cols-[24px_40px_minmax(0,1fr)_auto] py-3"
         }`}
       >
         <div
@@ -194,30 +230,30 @@ export function BlockCard({
             aria-pressed={isKeyboardGrabbed}
             title={
               canReorder
-                ? 'Drag to reorder, or press Space then Arrow keys'
-                : 'Switch filter to All to reorder'
+                ? "Drag to reorder, or press Space then Arrow keys"
+                : "Switch filter to All to reorder"
             }
             onPointerDown={canReorder ? onPointerDownHandle : undefined}
             onKeyDown={canReorder ? onKeyboardHandleKeyDown : undefined}
             onBlur={onKeyboardHandleBlur}
             className={`flex h-8 w-6 items-center justify-center rounded-lg transition-colors [-webkit-user-select:none] select-none touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
               !canReorder
-                ? 'cursor-not-allowed text-text-subtle/35'
+                ? "cursor-not-allowed text-text-subtle/35"
                 : isKeyboardGrabbed
-                  ? 'bg-ink text-white cursor-grabbing'
-                  : 'cursor-grab text-text-subtle hover:bg-surface-panel hover:text-text-primary active:cursor-grabbing'
+                  ? "bg-ink text-white cursor-grabbing"
+                  : "cursor-grab text-text-subtle hover:bg-surface-panel hover:text-text-primary active:cursor-grabbing"
             }`}
           >
             <GripIcon />
           </button>
         </div>
 
-        {block.type !== 'header' && (
+        {block.type !== "header" && (
           <div
             className={`flex items-center justify-center overflow-hidden rounded-lg transition-opacity ${
-              isWideLayout ? 'h-9 w-14' : 'h-10 w-10'
-            } ${block.thumbnailUrl ? 'bg-surface-panel' : meta.tileClass} ${
-              block.enabled ? 'opacity-100' : 'opacity-45'
+              isWideLayout ? "h-9 w-14" : "h-10 w-10"
+            } ${block.thumbnailUrl ? "bg-surface-panel" : meta.tileClass} ${
+              block.enabled ? "opacity-100" : "opacity-45"
             }`}
           >
             {block.thumbnailUrl ? (
@@ -235,8 +271,10 @@ export function BlockCard({
           </div>
         )}
 
-        <div className={`min-w-0 transition-opacity ${block.enabled ? 'opacity-100' : 'opacity-60'}`}>
-          {block.type === 'header' ? (
+        <div
+          className={`min-w-0 transition-opacity ${block.enabled ? "opacity-100" : "opacity-60"}`}
+        >
+          {block.type === "header" ? (
             <div className="flex items-center gap-2 min-w-0">
               <span className="shrink-0 rounded-md bg-surface-subtle px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-text-secondary">
                 Section
@@ -253,7 +291,9 @@ export function BlockCard({
           ) : (
             <>
               <div className="flex items-center gap-2 min-w-0">
-                <p className="truncate text-sm font-semibold text-text-primary group-hover:text-rose-600 transition-colors">{block.title}</p>
+                <p className="truncate text-sm font-semibold text-text-primary group-hover:text-rose-600 transition-colors">
+                  {block.title}
+                </p>
                 {isFeatured && (
                   <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-blush px-2 py-0.5 text-[10px] font-semibold text-brand">
                     Featured
@@ -266,7 +306,9 @@ export function BlockCard({
                 )}
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1.5 min-w-0">
-                <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${meta.badgeClass}`}>
+                <span
+                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${meta.badgeClass}`}
+                >
                   {catalogItem?.title ?? meta.label}
                 </span>
                 {needsSetup && (
@@ -278,12 +320,14 @@ export function BlockCard({
                     <span>Setup</span>
                   </button>
                 )}
-                {activeLayout !== 'classic' && layoutLabel && (
+                {activeLayout !== "classic" && layoutLabel && (
                   <span className="rounded-md bg-surface-panel px-1.5 py-0.5 text-[10px] font-medium text-text-secondary border border-border-subtle">
                     {layoutLabel}
                   </span>
                 )}
-                <span className="truncate text-xs text-text-muted">{block.subtitle}</span>
+                <span className="truncate text-xs text-text-muted">
+                  {block.subtitle}
+                </span>
               </div>
             </>
           )}
@@ -293,12 +337,14 @@ export function BlockCard({
           className="flex items-center gap-1.5 shrink-0"
           onClick={(e) => e.stopPropagation()}
         >
-          {block.type !== 'header' && (
+          {block.type !== "header" && (
             <div className="hidden sm:block text-right pr-1.5">
               <p className="font-mono text-xs font-semibold tabular-nums text-text-primary leading-tight">
                 {block.clicks}
               </p>
-              <p className="text-[10px] text-text-muted leading-tight">clicks</p>
+              <p className="text-[10px] text-text-muted leading-tight">
+                clicks
+              </p>
             </div>
           )}
 
@@ -310,11 +356,20 @@ export function BlockCard({
             title="Edit block"
             className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
               isEditing
-                ? 'bg-ink text-white'
-                : 'text-text-muted hover:bg-surface-panel hover:text-text-primary'
+                ? "bg-ink text-white"
+                : "text-text-muted hover:bg-surface-panel hover:text-text-primary"
             }`}
           >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              className="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
             </svg>
@@ -323,16 +378,22 @@ export function BlockCard({
           <button
             type="button"
             aria-pressed={block.enabled}
-            aria-label={block.enabled ? `Hide ${block.title}` : `Show ${block.title}`}
-            title={block.enabled ? 'Hide block' : 'Show block'}
+            aria-label={
+              block.enabled ? `Hide ${block.title}` : `Show ${block.title}`
+            }
+            title={block.enabled ? "Hide block" : "Show block"}
             onClick={() => onToggle(block.id)}
             className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
               block.enabled
-                ? 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
-                : 'text-text-subtle hover:bg-surface-panel hover:text-text-primary'
+                ? "text-text-secondary hover:bg-surface-panel hover:text-text-primary"
+                : "text-text-subtle hover:bg-surface-panel hover:text-text-primary"
             }`}
           >
-            {block.enabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            {block.enabled ? (
+              <Eye className="w-4 h-4" />
+            ) : (
+              <EyeOff className="w-4 h-4" />
+            )}
           </button>
 
           <div ref={menuRef} className="relative">
@@ -348,7 +409,12 @@ export function BlockCard({
               title="More actions"
               className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-panel hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <circle cx="12" cy="5" r="1.5" />
                 <circle cx="12" cy="12" r="1.5" />
                 <circle cx="12" cy="19" r="1.5" />

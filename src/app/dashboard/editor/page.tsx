@@ -1,7 +1,10 @@
-import { Suspense } from 'react';
-import { extractPageConfig, getDashboardProfile } from '@/lib/dashboard/getDashboardProfile';
-import { EditorWorkspace } from '@/components/dashboard/editor/EditorWorkspace';
-import { EditorWorkspaceSkeleton } from '@/components/dashboard/shell/DashboardSkeletons';
+import { Suspense } from "react";
+import {
+  extractPageConfig,
+  getDashboardProfile,
+} from "@/lib/dashboard/getDashboardProfile";
+import { EditorWorkspace } from "@/components/dashboard/editor/EditorWorkspace";
+import { EditorWorkspaceSkeleton } from "@/components/dashboard/shell/DashboardSkeletons";
 
 async function EditorContent() {
   const { user, profile } = await getDashboardProfile();
@@ -11,9 +14,9 @@ async function EditorContent() {
 
   return (
     <EditorWorkspace
-      username={String(profile?.username ?? meta.username ?? '')}
-      displayName={String(profile?.display_name ?? meta.display_name ?? '')}
-      bio={String(profile?.bio ?? meta.bio ?? '')}
+      username={String(profile?.username ?? meta.username ?? "")}
+      displayName={String(profile?.display_name ?? meta.display_name ?? "")}
+      bio={String(profile?.bio ?? meta.bio ?? "")}
       initialPageConfig={initialPageConfig}
       userPlan="free"
     />

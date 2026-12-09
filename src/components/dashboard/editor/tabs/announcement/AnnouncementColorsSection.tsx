@@ -1,9 +1,12 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ColorPill } from '../../ui/EditorIcons';
-import type { AnnouncementSettings } from '../../types';
-import { GRADIENT_COLOR_PRESETS, SOLID_COLOR_PRESETS } from './announcementConstants';
+import { useState } from "react";
+import { ColorPill } from "../../ui/EditorIcons";
+import type { AnnouncementSettings } from "../../types";
+import {
+  GRADIENT_COLOR_PRESETS,
+  SOLID_COLOR_PRESETS,
+} from "./announcementConstants";
 
 interface AnnouncementColorsSectionProps {
   bgColor: string;
@@ -18,8 +21,8 @@ export function AnnouncementColorsSection({
   textColor,
   onChange,
 }: AnnouncementColorsSectionProps) {
-  const [customGradStart, setCustomGradStart] = useState('#5C0F1B');
-  const [customGradEnd, setCustomGradEnd] = useState('#E23744');
+  const [customGradStart, setCustomGradStart] = useState("#5C0F1B");
+  const [customGradEnd, setCustomGradEnd] = useState("#E23744");
 
   return (
     <div className="border-t border-border-subtle pt-6 space-y-5">
@@ -44,8 +47,8 @@ export function AnnouncementColorsSection({
             onClick={() => onChange({ bgGradient: null })}
             className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
               !bgGradient
-                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
             Solid
@@ -61,8 +64,8 @@ export function AnnouncementColorsSection({
             }
             className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
               bgGradient
-                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
             Gradient
@@ -73,21 +76,28 @@ export function AnnouncementColorsSection({
       {!bgGradient ? (
         <div className="space-y-4">
           <div className="space-y-2">
-            <p className="text-xs font-medium text-text-secondary">Solid combinations</p>
+            <p className="text-xs font-medium text-text-secondary">
+              Solid combinations
+            </p>
             <div className="flex flex-wrap gap-1.5">
               {SOLID_COLOR_PRESETS.map((preset) => {
-                const active = bgColor.toLowerCase() === preset.bg.toLowerCase();
+                const active =
+                  bgColor.toLowerCase() === preset.bg.toLowerCase();
                 return (
                   <button
                     key={preset.name}
                     type="button"
                     onClick={() =>
-                      onChange({ bgColor: preset.bg, bgGradient: null, textColor: preset.text })
+                      onChange({
+                        bgColor: preset.bg,
+                        bgGradient: null,
+                        textColor: preset.text,
+                      })
                     }
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold'
-                        : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500'
+                        ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold"
+                        : "border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500"
                     }`}
                   >
                     <span
@@ -103,7 +113,9 @@ export function AnnouncementColorsSection({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-text-secondary">Background color</p>
+              <p className="mb-1.5 text-xs font-semibold text-text-secondary">
+                Background color
+              </p>
               <ColorPill
                 hex={bgColor}
                 label="Announcement background color"
@@ -111,7 +123,9 @@ export function AnnouncementColorsSection({
               />
             </div>
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-text-secondary">Text color</p>
+              <p className="mb-1.5 text-xs font-semibold text-text-secondary">
+                Text color
+              </p>
               <ColorPill
                 hex={textColor}
                 label="Announcement text color"
@@ -123,7 +137,9 @@ export function AnnouncementColorsSection({
       ) : (
         <div className="space-y-4">
           <div className="space-y-2">
-            <p className="text-xs font-medium text-text-secondary">Gradient combinations</p>
+            <p className="text-xs font-medium text-text-secondary">
+              Gradient combinations
+            </p>
             <div className="flex flex-wrap gap-1.5">
               {GRADIENT_COLOR_PRESETS.map((preset) => {
                 const active = bgGradient === preset.gradient;
@@ -140,8 +156,8 @@ export function AnnouncementColorsSection({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold'
-                        : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500'
+                        ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white font-semibold"
+                        : "border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-stone-600 dark:text-zinc-400 hover:border-rose-500"
                     }`}
                   >
                     <span
@@ -157,7 +173,9 @@ export function AnnouncementColorsSection({
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-text-secondary">Gradient start</p>
+              <p className="mb-1.5 text-xs font-semibold text-text-secondary">
+                Gradient start
+              </p>
               <ColorPill
                 hex={customGradStart}
                 label="Gradient start color"
@@ -171,7 +189,9 @@ export function AnnouncementColorsSection({
               />
             </div>
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-text-secondary">Gradient end</p>
+              <p className="mb-1.5 text-xs font-semibold text-text-secondary">
+                Gradient end
+              </p>
               <ColorPill
                 hex={customGradEnd}
                 label="Gradient end color"
@@ -184,7 +204,9 @@ export function AnnouncementColorsSection({
               />
             </div>
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-text-secondary">Text color</p>
+              <p className="mb-1.5 text-xs font-semibold text-text-secondary">
+                Text color
+              </p>
               <ColorPill
                 hex={textColor}
                 label="Announcement text color"

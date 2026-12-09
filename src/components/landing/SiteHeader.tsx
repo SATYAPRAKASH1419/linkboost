@@ -1,7 +1,7 @@
-import { Suspense } from 'react'
-import { LANDING_NAV } from '@/lib/constants/landing'
-import { Logo } from './Logo'
-import { HeaderAuthControls, HeaderAuthFallback } from './HeaderAuthControls'
+import { Suspense } from "react";
+import { LANDING_NAV } from "@/lib/constants/landing";
+import { Logo } from "./Logo";
+import { HeaderAuthControls, HeaderAuthFallback } from "./HeaderAuthControls";
 
 export function SiteHeader() {
   return (
@@ -29,5 +29,5 @@ export function SiteHeader() {
         </div>
       </nav>
     </header>
-  )
+  );
 }

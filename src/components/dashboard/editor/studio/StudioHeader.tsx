@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Check, Loader2, SlidersHorizontal } from 'lucide-react';
-import { ASSETS } from '@/lib/constants/assetConstants';
+import Link from "next/link";
+import { Check, Loader2, SlidersHorizontal } from "lucide-react";
+import { ASSETS } from "@/lib/constants/assetConstants";
 import {
   STUDIO_CHAPTERS,
   STUDIO_COPY,
   STUDIO_ROUTES,
   type PublishStatus,
-} from '@/lib/constants/studio';
-import type { EditorTab } from '../types';
+} from "@/lib/constants/studio";
+import type { EditorTab } from "../types";
 
 export type { PublishStatus };
 export { STUDIO_CHAPTERS };
@@ -17,7 +17,7 @@ export { STUDIO_CHAPTERS };
 interface StudioHeaderProps {
   activeTab: EditorTab;
   publishStatus: PublishStatus;
-  mobilePane: 'canvas' | 'inspector';
+  mobilePane: "canvas" | "inspector";
   onSelectTab: (tab: EditorTab) => void;
   onPublish: () => void;
   onToggleMobilePane: () => void;
@@ -63,11 +63,11 @@ export function StudioHeader({
               key={tab.id}
               type="button"
               onClick={() => onSelectTab(tab.id)}
-              aria-current={active ? 'page' : undefined}
+              aria-current={active ? "page" : undefined}
               className={`relative py-2.5 sm:py-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 active
-                  ? 'text-stone-950 dark:text-white'
-                  : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                  ? "text-stone-950 dark:text-white"
+                  : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
               }`}
             >
               {tab.label}
@@ -93,15 +93,19 @@ export function StudioHeader({
         <button
           type="button"
           onClick={onPublish}
-          disabled={publishStatus === 'publishing'}
+          disabled={publishStatus === "publishing"}
           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60 ${
-            publishStatus === 'error'
-              ? 'bg-rose-600 text-white hover:bg-rose-700'
-              : 'bg-[#161514] dark:bg-white text-white dark:text-[#161514] hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white'
+            publishStatus === "error"
+              ? "bg-rose-600 text-white hover:bg-rose-700"
+              : "bg-[#161514] dark:bg-white text-white dark:text-[#161514] hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white"
           }`}
         >
-          {publishStatus === 'publishing' && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-          {publishStatus === 'published' && <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />}
+          {publishStatus === "publishing" && (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          )}
+          {publishStatus === "published" && (
+            <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
+          )}
           <span>{STUDIO_COPY.header.publish[publishStatus]}</span>
         </button>
       </div>

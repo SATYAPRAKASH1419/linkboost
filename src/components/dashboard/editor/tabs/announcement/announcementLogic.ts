@@ -1,4 +1,4 @@
-import type { AnnouncementSettings } from '../../types';
+import type { AnnouncementSettings } from "../../types";
 
 /**
  * Determines whether an announcement is currently active based on its

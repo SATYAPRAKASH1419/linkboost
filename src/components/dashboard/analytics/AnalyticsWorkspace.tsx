@@ -1,36 +1,37 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { GrowthAnalyticsView } from './growth/GrowthAnalyticsView';
-import { ProfileAnalyticsView } from './profile/ProfileAnalyticsView';
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { GrowthAnalyticsView } from "./growth/GrowthAnalyticsView";
+import { ProfileAnalyticsView } from "./profile/ProfileAnalyticsView";
 import {
   getEmptyGrowthData,
   getEmptyProfileData,
   getSampleGrowthData,
   getSampleProfileData,
-} from './sampleData';
+} from "./sampleData";
 import type {
   ActiveBlockSummary,
   AnalyticsTab,
   ProfileTimeRange,
-} from './types';
+} from "./types";
 
 interface AnalyticsWorkspaceProps {
   username: string;
   activeBlocks: ActiveBlockSummary[];
 }
 
-const IS_DEV = process.env.NODE_ENV !== 'production';
+const IS_DEV = process.env.NODE_ENV !== "production";
 
 const TAB_COPY: Record<AnalyticsTab, { title: string; subtitle: string }> = {
   growth: {
-    title: 'Growth Analytics',
-    subtitle: 'Revenue momentum, conversions, and top-performing Studio blocks.',
+    title: "Growth Analytics",
+    subtitle:
+      "Revenue momentum, conversions, and top-performing Studio blocks.",
   },
   profile: {
-    title: 'Profile Analytics',
-    subtitle: 'Traffic sources, click-through rate, and visitor geography.',
+    title: "Profile Analytics",
+    subtitle: "Traffic sources, click-through rate, and visitor geography.",
   },
 };
 
@@ -40,17 +41,19 @@ export function AnalyticsWorkspace({
 }: AnalyticsWorkspaceProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const tabParam = searchParams.get('tab');
+  const tabParam = searchParams.get("tab");
 
-  const activeTab: AnalyticsTab = tabParam === 'profile' ? 'profile' : 'growth';
+  const activeTab: AnalyticsTab = tabParam === "profile" ? "profile" : "growth";
 
   const [sampleMode, setSampleMode] = useState(false);
-  const [profileRange, setProfileRange] = useState<ProfileTimeRange>('30d');
+  const [profileRange, setProfileRange] = useState<ProfileTimeRange>("30d");
 
   function handleTabChange(nextTab: AnalyticsTab) {
     const params = new URLSearchParams(searchParams.toString());
-    params.set('tab', nextTab);
-    router.replace(`/dashboard/analytics?${params.toString()}`, { scroll: false });
+    params.set("tab", nextTab);
+    router.replace(`/dashboard/analytics?${params.toString()}`, {
+      scroll: false,
+    });
   }
 
   const showSample = IS_DEV && sampleMode;
@@ -82,16 +85,16 @@ export function AnalyticsWorkspace({
             aria-pressed={sampleMode}
             className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               sampleMode
-                ? 'border-brand/40 bg-brand-muted text-brand'
-                : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary'
+                ? "border-brand/40 bg-brand-muted text-brand"
+                : "border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                sampleMode ? 'bg-brand' : 'bg-text-subtle'
+                sampleMode ? "bg-brand" : "bg-text-subtle"
               }`}
             />
-            {sampleMode ? 'Viewing sample data' : 'Preview sample data'}
+            {sampleMode ? "Viewing sample data" : "Preview sample data"}
           </button>
         )}
       </div>
@@ -104,12 +107,12 @@ export function AnalyticsWorkspace({
         <button
           type="button"
           role="tab"
-          aria-selected={activeTab === 'growth'}
-          onClick={() => handleTabChange('growth')}
+          aria-selected={activeTab === "growth"}
+          onClick={() => handleTabChange("growth")}
           className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-            activeTab === 'growth'
-              ? 'bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-2xs'
-              : 'text-text-muted hover:text-text-primary'
+            activeTab === "growth"
+              ? "bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-2xs"
+              : "text-text-muted hover:text-text-primary"
           }`}
         >
           Growth Analytics
@@ -117,19 +120,19 @@ export function AnalyticsWorkspace({
         <button
           type="button"
           role="tab"
-          aria-selected={activeTab === 'profile'}
-          onClick={() => handleTabChange('profile')}
+          aria-selected={activeTab === "profile"}
+          onClick={() => handleTabChange("profile")}
           className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-            activeTab === 'profile'
-              ? 'bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-2xs'
-              : 'text-text-muted hover:text-text-primary'
+            activeTab === "profile"
+              ? "bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-2xs"
+              : "text-text-muted hover:text-text-primary"
           }`}
         >
           Profile Analytics
         </button>
       </div>
 
-      {activeTab === 'growth' ? (
+      {activeTab === "growth" ? (
         <GrowthAnalyticsView
           data={growthData}
           hasActiveBlocks={activeBlocks.length > 0}

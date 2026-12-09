@@ -1,10 +1,19 @@
-'use client';
+"use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { Check, GripVertical, Moon, Redo2, RotateCw, Shuffle, Sun, Undo2 } from 'lucide-react';
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Check,
+  GripVertical,
+  Moon,
+  Redo2,
+  RotateCw,
+  Shuffle,
+  Sun,
+  Undo2,
+} from "lucide-react";
 
-import type { SavedPageConfig } from '@/lib/publicPageConfig';
+import type { SavedPageConfig } from "@/lib/publicPageConfig";
 import {
   STUDIO_COPY,
   STUDIO_DESIGN_SUBTABS,
@@ -14,43 +23,46 @@ import {
   getStudioInspectorBounds,
   type PublishStatus,
   type StudioDeviceMode,
-} from '@/lib/constants/studio';
+} from "@/lib/constants/studio";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
   subscribeTheme,
   toggleAppTheme,
-} from '@/lib/theme/themeStore';
-import { EditorPhonePreview } from './EditorPhonePreview';
-import { StudioHeader } from './studio/StudioHeader';
-import { StudioToolRail } from './studio/StudioToolRail';
-import { StudioBottomBar } from './studio/StudioBottomBar';
-import { StudioPreviewModal } from './studio/StudioPreviewModal';
-import { useHistoryLocalStorage, usePageConfigSync } from './hooks/useEditorPersistence';
-import { useEditorBlocks } from './hooks/useEditorBlocks';
-import { useEditorTheme } from './hooks/useEditorTheme';
-import { BlocksTab } from './tabs/BlocksTab';
-import { HeaderBioTab } from './tabs/HeaderBioTab';
-import { DropTickerTab } from './tabs/DropTickerTab';
-import { ShareTab } from './tabs/ShareTab';
-import { ThemeGalleryPanel } from './panels/ThemeGalleryPanel';
-import { WallpaperPanel } from './panels/WallpaperPanel';
-import { ButtonsPanel } from './panels/ButtonsPanel';
-import { TextPanel } from './panels/TextPanel';
-import { ColorsPanel } from './panels/ColorsPanel';
-import { CURATED_THEME_PRESETS } from './panels/themeUtils';
+} from "@/lib/theme/themeStore";
+import { EditorPhonePreview } from "./EditorPhonePreview";
+import { StudioHeader } from "./studio/StudioHeader";
+import { StudioToolRail } from "./studio/StudioToolRail";
+import { StudioBottomBar } from "./studio/StudioBottomBar";
+import { StudioPreviewModal } from "./studio/StudioPreviewModal";
+import {
+  useHistoryLocalStorage,
+  usePageConfigSync,
+} from "./hooks/useEditorPersistence";
+import { useEditorBlocks } from "./hooks/useEditorBlocks";
+import { useEditorTheme } from "./hooks/useEditorTheme";
+import { BlocksTab } from "./tabs/BlocksTab";
+import { HeaderBioTab } from "./tabs/HeaderBioTab";
+import { DropTickerTab } from "./tabs/DropTickerTab";
+import { ShareTab } from "./tabs/ShareTab";
+import { ThemeGalleryPanel } from "./panels/ThemeGalleryPanel";
+import { WallpaperPanel } from "./panels/WallpaperPanel";
+import { ButtonsPanel } from "./panels/ButtonsPanel";
+import { TextPanel } from "./panels/TextPanel";
+import { ColorsPanel } from "./panels/ColorsPanel";
+import { CURATED_THEME_PRESETS } from "./panels/themeUtils";
 
-import { DEFAULT_ANNOUNCEMENT_SETTINGS } from './tabs/announcement/announcementConstants';
+import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "./tabs/announcement/announcementConstants";
 import {
   DEFAULT_ADDITIONAL_DETAILS,
   DEFAULT_AVATAR_TRANSFORM,
-} from './tabs/header-bio/headerBioConstants';
-import { createDefaultHeaderBioSettings } from './tabs/header-bio/headerBioLogic';
-import { DEFAULT_QR_SETTINGS } from './qr/qrConstants';
+} from "./tabs/header-bio/headerBioConstants";
+import { createDefaultHeaderBioSettings } from "./tabs/header-bio/headerBioLogic";
+import { DEFAULT_QR_SETTINGS } from "./qr/qrConstants";
 import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-} from './panels/themeConstants';
+} from "./panels/themeConstants";
 import type {
   AnnouncementSettings,
   AnnouncementStyle,
@@ -62,10 +74,10 @@ import type {
   UserPlan,
   CornerIdx,
   CornerStyle,
-} from './types';
+} from "./types";
 
 function cornerStyleFromIdx(idx: CornerIdx): CornerStyle {
-  return idx >= 3 ? 'pill' : 'rounded';
+  return idx >= 3 ? "pill" : "rounded";
 }
 
 interface EditorWorkspaceProps {
@@ -81,33 +93,53 @@ export function EditorWorkspace({
   displayName: initialDisplayName,
   bio: initialBio,
   initialPageConfig,
-  userPlan = 'free',
+  userPlan = "free",
 }: EditorWorkspaceProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const rawTab = searchParams.get('tab');
+  const rawTab = searchParams.get("tab");
   const activeTab: EditorTab =
-    rawTab === 'header' || rawTab === 'themes' || rawTab === 'ticker' || rawTab === 'announcement' || rawTab === 'share'
-      ? rawTab === 'announcement'
-        ? 'ticker'
+    rawTab === "header" ||
+    rawTab === "themes" ||
+    rawTab === "ticker" ||
+    rawTab === "announcement" ||
+    rawTab === "share"
+      ? rawTab === "announcement"
+        ? "ticker"
         : rawTab
-      : 'blocks';
+      : "blocks";
 
-  const [device, setDevice] = useState<StudioDeviceMode>('mobile');
+  const [device, setDevice] = useState<StudioDeviceMode>("mobile");
   const [zoom, setZoom] = useState<number>(STUDIO_LIMITS.defaultZoom);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDraggingDevice, setIsDraggingDevice] = useState(false);
-  const dragOriginRef = useRef<{ pointerX: number; pointerY: number; originX: number; originY: number } | null>(null);
-  const appTheme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
-  const studioDeskDark = appTheme === 'dark';
-  const [mobilePane, setMobilePane] = useState<'canvas' | 'inspector'>('inspector');
+  const dragOriginRef = useRef<{
+    pointerX: number;
+    pointerY: number;
+    originX: number;
+    originY: number;
+  } | null>(null);
+  const appTheme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const studioDeskDark = appTheme === "dark";
+  const [mobilePane, setMobilePane] = useState<"canvas" | "inspector">(
+    "inspector",
+  );
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
-  const [inspectorWidth, setInspectorWidth] = useState<number>(STUDIO_LIMITS.defaultInspectorWidth);
+  const [inspectorWidth, setInspectorWidth] = useState<number>(
+    STUDIO_LIMITS.defaultInspectorWidth,
+  );
   const [isResizingInspector, setIsResizingInspector] = useState(false);
-  const resizeOriginRef = useRef<{ pointerX: number; startWidth: number } | null>(null);
+  const resizeOriginRef = useRef<{
+    pointerX: number;
+    startWidth: number;
+  } | null>(null);
 
   const deviceMaxInspector = STUDIO_INSPECTOR_BOUNDS[device].maxInspector;
   const effectiveInspectorWidth = Math.max(
@@ -128,7 +160,8 @@ export function EditorWorkspace({
   function handleDividerPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     const origin = resizeOriginRef.current;
     if (!origin) return;
-    const containerWidth = workspaceRef.current?.clientWidth ?? window.innerWidth;
+    const containerWidth =
+      workspaceRef.current?.clientWidth ?? window.innerWidth;
     const { min, max } = getStudioInspectorBounds(device, containerWidth);
     const delta = origin.pointerX - e.clientX;
     const next = Math.max(min, Math.min(max, origin.startWidth + delta));
@@ -145,22 +178,29 @@ export function EditorWorkspace({
   }
 
   function handleDividerKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
-    const containerWidth = workspaceRef.current?.clientWidth ?? window.innerWidth;
+    const containerWidth =
+      workspaceRef.current?.clientWidth ?? window.innerWidth;
     const { min, max } = getStudioInspectorBounds(device, containerWidth);
-    if (e.key === 'ArrowLeft') {
+    if (e.key === "ArrowLeft") {
       e.preventDefault();
-      setInspectorWidth(Math.min(max, effectiveInspectorWidth + STUDIO_LIMITS.inspectorKeyStep));
-    } else if (e.key === 'ArrowRight') {
+      setInspectorWidth(
+        Math.min(max, effectiveInspectorWidth + STUDIO_LIMITS.inspectorKeyStep),
+      );
+    } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      setInspectorWidth(Math.max(min, effectiveInspectorWidth - STUDIO_LIMITS.inspectorKeyStep));
-    } else if (e.key === 'Home') {
+      setInspectorWidth(
+        Math.max(min, effectiveInspectorWidth - STUDIO_LIMITS.inspectorKeyStep),
+      );
+    } else if (e.key === "Home") {
       e.preventDefault();
       setInspectorWidth(STUDIO_LIMITS.defaultInspectorWidth);
     }
   }
 
   const canResetViewport =
-    pan.x !== 0 || pan.y !== 0 || Math.abs(zoom - STUDIO_LIMITS.defaultZoom) > 0.001;
+    pan.x !== 0 ||
+    pan.y !== 0 ||
+    Math.abs(zoom - STUDIO_LIMITS.defaultZoom) > 0.001;
 
   function handleResetViewport() {
     setPan({ x: 0, y: 0 });
@@ -169,7 +209,11 @@ export function EditorWorkspace({
 
   function handleDevicePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if (e.button !== 0) return;
-    if ((e.target as HTMLElement).closest('button, a, input, textarea, select, label, [data-studio-selectable]')) {
+    if (
+      (e.target as HTMLElement).closest(
+        "button, a, input, textarea, select, label, [data-studio-selectable]",
+      )
+    ) {
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -202,7 +246,10 @@ export function EditorWorkspace({
 
   // ── Profile & Header ─────────────────────────────────────────────────────
   const initialHeaderBio = useMemo(() => {
-    const defaults = createDefaultHeaderBioSettings(initialDisplayName, initialBio);
+    const defaults = createDefaultHeaderBioSettings(
+      initialDisplayName,
+      initialBio,
+    );
     if (!initialPageConfig?.headerBio) return defaults;
     return {
       ...defaults,
@@ -219,7 +266,7 @@ export function EditorWorkspace({
   }, [initialDisplayName, initialBio, initialPageConfig]);
 
   const headerBioState = useHistoryLocalStorage<HeaderBioSettings>(
-    `crowdup:header-bio:${username || 'default'}`,
+    `crowdup:header-bio:${username || "default"}`,
     initialHeaderBio,
     (parsed, prev) => ({
       ...prev,
@@ -251,20 +298,23 @@ export function EditorWorkspace({
   function handleResetAvatarStyling() {
     headerBioState.update((prev) => ({
       ...prev,
-      avatarSize: 'md',
-      avatarShape: 'circle',
-      avatarBorder: 'none',
+      avatarSize: "md",
+      avatarShape: "circle",
+      avatarBorder: "none",
       avatarBorderWidth: 2,
     }));
   }
 
   // ── Announcement & QR ────────────────────────────────────────────────────
   const initialAnnouncement = useMemo(
-    () => ({ ...DEFAULT_ANNOUNCEMENT_SETTINGS, ...(initialPageConfig?.announcement ?? {}) }),
+    () => ({
+      ...DEFAULT_ANNOUNCEMENT_SETTINGS,
+      ...(initialPageConfig?.announcement ?? {}),
+    }),
     [initialPageConfig],
   );
   const announcementState = useHistoryLocalStorage<AnnouncementSettings>(
-    `crowdup:announcement:${username || 'default'}`,
+    `crowdup:announcement:${username || "default"}`,
     initialAnnouncement,
     undefined,
     Boolean(initialPageConfig?.announcement),
@@ -272,11 +322,14 @@ export function EditorWorkspace({
   const announcement = announcementState.value;
 
   const initialQrSettings = useMemo(
-    () => ({ ...DEFAULT_QR_SETTINGS, ...(initialPageConfig?.qrSettings ?? {}) }),
+    () => ({
+      ...DEFAULT_QR_SETTINGS,
+      ...(initialPageConfig?.qrSettings ?? {}),
+    }),
     [initialPageConfig],
   );
   const qrState = useHistoryLocalStorage<QrCodeSettings>(
-    `crowdup:qr:${username || 'default'}`,
+    `crowdup:qr:${username || "default"}`,
     initialQrSettings,
     undefined,
     Boolean(initialPageConfig?.qrSettings),
@@ -284,23 +337,36 @@ export function EditorWorkspace({
   const qrSettings = qrState.value;
 
   // ── UI & Preview state ───────────────────────────────────────────────────
-  const [shareFlipped, setShareFlipped] = useState(activeTab === 'share');
+  const [shareFlipped, setShareFlipped] = useState(activeTab === "share");
   const [lastSyncedTab, setLastSyncedTab] = useState(activeTab);
   if (lastSyncedTab !== activeTab) {
     setLastSyncedTab(activeTab);
-    setShareFlipped(activeTab === 'share');
+    setShareFlipped(activeTab === "share");
   }
 
   const [publicPageModalOpen, setPublicPageModalOpen] = useState(false);
-  const [previewHeaderLayout, setPreviewHeaderLayout] = useState<HeaderLayout | null>(null);
-  const [previewAnnouncementStyle, setPreviewAnnouncementStyle] = useState<AnnouncementStyle | null>(null);
+  const [previewHeaderLayout, setPreviewHeaderLayout] =
+    useState<HeaderLayout | null>(null);
+  const [previewAnnouncementStyle, setPreviewAnnouncementStyle] =
+    useState<AnnouncementStyle | null>(null);
   const [copied, setCopied] = useState(false);
-  const [publishStatus, setPublishStatus] = useState<PublishStatus>('idle');
-  const [historyTargetTab, setHistoryTargetTab] = useState<EditorTab | null>(null);
+  const [publishStatus, setPublishStatus] = useState<PublishStatus>("idle");
+  const [historyTargetTab, setHistoryTargetTab] = useState<EditorTab | null>(
+    null,
+  );
 
   // ── Blocks & Theme hooks ─────────────────────────────────────────────────
-  const blocksCtrl = useEditorBlocks(initialPageConfig?.blocks, initialPageConfig?.socials);
-  const { designPanel, themeState, designState, designSetters, handleResetTheme } = useEditorTheme(
+  const blocksCtrl = useEditorBlocks(
+    initialPageConfig?.blocks,
+    initialPageConfig?.socials,
+  );
+  const {
+    designPanel,
+    themeState,
+    designState,
+    designSetters,
+    handleResetTheme,
+  } = useEditorTheme(
     username,
     initialPageConfig,
     headerBio,
@@ -318,43 +384,60 @@ export function EditorWorkspace({
       ...theme,
       qrSettings,
     }),
-    [headerBio, announcement, blocksCtrl.blocks, blocksCtrl.socials, theme, qrSettings],
+    [
+      headerBio,
+      announcement,
+      blocksCtrl.blocks,
+      blocksCtrl.socials,
+      theme,
+      qrSettings,
+    ],
   );
 
-  usePageConfigSync(username, pageConfigPayload, initialPageConfig, (parsed) => {
-    if (Array.isArray(parsed.blocks)) blocksCtrl.setBlocks(parsed.blocks);
-    if (Array.isArray(parsed.socials)) blocksCtrl.setSocials(parsed.socials);
-    themeState.update((prev) => ({
-      selectedTheme: parsed.selectedTheme ?? prev.selectedTheme,
-      wallpaperStyle: parsed.wallpaperStyle ?? prev.wallpaperStyle,
-      wallpaperImageUrl: parsed.wallpaperImageUrl ?? prev.wallpaperImageUrl,
-      wallpaperVideoUrl: parsed.wallpaperVideoUrl ?? prev.wallpaperVideoUrl,
-      wallpaperTransform: {
-        ...DEFAULT_WALLPAPER_TRANSFORM,
-        ...(parsed.wallpaperTransform ?? prev.wallpaperTransform),
-      },
-      wallpaperOptions: {
-        ...DEFAULT_WALLPAPER_OPTIONS,
-        ...(parsed.wallpaperOptions ?? prev.wallpaperOptions),
-      },
-      bgColor: parsed.bgColor ?? prev.bgColor,
-      buttonStyle: parsed.buttonStyle ?? prev.buttonStyle,
-      cornerIdx: parsed.cornerIdx ?? prev.cornerIdx,
-      btnShadow: parsed.btnShadow ?? prev.btnShadow,
-      btnShadowColor: parsed.btnShadowColor ?? prev.btnShadowColor,
-      btnColor: parsed.btnColor ?? prev.btnColor,
-      btnTextColor: parsed.btnTextColor ?? prev.btnTextColor,
-      pageFont: parsed.pageFont ?? prev.pageFont,
-      pageTextColor: parsed.pageTextColor ?? prev.pageTextColor,
-    }));
-    if (parsed.qrSettings) {
-      qrState.update((prev) => ({ ...prev, ...parsed.qrSettings }));
-    }
-  });
+  usePageConfigSync(
+    username,
+    pageConfigPayload,
+    initialPageConfig,
+    (parsed) => {
+      if (Array.isArray(parsed.blocks)) blocksCtrl.setBlocks(parsed.blocks);
+      if (Array.isArray(parsed.socials)) blocksCtrl.setSocials(parsed.socials);
+      themeState.update((prev) => ({
+        selectedTheme: parsed.selectedTheme ?? prev.selectedTheme,
+        wallpaperStyle: parsed.wallpaperStyle ?? prev.wallpaperStyle,
+        wallpaperImageUrl: parsed.wallpaperImageUrl ?? prev.wallpaperImageUrl,
+        wallpaperVideoUrl: parsed.wallpaperVideoUrl ?? prev.wallpaperVideoUrl,
+        wallpaperTransform: {
+          ...DEFAULT_WALLPAPER_TRANSFORM,
+          ...(parsed.wallpaperTransform ?? prev.wallpaperTransform),
+        },
+        wallpaperOptions: {
+          ...DEFAULT_WALLPAPER_OPTIONS,
+          ...(parsed.wallpaperOptions ?? prev.wallpaperOptions),
+        },
+        bgColor: parsed.bgColor ?? prev.bgColor,
+        buttonStyle: parsed.buttonStyle ?? prev.buttonStyle,
+        cornerIdx: parsed.cornerIdx ?? prev.cornerIdx,
+        btnShadow: parsed.btnShadow ?? prev.btnShadow,
+        btnShadowColor: parsed.btnShadowColor ?? prev.btnShadowColor,
+        btnColor: parsed.btnColor ?? prev.btnColor,
+        btnTextColor: parsed.btnTextColor ?? prev.btnTextColor,
+        pageFont: parsed.pageFont ?? prev.pageFont,
+        pageTextColor: parsed.pageTextColor ?? prev.pageTextColor,
+      }));
+      if (parsed.qrSettings) {
+        qrState.update((prev) => ({ ...prev, ...parsed.qrSettings }));
+      }
+    },
+  );
 
   // ── Derived URL & Actions ────────────────────────────────────────────────
-  const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => '');
-  const baseUrl = origin || process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio';
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => "",
+  );
+  const baseUrl =
+    origin || process.env.NEXT_PUBLIC_SITE_URL || "https://crowdup.bio";
   const pageUrl = username ? `${baseUrl}/${username}` : baseUrl;
 
   async function handleCopy() {
@@ -369,36 +452,52 @@ export function EditorWorkspace({
   }
 
   async function handlePublish() {
-    if (publishStatus === 'publishing') return;
-    setPublishStatus('publishing');
+    if (publishStatus === "publishing") return;
+    setPublishStatus("publishing");
     try {
       window.localStorage.setItem(
-        `crowdup:page-config:${username || 'default'}`,
+        `crowdup:page-config:${username || "default"}`,
         JSON.stringify(pageConfigPayload),
       );
       if (username) {
-        const res = await fetch('/api/editor/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch("/api/editor/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ pageConfig: pageConfigPayload }),
         });
-        if (!res.ok) throw new Error('Failed to publish');
+        if (!res.ok) throw new Error("Failed to publish");
       }
-      setPublishStatus('published');
-      setTimeout(() => setPublishStatus('idle'), STUDIO_LIMITS.publishResetMs);
+      setPublishStatus("published");
+      setTimeout(() => setPublishStatus("idle"), STUDIO_LIMITS.publishResetMs);
     } catch {
-      setPublishStatus('error');
-      setTimeout(() => setPublishStatus('idle'), STUDIO_LIMITS.publishErrorResetMs);
+      setPublishStatus("error");
+      setTimeout(
+        () => setPublishStatus("idle"),
+        STUDIO_LIMITS.publishErrorResetMs,
+      );
     }
   }
 
   function renderDesignPanel() {
     switch (designPanel) {
-      case 'wallpaper': return <WallpaperPanel state={designState} setters={designSetters} userPlan={userPlan} />;
-      case 'buttons': return <ButtonsPanel state={designState} setters={designSetters} />;
-      case 'text': return <TextPanel state={designState} setters={designSetters} />;
-      case 'colors': return <ColorsPanel state={designState} setters={designSetters} />;
-      default: return <ThemeGalleryPanel state={designState} setters={designSetters} />;
+      case "wallpaper":
+        return (
+          <WallpaperPanel
+            state={designState}
+            setters={designSetters}
+            userPlan={userPlan}
+          />
+        );
+      case "buttons":
+        return <ButtonsPanel state={designState} setters={designSetters} />;
+      case "text":
+        return <TextPanel state={designState} setters={designSetters} />;
+      case "colors":
+        return <ColorsPanel state={designState} setters={designSetters} />;
+      default:
+        return (
+          <ThemeGalleryPanel state={designState} setters={designSetters} />
+        );
     }
   }
 
@@ -459,24 +558,29 @@ export function EditorWorkspace({
 
   function handleSelectTab(tab: EditorTab) {
     setHistoryTargetTab(null);
-    setShareFlipped(tab === 'share');
-    if (tab !== 'blocks') {
+    setShareFlipped(tab === "share");
+    if (tab !== "blocks") {
       setSelectedBlockId(null);
     }
-    router.replace(tab === 'blocks' ? STUDIO_ROUTES.editor : `${STUDIO_ROUTES.editor}?tab=${tab}`, {
-      scroll: false,
-    });
+    router.replace(
+      tab === "blocks"
+        ? STUDIO_ROUTES.editor
+        : `${STUDIO_ROUTES.editor}?tab=${tab}`,
+      {
+        scroll: false,
+      },
+    );
   }
 
   function handleStudioSelectBlock(blockId: string | null) {
     setHistoryTargetTab(null);
     setSelectedBlockId(blockId);
     if (blockId) {
-      blocksCtrl.setFilter('all');
-      if (activeTab !== 'blocks') {
-        handleSelectTab('blocks');
+      blocksCtrl.setFilter("all");
+      if (activeTab !== "blocks") {
+        handleSelectTab("blocks");
       }
-      setMobilePane('inspector');
+      setMobilePane("inspector");
     }
   }
 
@@ -490,16 +594,16 @@ export function EditorWorkspace({
 
   function handleStudioCycleBlockLayout(blockId: string) {
     setHistoryTargetTab(null);
-    const order = ['classic', 'featured', 'youtube', 'poster'] as const;
+    const order = ["classic", "featured", "youtube", "poster"] as const;
     const block = blocksCtrl.blocks.find((b) => b.id === blockId);
     if (!block) return;
-    const current = block.layout ?? 'classic';
+    const current = block.layout ?? "classic";
     const next = order[(order.indexOf(current) + 1) % order.length];
     blocksCtrl.updateBlock(blockId, { layout: next });
   }
 
   function handleSurpriseMe() {
-    setHistoryTargetTab('themes');
+    setHistoryTargetTab("themes");
     const pool = CURATED_THEME_PRESETS.filter(
       (t) =>
         !(
@@ -508,7 +612,8 @@ export function EditorWorkspace({
           theme.btnColor.toUpperCase() === t.btn.toUpperCase()
         ),
     );
-    const next = pool[Math.floor(Math.random() * pool.length)] ?? CURATED_THEME_PRESETS[0];
+    const next =
+      pool[Math.floor(Math.random() * pool.length)] ?? CURATED_THEME_PRESETS[0];
     designSetters.setSelectedTheme(next.themeId);
     designSetters.setBgColor(next.bg);
     designSetters.setBtnColor(next.btn);
@@ -520,9 +625,16 @@ export function EditorWorkspace({
     if (next.wallpaperImageUrl) {
       designSetters.setWallpaperImageUrl?.(next.wallpaperImageUrl);
     }
-    if (next.gradientEndColor || next.ambientColor1 || next.ambientColor2 || next.patternType) {
+    if (
+      next.gradientEndColor ||
+      next.ambientColor1 ||
+      next.ambientColor2 ||
+      next.patternType
+    ) {
       designSetters.setWallpaperOptions?.({
-        ...(next.gradientEndColor ? { gradientEndColor: next.gradientEndColor } : {}),
+        ...(next.gradientEndColor
+          ? { gradientEndColor: next.gradientEndColor }
+          : {}),
         ...(next.ambientColor1 ? { ambientColor1: next.ambientColor1 } : {}),
         ...(next.ambientColor2 ? { ambientColor2: next.ambientColor2 } : {}),
         ...(next.patternType ? { patternType: next.patternType } : {}),
@@ -537,43 +649,52 @@ export function EditorWorkspace({
 
   function handleRailAddBlock() {
     setHistoryTargetTab(null);
-    if (activeTab !== 'blocks') {
-      handleSelectTab('blocks');
+    if (activeTab !== "blocks") {
+      handleSelectTab("blocks");
     }
-    setMobilePane('inspector');
+    setMobilePane("inspector");
     blocksCtrl.setShowAddBar(true);
   }
 
   const resolvedHistoryTab = historyTargetTab ?? activeTab;
   const activeHistory =
-    resolvedHistoryTab === 'blocks'
+    resolvedHistoryTab === "blocks"
       ? blocksCtrl
-      : resolvedHistoryTab === 'header'
+      : resolvedHistoryTab === "header"
         ? headerBioState
-        : resolvedHistoryTab === 'themes'
+        : resolvedHistoryTab === "themes"
           ? themeState
-          : resolvedHistoryTab === 'ticker'
+          : resolvedHistoryTab === "ticker"
             ? announcementState
-            : resolvedHistoryTab === 'share'
+            : resolvedHistoryTab === "share"
               ? qrState
               : null;
 
   const isLocalSaving =
-    headerBioState.saveStatus === 'saving' ||
-    themeState.saveStatus === 'saving' ||
-    announcementState.saveStatus === 'saving' ||
-    qrState.saveStatus === 'saving';
+    headerBioState.saveStatus === "saving" ||
+    themeState.saveStatus === "saving" ||
+    announcementState.saveStatus === "saving" ||
+    qrState.saveStatus === "saving";
 
   const statusPill =
-    publishStatus === 'publishing'
-      ? { dot: 'bg-amber-500 animate-pulse', label: STUDIO_COPY.canvas.status.publishing }
-      : publishStatus === 'error'
-        ? { dot: 'bg-rose-500', label: STUDIO_COPY.canvas.status.error }
-        : publishStatus === 'published'
-          ? { dot: 'bg-emerald-500', label: STUDIO_COPY.canvas.status.published }
+    publishStatus === "publishing"
+      ? {
+          dot: "bg-amber-500 animate-pulse",
+          label: STUDIO_COPY.canvas.status.publishing,
+        }
+      : publishStatus === "error"
+        ? { dot: "bg-rose-500", label: STUDIO_COPY.canvas.status.error }
+        : publishStatus === "published"
+          ? {
+              dot: "bg-emerald-500",
+              label: STUDIO_COPY.canvas.status.published,
+            }
           : isLocalSaving
-            ? { dot: 'bg-amber-500 animate-pulse', label: STUDIO_COPY.canvas.status.saving }
-            : { dot: 'bg-emerald-500', label: STUDIO_COPY.canvas.status.saved };
+            ? {
+                dot: "bg-amber-500 animate-pulse",
+                label: STUDIO_COPY.canvas.status.saving,
+              }
+            : { dot: "bg-emerald-500", label: STUDIO_COPY.canvas.status.saved };
 
   return (
     <div className="studio-darkroom h-dvh w-screen flex flex-col bg-[#F3F1EC] dark:bg-[#111113] text-stone-900 dark:text-stone-100 overflow-hidden">
@@ -584,19 +705,21 @@ export function EditorWorkspace({
         mobilePane={mobilePane}
         onSelectTab={handleSelectTab}
         onPublish={handlePublish}
-        onToggleMobilePane={() => setMobilePane((p) => (p === 'canvas' ? 'inspector' : 'canvas'))}
+        onToggleMobilePane={() =>
+          setMobilePane((p) => (p === "canvas" ? "inspector" : "canvas"))
+        }
       />
 
       {/* MAIN STUDIO ATELIER WORKSPACE */}
       <div
         ref={workspaceRef}
-        className={`flex-1 min-h-0 flex relative overflow-hidden ${isResizingInspector ? 'select-none cursor-col-resize' : ''}`}
+        className={`flex-1 min-h-0 flex relative overflow-hidden ${isResizingInspector ? "select-none cursor-col-resize" : ""}`}
       >
         {/* CENTER DRAFTING DESK CANVAS + FLOATING ATELIER DOCKS */}
         <main
           className={`flex-1 min-w-0 relative flex-col items-center justify-center overflow-hidden transition-colors duration-300 ${
-            mobilePane === 'canvas' ? 'flex' : 'hidden lg:flex'
-          } ${studioDeskDark ? 'studio-desk-dark' : 'studio-desk-light'}`}
+            mobilePane === "canvas" ? "flex" : "hidden lg:flex"
+          } ${studioDeskDark ? "studio-desk-dark" : "studio-desk-light"}`}
         >
           <StudioToolRail
             isFlipped={shareFlipped}
@@ -616,7 +739,10 @@ export function EditorWorkspace({
           {/* Mobile-only Compact Canvas Action Strip (< sm) */}
           <div className="sm:hidden w-full px-3 pt-3 z-20 flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-zinc-400">
-              <span className={`h-2 w-2 rounded-full shrink-0 ${statusPill.dot}`} aria-hidden="true" />
+              <span
+                className={`h-2 w-2 rounded-full shrink-0 ${statusPill.dot}`}
+                aria-hidden="true"
+              />
               <span>{statusPill.label}</span>
             </div>
             <div className="flex items-center gap-1 p-1 rounded-xl bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border border-stone-200/80 dark:border-zinc-800 shadow-xs">
@@ -653,8 +779,8 @@ export function EditorWorkspace({
                 aria-pressed={shareFlipped}
                 className={`p-1.5 rounded-lg cursor-pointer ${
                   shareFlipped
-                    ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900'
-                    : 'text-stone-600 dark:text-zinc-300'
+                    ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900"
+                    : "text-stone-600 dark:text-zinc-300"
                 }`}
               >
                 <RotateCw className="w-3.5 h-3.5" />
@@ -662,17 +788,28 @@ export function EditorWorkspace({
               <button
                 type="button"
                 onClick={() => toggleAppTheme()}
-                aria-label={studioDeskDark ? STUDIO_COPY.rail.themeLight : STUDIO_COPY.rail.themeDark}
+                aria-label={
+                  studioDeskDark
+                    ? STUDIO_COPY.rail.themeLight
+                    : STUDIO_COPY.rail.themeDark
+                }
                 className="p-1.5 rounded-lg text-stone-600 dark:text-zinc-300 cursor-pointer"
               >
-                {studioDeskDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                {studioDeskDark ? (
+                  <Sun className="w-3.5 h-3.5" />
+                ) : (
+                  <Moon className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
           </div>
 
           {/* Top Canvas Status (Left) & Helper Hint (Right) */}
           <div className="absolute top-4 left-5 z-10 hidden sm:flex items-center gap-2 text-xs text-stone-500 dark:text-zinc-400 whitespace-nowrap">
-            <span className={`h-2 w-2 rounded-full shrink-0 ${statusPill.dot}`} aria-hidden="true" />
+            <span
+              className={`h-2 w-2 rounded-full shrink-0 ${statusPill.dot}`}
+              aria-hidden="true"
+            />
             <span>{statusPill.label}</span>
           </div>
 
@@ -689,8 +826,8 @@ export function EditorWorkspace({
               onPointerCancel={handleDevicePointerEnd}
               className={`inline-flex max-w-full justify-center origin-center select-none touch-none ${
                 isDraggingDevice
-                  ? 'cursor-grabbing'
-                  : 'cursor-grab transition-transform duration-200 ease-out'
+                  ? "cursor-grabbing"
+                  : "cursor-grab transition-transform duration-200 ease-out"
               }`}
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
@@ -699,14 +836,14 @@ export function EditorWorkspace({
               <EditorPhonePreview
                 {...previewProps}
                 previewMode={device}
-                fullscreenDesktop={device === 'desktop'}
+                fullscreenDesktop={device === "desktop"}
                 studioInteractive
                 studioActiveTab={activeTab}
                 selectedBlockId={selectedBlockId}
                 onStudioSelectTab={(tab) => {
                   setSelectedBlockId(null);
                   handleSelectTab(tab);
-                  setMobilePane('inspector');
+                  setMobilePane("inspector");
                 }}
                 onStudioSelectBlock={handleStudioSelectBlock}
                 onStudioMoveBlock={handleStudioMoveBlock}
@@ -741,22 +878,24 @@ export function EditorWorkspace({
           onPointerUp={handleDividerPointerEnd}
           onPointerCancel={handleDividerPointerEnd}
           onKeyDown={handleDividerKeyDown}
-          onDoubleClick={() => setInspectorWidth(STUDIO_LIMITS.defaultInspectorWidth)}
+          onDoubleClick={() =>
+            setInspectorWidth(STUDIO_LIMITS.defaultInspectorWidth)
+          }
           className="hidden lg:flex w-2 -ml-1 shrink-0 cursor-col-resize items-center justify-center group z-20 touch-none focus:outline-none"
         >
           <span
             className={`w-[2px] h-full transition-colors ${
               isResizingInspector
-                ? 'bg-rose-600'
-                : 'bg-transparent group-hover:bg-rose-500/70 group-focus-visible:bg-rose-500'
+                ? "bg-rose-600"
+                : "bg-transparent group-hover:bg-rose-500/70 group-focus-visible:bg-rose-500"
             }`}
           />
           <span
             aria-hidden="true"
             className={`absolute top-1/2 -translate-y-1/2 flex h-7 w-4 items-center justify-center rounded-full border shadow-xs transition-colors ${
               isResizingInspector
-                ? 'border-rose-600 bg-rose-600 text-white'
-                : 'border-stone-200 dark:border-zinc-700 bg-white dark:bg-[#18181B] text-stone-400 dark:text-zinc-500 group-hover:border-rose-500 group-hover:text-rose-600'
+                ? "border-rose-600 bg-rose-600 text-white"
+                : "border-stone-200 dark:border-zinc-700 bg-white dark:bg-[#18181B] text-stone-400 dark:text-zinc-500 group-hover:border-rose-500 group-hover:text-rose-600"
             }`}
           >
             <GripVertical className="w-3 h-3" />
@@ -765,196 +904,277 @@ export function EditorWorkspace({
 
         {/* FLOATING RIGHT ATELIER INSPECTOR PANEL */}
         <aside
-          style={{ '--inspector-w': `${effectiveInspectorWidth}px` } as React.CSSProperties}
+          style={
+            {
+              "--inspector-w": `${effectiveInspectorWidth}px`,
+            } as React.CSSProperties
+          }
           className={`studio-inspector w-full lg:w-[var(--inspector-w)] shrink-0 bg-white dark:bg-[#17171A] border-l border-stone-200/80 dark:border-zinc-800 flex-col min-h-0 z-20 ${
-            mobilePane === 'inspector' ? 'flex' : 'hidden lg:flex'
+            mobilePane === "inspector" ? "flex" : "hidden lg:flex"
           }`}
         >
           <div className="flex-1 overflow-y-auto studio-scroll p-5 sm:p-6">
-          {activeTab === 'blocks' && (
-            <BlocksTab
-              blocks={blocksCtrl.blocks}
-              socials={blocksCtrl.socials}
-              filter={blocksCtrl.filter}
-              showAddBar={blocksCtrl.showAddBar}
-              selectedBlockId={selectedBlockId}
-              onSelectBlock={setSelectedBlockId}
-              onFilterChange={blocksCtrl.setFilter}
-              onOpenAddBar={() => blocksCtrl.setShowAddBar(true)}
-              onCloseAddBar={() => blocksCtrl.setShowAddBar(false)}
-              onAddBlock={blocksCtrl.handleAddBlock}
-              onUpdateBlock={blocksCtrl.updateBlock}
-              onDuplicateBlock={blocksCtrl.duplicateBlock}
-              onToggle={blocksCtrl.toggleBlock}
-              onMove={(index, direction) => blocksCtrl.reorderBlock(index, index + direction)}
-              onReorder={blocksCtrl.reorderBlock}
-              onRemove={blocksCtrl.removeBlock}
-              onHoverBlock={blocksCtrl.setHoveredBlockId}
-              onToggleSocial={blocksCtrl.toggleSocial}
-              onUpdateSocialUrl={blocksCtrl.updateSocialUrl}
-              onReorderSocial={blocksCtrl.reorderSocial}
-            />
-          )}
+            {activeTab === "blocks" && (
+              <BlocksTab
+                blocks={blocksCtrl.blocks}
+                socials={blocksCtrl.socials}
+                filter={blocksCtrl.filter}
+                showAddBar={blocksCtrl.showAddBar}
+                selectedBlockId={selectedBlockId}
+                onSelectBlock={setSelectedBlockId}
+                onFilterChange={blocksCtrl.setFilter}
+                onOpenAddBar={() => blocksCtrl.setShowAddBar(true)}
+                onCloseAddBar={() => blocksCtrl.setShowAddBar(false)}
+                onAddBlock={blocksCtrl.handleAddBlock}
+                onUpdateBlock={blocksCtrl.updateBlock}
+                onDuplicateBlock={blocksCtrl.duplicateBlock}
+                onToggle={blocksCtrl.toggleBlock}
+                onMove={(index, direction) =>
+                  blocksCtrl.reorderBlock(index, index + direction)
+                }
+                onReorder={blocksCtrl.reorderBlock}
+                onRemove={blocksCtrl.removeBlock}
+                onHoverBlock={blocksCtrl.setHoveredBlockId}
+                onToggleSocial={blocksCtrl.toggleSocial}
+                onUpdateSocialUrl={blocksCtrl.updateSocialUrl}
+                onReorderSocial={blocksCtrl.reorderSocial}
+              />
+            )}
 
-          {activeTab === 'header' && (
-            <HeaderBioTab
-              username={username}
-              userPlan={userPlan}
-              saveStatus={headerBioState.saveStatus}
-              displayName={headerBio.displayName}
-              bio={headerBio.bio}
-              avatarUrl={headerBio.avatarUrl}
-              avatarTransform={headerBio.avatarTransform}
-              headerLayout={headerBio.headerLayout}
-              previewHeaderLayout={previewHeaderLayout}
-              frameShape={headerBio.frameShape}
-              headerBannerColor={headerBio.headerBannerColor}
-              showHandle={headerBio.showHandle}
-              showHeader={headerBio.showHeader}
-              showAvatar={headerBio.showAvatar}
-              showDisplayName={headerBio.showDisplayName}
-              showBio={headerBio.showBio}
-              showDetails={headerBio.showDetails}
-              avatarSize={headerBio.avatarSize}
-              avatarShape={headerBio.avatarShape}
-              avatarBorder={headerBio.avatarBorder}
-              avatarBorderWidth={headerBio.avatarBorderWidth}
-              titleStyle={headerBio.titleStyle}
-              titleLogoUrl={headerBio.titleLogoUrl}
-              titleLogoAlt={headerBio.titleLogoAlt}
-              showTitleLogo={headerBio.showTitleLogo}
-              titleLogoWidth={headerBio.titleLogoWidth}
-              titleLogoAlign={headerBio.titleLogoAlign}
-              altTitleFont={headerBio.altTitleFont}
-              titleColor={headerBio.titleColor}
-              details={headerBio.details}
-              canUndo={headerBioState.canUndo}
-              canRedo={headerBioState.canRedo}
-              onUndo={headerBioState.undo}
-              onRedo={headerBioState.redo}
-              onResetAppearance={handleResetAppearance}
-              onResetAvatarStyling={handleResetAvatarStyling}
-              onDisplayNameChange={(v) => headerBioState.update((p) => ({ ...p, displayName: v }))}
-              onBioChange={(v) => headerBioState.update((p) => ({ ...p, bio: v }))}
-              onAvatarChange={(url, nextTransform) =>
-                headerBioState.update((p) => ({
-                  ...p,
-                  avatarUrl: url,
-                  avatarTransform: nextTransform ?? (!url ? DEFAULT_AVATAR_TRANSFORM : p.avatarTransform),
-                }))
-              }
-              onHeaderLayoutChange={(layout) => headerBioState.update((p) => ({ ...p, headerLayout: layout }))}
-              onPreviewHeaderLayoutChange={setPreviewHeaderLayout}
-              onFrameShapeChange={(shape) => headerBioState.update((p) => ({ ...p, frameShape: shape }))}
-              onHeaderBannerColorChange={(color) => headerBioState.update((p) => ({ ...p, headerBannerColor: color }))}
-              onShowHandleChange={(show) => headerBioState.update((p) => ({ ...p, showHandle: show }))}
-              onShowHeaderChange={(show) => headerBioState.update((p) => ({ ...p, showHeader: show }))}
-              onShowAvatarChange={(show) => headerBioState.update((p) => ({ ...p, showAvatar: show }))}
-              onShowDisplayNameChange={(show) => headerBioState.update((p) => ({ ...p, showDisplayName: show }))}
-              onShowBioChange={(show) => headerBioState.update((p) => ({ ...p, showBio: show }))}
-              onShowDetailsChange={(show) => headerBioState.update((p) => ({ ...p, showDetails: show }))}
-              onAvatarSizeChange={(size) => headerBioState.update((p) => ({ ...p, avatarSize: size }))}
-              onAvatarShapeChange={(shape) => headerBioState.update((p) => ({ ...p, avatarShape: shape }))}
-              onAvatarBorderChange={(border) => headerBioState.update((p) => ({ ...p, avatarBorder: border }))}
-              onAvatarBorderWidthChange={(width) => headerBioState.update((p) => ({ ...p, avatarBorderWidth: width }))}
-              onTitleStyleChange={(style) => headerBioState.update((p) => ({ ...p, titleStyle: style }))}
-              onTitleLogoChange={(url) => headerBioState.update((p) => ({ ...p, titleLogoUrl: url }))}
-              onTitleLogoAltChange={(alt) => headerBioState.update((p) => ({ ...p, titleLogoAlt: alt }))}
-              onShowTitleLogoChange={(show) => headerBioState.update((p) => ({ ...p, showTitleLogo: show }))}
-              onTitleLogoWidthChange={(width) => headerBioState.update((p) => ({ ...p, titleLogoWidth: width }))}
-              onTitleLogoAlignChange={(align) => headerBioState.update((p) => ({ ...p, titleLogoAlign: align }))}
-              onAltTitleFontChange={(v) => headerBioState.update((p) => ({ ...p, altTitleFont: v }))}
-              onTitleColorChange={(c) => headerBioState.update((p) => ({ ...p, titleColor: c }))}
-              onDetailsChange={(patch) =>
-                headerBioState.update((p) => ({ ...p, details: { ...p.details, ...patch } }))
-              }
-            />
-          )}
+            {activeTab === "header" && (
+              <HeaderBioTab
+                username={username}
+                userPlan={userPlan}
+                saveStatus={headerBioState.saveStatus}
+                displayName={headerBio.displayName}
+                bio={headerBio.bio}
+                avatarUrl={headerBio.avatarUrl}
+                avatarTransform={headerBio.avatarTransform}
+                headerLayout={headerBio.headerLayout}
+                previewHeaderLayout={previewHeaderLayout}
+                frameShape={headerBio.frameShape}
+                headerBannerColor={headerBio.headerBannerColor}
+                showHandle={headerBio.showHandle}
+                showHeader={headerBio.showHeader}
+                showAvatar={headerBio.showAvatar}
+                showDisplayName={headerBio.showDisplayName}
+                showBio={headerBio.showBio}
+                showDetails={headerBio.showDetails}
+                avatarSize={headerBio.avatarSize}
+                avatarShape={headerBio.avatarShape}
+                avatarBorder={headerBio.avatarBorder}
+                avatarBorderWidth={headerBio.avatarBorderWidth}
+                titleStyle={headerBio.titleStyle}
+                titleLogoUrl={headerBio.titleLogoUrl}
+                titleLogoAlt={headerBio.titleLogoAlt}
+                showTitleLogo={headerBio.showTitleLogo}
+                titleLogoWidth={headerBio.titleLogoWidth}
+                titleLogoAlign={headerBio.titleLogoAlign}
+                altTitleFont={headerBio.altTitleFont}
+                titleColor={headerBio.titleColor}
+                details={headerBio.details}
+                canUndo={headerBioState.canUndo}
+                canRedo={headerBioState.canRedo}
+                onUndo={headerBioState.undo}
+                onRedo={headerBioState.redo}
+                onResetAppearance={handleResetAppearance}
+                onResetAvatarStyling={handleResetAvatarStyling}
+                onDisplayNameChange={(v) =>
+                  headerBioState.update((p) => ({ ...p, displayName: v }))
+                }
+                onBioChange={(v) =>
+                  headerBioState.update((p) => ({ ...p, bio: v }))
+                }
+                onAvatarChange={(url, nextTransform) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    avatarUrl: url,
+                    avatarTransform:
+                      nextTransform ??
+                      (!url ? DEFAULT_AVATAR_TRANSFORM : p.avatarTransform),
+                  }))
+                }
+                onHeaderLayoutChange={(layout) =>
+                  headerBioState.update((p) => ({ ...p, headerLayout: layout }))
+                }
+                onPreviewHeaderLayoutChange={setPreviewHeaderLayout}
+                onFrameShapeChange={(shape) =>
+                  headerBioState.update((p) => ({ ...p, frameShape: shape }))
+                }
+                onHeaderBannerColorChange={(color) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    headerBannerColor: color,
+                  }))
+                }
+                onShowHandleChange={(show) =>
+                  headerBioState.update((p) => ({ ...p, showHandle: show }))
+                }
+                onShowHeaderChange={(show) =>
+                  headerBioState.update((p) => ({ ...p, showHeader: show }))
+                }
+                onShowAvatarChange={(show) =>
+                  headerBioState.update((p) => ({ ...p, showAvatar: show }))
+                }
+                onShowDisplayNameChange={(show) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    showDisplayName: show,
+                  }))
+                }
+                onShowBioChange={(show) =>
+                  headerBioState.update((p) => ({ ...p, showBio: show }))
+                }
+                onShowDetailsChange={(show) =>
+                  headerBioState.update((p) => ({ ...p, showDetails: show }))
+                }
+                onAvatarSizeChange={(size) =>
+                  headerBioState.update((p) => ({ ...p, avatarSize: size }))
+                }
+                onAvatarShapeChange={(shape) =>
+                  headerBioState.update((p) => ({ ...p, avatarShape: shape }))
+                }
+                onAvatarBorderChange={(border) =>
+                  headerBioState.update((p) => ({ ...p, avatarBorder: border }))
+                }
+                onAvatarBorderWidthChange={(width) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    avatarBorderWidth: width,
+                  }))
+                }
+                onTitleStyleChange={(style) =>
+                  headerBioState.update((p) => ({ ...p, titleStyle: style }))
+                }
+                onTitleLogoChange={(url) =>
+                  headerBioState.update((p) => ({ ...p, titleLogoUrl: url }))
+                }
+                onTitleLogoAltChange={(alt) =>
+                  headerBioState.update((p) => ({ ...p, titleLogoAlt: alt }))
+                }
+                onShowTitleLogoChange={(show) =>
+                  headerBioState.update((p) => ({ ...p, showTitleLogo: show }))
+                }
+                onTitleLogoWidthChange={(width) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    titleLogoWidth: width,
+                  }))
+                }
+                onTitleLogoAlignChange={(align) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    titleLogoAlign: align,
+                  }))
+                }
+                onAltTitleFontChange={(v) =>
+                  headerBioState.update((p) => ({ ...p, altTitleFont: v }))
+                }
+                onTitleColorChange={(c) =>
+                  headerBioState.update((p) => ({ ...p, titleColor: c }))
+                }
+                onDetailsChange={(patch) =>
+                  headerBioState.update((p) => ({
+                    ...p,
+                    details: { ...p.details, ...patch },
+                  }))
+                }
+              />
+            )}
 
-          {activeTab === 'themes' && (
-            <div className="space-y-5">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
-                    {STUDIO_COPY.inspector.appearanceTitle}
-                  </h2>
-                  <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
-                    {STUDIO_COPY.inspector.appearanceSubtitle}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleResetTheme}
-                  className="text-xs font-medium text-stone-500 hover:text-stone-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer whitespace-nowrap"
-                >
-                  {STUDIO_COPY.inspector.reset}
-                </button>
-              </div>
-
-              {/* Sub-Section Segmented Strip */}
-              <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900">
-                {STUDIO_DESIGN_SUBTABS.map((sub) => (
+            {activeTab === "themes" && (
+              <div className="space-y-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
+                      {STUDIO_COPY.inspector.appearanceTitle}
+                    </h2>
+                    <p className="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
+                      {STUDIO_COPY.inspector.appearanceSubtitle}
+                    </p>
+                  </div>
                   <button
-                    key={sub.id}
                     type="button"
-                    onClick={() => designSetters.setDesignPanel(sub.id)}
-                    className={`py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      designPanel === sub.id
-                        ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                        : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
-                    }`}
+                    onClick={handleResetTheme}
+                    className="text-xs font-medium text-stone-500 hover:text-stone-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer whitespace-nowrap"
                   >
-                    {sub.label}
+                    {STUDIO_COPY.inspector.reset}
                   </button>
-                ))}
+                </div>
+
+                {/* Sub-Section Segmented Strip */}
+                <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900">
+                  {STUDIO_DESIGN_SUBTABS.map((sub) => (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      onClick={() => designSetters.setDesignPanel(sub.id)}
+                      className={`py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                        designPanel === sub.id
+                          ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                          : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
+                      }`}
+                    >
+                      {sub.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="min-w-0">{renderDesignPanel()}</div>
               </div>
+            )}
 
-              <div className="min-w-0">{renderDesignPanel()}</div>
-            </div>
-          )}
+            {activeTab === "ticker" && (
+              <DropTickerTab
+                userPlan={userPlan}
+                settings={announcement}
+                previewStyle={previewAnnouncementStyle}
+                saveStatus={announcementState.saveStatus}
+                canUndo={announcementState.canUndo}
+                canRedo={announcementState.canRedo}
+                onUndo={announcementState.undo}
+                onRedo={announcementState.redo}
+                onReset={() =>
+                  announcementState.update(() => DEFAULT_ANNOUNCEMENT_SETTINGS)
+                }
+                onPreviewStyleChange={setPreviewAnnouncementStyle}
+                onChange={(patch) =>
+                  announcementState.update((p) => ({ ...p, ...patch }))
+                }
+              />
+            )}
 
-          {activeTab === 'ticker' && (
-            <DropTickerTab
-              userPlan={userPlan}
-              settings={announcement}
-              previewStyle={previewAnnouncementStyle}
-              saveStatus={announcementState.saveStatus}
-              canUndo={announcementState.canUndo}
-              canRedo={announcementState.canRedo}
-              onUndo={announcementState.undo}
-              onRedo={announcementState.redo}
-              onReset={() => announcementState.update(() => DEFAULT_ANNOUNCEMENT_SETTINGS)}
-              onPreviewStyleChange={setPreviewAnnouncementStyle}
-              onChange={(patch) => announcementState.update((p) => ({ ...p, ...patch }))}
-            />
-          )}
-
-          {activeTab === 'share' && (
-            <ShareTab
-              pageUrl={pageUrl}
-              username={username}
-              displayName={headerBio.displayName}
-              copied={copied}
-              onCopy={handleCopy}
-              qrSettings={qrSettings}
-              onChange={(patch) => qrState.update((p) => ({ ...p, ...patch }))}
-              onReset={() => qrState.update(() => DEFAULT_QR_SETTINGS)}
-              saveStatus={qrState.saveStatus}
-              canUndo={qrState.canUndo}
-              canRedo={qrState.canRedo}
-              onUndo={qrState.undo}
-              onRedo={qrState.redo}
-            />
-          )}
+            {activeTab === "share" && (
+              <ShareTab
+                pageUrl={pageUrl}
+                username={username}
+                displayName={headerBio.displayName}
+                copied={copied}
+                onCopy={handleCopy}
+                qrSettings={qrSettings}
+                onChange={(patch) =>
+                  qrState.update((p) => ({ ...p, ...patch }))
+                }
+                onReset={() => qrState.update(() => DEFAULT_QR_SETTINGS)}
+                saveStatus={qrState.saveStatus}
+                canUndo={qrState.canUndo}
+                canRedo={qrState.canRedo}
+                onUndo={qrState.undo}
+                onRedo={qrState.redo}
+              />
+            )}
           </div>
         </aside>
       </div>
 
       {/* Publish Confirmation Toast */}
-      {publishStatus === 'published' && (
+      {publishStatus === "published" && (
         <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-xl flex items-center gap-2.5 text-xs font-medium">
           <Check className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
-          <span>{STUDIO_COPY.canvas.publishedToastPrefix}{username || 'yourname'}</span>
+          <span>
+            {STUDIO_COPY.canvas.publishedToastPrefix}
+            {username || "yourname"}
+          </span>
         </div>
       )}
 

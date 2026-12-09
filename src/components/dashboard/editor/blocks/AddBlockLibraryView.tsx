@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import type { RefObject } from 'react';
-import { BlockKindIcon, CategoryIcon } from './BlockKindIcon';
+import type { RefObject } from "react";
+import { BlockKindIcon, CategoryIcon } from "./BlockKindIcon";
 import {
   MODAL_CATEGORIES,
   getCatalogItem,
   type BlockCatalogItem,
-} from './blockCatalog';
-import type { BlockCategory, BlockKind } from '../types';
+} from "./blockCatalog";
+import type { BlockCategory, BlockKind } from "../types";
 
 const QUICK_START_ITEMS: {
   kind: BlockKind;
@@ -16,22 +16,22 @@ const QUICK_START_ITEMS: {
   hint: string;
 }[] = [
   {
-    kind: 'link',
-    eyebrow: 'Most used',
-    title: 'Smart Link',
-    hint: 'Button, featured card, or poster',
+    kind: "link",
+    eyebrow: "Most used",
+    title: "Smart Link",
+    hint: "Button, featured card, or poster",
   },
   {
-    kind: 'digital_product',
-    eyebrow: 'Monetize',
-    title: 'Product or Offer',
-    hint: 'Sell files, 1:1 calls, or courses',
+    kind: "digital_product",
+    eyebrow: "Monetize",
+    title: "Product or Offer",
+    hint: "Sell files, 1:1 calls, or courses",
   },
   {
-    kind: 'contact_form',
-    eyebrow: 'Capture leads',
-    title: 'Contact Form',
-    hint: 'Collect inquiries or emails inline',
+    kind: "contact_form",
+    eyebrow: "Capture leads",
+    title: "Contact Form",
+    hint: "Collect inquiries or emails inline",
   },
 ];
 
@@ -94,7 +94,7 @@ export function AddBlockLibraryView({
           {trimmedQuery && (
             <button
               type="button"
-              onClick={() => onQueryChange('')}
+              onClick={() => onQueryChange("")}
               className="h-10 rounded-xl border border-border-default bg-surface-card px-3 text-xs font-medium text-text-secondary hover:text-text-primary"
             >
               Clear
@@ -103,7 +103,10 @@ export function AddBlockLibraryView({
         </div>
 
         {!trimmedQuery && (
-          <nav aria-label="Block categories" className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <nav
+            aria-label="Block categories"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+          >
             {MODAL_CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
               return (
@@ -113,11 +116,14 @@ export function AddBlockLibraryView({
                   onClick={() => onCategoryChange(cat.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all ${
                     active
-                      ? 'bg-ink text-white shadow-xs'
-                      : 'bg-surface-panel text-text-secondary hover:bg-surface-panel/80 hover:text-text-primary'
+                      ? "bg-ink text-white shadow-xs"
+                      : "bg-surface-panel text-text-secondary hover:bg-surface-panel/80 hover:text-text-primary"
                   }`}
                 >
-                  <CategoryIcon category={cat.id} className="w-3.5 h-3.5 shrink-0" />
+                  <CategoryIcon
+                    category={cat.id}
+                    className="w-3.5 h-3.5 shrink-0"
+                  />
                   <span>{cat.label}</span>
                 </button>
               );
@@ -155,7 +161,7 @@ export function AddBlockLibraryView({
           </div>
         )}
 
-        {!trimmedQuery && activeCategory === 'suggested' && (
+        {!trimmedQuery && activeCategory === "suggested" && (
           <div className="space-y-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-text-subtle">
               Quick start
@@ -181,7 +187,9 @@ export function AddBlockLibraryView({
                       <p className="text-sm font-semibold text-text-primary group-hover:text-ink">
                         {qs.title}
                       </p>
-                      <p className="text-[11px] text-text-muted mt-0.5">{qs.hint}</p>
+                      <p className="text-[11px] text-text-muted mt-0.5">
+                        {qs.hint}
+                      </p>
                     </div>
                   </button>
                 );
@@ -192,20 +200,25 @@ export function AddBlockLibraryView({
 
         {groupedSections.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border-default p-8 text-center">
-            <p className="text-sm font-semibold text-text-primary">No matching blocks found</p>
+            <p className="text-sm font-semibold text-text-primary">
+              No matching blocks found
+            </p>
             <p className="mt-1 text-xs text-text-muted">
-              Try searching for YouTube, coaching, form, event, or paste any URL.
+              Try searching for YouTube, coaching, form, event, or paste any
+              URL.
             </p>
           </div>
         ) : (
           groupedSections.map((group) => (
-            <div key={group.label || 'default'} className="space-y-2">
+            <div key={group.label || "default"} className="space-y-2">
               {group.label && (
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-text-subtle">
                     {group.label}
                   </p>
-                  <span className="text-[11px] text-text-subtle">{group.items.length}</span>
+                  <span className="text-[11px] text-text-subtle">
+                    {group.items.length}
+                  </span>
                 </div>
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

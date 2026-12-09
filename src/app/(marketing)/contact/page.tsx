@@ -1,14 +1,14 @@
-import type { Metadata } from 'next'
-import { ContactChannels } from '@/components/contact/ContactChannels'
-import { ContactForm } from '@/components/contact/ContactForm'
-import { Container } from '@/components/landing/ui/Container'
-import { PageHero } from '@/components/landing/ui/PageHero'
-import { CONTACT_COPY } from '@/lib/constants/contact'
+import type { Metadata } from "next";
+import { ContactChannels } from "@/components/contact/ContactChannels";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { Container } from "@/components/landing/ui/Container";
+import { PageHero } from "@/components/landing/ui/PageHero";
+import { CONTACT_COPY } from "@/lib/constants/contact";
 
-export const metadata: Metadata = CONTACT_COPY.meta
+export const metadata: Metadata = CONTACT_COPY.meta;
 
 export default function ContactPage() {
-  const { eyebrow, title, lead } = CONTACT_COPY.hero
+  const { eyebrow, title, lead } = CONTACT_COPY.hero;
 
   return (
     <>
@@ -20,5 +20,5 @@ export default function ContactPage() {
         </Container>
       </section>
     </>
-  )
+  );
 }

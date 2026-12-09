@@ -1,1 +1,4 @@
-export { formatINR, formatCompactNumber as formatCompact } from '@/lib/utils/format';
+export {
+  formatINR,
+  formatCompactNumber as formatCompact,
+} from "@/lib/utils/format";

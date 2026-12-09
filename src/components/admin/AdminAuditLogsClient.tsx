@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import type { AdminAuditLogRecord } from '@/lib/admin/types';
+import { useEffect, useState } from "react";
+import type { AdminAuditLogRecord } from "@/lib/admin/types";
 
 export function AdminAuditLogsClient() {
   const [logs, setLogs] = useState<AdminAuditLogRecord[]>([]);
@@ -10,7 +10,7 @@ export function AdminAuditLogsClient() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/audit-logs?limit=100')
+    fetch("/api/admin/audit-logs?limit=100")
       .then((res) => res.json())
       .then((json) => {
         if (!active) return;
@@ -29,7 +29,8 @@ export function AdminAuditLogsClient() {
     <div className="space-y-4">
       {warning && (
         <div className="rounded-xl bg-sushi-warning-bg border border-border-subtle p-4 text-xs text-text-secondary">
-          {warning} — Run <code className="font-mono">docs/sql/admin_schema.sql</code> in
+          {warning} — Run{" "}
+          <code className="font-mono">docs/sql/admin_schema.sql</code> in
           Supabase to enable audit logging.
         </div>
       )}
@@ -74,7 +75,9 @@ export function AdminAuditLogsClient() {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-xs text-text-primary">
-                      <span className="text-text-muted">{log.target_type}:</span>{' '}
+                      <span className="text-text-muted">
+                        {log.target_type}:
+                      </span>{" "}
                       <span className="font-mono">
                         {log.target_label ?? log.target_id}
                       </span>
@@ -82,7 +85,7 @@ export function AdminAuditLogsClient() {
                     <td className="py-3 px-4 text-xs text-text-muted font-mono max-w-xs truncate">
                       {Object.keys(log.metadata ?? {}).length > 0
                         ? JSON.stringify(log.metadata)
-                        : '—'}
+                        : "—"}
                     </td>
                   </tr>
                 ))

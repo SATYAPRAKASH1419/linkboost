@@ -1,8 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { AI_BIO_TASKS, BIO_TONES, type AiBioTask, type BioTone } from '../data/bioTemplates';
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import {
+  AI_BIO_TASKS,
+  BIO_TONES,
+  type AiBioTask,
+  type BioTone,
+} from "../data/bioTemplates";
 
 interface AiBioModalProps {
   displayName: string;
@@ -15,32 +20,36 @@ interface AiBioModalProps {
 
 export function AiBioModal({
   displayName,
-  currentBio = '',
-  initialDesignation = '',
+  currentBio = "",
+  initialDesignation = "",
   maxLength = 160,
   onClose,
   onApply,
 }: AiBioModalProps) {
-  const [task, setTask] = useState<AiBioTask>(currentBio.trim() ? 'rewrite' : 'generate');
+  const [task, setTask] = useState<AiBioTask>(
+    currentBio.trim() ? "rewrite" : "generate",
+  );
   const [profession, setProfession] = useState(initialDesignation);
-  const [audience, setAudience] = useState('');
-  const [whatYouDo, setWhatYouDo] = useState('');
-  const [tone, setTone] = useState<BioTone>('Friendly');
+  const [audience, setAudience] = useState("");
+  const [whatYouDo, setWhatYouDo] = useState("");
+  const [tone, setTone] = useState<BioTone>("Friendly");
 
   const [loading, setLoading] = useState(false);
-  const [unavailableReason, setUnavailableReason] = useState<string | null>(null);
+  const [unavailableReason, setUnavailableReason] = useState<string | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
-  const [draftBio, setDraftBio] = useState('');
+  const [draftBio, setDraftBio] = useState("");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
   async function handleGenerate() {
@@ -48,9 +57,9 @@ export function AiBioModal({
     setUnavailableReason(null);
     setLoading(true);
     try {
-      const res = await fetch('/api/ai/bio', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/ai/bio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           displayName,
           currentBio,
@@ -67,22 +76,24 @@ export function AiBioModal({
       if (res.status === 503 || data.available === false) {
         setUnavailableReason(
           data.error ||
-            'AI bio generation is not configured yet. Connect an AI provider key on the server to enable live suggestions.',
+            "AI bio generation is not configured yet. Connect an AI provider key on the server to enable live suggestions.",
         );
         return;
       }
 
       if (!res.ok) {
-        setError(data.error || 'Could not generate bio suggestions.');
+        setError(data.error || "Could not generate bio suggestions.");
         return;
       }
 
-      const list: string[] = Array.isArray(data.suggestions) ? data.suggestions : [];
+      const list: string[] = Array.isArray(data.suggestions)
+        ? data.suggestions
+        : [];
       setSuggestions(list);
       setSelectedIdx(0);
-      setDraftBio(list[0] ?? '');
+      setDraftBio(list[0] ?? "");
     } catch {
-      setError('Network error while contacting the AI bio service.');
+      setError("Network error while contacting the AI bio service.");
     } finally {
       setLoading(false);
     }
@@ -90,7 +101,7 @@ export function AiBioModal({
 
   function handleSelectSuggestion(idx: number) {
     setSelectedIdx(idx);
-    setDraftBio(suggestions[idx] ?? '');
+    setDraftBio(suggestions[idx] ?? "");
   }
 
   async function handleCopy() {
@@ -121,7 +132,8 @@ export function AiBioModal({
               Generate bio with AI
             </h3>
             <p className="text-xs text-text-muted mt-0.5">
-              Share a few details and we will draft concise bios under {maxLength} characters.
+              Share a few details and we will draft concise bios under{" "}
+              {maxLength} characters.
             </p>
           </div>
           <button
@@ -130,15 +142,30 @@ export function AiBioModal({
             aria-label="Close AI bio generator"
             className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-surface-panel hover:text-text-primary"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
 
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-text-secondary">What would you like to do?</p>
-          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="AI writing task">
+          <p className="text-xs font-medium text-text-secondary">
+            What would you like to do?
+          </p>
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="radiogroup"
+            aria-label="AI writing task"
+          >
             {AI_BIO_TASKS.map((t) => {
               const active = task === t.id;
               return (
@@ -150,8 +177,8 @@ export function AiBioModal({
                   onClick={() => setTask(t.id)}
                   className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
                     active
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-border-subtle bg-surface-panel text-text-secondary hover:border-border-default hover:text-text-primary'
+                      ? "border-ink bg-ink text-white"
+                      : "border-border-subtle bg-surface-panel text-text-secondary hover:border-border-default hover:text-text-primary"
                   }`}
                 >
                   {t.label}
@@ -163,7 +190,10 @@ export function AiBioModal({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="ai-bio-profession" className="block text-xs font-medium text-text-secondary mb-1">
+            <label
+              htmlFor="ai-bio-profession"
+              className="block text-xs font-medium text-text-secondary mb-1"
+            >
               Profession or niche
             </label>
             <input
@@ -176,7 +206,10 @@ export function AiBioModal({
             />
           </div>
           <div>
-            <label htmlFor="ai-bio-audience" className="block text-xs font-medium text-text-secondary mb-1">
+            <label
+              htmlFor="ai-bio-audience"
+              className="block text-xs font-medium text-text-secondary mb-1"
+            >
               Target audience
             </label>
             <input
@@ -191,7 +224,10 @@ export function AiBioModal({
         </div>
 
         <div>
-          <label htmlFor="ai-bio-what" className="block text-xs font-medium text-text-secondary mb-1">
+          <label
+            htmlFor="ai-bio-what"
+            className="block text-xs font-medium text-text-secondary mb-1"
+          >
             What you do or offer
           </label>
           <input
@@ -205,8 +241,14 @@ export function AiBioModal({
         </div>
 
         <div>
-          <p className="text-xs font-medium text-text-secondary mb-1.5">Preferred tone</p>
-          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Preferred tone">
+          <p className="text-xs font-medium text-text-secondary mb-1.5">
+            Preferred tone
+          </p>
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="radiogroup"
+            aria-label="Preferred tone"
+          >
             {BIO_TONES.map((t) => {
               const active = tone === t;
               return (
@@ -218,8 +260,8 @@ export function AiBioModal({
                   onClick={() => setTone(t)}
                   className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
                     active
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-border-subtle bg-surface-panel text-text-secondary hover:border-border-default hover:text-text-primary'
+                      ? "border-ink bg-ink text-white"
+                      : "border-border-subtle bg-surface-panel text-text-secondary hover:border-border-default hover:text-text-primary"
                   }`}
                 >
                   {t}
@@ -231,13 +273,20 @@ export function AiBioModal({
 
         {unavailableReason && (
           <div className="rounded-xl border border-border-default bg-surface-panel/70 p-3.5 space-y-2">
-            <p className="text-xs font-semibold text-text-primary">AI service not configured</p>
-            <p className="text-xs text-text-muted leading-relaxed">{unavailableReason}</p>
+            <p className="text-xs font-semibold text-text-primary">
+              AI service not configured
+            </p>
+            <p className="text-xs text-text-muted leading-relaxed">
+              {unavailableReason}
+            </p>
           </div>
         )}
 
         {error && (
-          <p role="alert" className="rounded-xl border border-brand/30 bg-blush/50 px-3 py-2 text-xs text-brand">
+          <p
+            role="alert"
+            className="rounded-xl border border-brand/30 bg-blush/50 px-3 py-2 text-xs text-brand"
+          >
             {error}
           </p>
         )}
@@ -245,7 +294,9 @@ export function AiBioModal({
         {suggestions.length > 0 && (
           <div className="space-y-3 border-t border-border-subtle pt-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-text-primary">Suggestions</p>
+              <p className="text-xs font-semibold text-text-primary">
+                Suggestions
+              </p>
               <button
                 type="button"
                 onClick={handleGenerate}
@@ -265,8 +316,8 @@ export function AiBioModal({
                     onClick={() => handleSelectSuggestion(idx)}
                     className={`w-full rounded-xl border p-2.5 text-left text-xs leading-relaxed transition-all ${
                       active
-                        ? 'border-ink bg-surface-panel ring-1 ring-ink text-text-primary'
-                        : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default'
+                        ? "border-ink bg-surface-panel ring-1 ring-ink text-text-primary"
+                        : "border-border-subtle bg-surface-card text-text-secondary hover:border-border-default"
                     }`}
                   >
                     {item}
@@ -277,7 +328,10 @@ export function AiBioModal({
 
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label htmlFor="ai-bio-edit" className="text-xs font-medium text-text-secondary">
+                <label
+                  htmlFor="ai-bio-edit"
+                  className="text-xs font-medium text-text-secondary"
+                >
                   Edit selected bio
                 </label>
                 <span className="font-mono text-[11px] text-text-subtle">
@@ -303,7 +357,11 @@ export function AiBioModal({
             disabled={loading}
             className="h-9 rounded-xl border border-border-default bg-surface-panel px-3.5 text-xs font-semibold text-text-primary hover:bg-surface-subtle disabled:opacity-50 transition-colors"
           >
-            {loading ? 'Generating...' : suggestions.length > 0 ? 'Regenerate' : 'Generate suggestions'}
+            {loading
+              ? "Generating..."
+              : suggestions.length > 0
+                ? "Regenerate"
+                : "Generate suggestions"}
           </button>
 
           <div className="flex items-center gap-2">
@@ -313,7 +371,7 @@ export function AiBioModal({
                 onClick={handleCopy}
                 className="h-9 rounded-xl px-3 text-xs font-medium text-text-muted hover:bg-surface-panel hover:text-text-primary"
               >
-                {copied ? 'Copied' : 'Copy'}
+                {copied ? "Copied" : "Copy"}
               </button>
             )}
             <button
@@ -341,6 +399,6 @@ export function AiBioModal({
     </div>
   );
 
-  if (typeof document === 'undefined') return null;
+  if (typeof document === "undefined") return null;
   return createPortal(modalNode, document.body);
 }

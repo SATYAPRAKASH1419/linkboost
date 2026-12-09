@@ -1,40 +1,50 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import type { LeadReviewStatus } from '@/lib/constants/leads';
-import { LeadDirectoryView } from './directory/LeadDirectoryView';
-import { CaptureBlocksView } from './channels/CaptureBlocksView';
-import { ExportWebhooksView } from './automations/ExportWebhooksView';
-import { LeadReviewDrawer } from './shared/LeadReviewDrawer';
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import type { LeadReviewStatus } from "@/lib/constants/leads";
+import { LeadDirectoryView } from "./directory/LeadDirectoryView";
+import { CaptureBlocksView } from "./channels/CaptureBlocksView";
+import { ExportWebhooksView } from "./automations/ExportWebhooksView";
+import { LeadReviewDrawer } from "./shared/LeadReviewDrawer";
 import {
   getAllStudioBlocksPreview,
   getSampleCaptureBlocks,
   getSampleLeads,
-} from './sampleData';
-import type { AudienceTab, CaptureBlockMetric, LeadRecord } from './types';
+} from "./sampleData";
+import type { AudienceTab, CaptureBlockMetric, LeadRecord } from "./types";
 
-const IS_DEV = process.env.NODE_ENV !== 'production';
+const IS_DEV = process.env.NODE_ENV !== "production";
 
 const TAB_ITEMS: { id: AudienceTab; label: string; href: string }[] = [
-  { id: 'directory', label: 'Lead Directory', href: '/dashboard/leads' },
-  { id: 'channels', label: 'Capture Blocks', href: '/dashboard/leads?tab=channels' },
-  { id: 'automations', label: 'CSV Exports', href: '/dashboard/leads?tab=automations' },
+  { id: "directory", label: "Lead Directory", href: "/dashboard/leads" },
+  {
+    id: "channels",
+    label: "Capture Blocks",
+    href: "/dashboard/leads?tab=channels",
+  },
+  {
+    id: "automations",
+    label: "CSV Exports",
+    href: "/dashboard/leads?tab=automations",
+  },
 ];
 
 const TAB_HEADINGS: Record<AudienceTab, { title: string; subtitle: string }> = {
   directory: {
-    title: 'Lead Directory',
-    subtitle: 'Review responses from your active Studio blocks with ?src= attribution.',
+    title: "Lead Directory",
+    subtitle:
+      "Review responses from your active Studio blocks with ?src= attribution.",
   },
   channels: {
-    title: 'Capture Blocks',
-    subtitle: 'Conversion performance across the response blocks active on your live page.',
+    title: "Capture Blocks",
+    subtitle:
+      "Conversion performance across the response blocks active on your live page.",
   },
   automations: {
-    title: 'CSV Exports',
-    subtitle: 'Download segmented CSV lists from your captured audience.',
+    title: "CSV Exports",
+    subtitle: "Download segmented CSV lists from your captured audience.",
   },
 };
 
@@ -44,19 +54,21 @@ export function LeadsWorkspace({
   configuredBlocks: CaptureBlockMetric[];
 }) {
   const searchParams = useSearchParams();
-  const tabParam = searchParams.get('tab');
+  const tabParam = searchParams.get("tab");
 
   const activeTab: AudienceTab =
-    tabParam === 'channels'
-      ? 'channels'
-      : tabParam === 'automations'
-        ? 'automations'
-        : 'directory';
+    tabParam === "channels"
+      ? "channels"
+      : tabParam === "automations"
+        ? "automations"
+        : "directory";
 
   const [sampleMode, setSampleMode] = useState(false);
   const [visualizeAll, setVisualizeAll] = useState(false);
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
-  const [statusMap, setStatusMap] = useState<Record<string, LeadReviewStatus>>({});
+  const [statusMap, setStatusMap] = useState<Record<string, LeadReviewStatus>>(
+    {},
+  );
 
   const showAllBlocks = IS_DEV && visualizeAll;
 
@@ -117,16 +129,16 @@ export function LeadsWorkspace({
             aria-pressed={sampleMode}
             className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               sampleMode
-                ? 'border-brand/40 bg-brand-muted text-brand'
-                : 'border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary'
+                ? "border-brand/40 bg-brand-muted text-brand"
+                : "border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                sampleMode ? 'bg-brand' : 'bg-text-subtle'
+                sampleMode ? "bg-brand" : "bg-text-subtle"
               }`}
             />
-            {sampleMode ? 'Viewing sample data' : 'Preview sample data'}
+            {sampleMode ? "Viewing sample data" : "Preview sample data"}
           </button>
         </div>
       </div>
@@ -144,8 +156,8 @@ export function LeadsWorkspace({
               href={item.href}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 active
-                  ? 'bg-surface-card text-text-primary shadow-2xs'
-                  : 'text-text-muted hover:text-text-primary'
+                  ? "bg-surface-card text-text-primary shadow-2xs"
+                  : "text-text-muted hover:text-text-primary"
               }`}
             >
               {item.label}
@@ -154,21 +166,21 @@ export function LeadsWorkspace({
         })}
       </nav>
 
-      {activeTab === 'directory' && (
+      {activeTab === "directory" && (
         <LeadDirectoryView
           leads={leads}
           visibleBlocks={blocks}
           onSelectLead={(lead) => setSelectedLeadId(lead.id)}
         />
       )}
-      {activeTab === 'channels' && (
+      {activeTab === "channels" && (
         <CaptureBlocksView
           blocks={blocks}
           leads={leads}
           onSelectLead={(lead) => setSelectedLeadId(lead.id)}
         />
       )}
-      {activeTab === 'automations' && <ExportWebhooksView leads={leads} />}
+      {activeTab === "automations" && <ExportWebhooksView leads={leads} />}
 
       <LeadReviewDrawer
         lead={selectedLead}

@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
   subscribeTheme,
   toggleAppTheme,
-} from '@/lib/theme/themeStore';
+} from "@/lib/theme/themeStore";
 
 interface ThemeToggleProps {
-  variant?: 'icon' | 'sidebar';
+  variant?: "icon" | "sidebar";
   collapsed?: boolean;
   className?: string;
 }
 
-function SunIcon({ className = 'w-4 h-4' }: { className?: string }) {
+function SunIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
       className={className}
@@ -32,7 +32,7 @@ function SunIcon({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
-function MoonIcon({ className = 'w-4 h-4' }: { className?: string }) {
+function MoonIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
       className={className}
@@ -50,19 +50,19 @@ function MoonIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 export function ThemeToggle({
-  variant = 'icon',
+  variant = "icon",
   collapsed = false,
-  className = '',
+  className = "",
 }: ThemeToggleProps) {
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
-  const isDark = theme === 'dark';
-  const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+  const isDark = theme === "dark";
+  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
 
-  if (variant === 'sidebar') {
+  if (variant === "sidebar") {
     return (
       <button
         type="button"
@@ -71,7 +71,7 @@ export function ThemeToggle({
         aria-label={label}
         aria-pressed={isDark}
         className={`flex w-full items-center rounded-lg py-2 text-xs font-medium text-text-secondary transition-colors hover:bg-surface-panel hover:text-text-primary ${
-          collapsed ? 'justify-center px-2' : 'justify-between px-2.5'
+          collapsed ? "justify-center px-2" : "justify-between px-2.5"
         } ${className}`}
       >
         <span className="flex items-center gap-2">
@@ -86,7 +86,9 @@ export function ThemeToggle({
           <span
             aria-hidden="true"
             className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
-              isDark ? 'bg-brand justify-end' : 'bg-border-default justify-start'
+              isDark
+                ? "bg-brand justify-end"
+                : "bg-border-default justify-start"
             }`}
           >
             <span className="h-3 w-3 rounded-full bg-white shadow-xs" />
@@ -105,7 +107,11 @@ export function ThemeToggle({
       aria-pressed={isDark}
       className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-text-secondary transition-colors hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${className}`}
     >
-      {isDark ? <SunIcon className="w-4 h-4 text-brand-secondary" /> : <MoonIcon className="w-4 h-4" />}
+      {isDark ? (
+        <SunIcon className="w-4 h-4 text-brand-secondary" />
+      ) : (
+        <MoonIcon className="w-4 h-4" />
+      )}
     </button>
   );
 }

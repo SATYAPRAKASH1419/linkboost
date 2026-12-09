@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { FilterDropdown } from '../shared/FilterDropdown';
-import type { CaptureBlockMetric, LeadRecord } from '../types';
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { FilterDropdown } from "../shared/FilterDropdown";
+import type { CaptureBlockMetric, LeadRecord } from "../types";
 
 export function CaptureBlocksView({
   blocks,
@@ -14,8 +14,8 @@ export function CaptureBlocksView({
   leads: LeadRecord[];
   onSelectLead: (lead: LeadRecord) => void;
 }) {
-  const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState('all');
+  const [search, setSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState("all");
   const [expandedBlockId, setExpandedBlockId] = useState<string | null>(null);
 
   const captureTypeOptions = useMemo(() => {
@@ -24,7 +24,7 @@ export function CaptureBlocksView({
       if (!seen.has(b.kind)) seen.set(b.kind, b.kindLabel);
     }
     return [
-      { value: 'all', label: 'All live block types' },
+      { value: "all", label: "All live block types" },
       ...[...seen.entries()].map(([value, label]) => ({ value, label })),
     ];
   }, [blocks]);
@@ -32,7 +32,7 @@ export function CaptureBlocksView({
   const filteredBlocks = useMemo(() => {
     const query = search.trim().toLowerCase();
     return blocks.filter((b) => {
-      if (typeFilter !== 'all' && b.kind !== typeFilter) return false;
+      if (typeFilter !== "all" && b.kind !== typeFilter) return false;
       if (!query) return true;
       return (
         b.title.toLowerCase().includes(query) ||
@@ -106,14 +106,14 @@ export function CaptureBlocksView({
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs">
                     <div className="flex items-center gap-3 text-text-muted">
                       <span>
-                        Conv:{' '}
+                        Conv:{" "}
                         <strong className="font-mono text-text-primary">
                           {block.conversionRate}%
                         </strong>
                       </span>
                       {block.topSourceTag && (
                         <span>
-                          Top:{' '}
+                          Top:{" "}
                           <code className="font-mono text-text-primary">
                             ?src={block.topSourceTag}
                           </code>
@@ -128,7 +128,7 @@ export function CaptureBlocksView({
                       }
                       className="font-medium text-brand hover:underline"
                     >
-                      {isExpanded ? 'Hide submissions' : 'View submissions'}
+                      {isExpanded ? "Hide submissions" : "View submissions"}
                     </button>
                   </div>
 
@@ -174,7 +174,8 @@ export function CaptureBlocksView({
               No capture blocks active on your page
             </p>
             <p className="mx-auto mt-1 max-w-md text-xs text-text-muted">
-              Add a Gated PDF, Email Signup, Contact Form, or Event block in Page Studio to see per-block conversion rates here.
+              Add a Gated PDF, Email Signup, Contact Form, or Event block in
+              Page Studio to see per-block conversion rates here.
             </p>
           </div>
         )}

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useSyncExternalStore } from 'react';
-import dynamic from 'next/dynamic';
-import { EmojiStyle, Theme, type EmojiClickData } from 'emoji-picker-react';
+import { useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import { EmojiStyle, Theme, type EmojiClickData } from "emoji-picker-react";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
   subscribeTheme,
-} from '@/lib/theme/themeStore';
+} from "@/lib/theme/themeStore";
 
-const ReactEmojiPicker = dynamic(() => import('emoji-picker-react'), {
+const ReactEmojiPicker = dynamic(() => import("emoji-picker-react"), {
   ssr: false,
   loading: () => (
     <div className="h-[360px] w-full flex items-center justify-center text-xs text-stone-400">
@@ -39,7 +39,7 @@ export function EmojiPicker({ disabled = false, onSelect }: EmojiPickerProps) {
   return (
     <div className="mt-2 rounded-2xl overflow-hidden border border-stone-200 dark:border-zinc-700 shadow-xl">
       <ReactEmojiPicker
-        theme={appTheme === 'dark' ? Theme.DARK : Theme.LIGHT}
+        theme={appTheme === "dark" ? Theme.DARK : Theme.LIGHT}
         emojiStyle={EmojiStyle.NATIVE}
         onEmojiClick={handleEmojiClick}
         width="100%"

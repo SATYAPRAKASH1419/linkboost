@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface SettingsRowProps {
   label: string;
@@ -17,7 +17,7 @@ export function SettingsRow({
 }: SettingsRowProps) {
   return (
     <div
-      className={`flex gap-4 px-6 py-4 ${stacked ? 'flex-col' : 'items-center justify-between'}`}
+      className={`flex gap-4 px-6 py-4 ${stacked ? "flex-col" : "items-center justify-between"}`}
     >
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-text-primary">{label}</p>
@@ -27,7 +27,7 @@ export function SettingsRow({
           </p>
         )}
       </div>
-      <div className={stacked ? '' : 'shrink-0'}>{children}</div>
+      <div className={stacked ? "" : "shrink-0"}>{children}</div>
     </div>
   );
 }

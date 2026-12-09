@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { AnalyticsChart } from '../AnalyticsChart';
-import { EmptyStateBox } from '../shared/EmptyStateBox';
-import { formatCompact } from '../formatters';
-import { getPublicProfileUrl } from '@/lib/constants/site';
-import type { ProfileGranularity, TrendPoint } from '../types';
+import { useState } from "react";
+import { AnalyticsChart } from "../AnalyticsChart";
+import { EmptyStateBox } from "../shared/EmptyStateBox";
+import { formatCompact } from "../formatters";
+import { getPublicProfileUrl } from "@/lib/constants/site";
+import type { ProfileGranularity, TrendPoint } from "../types";
 
 const QUICK_SOURCE_TAGS = [
-  { tag: 'ig-reel', label: 'Instagram' },
-  { tag: 'yt-video', label: 'YouTube' },
-  { tag: 'wa-dm', label: 'WhatsApp' },
-  { tag: 'x-post', label: 'X' },
+  { tag: "ig-reel", label: "Instagram" },
+  { tag: "yt-video", label: "YouTube" },
+  { tag: "wa-dm", label: "WhatsApp" },
+  { tag: "x-post", label: "X" },
 ];
 
 export function ProfileTimelineSection({

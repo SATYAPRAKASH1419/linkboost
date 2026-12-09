@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useState, useSyncExternalStore } from 'react';
-import { ASSETS } from '@/lib/constants/assetConstants';
-import type { ButtonStyle } from '../EditorPhonePreview';
-import type { QrCodeSettings, ShadowStyle } from '../types';
-import { QrCodeSvg } from '../qr/QrCodeSvg';
-import { buildQrSvgString } from '../qr/qrUtils';
-import { getButtonShadowCss, isLightColor } from './previewPalettes';
+import { useState, useSyncExternalStore } from "react";
+import { ASSETS } from "@/lib/constants/assetConstants";
+import type { ButtonStyle } from "../EditorPhonePreview";
+import type { QrCodeSettings, ShadowStyle } from "../types";
+import { QrCodeSvg } from "../qr/QrCodeSvg";
+import { buildQrSvgString } from "../qr/qrUtils";
+import { getButtonShadowCss, isLightColor } from "./previewPalettes";
 
 interface QrShareFaceProps {
   username: string;
@@ -35,10 +35,10 @@ export function QrShareFace({
   textColor,
   btnBg,
   btnText,
-  buttonStyle = 'filled',
+  buttonStyle = "filled",
   cornerRadiusPx,
-  radiusClass = 'rounded-full',
-  btnShadow = 'none',
+  radiusClass = "rounded-full",
+  btnShadow = "none",
   btnShadowColor,
   isLightBg = true,
   fontFamily,
@@ -47,19 +47,22 @@ export function QrShareFace({
 }: QrShareFaceProps) {
   const [copied, setCopied] = useState(false);
 
-  const cleanHandle = username.trim() || 'username';
+  const cleanHandle = username.trim() || "username";
   const shortUrl = `crowdup.bio/${cleanHandle}`;
   const origin = useSyncExternalStore(
     () => () => {},
     () => window.location.origin,
-    () => process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio',
+    () => process.env.NEXT_PUBLIC_SITE_URL || "https://crowdup.bio",
   );
   const fullUrl = username.trim()
     ? `${origin}/${cleanHandle}`
-    : process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio';
+    : process.env.NEXT_PUBLIC_SITE_URL || "https://crowdup.bio";
 
-  const initialChar = (displayName.trim() || cleanHandle || 'L').replace(/^@/, '')[0] || 'L';
-  const cardTextColor = isLightColor(qrSettings.bgColor, true) ? '#111111' : '#FFFFFF';
+  const initialChar =
+    (displayName.trim() || cleanHandle || "L").replace(/^@/, "")[0] || "L";
+  const cardTextColor = isLightColor(qrSettings.bgColor, true)
+    ? "#111111"
+    : "#FFFFFF";
 
   async function handleCopy() {
     try {
@@ -75,13 +78,16 @@ export function QrShareFace({
     const shareText = `Check out ${displayName.trim() || `@${cleanHandle}`} on CrowdUp: ${fullUrl}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(shareText)}`,
-      '_blank',
-      'noopener,noreferrer',
+      "_blank",
+      "noopener,noreferrer",
     );
   }
 
   async function handleMore() {
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function"
+    ) {
       try {
         await navigator.share({
           title: displayName.trim() || `@${cleanHandle}`,
@@ -98,24 +104,26 @@ export function QrShareFace({
 
   function handleDownloadQr() {
     const size = 900;
-    const svg = buildQrSvgString(qrSettings, fullUrl, initialChar, { width: size });
+    const svg = buildQrSvgString(qrSettings, fullUrl, initialChar, {
+      width: size,
+    });
     const img = new Image();
     img.onload = () => {
-      const canvas = document.createElement('canvas');
+      const canvas = document.createElement("canvas");
       canvas.width = size;
       canvas.height = size;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext("2d");
       if (!ctx) return;
       ctx.drawImage(img, 0, 0, size, size);
       canvas.toBlob((blob) => {
         if (!blob) return;
         const objectUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = objectUrl;
         a.download = `${cleanHandle}-qr.png`;
         a.click();
         URL.revokeObjectURL(objectUrl);
-      }, 'image/png');
+      }, "image/png");
     };
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
@@ -125,44 +133,44 @@ export function QrShareFace({
 
   const shadowCss = getButtonShadowCss(btnShadow, btnShadowColor || textColor);
   const themedBtnStyle: React.CSSProperties =
-    buttonStyle === 'outline'
+    buttonStyle === "outline"
       ? {
-          backgroundColor: 'transparent',
+          backgroundColor: "transparent",
           color: textColor,
           borderColor: textColor,
-          borderWidth: '1.5px',
-          borderStyle: 'solid',
+          borderWidth: "1.5px",
+          borderStyle: "solid",
           ...(cornerRadiusPx ? { borderRadius: cornerRadiusPx } : {}),
           ...(shadowCss ? { boxShadow: shadowCss } : {}),
         }
-      : buttonStyle === 'soft'
+      : buttonStyle === "soft"
         ? {
             backgroundColor: isLightBg
-              ? 'rgba(24, 24, 27, 0.08)'
-              : 'rgba(255, 255, 255, 0.14)',
+              ? "rgba(24, 24, 27, 0.08)"
+              : "rgba(255, 255, 255, 0.14)",
             color: textColor,
-            borderColor: 'transparent',
+            borderColor: "transparent",
             ...(cornerRadiusPx ? { borderRadius: cornerRadiusPx } : {}),
             ...(shadowCss ? { boxShadow: shadowCss } : {}),
           }
         : {
             backgroundColor: btnBg,
             color: btnText,
-            borderColor: 'transparent',
+            borderColor: "transparent",
             ...(cornerRadiusPx ? { borderRadius: cornerRadiusPx } : {}),
             ...(shadowCss ? { boxShadow: shadowCss } : {}),
           };
 
   const frostedPillClass = `z-20 grid h-9 w-9 place-items-center rounded-full backdrop-blur-md border transition-transform ${
     isLightBg
-      ? 'bg-black/5 border-black/10 text-[#111111]'
-      : 'bg-black/30 border-white/15 text-white'
+      ? "bg-black/5 border-black/10 text-[#111111]"
+      : "bg-black/30 border-white/15 text-white"
   }`;
 
   return (
     <div
       className={`relative z-10 flex h-full w-full flex-col items-center overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-center ${
-        compact ? 'px-5 pt-14 pb-6' : 'px-6 pt-16 pb-10 justify-center'
+        compact ? "px-5 pt-14 pb-6" : "px-6 pt-16 pb-10 justify-center"
       }`}
       style={{
         ...bgStyle,
@@ -170,9 +178,14 @@ export function QrShareFace({
         fontFamily,
       }}
     >
-      <span aria-hidden="true" className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}>
+      <span
+        aria-hidden="true"
+        className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}
+      >
         <img
-          src={isLightBg ? ASSETS.brand.symbolCranberry : ASSETS.brand.symbolWhite}
+          src={
+            isLightBg ? ASSETS.brand.symbolCranberry : ASSETS.brand.symbolWhite
+          }
           alt=""
           className="h-3.5 w-auto"
         />
@@ -200,14 +213,16 @@ export function QrShareFace({
 
       <h2
         className={`font-semibold tracking-tight ${
-          compact ? 'text-[22px] leading-tight mb-3.5' : 'text-[28px] leading-tight mb-5'
+          compact
+            ? "text-[22px] leading-tight mb-3.5"
+            : "text-[28px] leading-tight mb-5"
         }`}
       >
         Share my page
       </h2>
 
       <div
-        className={`w-full ${compact ? 'max-w-[200px]' : 'max-w-[280px]'} rounded-[24px] p-3.5 shadow-[0_24px_48px_-22px_rgba(0,0,0,0.55)]`}
+        className={`w-full ${compact ? "max-w-[200px]" : "max-w-[280px]"} rounded-[24px] p-3.5 shadow-[0_24px_48px_-22px_rgba(0,0,0,0.55)]`}
         style={{
           backgroundColor: qrSettings.bgColor,
           color: cardTextColor,
@@ -233,26 +248,28 @@ export function QrShareFace({
       </p>
 
       {showShareActions && (
-        <div className={`flex w-full gap-1.5 ${compact ? 'max-w-[224px]' : 'max-w-[300px]'}`}>
+        <div
+          className={`flex w-full gap-1.5 ${compact ? "max-w-[224px]" : "max-w-[300px]"}`}
+        >
           <button
             type="button"
             onClick={handleCopy}
             className={`flex-1 whitespace-nowrap py-2 px-2 ${
-              compact ? 'text-[10.5px]' : 'text-[12px]'
+              compact ? "text-[10.5px]" : "text-[12px]"
             } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-              cornerRadiusPx ? '' : radiusClass
+              cornerRadiusPx ? "" : radiusClass
             }`}
             style={themedBtnStyle}
           >
-            {copied ? 'Copied!' : 'Copy link'}
+            {copied ? "Copied!" : "Copy link"}
           </button>
           <button
             type="button"
             onClick={handleWhatsApp}
             className={`flex-1 whitespace-nowrap py-2 px-2 ${
-              compact ? 'text-[10.5px]' : 'text-[12px]'
+              compact ? "text-[10.5px]" : "text-[12px]"
             } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-              cornerRadiusPx ? '' : radiusClass
+              cornerRadiusPx ? "" : radiusClass
             }`}
             style={themedBtnStyle}
           >
@@ -262,9 +279,9 @@ export function QrShareFace({
             type="button"
             onClick={handleMore}
             className={`flex-1 whitespace-nowrap py-2 px-2 ${
-              compact ? 'text-[10.5px]' : 'text-[12px]'
+              compact ? "text-[10.5px]" : "text-[12px]"
             } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-              cornerRadiusPx ? '' : radiusClass
+              cornerRadiusPx ? "" : radiusClass
             }`}
             style={themedBtnStyle}
           >
@@ -278,9 +295,9 @@ export function QrShareFace({
           type="button"
           onClick={handleDownloadQr}
           className={`mt-2 inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap py-2 px-3 ${
-            compact ? 'max-w-[224px] text-[11px]' : 'max-w-[300px] text-[12px]'
+            compact ? "max-w-[224px] text-[11px]" : "max-w-[300px] text-[12px]"
           } font-bold shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-            cornerRadiusPx ? '' : radiusClass
+            cornerRadiusPx ? "" : radiusClass
           }`}
           style={themedBtnStyle}
         >

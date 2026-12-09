@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { AnalyticsChart } from '../AnalyticsChart';
-import { EmptyStateBox } from '../shared/EmptyStateBox';
-import { formatCompact, formatINR } from '../formatters';
-import type { GrowthAnalyticsData, GrowthTrendGranularity } from '../types';
+import { useState } from "react";
+import Link from "next/link";
+import { AnalyticsChart } from "../AnalyticsChart";
+import { EmptyStateBox } from "../shared/EmptyStateBox";
+import { formatCompact, formatINR } from "../formatters";
+import type { GrowthAnalyticsData, GrowthTrendGranularity } from "../types";
 
 export function GrowthTrendSection({ data }: { data: GrowthAnalyticsData }) {
   const [granularity, setGranularity] =
-    useState<GrowthTrendGranularity>('daily');
+    useState<GrowthTrendGranularity>("daily");
 
   const trendPoints = data.trend[granularity];
 
@@ -26,15 +26,15 @@ export function GrowthTrendSection({ data }: { data: GrowthAnalyticsData }) {
         </div>
 
         <div className="inline-flex rounded-lg border border-border-subtle bg-surface-panel p-0.5 text-xs font-medium">
-          {(['daily', 'weekly', 'monthly'] as const).map((item) => (
+          {(["daily", "weekly", "monthly"] as const).map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => setGranularity(item)}
               className={`rounded-md px-3 py-1.5 capitalize transition-colors ${
                 granularity === item
-                  ? 'bg-surface-card text-text-primary shadow-xs'
-                  : 'text-text-muted hover:text-text-primary'
+                  ? "bg-surface-card text-text-primary shadow-xs"
+                  : "text-text-muted hover:text-text-primary"
               }`}
             >
               {item}

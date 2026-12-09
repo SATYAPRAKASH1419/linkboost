@@ -1,5 +1,5 @@
-import { formatCompact, formatINR } from '../formatters';
-import type { GrowthAnalyticsData, MomentumMetric } from '../types';
+import { formatCompact, formatINR } from "../formatters";
+import type { GrowthAnalyticsData, MomentumMetric } from "../types";
 
 function MomentumCard({
   title,
@@ -28,11 +28,11 @@ function MomentumCard({
         <span
           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
             isPositive
-              ? 'bg-emerald-50 text-emerald-700'
-              : 'bg-surface-panel text-text-muted'
+              ? "bg-emerald-50 text-emerald-700"
+              : "bg-surface-panel text-text-muted"
           }`}
         >
-          {isPositive ? '↑' : '→'} {metric.deltaPercent.toFixed(1)}%
+          {isPositive ? "↑" : "→"} {metric.deltaPercent.toFixed(1)}%
         </span>
       </div>
 

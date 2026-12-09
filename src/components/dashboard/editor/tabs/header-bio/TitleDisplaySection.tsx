@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import { ColorPill } from '../../ui/EditorIcons';
-import type { LogoAlignment, TitleStyle } from '../../types';
-import { ToggleSwitch } from './HeaderBioWireframes';
+import { useRef, useState } from "react";
+import { ColorPill } from "../../ui/EditorIcons";
+import type { LogoAlignment, TitleStyle } from "../../types";
+import { ToggleSwitch } from "./HeaderBioWireframes";
 
 interface TitleDisplaySectionProps {
   displayName: string;
@@ -49,21 +49,23 @@ export function TitleDisplaySection({
 
   function handleLogoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    e.target.value = '';
+    e.target.value = "";
     if (!file) return;
     setLogoUploadError(null);
-    const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+    const allowed = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
     if (!allowed.includes(file.type)) {
-      setLogoUploadError('Unsupported logo format. Use PNG, SVG, JPG, or WebP.');
+      setLogoUploadError(
+        "Unsupported logo format. Use PNG, SVG, JPG, or WebP.",
+      );
       return;
     }
     if (file.size > 3 * 1024 * 1024) {
-      setLogoUploadError('Logo file exceeds 3 MB.');
+      setLogoUploadError("Logo file exceeds 3 MB.");
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') onTitleLogoChange(reader.result);
+      if (typeof reader.result === "string") onTitleLogoChange(reader.result);
     };
     reader.readAsDataURL(file);
   }
@@ -79,10 +81,12 @@ export function TitleDisplaySection({
           role="radiogroup"
           aria-label="Title style"
         >
-          {([
-            { id: 'text', label: 'Text' },
-            { id: 'logo', label: 'Wordmark' },
-          ] as const).map((opt) => {
+          {(
+            [
+              { id: "text", label: "Text" },
+              { id: "logo", label: "Wordmark" },
+            ] as const
+          ).map((opt) => {
             const active = titleStyle === opt.id;
             return (
               <button
@@ -93,8 +97,8 @@ export function TitleDisplaySection({
                 onClick={() => onTitleStyleChange(opt.id)}
                 className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer transition-colors ${
                   active
-                    ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                    ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                    : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                 }`}
               >
                 {opt.label}
@@ -104,7 +108,7 @@ export function TitleDisplaySection({
         </div>
       </div>
 
-      {titleStyle === 'text' ? (
+      {titleStyle === "text" ? (
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs text-stone-700 dark:text-zinc-300">
@@ -117,12 +121,19 @@ export function TitleDisplaySection({
             />
           </div>
 
-          <ColorPill hex={titleColor} label="Title ink color" onChange={onTitleColorChange} />
+          <ColorPill
+            hex={titleColor}
+            label="Title ink color"
+            onChange={onTitleColorChange}
+          />
         </div>
       ) : (
         <div className="space-y-3">
           {logoUploadError && (
-            <p role="alert" className="rounded-xl border border-brand/30 bg-blush/50 px-3 py-2 text-xs text-brand">
+            <p
+              role="alert"
+              className="rounded-xl border border-brand/30 bg-blush/50 px-3 py-2 text-xs text-brand"
+            >
               {logoUploadError}
             </p>
           )}
@@ -132,18 +143,22 @@ export function TitleDisplaySection({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={titleLogoUrl}
-                  alt={titleLogoAlt || 'Wordmark preview'}
+                  alt={titleLogoAlt || "Wordmark preview"}
                   className="max-h-8 max-w-full object-contain"
                 />
               ) : (
-                <span className="text-[11px] font-medium text-text-subtle">No logo</span>
+                <span className="text-[11px] font-medium text-text-subtle">
+                  No logo
+                </span>
               )}
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-text-primary">
-                {titleLogoUrl ? 'Wordmark uploaded' : 'Upload wordmark or logo'}
+                {titleLogoUrl ? "Wordmark uploaded" : "Upload wordmark or logo"}
               </p>
-              <p className="text-[11px] text-text-muted">Transparent PNG or SVG works best.</p>
+              <p className="text-[11px] text-text-muted">
+                Transparent PNG or SVG works best.
+              </p>
             </div>
             <input
               ref={logoInputRef}
@@ -159,7 +174,7 @@ export function TitleDisplaySection({
                 onClick={() => logoInputRef.current?.click()}
                 className="h-8 rounded-lg border border-border-default bg-surface-panel px-2.5 text-xs font-medium text-text-primary hover:bg-surface-subtle"
               >
-                {titleLogoUrl ? 'Replace' : 'Upload'}
+                {titleLogoUrl ? "Replace" : "Upload"}
               </button>
               {titleLogoUrl && (
                 <button
@@ -177,7 +192,9 @@ export function TitleDisplaySection({
             <div className="space-y-3 rounded-xl border border-border-subtle bg-surface-card p-3">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-text-secondary">Show logo</span>
+                  <span className="text-xs font-medium text-text-secondary">
+                    Show logo
+                  </span>
                   <ToggleSwitch
                     checked={showTitleLogo}
                     label="Show wordmark logo"
@@ -196,7 +213,9 @@ export function TitleDisplaySection({
                     max={180}
                     step={5}
                     value={titleLogoWidth}
-                    onChange={(e) => onTitleLogoWidthChange(Number(e.target.value))}
+                    onChange={(e) =>
+                      onTitleLogoWidthChange(Number(e.target.value))
+                    }
                     aria-label="Logo width"
                     className="w-full accent-ink cursor-pointer"
                   />
@@ -205,15 +224,15 @@ export function TitleDisplaySection({
                 <div className="space-y-1">
                   <p className="text-[11px] text-text-muted">Alignment</p>
                   <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
-                    {(['left', 'center', 'right'] as const).map((align) => (
+                    {(["left", "center", "right"] as const).map((align) => (
                       <button
                         key={align}
                         type="button"
                         onClick={() => onTitleLogoAlignChange(align)}
                         className={`rounded-md py-1 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
                           titleLogoAlign === align
-                            ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                            : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                            ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                            : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                         }`}
                       >
                         {align}
@@ -224,7 +243,10 @@ export function TitleDisplaySection({
               </div>
 
               <div>
-                <label htmlFor="logo-alt-text" className="block text-[11px] font-medium text-text-muted mb-1">
+                <label
+                  htmlFor="logo-alt-text"
+                  className="block text-[11px] font-medium text-text-muted mb-1"
+                >
                   Accessible alt text
                 </label>
                 <input
@@ -233,7 +255,7 @@ export function TitleDisplaySection({
                   maxLength={60}
                   value={titleLogoAlt}
                   onChange={(e) => onTitleLogoAltChange(e.target.value)}
-                  placeholder={displayName.trim() || 'Brand wordmark'}
+                  placeholder={displayName.trim() || "Brand wordmark"}
                   className="w-full h-8 rounded-lg border border-border-default bg-surface-panel/40 px-2.5 text-xs text-text-primary focus:border-ink focus:bg-surface-card focus:outline-none"
                 />
               </div>

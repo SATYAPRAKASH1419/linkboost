@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import type { TrendPoint } from './types';
+import { useState } from "react";
+import type { TrendPoint } from "./types";
 
 interface AnalyticsChartProps {
   data: TrendPoint[];
@@ -16,8 +16,8 @@ export function AnalyticsChart({
   data,
   primaryLabel,
   secondaryLabel,
-  formatPrimary = (v) => v.toLocaleString('en-IN'),
-  formatSecondary = (v) => v.toLocaleString('en-IN'),
+  formatPrimary = (v) => v.toLocaleString("en-IN"),
+  formatSecondary = (v) => v.toLocaleString("en-IN"),
   height = 220,
 }: AnalyticsChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -38,20 +38,28 @@ export function AnalyticsChart({
   const maxSecondary = Math.max(1, ...data.map((d) => d.secondary));
 
   const getX = (index: number) =>
-    data.length === 1 ? padLeft + plotW / 2 : padLeft + (index / (data.length - 1)) * plotW;
+    data.length === 1
+      ? padLeft + plotW / 2
+      : padLeft + (index / (data.length - 1)) * plotW;
 
-  const getPrimaryY = (val: number) => padTop + plotH - (val / maxPrimary) * plotH;
-  const getSecondaryY = (val: number) => padTop + plotH - (val / maxSecondary) * (plotH * 0.78);
+  const getPrimaryY = (val: number) =>
+    padTop + plotH - (val / maxPrimary) * plotH;
+  const getSecondaryY = (val: number) =>
+    padTop + plotH - (val / maxSecondary) * (plotH * 0.78);
 
-  const primaryPoints = data.map((d, i) => `${getX(i)},${getPrimaryY(d.primary)}`).join(' ');
-  const secondaryPoints = data.map((d, i) => `${getX(i)},${getSecondaryY(d.secondary)}`).join(' ');
+  const primaryPoints = data
+    .map((d, i) => `${getX(i)},${getPrimaryY(d.primary)}`)
+    .join(" ");
+  const secondaryPoints = data
+    .map((d, i) => `${getX(i)},${getSecondaryY(d.secondary)}`)
+    .join(" ");
 
   const areaPath = [
     `M ${getX(0)},${padTop + plotH}`,
     ...data.map((d, i) => `L ${getX(i)},${getPrimaryY(d.primary)}`),
     `L ${getX(data.length - 1)},${padTop + plotH}`,
-    'Z',
-  ].join(' ');
+    "Z",
+  ].join(" ");
 
   const activePoint = hoveredIdx !== null ? data[hoveredIdx] : null;
 
@@ -71,10 +79,15 @@ export function AnalyticsChart({
 
         {activePoint && (
           <div className="flex items-center gap-3 rounded-md border border-border-subtle bg-surface-panel px-2.5 py-1 font-mono text-[11px] tabular-nums">
-            <span className="font-semibold text-text-primary">{activePoint.label}</span>
-            <span className="text-brand">{formatPrimary(activePoint.primary)}</span>
+            <span className="font-semibold text-text-primary">
+              {activePoint.label}
+            </span>
+            <span className="text-brand">
+              {formatPrimary(activePoint.primary)}
+            </span>
             <span className="text-text-secondary">
-              {formatSecondary(activePoint.secondary)} {secondaryLabel.toLowerCase()}
+              {formatSecondary(activePoint.secondary)}{" "}
+              {secondaryLabel.toLowerCase()}
             </span>
           </div>
         )}
@@ -88,8 +101,16 @@ export function AnalyticsChart({
       >
         <defs>
           <linearGradient id="lb-analytics-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--color-brand)" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="var(--color-brand)" stopOpacity="0.01" />
+            <stop
+              offset="0%"
+              stopColor="var(--color-brand)"
+              stopOpacity="0.18"
+            />
+            <stop
+              offset="100%"
+              stopColor="var(--color-brand)"
+              stopOpacity="0.01"
+            />
           </linearGradient>
         </defs>
 
@@ -104,7 +125,7 @@ export function AnalyticsChart({
               x2={width - padRight}
               y2={y}
               stroke="var(--color-border-subtle)"
-              strokeDasharray={ratio === 1 ? undefined : '3 3'}
+              strokeDasharray={ratio === 1 ? undefined : "3 3"}
             />
           );
         })}

@@ -1,6 +1,6 @@
-import { Eye, MousePointerClick, TrendingUp, Users } from 'lucide-react';
-import { formatCompact, formatINR } from '../formatters';
-import type { ProfileAnalyticsData } from '../types';
+import { Eye, MousePointerClick, TrendingUp, Users } from "lucide-react";
+import { formatCompact, formatINR } from "../formatters";
+import type { ProfileAnalyticsData } from "../types";
 
 export function ProfilePulseStrip({
   username,
@@ -24,7 +24,7 @@ export function ProfilePulseStrip({
           {formatCompact(data.views)}
         </p>
         <p className="mt-1 text-xs text-text-muted">
-          Visits to /{username || 'your-handle'}
+          Visits to /{username || "your-handle"}
         </p>
       </div>
 
@@ -57,9 +57,7 @@ export function ProfilePulseStrip({
         <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-text-primary tabular-nums">
           {data.ctr}%
         </p>
-        <p className="mt-1 text-xs text-text-muted">
-          Clicks per profile visit
-        </p>
+        <p className="mt-1 text-xs text-text-muted">Clicks per profile visit</p>
       </div>
 
       <div className="rounded-xl border border-border-subtle bg-surface-card p-5">

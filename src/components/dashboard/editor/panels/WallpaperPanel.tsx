@@ -1,21 +1,21 @@
 // ─── Wallpaper sub-panel ──────────────────────────────────────────────────────
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Upload } from 'lucide-react';
-import { ColorPill } from '../ui/EditorIcons';
-import { WallpaperMediaModal } from '../ui/WallpaperMediaModal';
-import { buildWallpaperBackground } from '../preview/previewPalettes';
+import { useState } from "react";
+import Link from "next/link";
+import { Upload } from "lucide-react";
+import { ColorPill } from "../ui/EditorIcons";
+import { WallpaperMediaModal } from "../ui/WallpaperMediaModal";
+import { buildWallpaperBackground } from "../preview/previewPalettes";
 import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-} from './themeConstants';
+} from "./themeConstants";
 import type {
   DesignState,
   DesignSetters,
   UserPlan,
   WallpaperStyle,
-} from '../types';
+} from "../types";
 import {
   AMBIENT_WALLPAPER_PRESETS,
   EDITORIAL_WALLPAPER_PLATES,
@@ -24,7 +24,7 @@ import {
   WALLPAPER_SWATCHES,
   getContrastRatio,
   pickAccessibleTextColor,
-} from './themeUtils';
+} from "./themeUtils";
 
 interface Props {
   state: DesignState;
@@ -32,27 +32,36 @@ interface Props {
   userPlan?: UserPlan;
 }
 
-const WALLPAPER_STYLES: { id: WallpaperStyle; label: string; isPro?: boolean }[] = [
-  { id: 'fill', label: 'Solid Matte' },
-  { id: 'gradient', label: 'Silk Wash' },
-  { id: 'blur', label: 'Ambient Blur' },
-  { id: 'pattern', label: 'Pattern' },
-  { id: 'image', label: 'Editorial Art', isPro: true },
-  { id: 'video', label: 'Video Loop', isPro: true },
+const WALLPAPER_STYLES: {
+  id: WallpaperStyle;
+  label: string;
+  isPro?: boolean;
+}[] = [
+  { id: "fill", label: "Solid Matte" },
+  { id: "gradient", label: "Silk Wash" },
+  { id: "blur", label: "Ambient Blur" },
+  { id: "pattern", label: "Pattern" },
+  { id: "image", label: "Editorial Art", isPro: true },
+  { id: "video", label: "Video Loop", isPro: true },
 ];
 
 const GRADIENT_ANGLES = [
-  { angle: 145, label: 'Diagonal' },
-  { angle: 180, label: 'Top → Bottom' },
-  { angle: 90, label: 'Left → Right' },
-  { angle: 45, label: 'Upward' },
+  { angle: 145, label: "Diagonal" },
+  { angle: 180, label: "Top → Bottom" },
+  { angle: 90, label: "Left → Right" },
+  { angle: 45, label: "Upward" },
 ];
 
-export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
-  const [mediaModalType, setMediaModalType] = useState<'image' | 'video' | null>(null);
+export function WallpaperPanel({ state, setters, userPlan = "free" }: Props) {
+  const [mediaModalType, setMediaModalType] = useState<
+    "image" | "video" | null
+  >(null);
 
   const transform = state.wallpaperTransform ?? DEFAULT_WALLPAPER_TRANSFORM;
-  const options = { ...DEFAULT_WALLPAPER_OPTIONS, ...(state.wallpaperOptions ?? {}) };
+  const options = {
+    ...DEFAULT_WALLPAPER_OPTIONS,
+    ...(state.wallpaperOptions ?? {}),
+  };
 
   function ensureReadableTextForBg(bgHex: string) {
     const ratio = getContrastRatio(state.pageTextColor, bgHex);
@@ -69,23 +78,24 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
   }
 
   function ensureReadableMediaText() {
-    const ratio = getContrastRatio(state.pageTextColor, '#18181B');
+    const ratio = getContrastRatio(state.pageTextColor, "#18181B");
     if (ratio !== null && ratio < 4.5) {
-      setters.setPageTextColor('#FFFFFF');
-      setters.setTitleColor('#FFFFFF');
+      setters.setPageTextColor("#FFFFFF");
+      setters.setTitleColor("#FFFFFF");
     }
   }
 
   function handleSelectWallpaperStyle(id: WallpaperStyle) {
     setters.setWallpaperStyle(id);
-    if (id === 'image' || id === 'video') {
+    if (id === "image" || id === "video") {
       ensureReadableMediaText();
       setMediaModalType(id);
     }
   }
 
   const isPreviewingProMedia =
-    userPlan !== 'pro' && (state.wallpaperStyle === 'image' || state.wallpaperStyle === 'video');
+    userPlan !== "pro" &&
+    (state.wallpaperStyle === "image" || state.wallpaperStyle === "video");
 
   return (
     <div className="space-y-5">
@@ -104,8 +114,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
                 onClick={() => handleSelectWallpaperStyle(s.id)}
                 className={`relative py-2.5 px-2 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
                   active
-                    ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
-                    : 'border-stone-200 dark:border-zinc-800 text-stone-600 dark:text-zinc-400 hover:border-stone-400'
+                    ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
+                    : "border-stone-200 dark:border-zinc-800 text-stone-600 dark:text-zinc-400 hover:border-stone-400"
                 }`}
               >
                 <span>{s.label}</span>
@@ -121,7 +131,7 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
       </div>
 
       {/* Gradient Presets & Color Controls */}
-      {state.wallpaperStyle === 'gradient' && (
+      {state.wallpaperStyle === "gradient" && (
         <div className="pt-4 border-t border-stone-200/80 dark:border-zinc-800 space-y-4">
           <div>
             <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200 mb-2">
@@ -131,7 +141,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
               {GRADIENT_WALLPAPER_PRESETS.map((preset) => {
                 const active =
                   state.bgColor.toUpperCase() === preset.start.toUpperCase() &&
-                  options.gradientEndColor.toUpperCase() === preset.end.toUpperCase();
+                  options.gradientEndColor.toUpperCase() ===
+                    preset.end.toUpperCase();
                 return (
                   <button
                     key={preset.name}
@@ -146,8 +157,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
                     }}
                     className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
-                        : 'border-stone-200 dark:border-zinc-800 hover:border-rose-500 text-stone-700 dark:text-zinc-300'
+                        ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
+                        : "border-stone-200 dark:border-zinc-800 hover:border-rose-500 text-stone-700 dark:text-zinc-300"
                     }`}
                   >
                     <span
@@ -166,26 +177,42 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
           <div className="divide-y divide-stone-200/70 dark:divide-zinc-800">
             <div className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">Top tone</p>
-                <p className="text-[11px] text-stone-500 dark:text-zinc-400">Starting wash color</p>
+                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">
+                  Top tone
+                </p>
+                <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  Starting wash color
+                </p>
               </div>
-              <ColorPill hex={state.bgColor} label="Gradient start color" onChange={handleBackgroundSelect} />
+              <ColorPill
+                hex={state.bgColor}
+                label="Gradient start color"
+                onChange={handleBackgroundSelect}
+              />
             </div>
             <div className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">Bottom tone</p>
-                <p className="text-[11px] text-stone-500 dark:text-zinc-400">Ending wash color</p>
+                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">
+                  Bottom tone
+                </p>
+                <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  Ending wash color
+                </p>
               </div>
               <ColorPill
                 hex={options.gradientEndColor}
                 label="Gradient end color"
-                onChange={(c) => setters.setWallpaperOptions?.({ gradientEndColor: c })}
+                onChange={(c) =>
+                  setters.setWallpaperOptions?.({ gradientEndColor: c })
+                }
               />
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200 mb-2">Direction</p>
+            <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200 mb-2">
+              Direction
+            </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               {GRADIENT_ANGLES.map((a) => {
                 const active = options.gradientAngle === a.angle;
@@ -193,11 +220,13 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
                   <button
                     key={a.angle}
                     type="button"
-                    onClick={() => setters.setWallpaperOptions?.({ gradientAngle: a.angle })}
+                    onClick={() =>
+                      setters.setWallpaperOptions?.({ gradientAngle: a.angle })
+                    }
                     className={`rounded-xl border px-2 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'border-stone-900 bg-stone-900 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-900'
-                        : 'border-stone-200 dark:border-zinc-800 text-stone-600 dark:text-zinc-400 hover:border-stone-400'
+                        ? "border-stone-900 bg-stone-900 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-900"
+                        : "border-stone-200 dark:border-zinc-800 text-stone-600 dark:text-zinc-400 hover:border-stone-400"
                     }`}
                   >
                     {a.label}
@@ -210,7 +239,7 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
       )}
 
       {/* Ambient Blur Presets & Dual Orb Colors */}
-      {state.wallpaperStyle === 'blur' && (
+      {state.wallpaperStyle === "blur" && (
         <div className="space-y-3 pt-4 border-t border-stone-200/80 dark:border-zinc-800">
           <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
             Ambient orb atmospheres
@@ -219,8 +248,10 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
             {AMBIENT_WALLPAPER_PRESETS.map((preset) => {
               const active =
                 state.bgColor.toUpperCase() === preset.base.toUpperCase() &&
-                options.ambientColor1.toUpperCase() === preset.orb1.toUpperCase() &&
-                options.ambientColor2.toUpperCase() === preset.orb2.toUpperCase();
+                options.ambientColor1.toUpperCase() ===
+                  preset.orb1.toUpperCase() &&
+                options.ambientColor2.toUpperCase() ===
+                  preset.orb2.toUpperCase();
               return (
                 <button
                   key={preset.name}
@@ -235,8 +266,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
                   }}
                   className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
-                      : 'border-stone-200 dark:border-zinc-800 hover:border-rose-500 text-stone-700 dark:text-zinc-300'
+                      ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
+                      : "border-stone-200 dark:border-zinc-800 hover:border-rose-500 text-stone-700 dark:text-zinc-300"
                   }`}
                 >
                   <span
@@ -253,24 +284,36 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
           <div className="divide-y divide-stone-200/70 dark:divide-zinc-800">
             <div className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">Glow orb 1</p>
-                <p className="text-[11px] text-stone-500 dark:text-zinc-400">Top-left atmospheric wash</p>
+                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">
+                  Glow orb 1
+                </p>
+                <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  Top-left atmospheric wash
+                </p>
               </div>
               <ColorPill
                 hex={options.ambientColor1}
                 label="Ambient orb 1 color"
-                onChange={(c) => setters.setWallpaperOptions?.({ ambientColor1: c })}
+                onChange={(c) =>
+                  setters.setWallpaperOptions?.({ ambientColor1: c })
+                }
               />
             </div>
             <div className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">Glow orb 2</p>
-                <p className="text-[11px] text-stone-500 dark:text-zinc-400">Bottom-right atmospheric wash</p>
+                <p className="text-xs font-medium text-stone-800 dark:text-zinc-200">
+                  Glow orb 2
+                </p>
+                <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+                  Bottom-right atmospheric wash
+                </p>
               </div>
               <ColorPill
                 hex={options.ambientColor2}
                 label="Ambient orb 2 color"
-                onChange={(c) => setters.setWallpaperOptions?.({ ambientColor2: c })}
+                onChange={(c) =>
+                  setters.setWallpaperOptions?.({ ambientColor2: c })
+                }
               />
             </div>
           </div>
@@ -278,36 +321,47 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
       )}
 
       {/* Pattern Picker + Opacity, Color & Spacing */}
-      {state.wallpaperStyle === 'pattern' && (
+      {state.wallpaperStyle === "pattern" && (
         <div className="rounded-xl border border-border-subtle bg-surface-panel/40 p-3.5 space-y-3.5">
           <div>
-            <p className="text-xs font-semibold text-text-primary mb-2">Pattern style</p>
+            <p className="text-xs font-semibold text-text-primary mb-2">
+              Pattern style
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {PATTERN_OPTIONS.map((pat) => {
                 const active = options.patternType === pat.id;
                 const patThumb = buildWallpaperBackground(
-                  'pattern',
+                  "pattern",
                   state.bgColor,
                   state.bgColor,
                   state.btnColor,
-                  { ...options, patternType: pat.id, patternOpacity: Math.max(20, options.patternOpacity), patternSize: 12 },
+                  {
+                    ...options,
+                    patternType: pat.id,
+                    patternOpacity: Math.max(20, options.patternOpacity),
+                    patternSize: 12,
+                  },
                 );
                 return (
                   <button
                     key={pat.id}
                     type="button"
-                    onClick={() => setters.setWallpaperOptions?.({ patternType: pat.id })}
+                    onClick={() =>
+                      setters.setWallpaperOptions?.({ patternType: pat.id })
+                    }
                     className={`rounded-xl border p-1.5 text-center transition-colors cursor-pointer ${
                       active
-                        ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30'
-                        : 'border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400'
+                        ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30"
+                        : "border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-stone-400"
                     }`}
                   >
                     <div
                       className="h-9 rounded-lg border border-black/10 mb-1"
                       style={patThumb}
                     />
-                    <span className="text-[10.5px] font-medium text-text-primary">{pat.label}</span>
+                    <span className="text-[10.5px] font-medium text-text-primary">
+                      {pat.label}
+                    </span>
                   </button>
                 );
               })}
@@ -315,20 +369,29 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-subtle">
-            <span className="text-xs font-semibold text-text-primary">Pattern color</span>
+            <span className="text-xs font-semibold text-text-primary">
+              Pattern color
+            </span>
             <ColorPill
               hex={options.patternColor}
               label="Pattern color"
-              onChange={(c) => setters.setWallpaperOptions?.({ patternColor: c })}
+              onChange={(c) =>
+                setters.setWallpaperOptions?.({ patternColor: c })
+              }
             />
           </div>
 
           <div className="space-y-1.5 pt-2 border-t border-border-subtle">
             <div className="flex items-center justify-between text-xs">
-              <label htmlFor="wp-pattern-opacity" className="font-semibold text-text-primary">
+              <label
+                htmlFor="wp-pattern-opacity"
+                className="font-semibold text-text-primary"
+              >
                 Pattern opacity ({options.patternOpacity}%)
               </label>
-              <span className="text-[11px] text-text-muted">Subtle to bold</span>
+              <span className="text-[11px] text-text-muted">
+                Subtle to bold
+              </span>
             </div>
             <input
               id="wp-pattern-opacity"
@@ -338,7 +401,9 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
               step={1}
               value={options.patternOpacity}
               onChange={(e) =>
-                setters.setWallpaperOptions?.({ patternOpacity: parseInt(e.target.value, 10) })
+                setters.setWallpaperOptions?.({
+                  patternOpacity: parseInt(e.target.value, 10),
+                })
               }
               className="w-full accent-ink cursor-pointer"
             />
@@ -346,7 +411,10 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <label htmlFor="wp-pattern-size" className="font-semibold text-text-primary">
+              <label
+                htmlFor="wp-pattern-size"
+                className="font-semibold text-text-primary"
+              >
                 Pattern spacing ({options.patternSize}px)
               </label>
               <span className="text-[11px] text-text-muted">Density</span>
@@ -359,7 +427,9 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
               step={2}
               value={options.patternSize}
               onChange={(e) =>
-                setters.setWallpaperOptions?.({ patternSize: parseInt(e.target.value, 10) })
+                setters.setWallpaperOptions?.({
+                  patternSize: parseInt(e.target.value, 10),
+                })
               }
               className="w-full accent-ink cursor-pointer"
             />
@@ -368,7 +438,7 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
       )}
 
       {/* Curated Editorial Plates for Image Wallpaper */}
-      {state.wallpaperStyle === 'image' && (
+      {state.wallpaperStyle === "image" && (
         <div className="space-y-3 pt-4 border-t border-stone-200/80 dark:border-zinc-800">
           <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
             Curated editorial plates
@@ -383,8 +453,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
                   onClick={() => setters.setWallpaperImageUrl?.(plate.src)}
                   className={`group overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
                     active
-                      ? 'border-rose-600 ring-1 ring-rose-600/30'
-                      : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400'
+                      ? "border-rose-600 ring-1 ring-rose-600/30"
+                      : "border-stone-200 dark:border-zinc-800 hover:border-stone-400"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -404,20 +474,27 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
       )}
 
       {/* Active Image/Video Crop Summary + Edit Modal Trigger */}
-      {(state.wallpaperStyle === 'image' || state.wallpaperStyle === 'video') && (
+      {(state.wallpaperStyle === "image" ||
+        state.wallpaperStyle === "video") && (
         <div className="space-y-2 pt-2">
           <button
             type="button"
-            onClick={() => setMediaModalType(state.wallpaperStyle === 'video' ? 'video' : 'image')}
+            onClick={() =>
+              setMediaModalType(
+                state.wallpaperStyle === "video" ? "video" : "image",
+              )
+            }
             className="w-full py-2.5 rounded-xl border border-dashed border-stone-300 dark:border-zinc-700 text-xs font-medium text-stone-600 dark:text-zinc-300 hover:border-rose-500 hover:text-rose-600 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>
-              Upload / crop custom {state.wallpaperStyle === 'video' ? 'video' : 'backdrop'}
+              Upload / crop custom{" "}
+              {state.wallpaperStyle === "video" ? "video" : "backdrop"}
             </span>
           </button>
           <p className="text-[11px] text-center text-stone-500 dark:text-zinc-400 font-mono-tabular">
-            Zoom {Math.round(transform.zoom * 100)}% · Dim {transform.overlayOpacity}%
+            Zoom {Math.round(transform.zoom * 100)}% · Dim{" "}
+            {transform.overlayOpacity}%
           </p>
         </div>
       )}
@@ -426,7 +503,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
       {isPreviewingProMedia && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/25 bg-rose-50/50 dark:bg-rose-950/20 px-3.5 py-2.5 text-xs">
           <span className="text-stone-800 dark:text-zinc-200 font-medium">
-            Previewing Pro {state.wallpaperStyle} wallpaper — test before upgrading.
+            Previewing Pro {state.wallpaperStyle} wallpaper — test before
+            upgrading.
           </span>
           <Link
             href="/dashboard/settings/payments"
@@ -448,7 +526,11 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
               Foundation tone behind surfaces
             </p>
           </div>
-          <ColorPill hex={state.bgColor} label="Background color" onChange={handleBackgroundSelect} />
+          <ColorPill
+            hex={state.bgColor}
+            label="Background color"
+            onChange={handleBackgroundSelect}
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -463,8 +545,8 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
                 onClick={() => handleBackgroundSelect(sw.hex)}
                 className={`h-6 w-6 rounded-full border transition-transform cursor-pointer ${
                   active
-                    ? 'scale-110 ring-2 ring-rose-600 ring-offset-1 border-white'
-                    : 'border-black/15 hover:scale-105'
+                    ? "scale-110 ring-2 ring-rose-600 ring-offset-1 border-white"
+                    : "border-black/15 hover:scale-105"
                 }`}
                 style={{ backgroundColor: sw.hex }}
               />
@@ -478,7 +560,7 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
         <WallpaperMediaModal
           mediaType={mediaModalType}
           mediaUrl={
-            mediaModalType === 'image'
+            mediaModalType === "image"
               ? (state.wallpaperImageUrl ?? null)
               : (state.wallpaperVideoUrl ?? null)
           }
@@ -486,7 +568,7 @@ export function WallpaperPanel({ state, setters, userPlan = 'free' }: Props) {
           accentColor={state.bgColor}
           onClose={() => setMediaModalType(null)}
           onSave={(nextUrl, nextTransform) => {
-            if (mediaModalType === 'image') {
+            if (mediaModalType === "image") {
               setters.setWallpaperImageUrl?.(nextUrl);
             } else {
               setters.setWallpaperVideoUrl?.(nextUrl);

@@ -35,11 +35,7 @@ export type AvatarBorder = "none" | "solid" | "gradient";
 export type LogoAlignment = "left" | "center" | "right";
 export type UserPlan = "free" | "creator" | "pro";
 export type ProfileBadgeLabel =
-  | "Creator"
-  | "Founder"
-  | "Coach"
-  | "Business"
-  | "Designer";
+  "Creator" | "Founder" | "Coach" | "Business" | "Designer";
 
 export type AnnouncementStyle =
   | "marquee"
@@ -125,12 +121,7 @@ export interface HeaderBioSettings {
 export type SocialPlatform = "instagram" | "youtube" | "x" | "website";
 export type DesignPanel = "theme" | "wallpaper" | "buttons" | "text" | "colors";
 export type WallpaperStyle =
-  | "fill"
-  | "gradient"
-  | "blur"
-  | "pattern"
-  | "image"
-  | "video";
+  "fill" | "gradient" | "blur" | "pattern" | "image" | "video";
 export type ShadowStyle = "none" | "soft" | "strong" | "hard";
 export type CornerIdx = 0 | 1 | 2 | 3;
 
@@ -216,12 +207,7 @@ export interface EditorBlock {
 
 export type WallpaperAspectRatio = "9:16" | "4:5" | "16:9" | "fill";
 export type WallpaperPatternType =
-  | "dots"
-  | "grid"
-  | "diagonal"
-  | "checker"
-  | "cross"
-  | "rings";
+  "dots" | "grid" | "diagonal" | "checker" | "cross" | "rings";
 
 export interface WallpaperCustomOptions {
   gradientEndColor: string;
@@ -265,13 +251,7 @@ export interface DesignState {
 // ─── QR & Share Card Settings ─────────────────────────────────────────────────
 
 export type QrStyleId =
-  | "classic"
-  | "material"
-  | "orbit"
-  | "ember"
-  | "prism"
-  | "noir"
-  | "custom";
+  "classic" | "material" | "orbit" | "ember" | "prism" | "noir" | "custom";
 export type QrModuleStyle = "square" | "rounded" | "dots" | "diamond";
 export type QrEyeStyle = "square" | "rounded" | "circle";
 export type QrBadgeStyle = "none" | "initial" | "mark";

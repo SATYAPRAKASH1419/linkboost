@@ -1,4 +1,7 @@
-import { INITIAL_BLOCKS, INITIAL_SOCIALS } from "@/components/dashboard/editor/constants";
+import {
+  INITIAL_BLOCKS,
+  INITIAL_SOCIALS,
+} from "@/components/dashboard/editor/constants";
 import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "@/components/dashboard/editor/tabs/announcement/announcementConstants";
 import {
   DEFAULT_ADDITIONAL_DETAILS,

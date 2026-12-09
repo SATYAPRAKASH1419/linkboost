@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { INITIAL_BLOCKS, INITIAL_SOCIALS } from '../constants';
+import { useState } from "react";
+import { INITIAL_BLOCKS, INITIAL_SOCIALS } from "../constants";
 import type {
   BlockCategory,
   BlockFilter,
@@ -9,11 +9,11 @@ import type {
   EditorBlock,
   SocialLinkItem,
   SocialPlatform,
-} from '../types';
+} from "../types";
 
 export interface AddBlockInput {
-  type: EditorBlock['type'];
-  layout?: EditorBlock['layout'];
+  type: EditorBlock["type"];
+  layout?: EditorBlock["layout"];
   kind?: BlockKind;
   category?: BlockCategory;
   title: string;
@@ -21,7 +21,7 @@ export interface AddBlockInput {
   url?: string;
   price?: string;
   thumbnailUrl?: string;
-  meta?: EditorBlock['meta'];
+  meta?: EditorBlock["meta"];
 }
 
 export function useEditorBlocks(
@@ -34,9 +34,13 @@ export function useEditorBlocks(
   const [socials, setSocials] = useState<SocialLinkItem[]>(() =>
     Array.isArray(initialSocials) ? initialSocials : INITIAL_SOCIALS,
   );
-  const [past, setPast] = useState<{ blocks: EditorBlock[]; socials: SocialLinkItem[] }[]>([]);
-  const [future, setFuture] = useState<{ blocks: EditorBlock[]; socials: SocialLinkItem[] }[]>([]);
-  const [filter, setFilter] = useState<BlockFilter>('all');
+  const [past, setPast] = useState<
+    { blocks: EditorBlock[]; socials: SocialLinkItem[] }[]
+  >([]);
+  const [future, setFuture] = useState<
+    { blocks: EditorBlock[]; socials: SocialLinkItem[] }[]
+  >([]);
+  const [filter, setFilter] = useState<BlockFilter>("all");
   const [showAddBar, setShowAddBar] = useState(false);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
 
@@ -50,7 +54,9 @@ export function useEditorBlocks(
     });
   }
 
-  function commitSocials(updater: (prev: SocialLinkItem[]) => SocialLinkItem[]) {
+  function commitSocials(
+    updater: (prev: SocialLinkItem[]) => SocialLinkItem[],
+  ) {
     setSocials((prev) => {
       const next = updater(prev);
       if (next === prev) return prev;
@@ -83,7 +89,9 @@ export function useEditorBlocks(
   }
 
   function toggleSocial(id: SocialPlatform) {
-    commitSocials((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
+    commitSocials((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)),
+    );
   }
 
   function updateSocialUrl(id: SocialPlatform, url: string) {
@@ -96,10 +104,14 @@ export function useEditorBlocks(
 
     const trimmedUrl = input.url?.trim() || undefined;
     const trimmedPrice = input.price?.trim() || undefined;
-    const defaultSubtitleMap: Record<EditorBlock['type'], string> = {
-      link: trimmedUrl ? trimmedUrl.replace(/^https?:\/\//, '') : 'Standard URL block',
-      product_card: trimmedPrice ? `${trimmedPrice} · External checkout` : 'External checkout link',
-      header: 'Section header',
+    const defaultSubtitleMap: Record<EditorBlock["type"], string> = {
+      link: trimmedUrl
+        ? trimmedUrl.replace(/^https?:\/\//, "")
+        : "Standard URL block",
+      product_card: trimmedPrice
+        ? `${trimmedPrice} · External checkout`
+        : "External checkout link",
+      header: "Section header",
     };
 
     commitBlocks((prev) => [
@@ -109,7 +121,7 @@ export function useEditorBlocks(
         type: input.type,
         kind: input.kind,
         category: input.category,
-        layout: input.layout ?? 'classic',
+        layout: input.layout ?? "classic",
         title: trimmedTitle,
         subtitle: input.subtitle?.trim() || defaultSubtitleMap[input.type],
         url: trimmedUrl,
@@ -124,7 +136,9 @@ export function useEditorBlocks(
   }
 
   function updateBlock(id: string, patch: Partial<EditorBlock>) {
-    commitBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)));
+    commitBlocks((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, ...patch } : b)),
+    );
   }
 
   function duplicateBlock(id: string) {
@@ -145,7 +159,9 @@ export function useEditorBlocks(
   }
 
   function toggleBlock(id: string) {
-    commitBlocks((prev) => prev.map((b) => (b.id === id ? { ...b, enabled: !b.enabled } : b)));
+    commitBlocks((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, enabled: !b.enabled } : b)),
+    );
   }
 
   function reorderBlock(fromIndex: number, toIndex: number) {

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { SettingsSection } from '../shared/SettingsSection';
-import { SettingsRow } from '../shared/SettingsRow';
+import { useState } from "react";
+import { SettingsSection } from "../shared/SettingsSection";
+import { SettingsRow } from "../shared/SettingsRow";
 
 interface Pixel {
   id: string;
@@ -15,26 +15,28 @@ interface Pixel {
 
 const PIXELS: Pixel[] = [
   {
-    id: 'meta',
-    label: 'Meta Pixel',
-    description: 'Fires on your public profile page load. Used for Facebook / Instagram retargeting.',
-    placeholder: '1234567890123456',
+    id: "meta",
+    label: "Meta Pixel",
+    description:
+      "Fires on your public profile page load. Used for Facebook / Instagram retargeting.",
+    placeholder: "1234567890123456",
     pattern: /^\d{15,16}$/,
-    hint: '15–16 digit Pixel ID',
+    hint: "15–16 digit Pixel ID",
   },
   {
-    id: 'ga4',
-    label: 'Google Analytics',
-    description: 'GA4 Measurement ID. Tracks pageviews and events on your profile.',
-    placeholder: 'G-XXXXXXXXXX',
+    id: "ga4",
+    label: "Google Analytics",
+    description:
+      "GA4 Measurement ID. Tracks pageviews and events on your profile.",
+    placeholder: "G-XXXXXXXXXX",
     pattern: /^G-[A-Z0-9]{6,12}$/,
-    hint: 'Starts with G-',
+    hint: "Starts with G-",
   },
 ];
 
 export function PixelsSection() {
   const [values, setValues] = useState<Record<string, string>>(
-    Object.fromEntries(PIXELS.map((p) => [p.id, ''])),
+    Object.fromEntries(PIXELS.map((p) => [p.id, ""])),
   );
 
   function set(id: string, val: string) {
@@ -42,7 +44,7 @@ export function PixelsSection() {
   }
 
   function isValid(p: Pixel) {
-    return values[p.id] === '' || p.pattern.test(values[p.id]);
+    return values[p.id] === "" || p.pattern.test(values[p.id]);
   }
 
   return (

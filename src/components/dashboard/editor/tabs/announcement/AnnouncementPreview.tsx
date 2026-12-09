@@ -1,20 +1,34 @@
-'use client';
+"use client";
 
-import type { AnnouncementSettings, AnnouncementStyle } from '../../types';
+import type { AnnouncementSettings, AnnouncementStyle } from "../../types";
 
 interface AnnouncementPreviewProps {
   settings: AnnouncementSettings;
   style: AnnouncementStyle;
 }
 
-export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProps) {
-  const { enabled, text, badge, ctaLabel, bgColor, bgGradient, textColor, align } = settings;
+export function AnnouncementPreview({
+  settings,
+  style,
+}: AnnouncementPreviewProps) {
+  const {
+    enabled,
+    text,
+    badge,
+    ctaLabel,
+    bgColor,
+    bgGradient,
+    textColor,
+    align,
+  } = settings;
   const activeBg = bgGradient || bgColor;
-  const displayText = text.trim() || 'NEW DROP · 1:1 BOOKINGS OPEN ·';
+  const displayText = text.trim() || "NEW DROP · 1:1 BOOKINGS OPEN ·";
 
   return (
-    <div className={`transition-opacity ${enabled ? 'opacity-100' : 'opacity-45'}`}>
-      {style === 'marquee' && (
+    <div
+      className={`transition-opacity ${enabled ? "opacity-100" : "opacity-45"}`}
+    >
+      {style === "marquee" && (
         <div
           className="overflow-hidden rounded-xl py-2.5 text-[11px] font-bold uppercase tracking-[0.14em]"
           style={{ background: activeBg, color: textColor }}
@@ -28,15 +42,17 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'banner' && (
+      {style === "banner" && (
         <div
           className={`flex flex-wrap items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold ${
-            align === 'center' ? 'justify-center text-center' : 'justify-between text-left'
+            align === "center"
+              ? "justify-center text-center"
+              : "justify-between text-left"
           }`}
           style={{ background: activeBg, color: textColor }}
         >
           <div className="flex items-center gap-2 min-w-0">
-            {badge !== 'none' && (
+            {badge !== "none" && (
               <span className="rounded-md bg-white/20 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider">
                 {badge}
               </span>
@@ -51,13 +67,13 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'pill' && (
+      {style === "pill" && (
         <div className="flex justify-center">
           <div
             className="inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-xs"
             style={{ background: activeBg, color: textColor }}
           >
-            {badge !== 'none' && (
+            {badge !== "none" && (
               <span className="rounded-full bg-white/20 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider">
                 {badge}
               </span>
@@ -72,15 +88,17 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'card' && (
+      {style === "card" && (
         <div
           className={`flex items-center justify-between gap-3 rounded-2xl p-3.5 shadow-xs ${
-            align === 'center' ? 'flex-col text-center' : 'text-left'
+            align === "center" ? "flex-col text-center" : "text-left"
           }`}
           style={{ background: activeBg, color: textColor }}
         >
-          <div className={`space-y-1 min-w-0 ${align === 'center' ? 'flex flex-col items-center' : ''}`}>
-            {badge !== 'none' && (
+          <div
+            className={`space-y-1 min-w-0 ${align === "center" ? "flex flex-col items-center" : ""}`}
+          >
+            {badge !== "none" && (
               <span className="inline-block rounded-full bg-white/20 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider">
                 {badge}
               </span>
@@ -95,16 +113,18 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'glass_ribbon' && (
+      {style === "glass_ribbon" && (
         <div
           className="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold backdrop-blur-md border border-white/30 shadow-xs"
           style={{
-            background: bgGradient || `linear-gradient(135deg, ${bgColor}cc, ${bgColor}88)`,
+            background:
+              bgGradient ||
+              `linear-gradient(135deg, ${bgColor}cc, ${bgColor}88)`,
             color: textColor,
           }}
         >
           <div className="flex items-center gap-2 min-w-0">
-            {badge !== 'none' && (
+            {badge !== "none" && (
               <span className="rounded-md bg-white/25 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider">
                 {badge}
               </span>
@@ -119,7 +139,7 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'pulse_live' && (
+      {style === "pulse_live" && (
         <div className="flex justify-center">
           <div
             className="inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-xs"
@@ -139,18 +159,21 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'gradient_glow' && (
+      {style === "gradient_glow" && (
         <div
           className={`flex items-center justify-between gap-3 rounded-2xl p-3.5 shadow-md ${
-            align === 'center' ? 'flex-col text-center' : 'text-left'
+            align === "center" ? "flex-col text-center" : "text-left"
           }`}
           style={{
-            background: bgGradient || `linear-gradient(135deg, ${bgColor}, #E23744)`,
+            background:
+              bgGradient || `linear-gradient(135deg, ${bgColor}, #E23744)`,
             color: textColor,
           }}
         >
-          <div className={`space-y-1 min-w-0 ${align === 'center' ? 'flex flex-col items-center' : ''}`}>
-            {badge !== 'none' && (
+          <div
+            className={`space-y-1 min-w-0 ${align === "center" ? "flex flex-col items-center" : ""}`}
+          >
+            {badge !== "none" && (
               <span className="inline-block rounded-full bg-white/25 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider">
                 {badge}
               </span>
@@ -165,14 +188,14 @@ export function AnnouncementPreview({ settings, style }: AnnouncementPreviewProp
         </div>
       )}
 
-      {style === 'countdown' && (
+      {style === "countdown" && (
         <div
           className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold border border-white/15"
           style={{ background: activeBg, color: textColor }}
         >
           <div className="flex items-center gap-2 min-w-0">
             <span className="shrink-0 rounded-md bg-brand px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white">
-              {badge !== 'none' ? badge : 'LIMITED'}
+              {badge !== "none" ? badge : "LIMITED"}
             </span>
             <span className="truncate">{displayText}</span>
           </div>

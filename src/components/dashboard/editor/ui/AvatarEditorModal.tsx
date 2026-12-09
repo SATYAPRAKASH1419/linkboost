@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { DEFAULT_AVATAR_TRANSFORM } from '../tabs/header-bio/headerBioConstants';
-import type { AvatarTransform } from '../types';
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { DEFAULT_AVATAR_TRANSFORM } from "../tabs/header-bio/headerBioConstants";
+import type { AvatarTransform } from "../types";
 
 interface AvatarEditorModalProps {
   avatarUrl: string | null;
@@ -23,16 +23,22 @@ export function AvatarEditorModal({
   onSave,
 }: AvatarEditorModalProps) {
   const [draftUrl, setDraftUrl] = useState<string | null>(avatarUrl);
-  const [draftTransform, setDraftTransform] = useState<AvatarTransform>(transform);
+  const [draftTransform, setDraftTransform] =
+    useState<AvatarTransform>(transform);
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
-  const dragStartRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const dragStartRef = useRef<{
+    x: number;
+    y: number;
+    ox: number;
+    oy: number;
+  } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const MAX_FILE_BYTES = 5 * 1024 * 1024;
-  const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+  const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
   const isDirty =
     draftUrl !== avatarUrl ||
@@ -50,7 +56,7 @@ export function AvatarEditorModal({
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         if (isDirty) {
           setConfirmDiscard(true);
         } else {
@@ -58,38 +64,42 @@ export function AvatarEditorModal({
         }
       }
     }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose, isDirty]);
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    e.target.value = '';
+    e.target.value = "";
     if (!file) return;
     setUploadError(null);
 
     if (!ALLOWED_TYPES.includes(file.type)) {
-      setUploadError('Unsupported file type. Please choose a JPG, PNG, or WebP image.');
+      setUploadError(
+        "Unsupported file type. Please choose a JPG, PNG, or WebP image.",
+      );
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setUploadError('Image exceeds the 5 MB limit. Please choose a smaller file.');
+      setUploadError(
+        "Image exceeds the 5 MB limit. Please choose a smaller file.",
+      );
       return;
     }
 
     setUploading(true);
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
+      if (typeof reader.result === "string") {
         setDraftUrl(reader.result);
         setDraftTransform(DEFAULT_AVATAR_TRANSFORM);
       } else {
-        setUploadError('Could not read the selected image.');
+        setUploadError("Could not read the selected image.");
       }
       setUploading(false);
     };
     reader.onerror = () => {
-      setUploadError('Failed to read the image file. Please try again.');
+      setUploadError("Failed to read the image file. Please try again.");
       setUploading(false);
     };
     reader.readAsDataURL(file);
@@ -145,12 +155,14 @@ export function AvatarEditorModal({
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold text-text-primary">
-              {promptReason ? `Add a photo for ${promptReason}` : 'Profile photo'}
+              {promptReason
+                ? `Add a photo for ${promptReason}`
+                : "Profile photo"}
             </h3>
             <p className="text-xs text-text-muted mt-0.5">
               {promptReason
-                ? 'This header style uses your photo. Upload and crop—your original is preserved.'
-                : '400 × 400 px recommended. Your original image is always preserved.'}
+                ? "This header style uses your photo. Upload and crop—your original is preserved."
+                : "400 × 400 px recommended. Your original image is always preserved."}
             </p>
           </div>
           <button
@@ -159,7 +171,16 @@ export function AvatarEditorModal({
             aria-label="Close photo editor"
             className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-surface-panel hover:text-text-primary"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
@@ -191,7 +212,10 @@ export function AvatarEditorModal({
         )}
 
         {uploadError && (
-          <p role="alert" className="rounded-xl border border-brand/30 bg-blush/50 px-3.5 py-2 text-xs text-brand">
+          <p
+            role="alert"
+            className="rounded-xl border border-brand/30 bg-blush/50 px-3.5 py-2 text-xs text-brand"
+          >
             {uploadError}
           </p>
         )}
@@ -204,7 +228,11 @@ export function AvatarEditorModal({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             className={`relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-2 border-surface-card bg-ink text-4xl font-display text-white shadow-md select-none touch-none ${
-              draftUrl ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default'
+              draftUrl
+                ? dragging
+                  ? "cursor-grabbing"
+                  : "cursor-grab"
+                : "cursor-default"
             }`}
           >
             {draftUrl ? (
@@ -216,7 +244,7 @@ export function AvatarEditorModal({
                 className="h-full w-full object-cover pointer-events-none"
                 style={{
                   transform: `translate(${draftTransform.offsetX}%, ${draftTransform.offsetY}%) scale(${draftTransform.zoom})`,
-                  transformOrigin: 'center',
+                  transformOrigin: "center",
                 }}
               />
             ) : (
@@ -226,8 +254,8 @@ export function AvatarEditorModal({
 
           <p className="text-[11px] text-text-muted text-center">
             {draftUrl
-              ? 'Drag photo to reposition · Use slider below to zoom'
-              : 'PNG, JPG or WebP · 400 × 400 px recommended'}
+              ? "Drag photo to reposition · Use slider below to zoom"
+              : "PNG, JPG or WebP · 400 × 400 px recommended"}
           </p>
         </div>
 
@@ -284,7 +312,11 @@ export function AvatarEditorModal({
               onClick={() => fileInputRef.current?.click()}
               className="h-9 rounded-xl border border-border-default bg-surface-panel px-3 text-xs font-semibold text-text-primary hover:bg-surface-subtle disabled:opacity-50 transition-colors"
             >
-              {uploading ? 'Loading...' : draftUrl ? 'Upload new' : 'Upload photo'}
+              {uploading
+                ? "Loading..."
+                : draftUrl
+                  ? "Upload new"
+                  : "Upload photo"}
             </button>
             {draftUrl && (
               <button
@@ -324,6 +356,6 @@ export function AvatarEditorModal({
     </div>
   );
 
-  if (typeof document === 'undefined') return null;
+  if (typeof document === "undefined") return null;
   return createPortal(modalNode, document.body);
 }

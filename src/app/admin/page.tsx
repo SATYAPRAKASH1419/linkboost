@@ -1,4 +1,4 @@
-import { AdminOverviewClient } from '@/components/admin/AdminOverviewClient';
+import { AdminOverviewClient } from "@/components/admin/AdminOverviewClient";
 
 export default function AdminOverviewPage() {
   return (
@@ -8,7 +8,8 @@ export default function AdminOverviewPage() {
           Platform Overview
         </h1>
         <p className="text-sm text-text-secondary mt-1">
-          Monitor creator signups, page moderation status, plans, and open abuse reports.
+          Monitor creator signups, page moderation status, plans, and open abuse
+          reports.
         </p>
       </div>
       <AdminOverviewClient />

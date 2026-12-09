@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ASSETS } from '@/lib/constants/assetConstants';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ASSETS } from "@/lib/constants/assetConstants";
 
 interface PromoAd {
   id: string;
@@ -15,34 +15,36 @@ interface PromoAd {
 
 const PROMO_ADS: PromoAd[] = [
   {
-    id: 'black-friday',
-    badge: 'BLACK FRIDAY',
-    headline: '50% off Creator & Pro plans',
-    detail: '— lock in annual pricing before the sale ends.',
-    ctaLabel: 'Claim 50% off',
-    ctaHref: '/dashboard/settings/billing',
+    id: "black-friday",
+    badge: "BLACK FRIDAY",
+    headline: "50% off Creator & Pro plans",
+    detail: "— lock in annual pricing before the sale ends.",
+    ctaLabel: "Claim 50% off",
+    ctaHref: "/dashboard/settings/billing",
   },
   {
-    id: 'pro-trial',
-    headline: 'Try Pro for free',
-    detail: '— unlock custom domains, advanced analytics, and zero-fee digital sales.',
-    ctaLabel: 'Upgrade',
-    ctaHref: '/dashboard/settings/billing',
+    id: "pro-trial",
+    headline: "Try Pro for free",
+    detail:
+      "— unlock custom domains, advanced analytics, and zero-fee digital sales.",
+    ctaLabel: "Upgrade",
+    ctaHref: "/dashboard/settings/billing",
   },
   {
-    id: 'zero-fee',
-    badge: 'CREATOR SALE',
-    headline: 'Zero-fee digital sales',
-    detail: '— sell gated PDFs, 1:1 bookings, and courses with instant payouts.',
-    ctaLabel: 'Start selling',
-    ctaHref: '/dashboard/editor',
+    id: "zero-fee",
+    badge: "CREATOR SALE",
+    headline: "Zero-fee digital sales",
+    detail:
+      "— sell gated PDFs, 1:1 bookings, and courses with instant payouts.",
+    ctaLabel: "Start selling",
+    ctaHref: "/dashboard/editor",
   },
   {
-    id: 'custom-domain',
-    headline: 'Go live on your own domain',
-    detail: '— connect yourname.com and remove CrowdUp branding.',
-    ctaLabel: 'Connect domain',
-    ctaHref: '/dashboard/settings/account',
+    id: "custom-domain",
+    headline: "Go live on your own domain",
+    detail: "— connect yourname.com and remove CrowdUp branding.",
+    ctaLabel: "Connect domain",
+    ctaHref: "/dashboard/settings/account",
   },
 ];
 
@@ -74,14 +76,24 @@ export function TopPromoBanner() {
           </span>
         )}
         <p className="text-[#FFF5F2]/95 truncate max-w-[220px] sm:max-w-none">
-          <span className="font-semibold text-white">{activePromo.headline}</span>
-          <span className="hidden md:inline text-[#FFF5F2]/85"> {activePromo.detail}</span>
+          <span className="font-semibold text-white">
+            {activePromo.headline}
+          </span>
+          <span className="hidden md:inline text-[#FFF5F2]/85">
+            {" "}
+            {activePromo.detail}
+          </span>
         </p>
         <Link
           href={activePromo.ctaHref}
           className="shrink-0 inline-flex h-6 items-center gap-1 rounded-full bg-[#FFF5F2] px-2.5 text-[10.5px] sm:text-[11px] font-semibold text-[#B92335] shadow-xs hover:bg-white transition-colors"
         >
-          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg
+            className="w-3 h-3"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
             <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
           </svg>
           <span>{activePromo.ctaLabel}</span>

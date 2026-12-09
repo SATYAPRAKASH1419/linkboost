@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { ExternalLink, SlidersHorizontal } from 'lucide-react';
-import { SettingsSection } from '../shared/SettingsSection';
-import { SettingsRow } from '../shared/SettingsRow';
+import Link from "next/link";
+import { ExternalLink, SlidersHorizontal } from "lucide-react";
+import { SettingsSection } from "../shared/SettingsSection";
+import { SettingsRow } from "../shared/SettingsRow";
 
 interface ProfileIdentityFormProps {
   displayName: string;
@@ -32,7 +32,10 @@ export function ProfileIdentityForm({
         </Link>
       }
     >
-      <SettingsRow label="Creator" description="Shown at the top of your CrowdUp page.">
+      <SettingsRow
+        label="Creator"
+        description="Shown at the top of your CrowdUp page."
+      >
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-surface-panel ring-1 ring-border-subtle">
             {avatarUrl ? (
@@ -49,9 +52,11 @@ export function ProfileIdentityForm({
             )}
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-text-primary truncate">{displayName}</p>
+            <p className="text-sm font-medium text-text-primary truncate">
+              {displayName}
+            </p>
             <p className="font-mono text-xs text-text-muted truncate">
-              @{username || 'yourname'}
+              @{username || "yourname"}
             </p>
           </div>
         </div>

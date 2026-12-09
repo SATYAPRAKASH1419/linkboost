@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useState, type RefObject } from 'react';
-import Link from 'next/link';
-import { ColorPill } from '../../ui/EditorIcons';
+import { useState, type RefObject } from "react";
+import Link from "next/link";
+import { ColorPill } from "../../ui/EditorIcons";
 import type {
   AvatarBorder,
   AvatarShape,
   AvatarSize,
   FrameShape,
   HeaderLayout,
-} from '../../types';
+} from "../../types";
 import {
   FRAME_SHAPES,
   PRO_LAYOUTS,
   STANDARD_LAYOUTS,
-} from './headerBioConstants';
-import { FrameShapeGlyph, HeaderWireframe } from './HeaderBioWireframes';
+} from "./headerBioConstants";
+import { FrameShapeGlyph, HeaderWireframe } from "./HeaderBioWireframes";
 
 interface HeaderDesignSectionProps {
   sectionRef: RefObject<HTMLDivElement | null>;
@@ -62,8 +62,8 @@ export function HeaderDesignSection({
 }: HeaderDesignSectionProps) {
   const activeHeaderLayout = previewHeaderLayout ?? headerLayout;
   const isProSelected = PRO_LAYOUTS.some((l) => l.id === activeHeaderLayout);
-  const [styleTier, setStyleTier] = useState<'standard' | 'pro'>(
-    isProSelected ? 'pro' : 'standard',
+  const [styleTier, setStyleTier] = useState<"standard" | "pro">(
+    isProSelected ? "pro" : "standard",
   );
   const [proExpanded, setProExpanded] = useState(
     () => PRO_LAYOUTS.findIndex((l) => l.id === activeHeaderLayout) >= 3,
@@ -75,26 +75,29 @@ export function HeaderDesignSection({
   const allLayouts = [...STANDARD_LAYOUTS, ...PRO_LAYOUTS];
 
   const visibleLayouts =
-    styleTier === 'pro'
+    styleTier === "pro"
       ? proExpanded
         ? PRO_LAYOUTS
         : PRO_LAYOUTS.slice(0, 3)
       : STANDARD_LAYOUTS;
 
   const avatarShapeControlledByLayout =
-    headerLayout === 'framed' ||
-    headerLayout === 'spotlight' ||
-    headerLayout === 'cinema' ||
-    headerLayout === 'velvet_fade' ||
-    headerLayout === 'gallery_frame';
+    headerLayout === "framed" ||
+    headerLayout === "spotlight" ||
+    headerLayout === "cinema" ||
+    headerLayout === "velvet_fade" ||
+    headerLayout === "gallery_frame";
 
   const avatarBorderLockedByLayout =
-    headerLayout === 'spotlight' ||
-    headerLayout === 'cinema' ||
-    headerLayout === 'velvet_fade';
+    headerLayout === "spotlight" ||
+    headerLayout === "cinema" ||
+    headerLayout === "velvet_fade";
 
   return (
-    <div ref={sectionRef} className="pb-5 border-b border-stone-200/80 dark:border-zinc-800 space-y-5">
+    <div
+      ref={sectionRef}
+      className="pb-5 border-b border-stone-200/80 dark:border-zinc-800 space-y-5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-semibold text-stone-800 dark:text-zinc-200">
           Header composition
@@ -108,12 +111,12 @@ export function HeaderDesignSection({
           <button
             type="button"
             role="tab"
-            aria-selected={styleTier === 'standard'}
-            onClick={() => setStyleTier('standard')}
+            aria-selected={styleTier === "standard"}
+            onClick={() => setStyleTier("standard")}
             className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-              styleTier === 'standard'
-                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+              styleTier === "standard"
+                ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
             Standard
@@ -121,12 +124,12 @@ export function HeaderDesignSection({
           <button
             type="button"
             role="tab"
-            aria-selected={styleTier === 'pro'}
-            onClick={() => setStyleTier('pro')}
+            aria-selected={styleTier === "pro"}
+            onClick={() => setStyleTier("pro")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-              styleTier === 'pro'
-                ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+              styleTier === "pro"
+                ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
             <span>Pro</span>
@@ -140,7 +143,8 @@ export function HeaderDesignSection({
       {isPreviewingPro && previewProLabel && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-wine/20 bg-blush/50 px-3.5 py-2.5 text-xs">
           <p className="text-text-primary">
-            Previewing <span className="font-semibold">{previewProLabel}</span> · Upgrade to Pro to publish this header style.
+            Previewing <span className="font-semibold">{previewProLabel}</span>{" "}
+            · Upgrade to Pro to publish this header style.
           </p>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -167,7 +171,7 @@ export function HeaderDesignSection({
       >
         {visibleLayouts.map((opt) => {
           const active = activeHeaderLayout === opt.id;
-          const locked = styleTier === 'pro' && !isProUser;
+          const locked = styleTier === "pro" && !isProUser;
           return (
             <button
               key={opt.id}
@@ -177,10 +181,10 @@ export function HeaderDesignSection({
               onClick={() => onSelectLayout(opt.id)}
               className={`relative flex flex-col items-start gap-2 rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white'
+                  ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 text-stone-900 dark:text-white"
                   : locked
-                    ? 'border-stone-200 dark:border-zinc-800 bg-stone-50/50 dark:bg-zinc-900/40 hover:border-stone-400 opacity-90'
-                    : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300'
+                    ? "border-stone-200 dark:border-zinc-800 bg-stone-50/50 dark:bg-zinc-900/40 hover:border-stone-400 opacity-90"
+                    : "border-stone-200 dark:border-zinc-800 hover:border-stone-400 text-stone-700 dark:text-zinc-300"
               }`}
             >
               {active && (
@@ -193,7 +197,16 @@ export function HeaderDesignSection({
               )}
               {!active && locked && (
                 <span className="absolute top-2 right-2 z-10 inline-flex items-center gap-0.5 rounded-full bg-wine px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blush">
-                  <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="w-2.5 h-2.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
@@ -202,7 +215,11 @@ export function HeaderDesignSection({
               )}
 
               <div className="flex h-14 w-full items-center justify-center rounded-lg bg-surface-panel px-2">
-                <HeaderWireframe id={opt.id} active={active} accentColor={headerBannerColor} />
+                <HeaderWireframe
+                  id={opt.id}
+                  active={active}
+                  accentColor={headerBannerColor}
+                />
               </div>
               <div className="min-w-0 w-full">
                 <span className="block text-xs font-semibold text-text-primary leading-tight">
@@ -217,7 +234,7 @@ export function HeaderDesignSection({
         })}
       </div>
 
-      {styleTier === 'pro' && PRO_LAYOUTS.length > 3 && (
+      {styleTier === "pro" && PRO_LAYOUTS.length > 3 && (
         <div className="flex justify-center pt-1">
           <button
             type="button"
@@ -225,9 +242,11 @@ export function HeaderDesignSection({
             onClick={() => setProExpanded((p) => !p)}
             className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border-default bg-surface-card px-3.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
-            <span>{proExpanded ? 'Show less' : `See all (${PRO_LAYOUTS.length})`}</span>
+            <span>
+              {proExpanded ? "Show less" : `See all (${PRO_LAYOUTS.length})`}
+            </span>
             <svg
-              className={`w-3.5 h-3.5 transition-transform ${proExpanded ? 'rotate-180' : ''}`}
+              className={`w-3.5 h-3.5 transition-transform ${proExpanded ? "rotate-180" : ""}`}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -242,15 +261,21 @@ export function HeaderDesignSection({
         </div>
       )}
 
-      {headerLayout === 'framed' && (
+      {headerLayout === "framed" && (
         <div className="pt-1 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-text-secondary">Frame shape</p>
+            <p className="text-xs font-semibold text-text-secondary">
+              Frame shape
+            </p>
             <span className="text-[11px] text-text-muted">
               {FRAME_SHAPES.find((s) => s.id === frameShape)?.label}
             </span>
           </div>
-          <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Sculpted frame shape">
+          <div
+            className="grid grid-cols-5 gap-2"
+            role="radiogroup"
+            aria-label="Sculpted frame shape"
+          >
             {FRAME_SHAPES.map((s) => {
               const active = frameShape === s.id;
               return (
@@ -262,8 +287,8 @@ export function HeaderDesignSection({
                   onClick={() => onFrameShapeChange(s.id)}
                   className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border py-2.5 px-1 transition-all cursor-pointer ${
                     active
-                      ? 'border-rose-600 bg-rose-50/70 dark:bg-rose-950/30'
-                      : 'border-stone-200 dark:border-zinc-800 hover:border-stone-400'
+                      ? "border-rose-600 bg-rose-50/70 dark:bg-rose-950/30"
+                      : "border-stone-200 dark:border-zinc-800 hover:border-stone-400"
                   }`}
                 >
                   <FrameShapeGlyph shape={s.id} active={active} />
@@ -277,14 +302,20 @@ export function HeaderDesignSection({
         </div>
       )}
 
-      {(headerLayout === 'banner' || headerLayout === 'floating_dock' || headerLayout === 'mesh_glow') && (
+      {(headerLayout === "banner" ||
+        headerLayout === "floating_dock" ||
+        headerLayout === "mesh_glow") && (
         <div className="pt-1 space-y-1.5">
           <p className="text-xs font-semibold text-text-secondary">
-            {headerLayout === 'mesh_glow' ? 'Glow accent color' : 'Cover color'}
+            {headerLayout === "mesh_glow" ? "Glow accent color" : "Cover color"}
           </p>
           <ColorPill
             hex={headerBannerColor}
-            label={headerLayout === 'mesh_glow' ? 'Glow accent color' : 'Header cover color'}
+            label={
+              headerLayout === "mesh_glow"
+                ? "Glow accent color"
+                : "Header cover color"
+            }
             onChange={onHeaderBannerColorChange}
           />
         </div>
@@ -300,7 +331,7 @@ export function HeaderDesignSection({
             <p className="text-[11px] text-stone-500 dark:text-zinc-400">
               {avatarShapeControlledByLayout
                 ? `Styled by the ${allLayouts.find((l) => l.id === headerLayout)?.label} layout.`
-                : 'Size, shape, and frame border.'}
+                : "Size, shape, and frame border."}
             </p>
           </div>
           <button
@@ -316,11 +347,13 @@ export function HeaderDesignSection({
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-text-muted">Size</p>
             <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
-              {([
-                { id: 'sm', label: 'Small' },
-                { id: 'md', label: 'Med' },
-                { id: 'lg', label: 'Large' },
-              ] as const).map((s) => (
+              {(
+                [
+                  { id: "sm", label: "Small" },
+                  { id: "md", label: "Med" },
+                  { id: "lg", label: "Large" },
+                ] as const
+              ).map((s) => (
                 <button
                   key={s.id}
                   type="button"
@@ -328,8 +361,8 @@ export function HeaderDesignSection({
                   onClick={() => onAvatarSizeChange(s.id)}
                   className={`rounded-md py-1 text-[11px] font-medium cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     avatarSize === s.id
-                      ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                      ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                      : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                   }`}
                 >
                   {s.label}
@@ -341,11 +374,13 @@ export function HeaderDesignSection({
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-text-muted">Shape</p>
             <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
-              {([
-                { id: 'circle', label: 'Circle' },
-                { id: 'rounded', label: 'Round' },
-                { id: 'square', label: 'Square' },
-              ] as const).map((s) => (
+              {(
+                [
+                  { id: "circle", label: "Circle" },
+                  { id: "rounded", label: "Round" },
+                  { id: "square", label: "Square" },
+                ] as const
+              ).map((s) => (
                 <button
                   key={s.id}
                   type="button"
@@ -353,8 +388,8 @@ export function HeaderDesignSection({
                   onClick={() => onAvatarShapeChange(s.id)}
                   className={`rounded-md py-1 text-[11px] font-medium cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     avatarShape === s.id
-                      ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                      ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                      : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                   }`}
                 >
                   {s.label}
@@ -366,11 +401,13 @@ export function HeaderDesignSection({
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-text-muted">Border</p>
             <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-stone-100 dark:bg-zinc-900 p-0.5">
-              {([
-                { id: 'none', label: 'None' },
-                { id: 'solid', label: 'Solid' },
-                { id: 'gradient', label: 'Grad' },
-              ] as const).map((s) => (
+              {(
+                [
+                  { id: "none", label: "None" },
+                  { id: "solid", label: "Solid" },
+                  { id: "gradient", label: "Grad" },
+                ] as const
+              ).map((s) => (
                 <button
                   key={s.id}
                   type="button"
@@ -378,8 +415,8 @@ export function HeaderDesignSection({
                   onClick={() => onAvatarBorderChange(s.id)}
                   className={`rounded-md py-1 text-[11px] font-medium cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     avatarBorder === s.id
-                      ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                      ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                      : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
                   }`}
                 >
                   {s.label}
@@ -389,7 +426,7 @@ export function HeaderDesignSection({
           </div>
         </div>
 
-        {avatarBorder !== 'none' && !avatarBorderLockedByLayout && (
+        {avatarBorder !== "none" && !avatarBorderLockedByLayout && (
           <div className="pt-1 space-y-1">
             <div className="flex items-center justify-between text-[11px] text-text-muted">
               <span>Border thickness</span>
@@ -401,7 +438,9 @@ export function HeaderDesignSection({
               max={5}
               step={1}
               value={avatarBorderWidth}
-              onChange={(e) => onAvatarBorderWidthChange(Number(e.target.value))}
+              onChange={(e) =>
+                onAvatarBorderWidthChange(Number(e.target.value))
+              }
               aria-label="Avatar border thickness"
               className="w-full accent-ink cursor-pointer"
             />

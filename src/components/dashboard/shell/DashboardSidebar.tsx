@@ -1,10 +1,14 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { DASHBOARD_NAV, type DashboardSubNavItem, type DashboardUser } from '@/lib/constants/dashboard';
-import { ASSETS } from '@/lib/constants/assetConstants';
+import { Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import {
+  DASHBOARD_NAV,
+  type DashboardSubNavItem,
+  type DashboardUser,
+} from "@/lib/constants/dashboard";
+import { ASSETS } from "@/lib/constants/assetConstants";
 import {
   ChevronDownIcon,
   CloseIcon,
@@ -12,8 +16,8 @@ import {
   LogoutIcon,
   NavIcon,
   SidebarToggleIcon,
-} from './DashboardIcons';
-import { ThemeToggle } from '@/components/theme/ThemeToggle';
+} from "./DashboardIcons";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 function SidebarChildLinks({
   childrenItems,
@@ -25,22 +29,25 @@ function SidebarChildLinks({
   onNavigate: () => void;
 }) {
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get('tab');
+  const currentTab = searchParams.get("tab");
 
   return (
     <>
       {childrenItems.map((child) => {
-        const [childBase, childQuery] = child.href.split('#')[0].split('?');
-        const childTab = childQuery ? new URLSearchParams(childQuery).get('tab') : null;
+        const [childBase, childQuery] = child.href.split("#")[0].split("?");
+        const childTab = childQuery
+          ? new URLSearchParams(childQuery).get("tab")
+          : null;
         const isChildActive =
-          childBase === '/dashboard/editor' ||
-          childBase === '/dashboard/leads' ||
-          childBase === '/dashboard/analytics'
+          childBase === "/dashboard/editor" ||
+          childBase === "/dashboard/leads" ||
+          childBase === "/dashboard/analytics"
             ? pathname === childBase &&
               (childTab
                 ? currentTab === childTab
                 : !currentTab ||
-                  (childBase === '/dashboard/analytics' && currentTab === 'growth'))
+                  (childBase === "/dashboard/analytics" &&
+                    currentTab === "growth"))
             : pathname === childBase;
 
         return (
@@ -50,8 +57,8 @@ function SidebarChildLinks({
             onClick={onNavigate}
             className={`block rounded-md px-2.5 py-1.5 text-xs transition-colors ${
               isChildActive
-                ? 'text-text-primary font-semibold bg-surface-panel'
-                : 'text-text-muted hover:text-text-primary hover:bg-surface-panel/60'
+                ? "text-text-primary font-semibold bg-surface-panel"
+                : "text-text-muted hover:text-text-primary hover:bg-surface-panel/60"
             }`}
           >
             {child.label}
@@ -91,7 +98,7 @@ export function DashboardSidebar({
     <div className="flex h-full flex-col bg-surface-card border-r border-border-subtle">
       <div
         className={`flex h-14 items-center border-b border-border-subtle ${
-          isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+          isCollapsed ? "justify-center px-2" : "justify-between px-4"
         }`}
       >
         {!isCollapsed && (
@@ -118,8 +125,8 @@ export function DashboardSidebar({
           type="button"
           onClick={onToggleCollapse}
           className="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-panel hover:text-text-primary"
-          title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <SidebarToggleIcon />
         </button>
@@ -138,7 +145,7 @@ export function DashboardSidebar({
 
       <nav
         aria-label="Dashboard navigation"
-        className={`flex-1 space-y-1 py-3 overflow-y-auto no-scrollbar ${isCollapsed ? 'px-2' : 'px-3'}`}
+        className={`flex-1 space-y-1 py-3 overflow-y-auto no-scrollbar ${isCollapsed ? "px-2" : "px-3"}`}
       >
         {DASHBOARD_NAV.map((item) => {
           const hasChildren = Boolean(item.children?.length);
@@ -154,18 +161,18 @@ export function DashboardSidebar({
                   aria-expanded={isExpanded && !isCollapsed}
                   title={isCollapsed ? item.label : undefined}
                   className={`w-full flex items-center rounded-lg py-2 text-sm font-medium transition-colors ${
-                    isCollapsed ? 'justify-center px-2' : 'justify-between px-3'
+                    isCollapsed ? "justify-center px-2" : "justify-between px-3"
                   } ${
                     isActive
-                      ? 'bg-surface-subtle text-text-primary font-semibold'
-                      : 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
+                      ? "bg-surface-subtle text-text-primary font-semibold"
+                      : "text-text-secondary hover:bg-surface-panel hover:text-text-primary"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
                     <NavIcon
                       name={item.icon}
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-text-primary' : 'text-text-muted'
+                        isActive ? "text-text-primary" : "text-text-muted"
                       }`}
                     />
                     {!isCollapsed && <span>{item.label}</span>}
@@ -173,7 +180,7 @@ export function DashboardSidebar({
                   {!isCollapsed && (
                     <ChevronDownIcon
                       className={`w-3.5 h-3.5 text-text-muted transition-transform duration-150 ${
-                        isExpanded ? 'rotate-180' : ''
+                        isExpanded ? "rotate-180" : ""
                       }`}
                     />
                   )}
@@ -201,17 +208,17 @@ export function DashboardSidebar({
               onClick={onCloseMobile}
               title={isCollapsed ? item.label : undefined}
               className={`flex items-center rounded-lg py-2 text-sm font-medium transition-colors ${
-                isCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
+                isCollapsed ? "justify-center px-2" : "gap-2.5 px-3"
               } ${
                 isActive
-                  ? 'bg-surface-subtle text-text-primary font-semibold'
-                  : 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
+                  ? "bg-surface-subtle text-text-primary font-semibold"
+                  : "text-text-secondary hover:bg-surface-panel hover:text-text-primary"
               }`}
             >
               <NavIcon
                 name={item.icon}
                 className={`w-4 h-4 shrink-0 ${
-                  isActive ? 'text-text-primary' : 'text-text-muted'
+                  isActive ? "text-text-primary" : "text-text-muted"
                 }`}
               />
               {!isCollapsed && <span>{item.label}</span>}
@@ -223,11 +230,15 @@ export function DashboardSidebar({
       {/* Compact Sidebar Upgrade + Refer Strip (Expanded only) */}
       {!isCollapsed && (
         <div className="px-3 pb-2.5 space-y-1.5">
-          {user.plan === 'free' && (
+          {user.plan === "free" && (
             <div className="rounded-xl border border-border-subtle bg-surface-panel/70 p-2.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-text-primary">Free plan</span>
-                <span className="text-[10px] font-medium text-text-muted">7-day Pro trial</span>
+                <span className="text-xs font-semibold text-text-primary">
+                  Free plan
+                </span>
+                <span className="text-[10px] font-medium text-text-muted">
+                  7-day Pro trial
+                </span>
               </div>
               <Link
                 href="/dashboard/settings/billing"
@@ -243,9 +254,9 @@ export function DashboardSidebar({
             href="/dashboard/refer"
             onClick={onCloseMobile}
             className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 transition-colors ${
-              pathname === '/dashboard/refer'
-                ? 'border-rose-500/50 bg-rose-500/12'
-                : 'border-rose-500/20 bg-rose-500/[0.05] hover:border-rose-500/40'
+              pathname === "/dashboard/refer"
+                ? "border-rose-500/50 bg-rose-500/12"
+                : "border-rose-500/20 bg-rose-500/[0.05] hover:border-rose-500/40"
             }`}
           >
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400">
@@ -270,9 +281,9 @@ export function DashboardSidebar({
             onClick={onCloseMobile}
             title="Refer & Earn"
             className={`flex items-center justify-center rounded-lg px-2 py-2 text-xs font-medium transition-colors ${
-              pathname === '/dashboard/refer'
-                ? 'bg-surface-subtle text-text-primary font-semibold'
-                : 'text-text-secondary hover:bg-surface-panel hover:text-text-primary'
+              pathname === "/dashboard/refer"
+                ? "bg-surface-subtle text-text-primary font-semibold"
+                : "text-text-secondary hover:bg-surface-panel hover:text-text-primary"
             }`}
           >
             <GiftIcon className="w-3.5 h-3.5 shrink-0 text-rose-500" />
@@ -305,8 +316,12 @@ export function DashboardSidebar({
                 {initials}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-text-primary">{displayName}</p>
-                <p className="truncate font-mono text-[10px] text-text-muted">{user.plan}</p>
+                <p className="truncate text-xs font-semibold text-text-primary">
+                  {displayName}
+                </p>
+                <p className="truncate font-mono text-[10px] text-text-muted">
+                  {user.plan}
+                </p>
               </div>
             </div>
 

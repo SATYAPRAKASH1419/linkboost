@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import type { ZodType } from 'zod';
+import { NextResponse } from "next/server";
+import type { ZodType } from "zod";
 
 /**
  * Standard JSON success response for admin/structured API routes.
@@ -27,10 +27,9 @@ export function apiError(code: string, message: string, status = 400) {
 export async function parseJsonBody<T>(
   request: Request,
   schema: ZodType<T>,
-  fallbackMessage = 'Invalid request payload.',
+  fallbackMessage = "Invalid request payload.",
 ): Promise<
-  | { ok: true; data: T }
-  | { ok: false; response: ReturnType<typeof apiError> }
+  { ok: true; data: T } | { ok: false; response: ReturnType<typeof apiError> }
 > {
   const body = await request.json().catch(() => null);
   const parsed = schema.safeParse(body);
@@ -38,7 +37,7 @@ export async function parseJsonBody<T>(
     return {
       ok: false,
       response: apiError(
-        'VALIDATION_ERROR',
+        "VALIDATION_ERROR",
         parsed.error.issues[0]?.message ?? fallbackMessage,
         400,
       ),
@@ -56,10 +55,13 @@ export function parsePagination(
 ) {
   const defaultLimit = options.defaultLimit ?? 20;
   const maxLimit = options.maxLimit ?? 100;
-  const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
+  const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
   const limit = Math.min(
     maxLimit,
-    Math.max(1, Number(searchParams.get('limit') ?? String(defaultLimit)) || defaultLimit),
+    Math.max(
+      1,
+      Number(searchParams.get("limit") ?? String(defaultLimit)) || defaultLimit,
+    ),
   );
   const from = (page - 1) * limit;
   const to = from + limit - 1;

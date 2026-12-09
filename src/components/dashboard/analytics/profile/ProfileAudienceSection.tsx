@@ -1,17 +1,17 @@
-import { EmptyStateBox } from '../shared/EmptyStateBox';
-import { formatCompact } from '../formatters';
-import type { ProfileAnalyticsData } from '../types';
+import { EmptyStateBox } from "../shared/EmptyStateBox";
+import { formatCompact } from "../formatters";
+import type { ProfileAnalyticsData } from "../types";
 
 function MetricBarRow({
   label,
   valueText,
   barWidthPercent,
-  tone = 'brand',
+  tone = "brand",
 }: {
   label: string;
   valueText: string;
   barWidthPercent: number;
-  tone?: 'brand' | 'ink';
+  tone?: "brand" | "ink";
 }) {
   return (
     <div>
@@ -26,7 +26,7 @@ function MetricBarRow({
       <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-surface-panel">
         <div
           className={`h-full rounded-full ${
-            tone === 'brand' ? 'bg-brand' : 'bg-ink/80'
+            tone === "brand" ? "bg-brand" : "bg-ink/80"
           }`}
           style={{ width: `${barWidthPercent}%` }}
         />
@@ -98,7 +98,8 @@ export function ProfileAudienceSection({
             Devices &amp; In-App Browsers
           </h2>
           <p className="mt-0.5 text-xs text-text-muted">
-            Know whether visitors open your links inside Instagram, Safari, or Desktop.
+            Know whether visitors open your links inside Instagram, Safari, or
+            Desktop.
           </p>
         </div>
 

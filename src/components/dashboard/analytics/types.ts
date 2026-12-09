@@ -1,10 +1,10 @@
-export type AnalyticsTab = 'growth' | 'profile';
+export type AnalyticsTab = "growth" | "profile";
 
-export type GrowthTrendGranularity = 'daily' | 'weekly' | 'monthly';
-export type GrowthPeriodFilter = 'lifetime' | '30d' | '7d';
+export type GrowthTrendGranularity = "daily" | "weekly" | "monthly";
+export type GrowthPeriodFilter = "lifetime" | "30d" | "7d";
 
-export type ProfileTimeRange = 'today' | 'yesterday' | '7d' | '30d' | '90d';
-export type ProfileGranularity = 'hour' | 'day' | 'week' | 'month';
+export type ProfileTimeRange = "today" | "yesterday" | "7d" | "30d" | "90d";
+export type ProfileGranularity = "hour" | "day" | "week" | "month";
 
 export interface ActiveBlockSummary {
   id: string;
@@ -65,7 +65,7 @@ export interface GrowthAnalyticsData {
 
 export interface SourceRow {
   tag: string;
-  platform: 'instagram' | 'youtube' | 'whatsapp' | 'x' | 'direct';
+  platform: "instagram" | "youtube" | "whatsapp" | "x" | "direct";
   label: string;
   views: number;
   clicks: number;

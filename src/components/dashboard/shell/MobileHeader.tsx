@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { GiftIcon, LogoutIcon, MenuIcon } from './DashboardIcons';
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { GiftIcon, LogoutIcon, MenuIcon } from "./DashboardIcons";
 
 interface MobileHeaderProps {
   title: string;
@@ -27,18 +27,21 @@ export function MobileHeader({
   useEffect(() => {
     if (!profileMenuOpen) return;
     function handleOutsideClick(e: MouseEvent) {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target as Node)) {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(e.target as Node)
+      ) {
         setProfileMenuOpen(false);
       }
     }
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === 'Escape') setProfileMenuOpen(false);
+      if (e.key === "Escape") setProfileMenuOpen(false);
     }
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('keydown', handleEsc);
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEsc);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('keydown', handleEsc);
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEsc);
     };
   }, [profileMenuOpen]);
 
@@ -64,9 +67,9 @@ export function MobileHeader({
           aria-label="Refer & Earn"
           title="Refer & Earn"
           className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-            pathname === '/dashboard/refer'
-              ? 'border-ink bg-surface-subtle text-text-primary'
-              : 'border-border-subtle bg-surface-card text-text-secondary hover:bg-surface-panel hover:text-text-primary'
+            pathname === "/dashboard/refer"
+              ? "border-ink bg-surface-subtle text-text-primary"
+              : "border-border-subtle bg-surface-card text-text-secondary hover:bg-surface-panel hover:text-text-primary"
           }`}
         >
           <GiftIcon className="w-4 h-4" />
@@ -90,8 +93,12 @@ export function MobileHeader({
               className="absolute right-0 top-10 z-40 w-48 rounded-xl border border-border-default bg-surface-card p-1.5 shadow-lg"
             >
               <div className="border-b border-border-subtle px-2.5 py-2 mb-1">
-                <p className="truncate text-xs font-semibold text-text-primary">{displayName}</p>
-                <p className="truncate font-mono text-[10px] text-text-muted">{plan}</p>
+                <p className="truncate text-xs font-semibold text-text-primary">
+                  {displayName}
+                </p>
+                <p className="truncate font-mono text-[10px] text-text-muted">
+                  {plan}
+                </p>
               </div>
 
               <form action="/api/auth/signout" method="POST">

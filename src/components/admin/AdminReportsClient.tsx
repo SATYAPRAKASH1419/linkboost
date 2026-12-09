@@ -1,11 +1,13 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useState } from 'react';
-import type { AbuseReportRecord, ReportStatus } from '@/lib/admin/types';
+import { useCallback, useEffect, useState } from "react";
+import type { AbuseReportRecord, ReportStatus } from "@/lib/admin/types";
 
 export function AdminReportsClient() {
   const [reports, setReports] = useState<AbuseReportRecord[]>([]);
-  const [statusFilter, setStatusFilter] = useState<'all' | ReportStatus>('open');
+  const [statusFilter, setStatusFilter] = useState<"all" | ReportStatus>(
+    "open",
+  );
   const [loading, setLoading] = useState(true);
   const [warning, setWarning] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -33,9 +35,9 @@ export function AdminReportsClient() {
   ) {
     setBusyId(report.id);
     try {
-      const res = await fetch('/api/admin/reports', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/admin/reports", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id: report.id,
           status: nextStatus,
@@ -47,11 +49,11 @@ export function AdminReportsClient() {
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message || 'Failed to update report');
+        throw new Error(json.error?.message || "Failed to update report");
       }
       await loadReports();
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : 'Failed to update report');
+      alert(err instanceof Error ? err.message : "Failed to update report");
     } finally {
       setBusyId(null);
     }
@@ -60,15 +62,15 @@ export function AdminReportsClient() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        {(['open', 'resolved', 'dismissed', 'all'] as const).map((tab) => (
+        {(["open", "resolved", "dismissed", "all"] as const).map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setStatusFilter(tab)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${
               statusFilter === tab
-                ? 'bg-brand text-white'
-                : 'bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary'
+                ? "bg-brand text-white"
+                : "bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary"
             }`}
           >
             {tab}
@@ -78,17 +80,20 @@ export function AdminReportsClient() {
 
       {warning && (
         <div className="rounded-xl bg-sushi-warning-bg border border-border-subtle p-4 text-xs text-text-secondary">
-          {warning} — Run <code className="font-mono">docs/sql/admin_schema.sql</code> in
+          {warning} — Run{" "}
+          <code className="font-mono">docs/sql/admin_schema.sql</code> in
           Supabase to enable abuse reports.
         </div>
       )}
 
       <div className="rounded-2xl bg-surface-card border border-border-subtle divide-y divide-border-subtle">
         {loading ? (
-          <div className="p-8 text-center text-sm text-text-muted">Loading reports…</div>
+          <div className="p-8 text-center text-sm text-text-muted">
+            Loading reports…
+          </div>
         ) : reports.length === 0 ? (
           <div className="p-8 text-center text-sm text-text-muted">
-            No {statusFilter === 'all' ? '' : statusFilter} abuse reports found.
+            No {statusFilter === "all" ? "" : statusFilter} abuse reports found.
           </div>
         ) : (
           reports.map((report) => {
@@ -110,11 +115,11 @@ export function AdminReportsClient() {
                     </a>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-medium capitalize ${
-                        report.status === 'open'
-                          ? 'bg-sushi-warning-bg text-sushi-warning'
-                          : report.status === 'resolved'
-                            ? 'bg-sushi-success-bg text-sushi-success'
-                            : 'bg-surface-subtle text-text-muted'
+                        report.status === "open"
+                          ? "bg-sushi-warning-bg text-sushi-warning"
+                          : report.status === "resolved"
+                            ? "bg-sushi-success-bg text-sushi-success"
+                            : "bg-surface-subtle text-text-muted"
                       }`}
                     >
                       {report.status}
@@ -123,9 +128,13 @@ export function AdminReportsClient() {
                       {new Date(report.created_at).toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-text-primary">{report.reason}</p>
+                  <p className="text-sm font-medium text-text-primary">
+                    {report.reason}
+                  </p>
                   {report.details && (
-                    <p className="text-xs text-text-secondary">{report.details}</p>
+                    <p className="text-xs text-text-secondary">
+                      {report.details}
+                    </p>
                   )}
                   {report.reporter_email && (
                     <p className="text-[11px] text-text-muted">
@@ -134,12 +143,14 @@ export function AdminReportsClient() {
                   )}
                 </div>
 
-                {report.status === 'open' && (
+                {report.status === "open" && (
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       disabled={isBusy}
-                      onClick={() => void handleAction(report, 'resolved', true)}
+                      onClick={() =>
+                        void handleAction(report, "resolved", true)
+                      }
                       className="px-3 py-1.5 rounded-lg text-xs font-medium bg-sushi-error text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
                     >
                       Suspend &amp; Resolve
@@ -147,7 +158,9 @@ export function AdminReportsClient() {
                     <button
                       type="button"
                       disabled={isBusy}
-                      onClick={() => void handleAction(report, 'resolved', false)}
+                      onClick={() =>
+                        void handleAction(report, "resolved", false)
+                      }
                       className="px-3 py-1.5 rounded-lg text-xs font-medium bg-sushi-success-bg text-sushi-success hover:opacity-90 disabled:opacity-50 cursor-pointer"
                     >
                       Resolve
@@ -155,7 +168,9 @@ export function AdminReportsClient() {
                     <button
                       type="button"
                       disabled={isBusy}
-                      onClick={() => void handleAction(report, 'dismissed', false)}
+                      onClick={() =>
+                        void handleAction(report, "dismissed", false)
+                      }
                       className="px-3 py-1.5 rounded-lg text-xs font-medium border border-border-default text-text-secondary hover:text-text-primary disabled:opacity-50 cursor-pointer"
                     >
                       Dismiss

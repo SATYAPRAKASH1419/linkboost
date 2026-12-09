@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import type { AnnouncementPosition, AnnouncementStyle } from '../../types';
+import type { AnnouncementPosition, AnnouncementStyle } from "../../types";
 
 export function StyleWireframe({
   style,
@@ -11,9 +11,9 @@ export function StyleWireframe({
   active: boolean;
   bgColor: string;
 }) {
-  const border = active ? 'border-ink/40' : 'border-border-subtle';
+  const border = active ? "border-ink/40" : "border-border-subtle";
 
-  if (style === 'marquee') {
+  if (style === "marquee") {
     return (
       <div className="flex h-10 w-full flex-col justify-center gap-1.5">
         <div
@@ -24,12 +24,14 @@ export function StyleWireframe({
           <div className="h-1 w-6 rounded-full bg-white/55" />
           <div className="h-1 w-4 rounded-full bg-white/85" />
         </div>
-        <div className={`mx-auto h-3 w-8 rounded-full border ${border} bg-surface-subtle`} />
+        <div
+          className={`mx-auto h-3 w-8 rounded-full border ${border} bg-surface-subtle`}
+        />
       </div>
     );
   }
 
-  if (style === 'banner') {
+  if (style === "banner") {
     return (
       <div className="flex h-10 w-full flex-col justify-center gap-1.5">
         <div
@@ -39,12 +41,14 @@ export function StyleWireframe({
           <div className="h-1.5 w-3 rounded-xs bg-white/40" />
           <div className="h-1 w-10 rounded-full bg-white/90" />
         </div>
-        <div className={`mx-auto h-3 w-8 rounded-full border ${border} bg-surface-subtle`} />
+        <div
+          className={`mx-auto h-3 w-8 rounded-full border ${border} bg-surface-subtle`}
+        />
       </div>
     );
   }
 
-  if (style === 'pill') {
+  if (style === "pill") {
     return (
       <div className="flex h-10 w-full flex-col items-center justify-center gap-1.5">
         <div
@@ -54,16 +58,20 @@ export function StyleWireframe({
           <div className="h-1.5 w-1.5 rounded-full bg-white/90" />
           <div className="h-1 w-9 rounded-full bg-white/90" />
         </div>
-        <div className={`h-2.5 w-7 rounded-full border ${border} bg-surface-subtle`} />
+        <div
+          className={`h-2.5 w-7 rounded-full border ${border} bg-surface-subtle`}
+        />
       </div>
     );
   }
 
-  if (style === 'glass_ribbon') {
+  if (style === "glass_ribbon") {
     return (
       <div
         className="flex h-10 w-full items-center justify-center rounded-md p-1.5"
-        style={{ background: `linear-gradient(135deg, ${bgColor}55, rgba(226,55,68,0.22))` }}
+        style={{
+          background: `linear-gradient(135deg, ${bgColor}55, rgba(226,55,68,0.22))`,
+        }}
       >
         <div className="flex w-full items-center gap-1.5 rounded-sm bg-white/75 px-1.5 py-1 border border-white backdrop-blur-xs">
           <div className="h-1.5 w-3 rounded-xs bg-ink/30" />
@@ -73,7 +81,7 @@ export function StyleWireframe({
     );
   }
 
-  if (style === 'pulse_live') {
+  if (style === "pulse_live") {
     return (
       <div className="flex h-10 w-full items-center justify-center">
         <div
@@ -87,7 +95,7 @@ export function StyleWireframe({
     );
   }
 
-  if (style === 'gradient_glow') {
+  if (style === "gradient_glow") {
     return (
       <div className="flex h-10 w-full items-center justify-center">
         <div
@@ -101,7 +109,7 @@ export function StyleWireframe({
     );
   }
 
-  if (style === 'countdown') {
+  if (style === "countdown") {
     return (
       <div className="flex h-10 w-full items-center justify-center">
         <div
@@ -140,16 +148,22 @@ export function PositionWireframe({
 }) {
   return (
     <div className="flex h-11 w-9 flex-col justify-between rounded-md border border-border-default bg-surface-card p-1">
-      {position === 'top' ? (
-        <div className="h-1.5 w-full rounded-xs" style={{ backgroundColor: bgColor }} />
+      {position === "top" ? (
+        <div
+          className="h-1.5 w-full rounded-xs"
+          style={{ backgroundColor: bgColor }}
+        />
       ) : (
         <div className="h-1.5 w-full rounded-xs bg-transparent" />
       )}
 
       <div className="mx-auto h-2.5 w-2.5 rounded-full bg-surface-subtle border border-border-default" />
 
-      {position === 'below_header' && (
-        <div className="h-1.5 w-full rounded-xs" style={{ backgroundColor: bgColor }} />
+      {position === "below_header" && (
+        <div
+          className="h-1.5 w-full rounded-xs"
+          style={{ backgroundColor: bgColor }}
+        />
       )}
 
       <div className="space-y-0.5">
@@ -157,8 +171,11 @@ export function PositionWireframe({
         <div className="h-1 w-full rounded-full bg-surface-subtle" />
       </div>
 
-      {position === 'bottom' && (
-        <div className="h-1.5 w-full rounded-xs" style={{ backgroundColor: bgColor }} />
+      {position === "bottom" && (
+        <div
+          className="h-1.5 w-full rounded-xs"
+          style={{ backgroundColor: bgColor }}
+        />
       )}
     </div>
   );

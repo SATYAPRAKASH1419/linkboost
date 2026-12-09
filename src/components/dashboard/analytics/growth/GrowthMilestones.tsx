@@ -1,5 +1,5 @@
-import { formatCompact, formatINR } from '../formatters';
-import type { GrowthAnalyticsData } from '../types';
+import { formatCompact, formatINR } from "../formatters";
+import type { GrowthAnalyticsData } from "../types";
 
 export function GrowthMilestones({ data }: { data: GrowthAnalyticsData }) {
   return (

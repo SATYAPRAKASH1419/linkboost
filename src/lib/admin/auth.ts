@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
-import { createSupabaseAdminClient } from '@/lib/supabase/admin';
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export { createSupabaseAdminClient };
 
@@ -15,7 +15,7 @@ function isEmailInAdminAllowlist(email: string | undefined | null): boolean {
   const raw = process.env.ADMIN_EMAILS;
   if (!raw) return false;
   const allowlist = raw
-    .split(',')
+    .split(",")
     .map((item) => item.trim().toLowerCase())
     .filter(Boolean);
   return allowlist.includes(email.trim().toLowerCase());
@@ -31,12 +31,12 @@ export async function getAdminSession(): Promise<{
   } = await supabase.auth.getUser();
 
   if (!user) {
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       return {
         user: {
-          id: '00000000-0000-0000-0000-000000000000',
-          email: 'dev-admin@localhost',
-          displayName: 'Dev Admin (No Auth)',
+          id: "00000000-0000-0000-0000-000000000000",
+          email: "dev-admin@localhost",
+          displayName: "Dev Admin (No Auth)",
         },
         isAdmin: true,
       };
@@ -44,12 +44,14 @@ export async function getAdminSession(): Promise<{
     return { user: null, isAdmin: false };
   }
 
-  const email = user.email ?? '';
+  const email = user.email ?? "";
   const displayName =
-    (typeof user.user_metadata?.display_name === 'string' && user.user_metadata.display_name) ||
-    (typeof user.user_metadata?.full_name === 'string' && user.user_metadata.full_name) ||
-    email.split('@')[0] ||
-    'Admin';
+    (typeof user.user_metadata?.display_name === "string" &&
+      user.user_metadata.display_name) ||
+    (typeof user.user_metadata?.full_name === "string" &&
+      user.user_metadata.full_name) ||
+    email.split("@")[0] ||
+    "Admin";
 
   const actor: AdminActor = {
     id: user.id,
@@ -57,19 +59,19 @@ export async function getAdminSession(): Promise<{
     displayName,
   };
 
-  if (user.app_metadata?.role === 'admin' || isEmailInAdminAllowlist(email)) {
+  if (user.app_metadata?.role === "admin" || isEmailInAdminAllowlist(email)) {
     return { user: actor, isAdmin: true };
   }
 
   const adminClient = createSupabaseAdminClient();
   const queryClient = adminClient ?? supabase;
   const { data: profile } = await queryClient
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
     .maybeSingle();
 
-  const isAdmin = profile?.role === 'admin';
+  const isAdmin = profile?.role === "admin";
   return { user: actor, isAdmin };
 }
 
@@ -87,7 +89,10 @@ export async function requireAdminApi(): Promise<
     return {
       ok: false,
       response: NextResponse.json(
-        { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required.' } },
+        {
+          success: false,
+          error: { code: "UNAUTHORIZED", message: "Authentication required." },
+        },
         { status: 401 },
       ),
     };
@@ -97,7 +102,10 @@ export async function requireAdminApi(): Promise<
     return {
       ok: false,
       response: NextResponse.json(
-        { success: false, error: { code: 'FORBIDDEN', message: 'Admin privileges required.' } },
+        {
+          success: false,
+          error: { code: "FORBIDDEN", message: "Admin privileges required." },
+        },
         { status: 403 },
       ),
     };
@@ -111,8 +119,9 @@ export async function requireAdminApi(): Promise<
         {
           success: false,
           error: {
-            code: 'MISSING_SERVICE_ROLE_KEY',
-            message: 'SUPABASE_SERVICE_ROLE_KEY is not configured on the server.',
+            code: "MISSING_SERVICE_ROLE_KEY",
+            message:
+              "SUPABASE_SERVICE_ROLE_KEY is not configured on the server.",
           },
         },
         { status: 500 },
@@ -128,13 +137,13 @@ export async function logAdminAction(
   params: {
     admin: AdminActor;
     action: string;
-    targetType: 'profile' | 'page' | 'report' | 'user';
+    targetType: "profile" | "page" | "report" | "user";
     targetId: string;
     targetLabel?: string;
     metadata?: Record<string, unknown>;
   },
 ) {
-  const { error } = await supabaseAdmin.from('admin_audit_logs').insert({
+  const { error } = await supabaseAdmin.from("admin_audit_logs").insert({
     admin_id: params.admin.id,
     admin_email: params.admin.email,
     action: params.action,
@@ -145,6 +154,6 @@ export async function logAdminAction(
   });
 
   if (error) {
-    console.warn('Failed to write admin_audit_logs:', error.message);
+    console.warn("Failed to write admin_audit_logs:", error.message);
   }
 }

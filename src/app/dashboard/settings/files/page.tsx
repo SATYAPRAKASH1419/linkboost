@@ -1,7 +1,7 @@
-import { SettingsSection } from '@/components/dashboard/settings/shared/SettingsSection';
-import { FileManagerTable } from '@/components/dashboard/settings/files/FileManagerTable';
-import { FileUploadZone } from '@/components/dashboard/settings/files/FileUploadZone';
-import { StorageUsageBar } from '@/components/dashboard/settings/files/StorageUsageBar';
+import { SettingsSection } from "@/components/dashboard/settings/shared/SettingsSection";
+import { FileManagerTable } from "@/components/dashboard/settings/files/FileManagerTable";
+import { FileUploadZone } from "@/components/dashboard/settings/files/FileUploadZone";
+import { StorageUsageBar } from "@/components/dashboard/settings/files/StorageUsageBar";
 
 export default function FileManagerSettingsPage() {
   return (

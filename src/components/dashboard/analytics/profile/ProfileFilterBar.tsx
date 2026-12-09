@@ -1,18 +1,18 @@
-import type { ProfileGranularity, ProfileTimeRange } from '../types';
+import type { ProfileGranularity, ProfileTimeRange } from "../types";
 
 const TIME_RANGES: { id: ProfileTimeRange; label: string }[] = [
-  { id: 'today', label: 'Today' },
-  { id: 'yesterday', label: 'Yesterday' },
-  { id: '7d', label: '7D' },
-  { id: '30d', label: '30D' },
-  { id: '90d', label: '90D' },
+  { id: "today", label: "Today" },
+  { id: "yesterday", label: "Yesterday" },
+  { id: "7d", label: "7D" },
+  { id: "30d", label: "30D" },
+  { id: "90d", label: "90D" },
 ];
 
 const GRANULARITIES: { id: ProfileGranularity; label: string }[] = [
-  { id: 'hour', label: 'Hour' },
-  { id: 'day', label: 'Day' },
-  { id: 'week', label: 'Week' },
-  { id: 'month', label: 'Month' },
+  { id: "hour", label: "Hour" },
+  { id: "day", label: "Day" },
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" },
 ];
 
 interface ProfileFilterBarProps {
@@ -38,8 +38,8 @@ export function ProfileFilterBar({
             onClick={() => onRangeChange(item.id)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               range === item.id
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? "bg-surface-card text-text-primary shadow-xs"
+                : "text-text-muted hover:text-text-primary"
             }`}
           >
             {item.label}
@@ -55,8 +55,8 @@ export function ProfileFilterBar({
             onClick={() => onGranularityChange(item.id)}
             className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
               granularity === item.id
-                ? 'bg-surface-card text-text-primary shadow-xs'
-                : 'text-text-muted hover:text-text-primary'
+                ? "bg-surface-card text-text-primary shadow-xs"
+                : "text-text-muted hover:text-text-primary"
             }`}
           >
             {item.label}

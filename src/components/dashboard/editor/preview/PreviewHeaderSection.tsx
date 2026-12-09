@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { getPageFontFamily } from '@/lib/pageFonts';
+import { useState } from "react";
+import { getPageFontFamily } from "@/lib/pageFonts";
 import type {
   AdditionalProfileDetails,
   AnnouncementStyle,
@@ -10,22 +10,22 @@ import type {
   AvatarSize,
   HeaderLayout,
   LogoAlignment,
-} from '../types';
-import type { ThemePalette } from './previewPalettes';
-import { ProHeaderLayouts } from './header/ProHeaderLayouts';
-import { StandardHeaderLayouts } from './header/StandardHeaderLayouts';
+} from "../types";
+import type { ThemePalette } from "./previewPalettes";
+import { ProHeaderLayouts } from "./header/ProHeaderLayouts";
+import { StandardHeaderLayouts } from "./header/StandardHeaderLayouts";
 
 const PRO_HEADER_LAYOUTS = new Set<HeaderLayout>([
-  'frosted',
-  'cinema',
-  'floating_dock',
-  'glass_banner',
-  'gallery_frame',
-  'mesh_glow',
-  'prism_glass',
-  'halo_blur',
-  'velvet_fade',
-  'obsidian_glass',
+  "frosted",
+  "cinema",
+  "floating_dock",
+  "glass_banner",
+  "gallery_frame",
+  "mesh_glow",
+  "prism_glass",
+  "halo_blur",
+  "velvet_fade",
+  "obsidian_glass",
 ]);
 
 interface PreviewHeaderSectionProps {
@@ -36,7 +36,7 @@ interface PreviewHeaderSectionProps {
   avatarUrl?: string | null;
   avatarTransform: { zoom: number; offsetX: number; offsetY: number };
   headerLayout: HeaderLayout;
-  frameShape: 'arch' | 'squircle' | 'capsule' | 'seal' | 'prism';
+  frameShape: "arch" | "squircle" | "capsule" | "seal" | "prism";
   headerBannerColor: string;
   announcementTopActive: boolean;
   announcementStyle: AnnouncementStyle;
@@ -49,7 +49,7 @@ interface PreviewHeaderSectionProps {
   avatarShape: AvatarShape;
   avatarBorder: AvatarBorder;
   avatarBorderWidth: number;
-  titleStyle: 'text' | 'logo';
+  titleStyle: "text" | "logo";
   titleLogoUrl: string | null;
   titleLogoAlt: string;
   showTitleLogo: boolean;
@@ -58,7 +58,7 @@ interface PreviewHeaderSectionProps {
   altTitleFont: boolean;
   customTitleColor?: string;
   details?: AdditionalProfileDetails;
-  previewMode: 'mobile' | 'desktop';
+  previewMode: "mobile" | "desktop";
   fullscreenDesktop: boolean;
   publicPage: boolean;
   palette: ThemePalette;
@@ -109,13 +109,16 @@ export function PreviewHeaderSection({
   const logoFailed = Boolean(titleLogoUrl && failedLogoUrl === titleLogoUrl);
 
   const safeWebsiteUrl = (() => {
-    const raw = details?.showWebsite ? details.website.trim() : '';
+    const raw = details?.showWebsite ? details.website.trim() : "";
     if (!raw) return null;
     const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
     try {
       const parsed = new URL(candidate);
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        return { href: parsed.toString(), label: parsed.hostname.replace(/^www\./, '') };
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return {
+          href: parsed.toString(),
+          label: parsed.hostname.replace(/^www\./, ""),
+        };
       }
       return null;
     } catch {
@@ -125,34 +128,45 @@ export function PreviewHeaderSection({
 
   const metaParts = showDetails
     ? [
-        details?.showDesignation && details.designation.trim() ? details.designation.trim() : null,
-        details?.showCompany && details.company.trim() ? details.company.trim() : null,
-        details?.showCategory && details.category.trim() ? details.category.trim() : null,
-        details?.showLocation && details.location.trim() ? details.location.trim() : null,
-        details?.showPronouns && details.pronouns.trim() ? details.pronouns.trim() : null,
+        details?.showDesignation && details.designation.trim()
+          ? details.designation.trim()
+          : null,
+        details?.showCompany && details.company.trim()
+          ? details.company.trim()
+          : null,
+        details?.showCategory && details.category.trim()
+          ? details.category.trim()
+          : null,
+        details?.showLocation && details.location.trim()
+          ? details.location.trim()
+          : null,
+        details?.showPronouns && details.pronouns.trim()
+          ? details.pronouns.trim()
+          : null,
       ].filter((v): v is string => Boolean(v))
     : [];
 
-  const badgeLabel = showDetails && details?.badgeEnabled ? details.badgeLabel : null;
+  const badgeLabel =
+    showDetails && details?.badgeEnabled ? details.badgeLabel : null;
 
   const avatarDimClass =
-    avatarSize === 'sm'
-      ? 'h-[56px] w-[56px] text-[22px]'
-      : avatarSize === 'lg'
-        ? 'h-[88px] w-[88px] text-[34px]'
-        : 'h-[72px] w-[72px] text-[30px]';
+    avatarSize === "sm"
+      ? "h-[56px] w-[56px] text-[22px]"
+      : avatarSize === "lg"
+        ? "h-[88px] w-[88px] text-[34px]"
+        : "h-[72px] w-[72px] text-[30px]";
 
   const avatarRadiusClass =
-    avatarShape === 'rounded'
-      ? 'rounded-[18px]'
-      : avatarShape === 'square'
-        ? 'rounded-[6px]'
-        : 'rounded-full';
+    avatarShape === "rounded"
+      ? "rounded-[18px]"
+      : avatarShape === "square"
+        ? "rounded-[6px]"
+        : "rounded-full";
 
   const avatarBorderStyle: React.CSSProperties =
-    avatarBorder === 'solid'
+    avatarBorder === "solid"
       ? { boxShadow: `0 0 0 ${avatarBorderWidth}px ${textColor}` }
-      : avatarBorder === 'gradient'
+      : avatarBorder === "gradient"
         ? {
             backgroundImage: `linear-gradient(135deg, ${headerBannerColor}, #E23744)`,
             padding: `${avatarBorderWidth}px`,
@@ -160,39 +174,42 @@ export function PreviewHeaderSection({
         : {};
 
   const fullBleedTop =
-    announcementTopActive && (announcementStyle === 'marquee' || announcementStyle === 'banner')
-      ? '-mt-3'
+    announcementTopActive &&
+    (announcementStyle === "marquee" || announcementStyle === "banner")
+      ? "-mt-3"
       : announcementTopActive
-        ? ''
+        ? ""
         : publicPage
-          ? '-mt-10 sm:-mt-14'
-          : previewMode === 'desktop'
+          ? "-mt-10 sm:-mt-14"
+          : previewMode === "desktop"
             ? fullscreenDesktop
-              ? '-mt-8'
-              : '-mt-6'
-            : '-mt-[44px]';
+              ? "-mt-8"
+              : "-mt-6"
+            : "-mt-[44px]";
 
   const fullBleedSide = publicPage
-    ? '-mx-5 sm:-mx-6'
-    : previewMode === 'desktop'
+    ? "-mx-5 sm:-mx-6"
+    : previewMode === "desktop"
       ? fullscreenDesktop
-        ? '-mx-8'
-        : '-mx-[18px]'
-      : '-mx-[16px]';
+        ? "-mx-8"
+        : "-mx-[18px]"
+      : "-mx-[16px]";
 
   const avatarImgStyle: React.CSSProperties = {
     transform: `translate(${avatarTransform.offsetX}%, ${avatarTransform.offsetY}%) scale(${avatarTransform.zoom})`,
-    transformOrigin: 'center',
+    transformOrigin: "center",
   };
 
   const logoAlignClass =
-    titleLogoAlign === 'left'
-      ? 'mr-auto'
-      : titleLogoAlign === 'right'
-        ? 'ml-auto'
-        : 'mx-auto';
+    titleLogoAlign === "left"
+      ? "mr-auto"
+      : titleLogoAlign === "right"
+        ? "ml-auto"
+        : "mx-auto";
 
-  const titleNode = !showDisplayName ? null : titleStyle === 'logo' && titleLogoUrl && !logoFailed ? (
+  const titleNode = !showDisplayName ? null : titleStyle === "logo" &&
+    titleLogoUrl &&
+    !logoFailed ? (
     showTitleLogo ? (
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -200,7 +217,9 @@ export function PreviewHeaderSection({
         alt={titleLogoAlt.trim() || activeName}
         onError={() => setFailedLogoUrl(titleLogoUrl)}
         className={`${logoAlignClass} max-h-[36px] object-contain`}
-        style={{ width: `${Math.min(titleLogoWidth, fullscreenDesktop ? 180 : 155)}px` }}
+        style={{
+          width: `${Math.min(titleLogoWidth, fullscreenDesktop ? 180 : 155)}px`,
+        }}
       />
     ) : null
   ) : (
@@ -209,7 +228,9 @@ export function PreviewHeaderSection({
         className="text-[17px] font-bold tracking-[-0.02em]"
         style={{
           color: customTitleColor ?? textColor,
-          fontFamily: altTitleFont ? getPageFontFamily('Playfair Display') : undefined,
+          fontFamily: altTitleFont
+            ? getPageFontFamily("Playfair Display")
+            : undefined,
         }}
       >
         {activeName}
@@ -222,19 +243,19 @@ export function PreviewHeaderSection({
     </div>
   );
 
-  const bioTrimmed = showBio ? bio.trim() : '';
+  const bioTrimmed = showBio ? bio.trim() : "";
   const detailsBlock =
     showDetails && (metaParts.length > 0 || safeWebsiteUrl) ? (
       <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[10.5px] opacity-75">
         {metaParts.map((part, idx) => (
           <span key={idx}>
-            {idx > 0 ? '· ' : ''}
+            {idx > 0 ? "· " : ""}
             {part}
           </span>
         ))}
         {safeWebsiteUrl && (
           <span className="underline underline-offset-2">
-            {metaParts.length > 0 ? '· ' : ''}
+            {metaParts.length > 0 ? "· " : ""}
             {safeWebsiteUrl.label}
           </span>
         )}

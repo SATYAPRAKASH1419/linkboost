@@ -2,9 +2,9 @@ import type {
   LeadReviewStatus,
   ResponseBlockCategory,
   ResponseBlockKind,
-} from '@/lib/constants/leads';
+} from "@/lib/constants/leads";
 
-export type AudienceTab = 'directory' | 'channels' | 'automations';
+export type AudienceTab = "directory" | "channels" | "automations";
 export type CaptureBlockKind = ResponseBlockKind;
 
 export interface LeadResponseField {

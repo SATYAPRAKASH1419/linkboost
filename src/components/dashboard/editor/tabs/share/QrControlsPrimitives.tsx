@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 export function OptionGroup<T extends string>({
   label,
@@ -13,7 +13,9 @@ export function OptionGroup<T extends string>({
 }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-xs font-medium text-stone-700 dark:text-zinc-300">{label}</p>
+      <p className="text-xs font-medium text-stone-700 dark:text-zinc-300">
+        {label}
+      </p>
       <div className="flex flex-wrap gap-1 rounded-xl bg-stone-100 dark:bg-zinc-900 p-1">
         {options.map((opt) => {
           const active = value === opt.id;
@@ -24,8 +26,8 @@ export function OptionGroup<T extends string>({
               onClick={() => onSelect(opt.id)}
               className={`flex-1 min-w-[64px] rounded-lg px-2.5 py-1.5 text-[11px] font-medium cursor-pointer transition-colors ${
                 active
-                  ? 'bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs'
-                  : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                  ? "bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-xs"
+                  : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
               }`}
             >
               {opt.label}
@@ -55,12 +57,14 @@ export function ToggleRow({
         aria-checked={checked}
         onClick={onToggle}
         className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
-          checked ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
+          checked
+            ? "bg-stone-900 dark:bg-rose-600"
+            : "bg-stone-300 dark:bg-zinc-700"
         }`}
       >
         <span
           className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-            checked ? 'translate-x-5' : 'translate-x-0'
+            checked ? "translate-x-5" : "translate-x-0"
           }`}
         />
       </button>

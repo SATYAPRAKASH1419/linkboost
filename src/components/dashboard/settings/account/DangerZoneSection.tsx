@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { SettingsSection } from '../shared/SettingsSection';
-import { downloadBlob } from '@/lib/utils/format';
+import { useState } from "react";
+import Link from "next/link";
+import { SettingsSection } from "../shared/SettingsSection";
+import { downloadBlob } from "@/lib/utils/format";
 
 export function DangerZoneSection() {
   const [showConfirm, setShowConfirm] = useState(false);
@@ -17,7 +17,7 @@ export function DangerZoneSection() {
       const storageDump: Record<string, unknown> = {};
       for (let i = 0; i < window.localStorage.length; i += 1) {
         const key = window.localStorage.key(i);
-        if (key && key.startsWith('crowdup:')) {
+        if (key && key.startsWith("crowdup:")) {
           const val = window.localStorage.getItem(key);
           try {
             storageDump[key] = val ? JSON.parse(val) : null;
@@ -32,9 +32,9 @@ export function DangerZoneSection() {
     }
 
     const blob = new Blob([JSON.stringify(dump, null, 2)], {
-      type: 'application/json;charset=utf-8;',
+      type: "application/json;charset=utf-8;",
     });
-    downloadBlob(blob, 'crowdup-workspace-export.json');
+    downloadBlob(blob, "crowdup-workspace-export.json");
   }
 
   return (

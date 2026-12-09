@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
-import { getBillingPlan } from '@/lib/constants/billing';
-import { formatINR } from '@/lib/utils/format';
-import Link from 'next/link';
-import type { AdminOverviewStats } from '@/lib/admin/types';
+import { useEffect, useState } from "react";
+import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
+import { getBillingPlan } from "@/lib/constants/billing";
+import { formatINR } from "@/lib/utils/format";
+import Link from "next/link";
+import type { AdminOverviewStats } from "@/lib/admin/types";
 
 export function AdminOverviewClient() {
   const [stats, setStats] = useState<AdminOverviewStats | null>(null);
@@ -14,17 +14,23 @@ export function AdminOverviewClient() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/overview')
+    fetch("/api/admin/overview")
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok || !json.success) {
-          throw new Error(json.error?.message || 'Failed to load overview stats');
+          throw new Error(
+            json.error?.message || "Failed to load overview stats",
+          );
         }
         if (active) setStats(json.data);
       })
       .catch((err: unknown) => {
         if (active) {
-          setError(err instanceof Error ? err.message : 'Failed to load overview stats');
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Failed to load overview stats",
+          );
         }
       })
       .finally(() => {
@@ -53,35 +59,35 @@ export function AdminOverviewClient() {
   if (error || !stats) {
     return (
       <div className="rounded-2xl bg-sushi-error-bg border border-border-subtle p-5 text-sm text-sushi-error">
-        {error ?? 'Unable to load admin overview.'}
+        {error ?? "Unable to load admin overview."}
       </div>
     );
   }
 
   const cards = [
     {
-      label: 'Total Creators',
+      label: "Total Creators",
       value: stats.totalUsers,
       sub: `${stats.onboardedUsers} completed onboarding`,
-      href: '/admin/users',
+      href: "/admin/users",
     },
     {
-      label: 'Active Pages',
+      label: "Active Pages",
       value: stats.activePages,
-      sub: 'Live on /:username',
-      href: '/admin/users?status=active',
+      sub: "Live on /:username",
+      href: "/admin/users?status=active",
     },
     {
-      label: 'Suspended Pages',
+      label: "Suspended Pages",
       value: stats.suspendedPages,
-      sub: 'Blocked from public view',
-      href: '/admin/users?status=suspended',
+      sub: "Blocked from public view",
+      href: "/admin/users?status=suspended",
     },
     {
-      label: 'Open Abuse Reports',
+      label: "Open Abuse Reports",
       value: stats.openReports,
-      sub: 'Pending moderation review',
-      href: '/admin/reports',
+      sub: "Pending moderation review",
+      href: "/admin/reports",
     },
   ];
 
@@ -127,18 +133,18 @@ export function AdminOverviewClient() {
             {(
               [
                 {
-                  key: 'free',
-                  label: `Free (${formatINR(getBillingPlan('free').monthlyPriceInr)}/mo)`,
+                  key: "free",
+                  label: `Free (${formatINR(getBillingPlan("free").monthlyPriceInr)}/mo)`,
                   count: stats.planBreakdown.free,
                 },
                 {
-                  key: 'creator',
-                  label: `Creator (${formatINR(getBillingPlan('creator').monthlyPriceInr)}/mo)`,
+                  key: "creator",
+                  label: `Creator (${formatINR(getBillingPlan("creator").monthlyPriceInr)}/mo)`,
                   count: stats.planBreakdown.creator,
                 },
                 {
-                  key: 'pro',
-                  label: `Pro (${formatINR(getBillingPlan('pro').monthlyPriceInr)}/mo)`,
+                  key: "pro",
+                  label: `Pro (${formatINR(getBillingPlan("pro").monthlyPriceInr)}/mo)`,
                   count: stats.planBreakdown.pro,
                 },
               ] as const
@@ -150,7 +156,9 @@ export function AdminOverviewClient() {
               return (
                 <div key={row.key} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-text-primary">{row.label}</span>
+                    <span className="font-medium text-text-primary">
+                      {row.label}
+                    </span>
                     <span className="text-text-secondary tabular-nums">
                       {row.count} ({pct}%)
                     </span>
@@ -168,13 +176,17 @@ export function AdminOverviewClient() {
         </section>
 
         <section className="rounded-2xl bg-surface-card border border-border-subtle p-5 space-y-4">
-          <h2 className="text-base font-semibold text-text-primary">Quick Actions</h2>
+          <h2 className="text-base font-semibold text-text-primary">
+            Quick Actions
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
               href="/admin/users"
               className="p-4 rounded-xl bg-surface-subtle hover:bg-surface-panel border border-border-subtle transition-colors"
             >
-              <p className="text-sm font-medium text-text-primary">Manage Creators</p>
+              <p className="text-sm font-medium text-text-primary">
+                Manage Creators
+              </p>
               <p className="text-xs text-text-secondary mt-1">
                 Search accounts, change plans, or suspend pages
               </p>
@@ -183,7 +195,9 @@ export function AdminOverviewClient() {
               href="/admin/reports"
               className="p-4 rounded-xl bg-surface-subtle hover:bg-surface-panel border border-border-subtle transition-colors"
             >
-              <p className="text-sm font-medium text-text-primary">Review Reports</p>
+              <p className="text-sm font-medium text-text-primary">
+                Review Reports
+              </p>
               <p className="text-xs text-text-secondary mt-1">
                 Triage abuse reports and take moderation action
               </p>
@@ -201,7 +215,9 @@ export function AdminOverviewClient() {
               href="/dashboard"
               className="p-4 rounded-xl bg-surface-subtle hover:bg-surface-panel border border-border-subtle transition-colors"
             >
-              <p className="text-sm font-medium text-text-primary">Creator Studio</p>
+              <p className="text-sm font-medium text-text-primary">
+                Creator Studio
+              </p>
               <p className="text-xs text-text-secondary mt-1">
                 Switch back to your personal creator workspace
               </p>

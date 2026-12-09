@@ -1,9 +1,15 @@
-import Image from 'next/image'
-import { siSpotify } from 'simple-icons'
-import { ASSETS } from '@/lib/constants/assetConstants'
-import { BrandIcon, PlatformIcon, type PlatformKey } from '../ui/PlatformIcon'
+import Image from "next/image";
+import { siSpotify } from "simple-icons";
+import { ASSETS } from "@/lib/constants/assetConstants";
+import { BrandIcon, PlatformIcon, type PlatformKey } from "../ui/PlatformIcon";
 
-const SOCIALS: PlatformKey[] = ['instagram', 'youtube', 'x', 'spotify', 'whatsapp']
+const SOCIALS: PlatformKey[] = [
+  "instagram",
+  "youtube",
+  "x",
+  "spotify",
+  "whatsapp",
+];
 
 function StatusBar() {
   return (
@@ -25,25 +31,31 @@ function StatusBar() {
         </span>
       </span>
     </div>
-  )
+  );
 }
 
 function PdfThumb() {
   return (
-    <span className="flex h-11 w-9 shrink-0 flex-col gap-1 rounded-[5px] bg-white/95 p-1.5" aria-hidden="true">
+    <span
+      className="flex h-11 w-9 shrink-0 flex-col gap-1 rounded-[5px] bg-white/95 p-1.5"
+      aria-hidden="true"
+    >
       <span className="h-1 w-5 rounded-full bg-brand" />
       <span className="h-0.5 w-full rounded-full bg-border-default" />
       <span className="h-0.5 w-4 rounded-full bg-border-default" />
       <span className="mt-auto h-3 w-full rounded-[2px] bg-blush" />
     </span>
-  )
+  );
 }
 
 export function CreatorPagePhone() {
   return (
     <div className="w-[17.5rem] rounded-[3rem] bg-ink p-[9px] shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset,0_30px_60px_-30px_rgba(24,24,27,0.6)] sm:w-[19rem]">
       <div className="relative overflow-hidden rounded-[2.45rem] bg-[#FBFAF8]">
-        <span aria-hidden="true" className="absolute left-1/2 top-2.5 z-10 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 top-2.5 z-10 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-black"
+        />
         <StatusBar />
 
         <div className="px-4 pb-3 pt-6">
@@ -55,14 +67,23 @@ export function CreatorPagePhone() {
               height={68}
               className="h-[68px] w-[68px] rounded-full object-cover"
             />
-            <p className="mt-2.5 font-display text-[17px] font-bold tracking-tight text-ink">Ananya Rao</p>
+            <p className="mt-2.5 font-display text-[17px] font-bold tracking-tight text-ink">
+              Ananya Rao
+            </p>
             <p className="mt-0.5 max-w-[14rem] text-[11.5px] leading-snug text-text-muted">
               Nutrition coach in Bengaluru. Meal prep that fits a busy week.
             </p>
-            <ul aria-label="Social links" className="mt-3 flex gap-3.5 text-ink/80">
+            <ul
+              aria-label="Social links"
+              className="mt-3 flex gap-3.5 text-ink/80"
+            >
               {SOCIALS.map((platform) => (
                 <li key={platform}>
-                  <PlatformIcon platform={platform} color="current" className="h-[15px] w-[15px]" />
+                  <PlatformIcon
+                    platform={platform}
+                    color="current"
+                    className="h-[15px] w-[15px]"
+                  />
                 </li>
               ))}
             </ul>
@@ -72,10 +93,16 @@ export function CreatorPagePhone() {
             <li className="flex items-center gap-3 rounded-xl bg-brand p-2 pr-3 text-white">
               <PdfThumb />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold">7-Day Meal Prep Guide</span>
-                <span className="block text-[11px] text-white/75">Free PDF · 24 pages</span>
+                <span className="block truncate text-[13px] font-semibold">
+                  7-Day Meal Prep Guide
+                </span>
+                <span className="block text-[11px] text-white/75">
+                  Free PDF · 24 pages
+                </span>
               </span>
-              <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold">FREE</span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold">
+                FREE
+              </span>
             </li>
             <li className="flex items-center gap-3 rounded-xl bg-white p-2 pr-3 text-ink ring-1 ring-black/5">
               <Image
@@ -86,18 +113,29 @@ export function CreatorPagePhone() {
                 className="h-11 w-11 shrink-0 rounded-[7px] object-cover object-[50%_70%]"
               />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold">High-Protein Recipes eBook</span>
-                <span className="block text-[11px] text-text-muted">42 recipes · pay via UPI</span>
+                <span className="block truncate text-[13px] font-semibold">
+                  High-Protein Recipes eBook
+                </span>
+                <span className="block text-[11px] text-text-muted">
+                  42 recipes · pay via UPI
+                </span>
               </span>
               <span className="text-[12px] font-bold">₹299</span>
             </li>
             <li className="flex items-center gap-3 rounded-xl bg-white p-2 pr-3 text-ink ring-1 ring-black/5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] bg-blush text-[18px]" aria-hidden="true">
+              <span
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] bg-blush text-[18px]"
+                aria-hidden="true"
+              >
                 🗓️
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold">1:1 Nutrition Call</span>
-                <span className="block text-[11px] text-text-muted">30 min · next slot Thu</span>
+                <span className="block truncate text-[13px] font-semibold">
+                  1:1 Nutrition Call
+                </span>
+                <span className="block text-[11px] text-text-muted">
+                  30 min · next slot Thu
+                </span>
               </span>
             </li>
             <li className="flex items-center gap-3 rounded-xl bg-white p-2 pr-3 text-ink ring-1 ring-black/5">
@@ -105,25 +143,39 @@ export function CreatorPagePhone() {
                 <BrandIcon icon={siSpotify} className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold">Ep. 12: Protein myths</span>
-                <span className="block text-[11px] text-text-muted">Eat Smart Podcast · 38 min</span>
+                <span className="block truncate text-[13px] font-semibold">
+                  Ep. 12: Protein myths
+                </span>
+                <span className="block text-[11px] text-text-muted">
+                  Eat Smart Podcast · 38 min
+                </span>
               </span>
             </li>
           </ul>
 
-          <p className="mt-4 text-center text-[10px] text-text-subtle">Made with CrowdUp</p>
+          <p className="mt-4 text-center text-[10px] text-text-subtle">
+            Made with CrowdUp
+          </p>
         </div>
 
         <div className="border-t border-black/5 bg-white/90 px-4 pb-4 pt-2.5">
           <div className="flex items-center justify-center gap-1.5 rounded-[0.7rem] bg-black/[0.05] py-2 text-[12px] text-ink">
-            <svg viewBox="0 0 24 24" className="h-3 w-3 text-text-muted" fill="currentColor" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3 w-3 text-text-muted"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path d="M17 10V7A5 5 0 0 0 7 7v3H5v12h14V10h-2zM9 7a3 3 0 0 1 6 0v3H9V7z" />
             </svg>
             crowdup.bio/ananya
           </div>
-          <span aria-hidden="true" className="mx-auto mt-3 block h-1 w-28 rounded-full bg-ink" />
+          <span
+            aria-hidden="true"
+            className="mx-auto mt-3 block h-1 w-28 rounded-full bg-ink"
+          />
         </div>
       </div>
     </div>
-  )
+  );
 }

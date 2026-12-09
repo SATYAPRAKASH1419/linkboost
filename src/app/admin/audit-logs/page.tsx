@@ -1,4 +1,4 @@
-import { AdminAuditLogsClient } from '@/components/admin/AdminAuditLogsClient';
+import { AdminAuditLogsClient } from "@/components/admin/AdminAuditLogsClient";
 
 export default function AdminAuditLogsPage() {
   return (
@@ -8,7 +8,8 @@ export default function AdminAuditLogsPage() {
           Admin Audit Log
         </h1>
         <p className="text-sm text-text-secondary mt-1">
-          Immutable record of moderation actions, plan changes, and account deletions.
+          Immutable record of moderation actions, plan changes, and account
+          deletions.
         </p>
       </div>
       <AdminAuditLogsClient />

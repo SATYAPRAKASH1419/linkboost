@@ -1,9 +1,9 @@
-import { LANDING_COPY } from '@/lib/constants/landing'
-import { ClaimLinkForm } from './ClaimLinkForm'
-import { Container } from './ui/Container'
+import { LANDING_COPY } from "@/lib/constants/landing";
+import { ClaimLinkForm } from "./ClaimLinkForm";
+import { Container } from "./ui/Container";
 
 export function FinalCta() {
-  const { title, body } = LANDING_COPY.finalCta
+  const { title, body } = LANDING_COPY.finalCta;
 
   return (
     <section className="selection-inverse bg-gradient-deep-berry py-20 sm:py-28">
@@ -17,5 +17,5 @@ export function FinalCta() {
         </div>
       </Container>
     </section>
-  )
+  );
 }

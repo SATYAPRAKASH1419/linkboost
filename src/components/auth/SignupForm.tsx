@@ -1,30 +1,36 @@
-'use client';
+"use client";
 
-import { useState, useRef, useEffect } from 'react';
-import { Loader2 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { AUTH_COPY } from '@/lib/constants/auth';
-import { BrandHeader } from './BrandHeader';
-import { AuthInput } from './AuthInput';
-import { PasswordStrengthMeter } from './PasswordStrengthMeter';
-import { AuthLoadingScreen, AuthPageShell } from './AuthPageShell';
-import { validateEmail, validatePassword, validateUsername } from '@/lib/validation/authValidation';
-import { useUsernameAvailability } from '@/lib/hooks/useUsernameAvailability';
-import { OnboardingWizard } from '@/components/onboarding/OnboardingWizard';
+import { useState, useRef, useEffect } from "react";
+import { Loader2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter, useSearchParams } from "next/navigation";
+import { AUTH_COPY } from "@/lib/constants/auth";
+import { BrandHeader } from "./BrandHeader";
+import { AuthInput } from "./AuthInput";
+import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
+import { AuthLoadingScreen, AuthPageShell } from "./AuthPageShell";
+import {
+  validateEmail,
+  validatePassword,
+  validateUsername,
+} from "@/lib/validation/authValidation";
+import { useUsernameAvailability } from "@/lib/hooks/useUsernameAvailability";
+import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
 
 export function SignupForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isOAuthRedirect = searchParams.get('oauth') === 'true';
-  const isStepOnboarding = searchParams.get('step') === 'onboarding';
+  const isOAuthRedirect = searchParams.get("oauth") === "true";
+  const isStepOnboarding = searchParams.get("step") === "onboarding";
 
   const [isCheckingSession, setIsCheckingSession] = useState(true);
-  const [isOnboarding, setIsOnboarding] = useState(isStepOnboarding || isOAuthRedirect);
+  const [isOnboarding, setIsOnboarding] = useState(
+    isStepOnboarding || isOAuthRedirect,
+  );
   const [determinedStep, setDeterminedStep] = useState<number>(1);
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -53,37 +59,38 @@ export function SignupForm() {
         if (session?.user) {
           const userMeta = session.user.user_metadata || {};
           if (userMeta.onboarding_completed) {
-            router.replace('/dashboard');
+            router.replace("/dashboard");
             return;
           }
 
           const { data: profile } = await supabase
-            .from('profiles')
-            .select('username, display_name, onboarding_completed')
-            .eq('id', session.user.id)
+            .from("profiles")
+            .select("username, display_name, onboarding_completed")
+            .eq("id", session.user.id)
             .maybeSingle();
 
           if (profile?.onboarding_completed) {
-            router.replace('/dashboard');
+            router.replace("/dashboard");
             return;
           }
 
-          const u = userMeta.username || profile?.username || '';
+          const u = userMeta.username || profile?.username || "";
           if (u) setUsername(u);
 
           let resumeStep = 1;
           if (!u) resumeStep = 1;
-          else if (!profile?.display_name && !userMeta.full_name) resumeStep = 2;
+          else if (!profile?.display_name && !userMeta.full_name)
+            resumeStep = 2;
           else resumeStep = 3;
           setDeterminedStep(resumeStep);
 
-          const isGoogle = session.user.app_metadata?.provider === 'google';
+          const isGoogle = session.user.app_metadata?.provider === "google";
           if (isGoogle || isOAuthRedirect || isStepOnboarding) {
             setIsOnboarding(true);
           }
         }
       } catch (err) {
-        console.error('Session check error:', err);
+        console.error("Session check error:", err);
       } finally {
         setIsCheckingSession(false);
       }
@@ -97,10 +104,13 @@ export function SignupForm() {
   }
 
   function handleUsernameChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const sanitized = e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    const sanitized = e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, "");
     setUsername(sanitized);
     if (hasAttemptedSubmit) {
-      setFieldErrors((prev) => ({ ...prev, username: validateUsername(sanitized) }));
+      setFieldErrors((prev) => ({
+        ...prev,
+        username: validateUsername(sanitized),
+      }));
     }
   }
 
@@ -116,7 +126,10 @@ export function SignupForm() {
     const val = e.target.value;
     setPassword(val);
     if (hasAttemptedSubmit) {
-      setFieldErrors((prev) => ({ ...prev, password: validatePassword(val, 'signup') }));
+      setFieldErrors((prev) => ({
+        ...prev,
+        password: validatePassword(val, "signup"),
+      }));
     }
   }
 
@@ -124,9 +137,9 @@ export function SignupForm() {
     setLoading(true);
     setServerError(null);
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider: "google",
       options: {
-        redirectTo: `${location.origin}/api/auth/callback?next=${encodeURIComponent('/signup?step=onboarding&oauth=true')}`,
+        redirectTo: `${location.origin}/api/auth/callback?next=${encodeURIComponent("/signup?step=onboarding&oauth=true")}`,
       },
     });
     if (error) {
@@ -144,12 +157,17 @@ export function SignupForm() {
 
     const usernameErr = validateUsername(username);
     const emailErr = validateEmail(email);
-    const passwordErr = validatePassword(password, 'signup');
-    setFieldErrors({ username: usernameErr, email: emailErr, password: passwordErr });
+    const passwordErr = validatePassword(password, "signup");
+    setFieldErrors({
+      username: usernameErr,
+      email: emailErr,
+      password: passwordErr,
+    });
 
     if (usernameErr || emailErr || passwordErr || !usernameCheck.isAvailable) {
       triggerShake();
-      if (usernameErr || !usernameCheck.isAvailable) usernameInputRef.current?.focus();
+      if (usernameErr || !usernameCheck.isAvailable)
+        usernameInputRef.current?.focus();
       else if (emailErr) emailInputRef.current?.focus();
       else if (passwordErr) passwordInputRef.current?.focus();
       return;
@@ -169,15 +187,20 @@ export function SignupForm() {
     if (error) {
       setServerError(error.message);
       triggerShake();
-    } else if (data.user && (!data.user.identities || data.user.identities.length === 0)) {
+    } else if (
+      data.user &&
+      (!data.user.identities || data.user.identities.length === 0)
+    ) {
       setServerError(
-        'An account with this email already exists. Please sign in with Google or use the login page.',
+        "An account with this email already exists. Please sign in with Google or use the login page.",
       );
       triggerShake();
     } else if (data.session) {
       setIsOnboarding(true);
     } else {
-      setSuccessMessage('Account created! Please check your email inbox to confirm your account.');
+      setSuccessMessage(
+        "Account created! Please check your email inbox to confirm your account.",
+      );
     }
 
     setLoading(false);
@@ -206,7 +229,11 @@ export function SignupForm() {
       className="mb-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs leading-relaxed font-medium flex items-start justify-between gap-2 animate-slide-down-fade shadow-2xs"
     >
       <div className="flex items-start gap-2">
-        <svg className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+        <svg
+          className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
           <path
             fillRule="evenodd"
             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
@@ -253,9 +280,10 @@ export function SignupForm() {
             placeholder="yourname"
             prefixElement="crowdup.bio/"
             error={
-              usernameCheck.status === 'taken'
-                ? 'This handle is already taken'
-                : hasAttemptedSubmit && (fieldErrors.username || usernameCheck.errorMessage)
+              usernameCheck.status === "taken"
+                ? "This handle is already taken"
+                : hasAttemptedSubmit &&
+                    (fieldErrors.username || usernameCheck.errorMessage)
                   ? fieldErrors.username || usernameCheck.errorMessage
                   : null
             }
@@ -271,12 +299,12 @@ export function SignupForm() {
                   Checking...
                 </span>
               )}
-              {usernameCheck.status === 'available' && (
+              {usernameCheck.status === "available" && (
                 <span className="text-emerald-600 font-semibold flex items-center gap-0.5">
                   ✓ Available
                 </span>
               )}
-              {usernameCheck.status === 'taken' && (
+              {usernameCheck.status === "taken" && (
                 <span className="text-red-500 font-semibold">✗ Taken</span>
               )}
             </div>
@@ -312,7 +340,9 @@ export function SignupForm() {
 
         <button
           type="submit"
-          disabled={loading || (username.length > 0 && !usernameCheck.isAvailable)}
+          disabled={
+            loading || (username.length > 0 && !usernameCheck.isAvailable)
+          }
           suppressHydrationWarning
           className="w-full h-10.5 sm:h-11 mt-1 px-4 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.98] text-white font-semibold text-sm tracking-wide transition-all duration-150 shadow-md shadow-brand/25 hover:shadow-lg hover:shadow-brand/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
         >

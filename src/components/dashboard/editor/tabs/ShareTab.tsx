@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import type { QrCodeSettings } from '../types';
-import { buildQrSvgString, verifyQrScannable } from '../qr/qrUtils';
-import { ToggleRow } from './share/QrControlsPrimitives';
-import { ShareLinkBar } from './share/ShareLinkBar';
-import { QrCustomizationSections } from './share/QrCustomizationSections';
+import { useEffect, useState } from "react";
+import type { QrCodeSettings } from "../types";
+import { buildQrSvgString, verifyQrScannable } from "../qr/qrUtils";
+import { ToggleRow } from "./share/QrControlsPrimitives";
+import { ShareLinkBar } from "./share/ShareLinkBar";
+import { QrCustomizationSections } from "./share/QrCustomizationSections";
 
 interface ShareTabProps {
   pageUrl: string;
@@ -16,7 +16,7 @@ interface ShareTabProps {
   qrSettings: QrCodeSettings;
   onChange: (patch: Partial<QrCodeSettings>) => void;
   onReset: () => void;
-  saveStatus: 'saved' | 'saving';
+  saveStatus: "saved" | "saving";
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -38,20 +38,25 @@ export function ShareTab({
   onUndo,
   onRedo,
 }: ShareTabProps) {
-  const [scanState, setScanState] = useState<'checking' | 'ok' | 'warn' | 'unavailable'>('checking');
+  const [scanState, setScanState] = useState<
+    "checking" | "ok" | "warn" | "unavailable"
+  >("checking");
 
-  const fullUrl = username.trim() ? pageUrl : process.env.NEXT_PUBLIC_SITE_URL || 'https://crowdup.bio';
-  const initialChar = (displayName.trim() || username.trim() || 'L').replace(/^@/, '')[0] || 'L';
+  const fullUrl = username.trim()
+    ? pageUrl
+    : process.env.NEXT_PUBLIC_SITE_URL || "https://crowdup.bio";
+  const initialChar =
+    (displayName.trim() || username.trim() || "L").replace(/^@/, "")[0] || "L";
 
   useEffect(() => {
     let active = true;
     const timer = window.setTimeout(() => {
       if (!active) return;
-      setScanState('checking');
+      setScanState("checking");
       verifyQrScannable(qrSettings, fullUrl, initialChar).then((ok) => {
         if (!active) return;
-        if (ok === null) setScanState('unavailable');
-        else setScanState(ok ? 'ok' : 'warn');
+        if (ok === null) setScanState("unavailable");
+        else setScanState(ok ? "ok" : "warn");
       });
     }, 260);
     return () => {
@@ -61,36 +66,40 @@ export function ShareTab({
   }, [qrSettings, fullUrl, initialChar]);
 
   function handleDownloadSvg() {
-    const svg = buildQrSvgString(qrSettings, fullUrl, initialChar, { width: 600 });
-    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    const svg = buildQrSvgString(qrSettings, fullUrl, initialChar, {
+      width: 600,
+    });
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
     const objectUrl = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = objectUrl;
-    a.download = `${username || 'crowdup'}-qr.svg`;
+    a.download = `${username || "crowdup"}-qr.svg`;
     a.click();
     URL.revokeObjectURL(objectUrl);
   }
 
   function handleDownloadPng() {
     const size = 900;
-    const svg = buildQrSvgString(qrSettings, fullUrl, initialChar, { width: size });
+    const svg = buildQrSvgString(qrSettings, fullUrl, initialChar, {
+      width: size,
+    });
     const img = new Image();
     img.onload = () => {
-      const canvas = document.createElement('canvas');
+      const canvas = document.createElement("canvas");
       canvas.width = size;
       canvas.height = size;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext("2d");
       if (!ctx) return;
       ctx.drawImage(img, 0, 0, size, size);
       canvas.toBlob((blob) => {
         if (!blob) return;
         const objectUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = objectUrl;
-        a.download = `${username || 'crowdup'}-qr.png`;
+        a.download = `${username || "crowdup"}-qr.png`;
         a.click();
         URL.revokeObjectURL(objectUrl);
-      }, 'image/png');
+      }, "image/png");
     };
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
@@ -109,7 +118,7 @@ export function ShareTab({
 
         <div className="flex items-center gap-1.5">
           <span className="mr-1 text-[11px] font-medium text-stone-500 dark:text-zinc-400">
-            {saveStatus === 'saving' ? 'Saving…' : 'Saved'}
+            {saveStatus === "saving" ? "Saving…" : "Saved"}
           </span>
           <button
             type="button"
@@ -118,7 +127,16 @@ export function ShareTab({
             aria-label="Undo QR change"
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-rose-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M9 14 4 9l5-5" />
               <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
             </svg>
@@ -130,7 +148,16 @@ export function ShareTab({
             aria-label="Redo QR change"
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-200 hover:border-rose-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="m15 14 5-5-5-5" />
               <path d="M20 9H10a6 6 0 0 0 0 12h3" />
             </svg>
@@ -157,12 +184,18 @@ export function ShareTab({
         <ToggleRow
           label="Show download QR on share card"
           checked={qrSettings.showDownloadQr ?? true}
-          onToggle={() => onChange({ showDownloadQr: !(qrSettings.showDownloadQr ?? true) })}
+          onToggle={() =>
+            onChange({ showDownloadQr: !(qrSettings.showDownloadQr ?? true) })
+          }
         />
         <ToggleRow
           label="Show share actions on share card"
           checked={qrSettings.showShareActions ?? true}
-          onToggle={() => onChange({ showShareActions: !(qrSettings.showShareActions ?? true) })}
+          onToggle={() =>
+            onChange({
+              showShareActions: !(qrSettings.showShareActions ?? true),
+            })
+          }
         />
       </div>
 

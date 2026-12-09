@@ -1,13 +1,13 @@
-import { Suspense } from 'react';
-import { connection } from 'next/server';
+import { Suspense } from "react";
+import { connection } from "next/server";
 import {
   extractPageConfig,
   getDashboardProfile,
-} from '@/lib/dashboard/getDashboardProfile';
-import { buildPublicPageData } from '@/lib/publicPageConfig';
-import { AnalyticsWorkspace } from '@/components/dashboard/analytics/AnalyticsWorkspace';
-import type { ActiveBlockSummary } from '@/components/dashboard/analytics/types';
-import { CrowdUpSkeletonOverlay } from '@/components/ui/CrowdUpLoader';
+} from "@/lib/dashboard/getDashboardProfile";
+import { buildPublicPageData } from "@/lib/publicPageConfig";
+import { AnalyticsWorkspace } from "@/components/dashboard/analytics/AnalyticsWorkspace";
+import type { ActiveBlockSummary } from "@/components/dashboard/analytics/types";
+import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
 
 function AnalyticsSkeleton() {
   return (
@@ -32,33 +32,28 @@ async function AnalyticsContent() {
   await connection();
   const { user, profile } = await getDashboardProfile();
   const meta = user?.user_metadata ?? {};
-  const username = String(profile?.username ?? meta.username ?? '');
+  const username = String(profile?.username ?? meta.username ?? "");
 
   const pageData = buildPublicPageData({
     username,
-    display_name: String(profile?.display_name ?? meta.display_name ?? ''),
-    bio: String(profile?.bio ?? meta.bio ?? ''),
+    display_name: String(profile?.display_name ?? meta.display_name ?? ""),
+    bio: String(profile?.bio ?? meta.bio ?? ""),
     social_links: profile?.social_links ?? null,
     store_items: profile?.store_items ?? null,
     page_config: extractPageConfig(profile, meta),
   });
 
   const activeBlocks: ActiveBlockSummary[] = pageData.blocks
-    .filter((b) => b.enabled && b.type !== 'header')
+    .filter((b) => b.enabled && b.type !== "header")
     .map((b) => ({
       id: b.id,
-      title: b.title || 'Untitled block',
-      kind: (b.kind ?? b.type).replace(/_/g, ' '),
+      title: b.title || "Untitled block",
+      kind: (b.kind ?? b.type).replace(/_/g, " "),
       category: b.type,
       price: b.price,
     }));
 
-  return (
-    <AnalyticsWorkspace
-      username={username}
-      activeBlocks={activeBlocks}
-    />
-  );
+  return <AnalyticsWorkspace username={username} activeBlocks={activeBlocks} />;
 }
 
 export default function AnalyticsPage() {

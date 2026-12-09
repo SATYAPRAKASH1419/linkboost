@@ -1,4 +1,4 @@
-import { SettingsNavHeader } from '@/components/dashboard/settings/shared/SettingsNavHeader';
+import { SettingsNavHeader } from "@/components/dashboard/settings/shared/SettingsNavHeader";
 
 export default function SettingsLayout({
   children,

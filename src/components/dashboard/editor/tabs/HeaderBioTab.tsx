@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import { AvatarEditorModal } from '../ui/AvatarEditorModal';
-import { AiBioModal } from '../ui/AiBioModal';
+import { useRef, useState } from "react";
+import { AvatarEditorModal } from "../ui/AvatarEditorModal";
+import { AiBioModal } from "../ui/AiBioModal";
 import type {
   AdditionalProfileDetails,
   AvatarBorder,
@@ -14,27 +14,27 @@ import type {
   LogoAlignment,
   TitleStyle,
   UserPlan,
-} from '../types';
+} from "../types";
 import {
   PRO_LAYOUTS,
   REQUIRES_PHOTO,
   STANDARD_LAYOUTS,
-} from './header-bio/headerBioConstants';
+} from "./header-bio/headerBioConstants";
 import {
   HeaderBioOverview,
   type EssentialChecklistItem,
   type QualitySuggestion,
-} from './header-bio/HeaderBioOverview';
-import { ProfileIdentitySection } from './header-bio/ProfileIdentitySection';
-import { AdditionalDetailsSection } from './header-bio/AdditionalDetailsSection';
-import { HeaderDesignSection } from './header-bio/HeaderDesignSection';
-import { TitleDisplaySection } from './header-bio/TitleDisplaySection';
-import { AdvancedVisibilitySection } from './header-bio/AdvancedVisibilitySection';
+} from "./header-bio/HeaderBioOverview";
+import { ProfileIdentitySection } from "./header-bio/ProfileIdentitySection";
+import { AdditionalDetailsSection } from "./header-bio/AdditionalDetailsSection";
+import { HeaderDesignSection } from "./header-bio/HeaderDesignSection";
+import { TitleDisplaySection } from "./header-bio/TitleDisplaySection";
+import { AdvancedVisibilitySection } from "./header-bio/AdvancedVisibilitySection";
 
 interface HeaderBioTabProps {
   username: string;
   userPlan: UserPlan;
-  saveStatus: 'saved' | 'saving';
+  saveStatus: "saved" | "saving";
   displayName: string;
   bio: string;
   avatarUrl: string | null;
@@ -166,86 +166,100 @@ export function HeaderBioTab(props: HeaderBioTabProps) {
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [pendingLayout, setPendingLayout] = useState<HeaderLayout | null>(null);
-  const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>([]);
+  const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>(
+    [],
+  );
 
   const displayNameRef = useRef<HTMLInputElement>(null);
   const bioRef = useRef<HTMLTextAreaElement>(null);
   const headerDesignRef = useRef<HTMLDivElement>(null);
   const detailsSectionRef = useRef<HTMLDivElement>(null);
 
-  const initial = (displayName.trim().replace(/^@/, '')[0] || 'C').toUpperCase();
-  const isProUser = userPlan === 'pro';
+  const initial = (
+    displayName.trim().replace(/^@/, "")[0] || "C"
+  ).toUpperCase();
+  const isProUser = userPlan === "pro";
   const allLayouts = [...STANDARD_LAYOUTS, ...PRO_LAYOUTS];
   const pendingLayoutLabel = pendingLayout
-    ? allLayouts.find((l) => l.id === pendingLayout)?.label ?? null
+    ? (allLayouts.find((l) => l.id === pendingLayout)?.label ?? null)
     : null;
 
   const essentialChecklist: EssentialChecklistItem[] = [
-    { id: 'avatar', label: 'Profile photo', done: Boolean(avatarUrl) },
-    { id: 'name', label: 'Display name', done: displayName.trim().length > 0 },
-    { id: 'bio', label: 'Bio', done: bio.trim().length > 0 },
-    { id: 'header', label: 'Header style', done: Boolean(headerLayout) },
+    { id: "avatar", label: "Profile photo", done: Boolean(avatarUrl) },
+    { id: "name", label: "Display name", done: displayName.trim().length > 0 },
+    { id: "bio", label: "Bio", done: bio.trim().length > 0 },
+    { id: "header", label: "Header style", done: Boolean(headerLayout) },
   ];
 
   const suggestions: QualitySuggestion[] = [];
   if (!avatarUrl) {
     suggestions.push({
-      id: 'add-photo',
-      text: 'Adding a profile photo makes your page easier to recognize.',
-      actionLabel: 'Add photo',
-      actionId: 'avatar',
+      id: "add-photo",
+      text: "Adding a profile photo makes your page easier to recognize.",
+      actionLabel: "Add photo",
+      actionId: "avatar",
     });
   }
   if (bio.trim().length > 0 && bio.trim().length < 25) {
     suggestions.push({
-      id: 'expand-bio',
-      text: 'Your bio is quite short — share what visitors can expect from your links.',
-      actionLabel: 'Edit bio',
-      actionId: 'bio',
+      id: "expand-bio",
+      text: "Your bio is quite short — share what visitors can expect from your links.",
+      actionLabel: "Edit bio",
+      actionId: "bio",
     });
   }
   if (!details.category.trim() && !details.designation.trim()) {
     suggestions.push({
-      id: 'add-profession',
-      text: 'Consider adding your profession or role to give visitors quick context.',
-      actionLabel: 'Add details',
-      actionId: 'details',
+      id: "add-profession",
+      text: "Consider adding your profession or role to give visitors quick context.",
+      actionLabel: "Add details",
+      actionId: "details",
     });
   }
   if (
     displayName.trim().length > 22 &&
-    (headerLayout === 'minimal' || headerLayout === 'floating_dock' || headerLayout === 'prism_glass')
+    (headerLayout === "minimal" ||
+      headerLayout === "floating_dock" ||
+      headerLayout === "prism_glass")
   ) {
     suggestions.push({
-      id: 'long-name-overflow',
-      text: 'Long display names may wrap or truncate in compact mobile header layouts.',
+      id: "long-name-overflow",
+      text: "Long display names may wrap or truncate in compact mobile header layouts.",
     });
   }
-  if (titleStyle === 'logo' && titleLogoUrl && titleLogoWidth > 155) {
+  if (titleStyle === "logo" && titleLogoUrl && titleLogoWidth > 155) {
     suggestions.push({
-      id: 'wide-logo',
-      text: 'Your logo width may feel large on narrow mobile screens (120–145 px works best).',
+      id: "wide-logo",
+      text: "Your logo width may feel large on narrow mobile screens (120–145 px works best).",
     });
   }
 
-  const visibleSuggestions = suggestions.filter((s) => !dismissedSuggestions.includes(s.id));
+  const visibleSuggestions = suggestions.filter(
+    (s) => !dismissedSuggestions.includes(s.id),
+  );
 
-  function handleChecklistClick(id: EssentialChecklistItem['id']) {
-    if (id === 'avatar') setPhotoModalOpen(true);
-    else if (id === 'name') displayNameRef.current?.focus();
-    else if (id === 'bio') bioRef.current?.focus();
-    else if (id === 'header') {
-      headerDesignRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  function handleChecklistClick(id: EssentialChecklistItem["id"]) {
+    if (id === "avatar") setPhotoModalOpen(true);
+    else if (id === "name") displayNameRef.current?.focus();
+    else if (id === "bio") bioRef.current?.focus();
+    else if (id === "header") {
+      headerDesignRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
     }
   }
 
-  function handleSuggestionAction(actionId?: QualitySuggestion['actionId']) {
-    if (actionId === 'avatar') setPhotoModalOpen(true);
-    if (actionId === 'bio') bioRef.current?.focus();
-    if (actionId === 'details') {
+  function handleSuggestionAction(actionId?: QualitySuggestion["actionId"]) {
+    if (actionId === "avatar") setPhotoModalOpen(true);
+    if (actionId === "bio") bioRef.current?.focus();
+    if (actionId === "details") {
       setDetailsOpen(true);
       setTimeout(() => {
-        detailsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        detailsSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
       }, 50);
     }
   }
@@ -277,7 +291,9 @@ export function HeaderBioTab(props: HeaderBioTabProps) {
         onChecklistClick={handleChecklistClick}
         suggestions={visibleSuggestions}
         onSuggestionAction={handleSuggestionAction}
-        onDismissSuggestion={(id) => setDismissedSuggestions((prev) => [...prev, id])}
+        onDismissSuggestion={(id) =>
+          setDismissedSuggestions((prev) => [...prev, id])
+        }
       />
 
       <ProfileIdentitySection
@@ -378,7 +394,9 @@ export function HeaderBioTab(props: HeaderBioTabProps) {
           onSave={(nextUrl, nextTransform) => {
             onAvatarChange(nextUrl, nextTransform);
             if (nextUrl && pendingLayout) {
-              const isProLayout = PRO_LAYOUTS.some((l) => l.id === pendingLayout);
+              const isProLayout = PRO_LAYOUTS.some(
+                (l) => l.id === pendingLayout,
+              );
               if (isProLayout && !isProUser) {
                 onPreviewHeaderLayoutChange?.(pendingLayout);
               } else {

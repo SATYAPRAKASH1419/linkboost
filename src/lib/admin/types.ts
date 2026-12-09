@@ -1,7 +1,7 @@
-export type UserPlan = 'free' | 'creator' | 'pro';
-export type AccountStatus = 'active' | 'suspended';
-export type UserRole = 'user' | 'admin';
-export type ReportStatus = 'open' | 'resolved' | 'dismissed';
+export type UserPlan = "free" | "creator" | "pro";
+export type AccountStatus = "active" | "suspended";
+export type UserRole = "user" | "admin";
+export type ReportStatus = "open" | "resolved" | "dismissed";
 
 export interface AdminUserRecord {
   id: string;

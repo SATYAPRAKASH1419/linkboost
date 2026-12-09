@@ -1,6 +1,6 @@
-import type { PageThemeId } from '../EditorPhonePreview';
-import { DEFAULT_WALLPAPER_OPTIONS } from '../panels/themeConstants';
-import type { WallpaperCustomOptions } from '../types';
+import type { PageThemeId } from "../EditorPhonePreview";
+import { DEFAULT_WALLPAPER_OPTIONS } from "../panels/themeConstants";
+import type { WallpaperCustomOptions } from "../types";
 
 export interface ThemePalette {
   bgTop: string;
@@ -17,63 +17,63 @@ export interface ThemePalette {
 
 export const THEME_PALETTES: Record<PageThemeId, ThemePalette> = {
   porcelain: {
-    bgTop: '#FAF8F5',
-    bgBottom: '#F2ECE6',
-    text: '#18181B',
-    avatarBg: '#18181B',
-    avatarText: '#FAF8F5',
-    btnBg: '#FFFFFF',
-    btnText: '#18181B',
-    heroBg: '#E23744',
-    heroText: '#FFFFFF',
+    bgTop: "#FAF8F5",
+    bgBottom: "#F2ECE6",
+    text: "#18181B",
+    avatarBg: "#18181B",
+    avatarText: "#FAF8F5",
+    btnBg: "#FFFFFF",
+    btnText: "#18181B",
+    heroBg: "#E23744",
+    heroText: "#FFFFFF",
     isLight: true,
   },
   wine: {
-    bgTop: '#5C0F1B',
-    bgBottom: '#6D1423',
-    text: '#FDEBED',
-    avatarBg: '#FDEBED',
-    avatarText: '#5C0F1B',
-    btnBg: '#FDEBED',
-    btnText: '#2A0A10',
-    heroBg: '#E23744',
-    heroText: '#FFFFFF',
+    bgTop: "#5C0F1B",
+    bgBottom: "#6D1423",
+    text: "#FDEBED",
+    avatarBg: "#FDEBED",
+    avatarText: "#5C0F1B",
+    btnBg: "#FDEBED",
+    btnText: "#2A0A10",
+    heroBg: "#E23744",
+    heroText: "#FFFFFF",
     isLight: false,
   },
   blush: {
-    bgTop: '#FDEBED',
-    bgBottom: '#FBDDE0',
-    text: '#5C0F1B',
-    avatarBg: '#5C0F1B',
-    avatarText: '#FDEBED',
-    btnBg: '#FFFFFF',
-    btnText: '#5C0F1B',
-    heroBg: '#E23744',
-    heroText: '#FFFFFF',
+    bgTop: "#FDEBED",
+    bgBottom: "#FBDDE0",
+    text: "#5C0F1B",
+    avatarBg: "#5C0F1B",
+    avatarText: "#FDEBED",
+    btnBg: "#FFFFFF",
+    btnText: "#5C0F1B",
+    heroBg: "#E23744",
+    heroText: "#FFFFFF",
     isLight: true,
   },
   ink: {
-    bgTop: '#18181B',
-    bgBottom: '#222226',
-    text: '#F4F4F5',
-    avatarBg: '#FFFFFF',
-    avatarText: '#18181B',
-    btnBg: '#2B2B30',
-    btnText: '#F4F4F5',
-    heroBg: '#E23744',
-    heroText: '#FFFFFF',
+    bgTop: "#18181B",
+    bgBottom: "#222226",
+    text: "#F4F4F5",
+    avatarBg: "#FFFFFF",
+    avatarText: "#18181B",
+    btnBg: "#2B2B30",
+    btnText: "#F4F4F5",
+    heroBg: "#E23744",
+    heroText: "#FFFFFF",
     isLight: false,
   },
   cranberry: {
-    bgTop: '#E23744',
-    bgBottom: '#C92C39',
-    text: '#FFFFFF',
-    avatarBg: '#FDEBED',
-    avatarText: '#5C0F1B',
-    btnBg: '#FFFFFF',
-    btnText: '#5C0F1B',
-    heroBg: '#18181B',
-    heroText: '#FFFFFF',
+    bgTop: "#E23744",
+    bgBottom: "#C92C39",
+    text: "#FFFFFF",
+    avatarBg: "#FDEBED",
+    avatarText: "#5C0F1B",
+    btnBg: "#FFFFFF",
+    btnText: "#5C0F1B",
+    heroBg: "#18181B",
+    heroText: "#FFFFFF",
     isLight: false,
   },
 };
@@ -86,7 +86,7 @@ export function sanitizeExternalUrl(raw?: string): string | null {
     : `https://${trimmed}`;
   try {
     const parsed = new URL(candidate);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
       return parsed.toString();
     }
     return null;
@@ -96,7 +96,7 @@ export function sanitizeExternalUrl(raw?: string): string | null {
 }
 
 export function isLightColor(hexInput: string, fallback: boolean): boolean {
-  const hex = hexInput.replace('#', '');
+  const hex = hexInput.replace("#", "");
   if (hex.length !== 6) return fallback;
   const r = parseInt(hex.slice(0, 2), 16);
   const g = parseInt(hex.slice(2, 4), 16);
@@ -105,7 +105,7 @@ export function isLightColor(hexInput: string, fallback: boolean): boolean {
 }
 
 function hexWithAlpha(hex: string, alpha: number): string {
-  const clean = hex.replace('#', '').trim();
+  const clean = hex.replace("#", "").trim();
   if (clean.length !== 6) return `rgba(0, 0, 0, ${alpha})`;
   const r = parseInt(clean.slice(0, 2), 16);
   const g = parseInt(clean.slice(2, 4), 16);
@@ -117,7 +117,7 @@ function hexWithAlpha(hex: string, alpha: number): string {
 }
 
 export function buildWallpaperBackground(
-  wallpaperStyle: 'fill' | 'gradient' | 'blur' | 'pattern' | 'image' | 'video',
+  wallpaperStyle: "fill" | "gradient" | "blur" | "pattern" | "image" | "video",
   bgTop: string,
   bgBottom: string,
   accentHex: string,
@@ -125,51 +125,54 @@ export function buildWallpaperBackground(
 ): React.CSSProperties {
   const opts = { ...DEFAULT_WALLPAPER_OPTIONS, ...(options ?? {}) };
 
-  if (wallpaperStyle === 'gradient') {
+  if (wallpaperStyle === "gradient") {
     return {
       background: `linear-gradient(${opts.gradientAngle}deg, ${bgTop} 0%, ${opts.gradientEndColor} 100%)`,
     };
   }
-  if (wallpaperStyle === 'blur') {
+  if (wallpaperStyle === "blur") {
     const c1 = hexWithAlpha(opts.ambientColor1, 0.58);
-    const c2 = hexWithAlpha(opts.ambientColor2, 0.50);
+    const c2 = hexWithAlpha(opts.ambientColor2, 0.5);
     return {
       backgroundColor: bgTop,
       backgroundImage: `radial-gradient(circle at 16% 16%, ${c1} 0%, transparent 54%), radial-gradient(circle at 84% 82%, ${c2} 0%, transparent 54%)`,
     };
   }
-  if (wallpaperStyle === 'pattern') {
-    const pColor = hexWithAlpha(opts.patternColor, Math.max(0.04, Math.min(0.8, opts.patternOpacity / 100)));
+  if (wallpaperStyle === "pattern") {
+    const pColor = hexWithAlpha(
+      opts.patternColor,
+      Math.max(0.04, Math.min(0.8, opts.patternOpacity / 100)),
+    );
     const size = Math.max(10, Math.min(48, opts.patternSize));
 
     switch (opts.patternType) {
-      case 'grid':
+      case "grid":
         return {
           backgroundColor: bgTop,
           backgroundImage: `linear-gradient(to right, ${pColor} 1px, transparent 1px), linear-gradient(to bottom, ${pColor} 1px, transparent 1px)`,
           backgroundSize: `${size}px ${size}px`,
         };
-      case 'diagonal': {
+      case "diagonal": {
         const stripeGap = Math.max(8, Math.round(size * 0.65));
         return {
           backgroundColor: bgTop,
           backgroundImage: `repeating-linear-gradient(135deg, ${pColor} 0px, ${pColor} 1.5px, transparent 1.5px, transparent ${stripeGap}px)`,
         };
       }
-      case 'checker':
+      case "checker":
         return {
           backgroundColor: bgTop,
           backgroundImage: `conic-gradient(${pColor} 90deg, transparent 90deg 180deg, ${pColor} 180deg 270deg, transparent 270deg)`,
           backgroundSize: `${size}px ${size}px`,
         };
-      case 'cross': {
+      case "cross": {
         const crossGap = Math.max(10, Math.round(size * 0.8));
         return {
           backgroundColor: bgTop,
           backgroundImage: `repeating-linear-gradient(45deg, ${pColor} 0px, ${pColor} 1px, transparent 1px, transparent ${crossGap}px), repeating-linear-gradient(-45deg, ${pColor} 0px, ${pColor} 1px, transparent 1px, transparent ${crossGap}px)`,
         };
       }
-      case 'rings': {
+      case "rings": {
         const ringSize = Math.round(size * 1.45);
         return {
           backgroundColor: bgTop,
@@ -177,7 +180,7 @@ export function buildWallpaperBackground(
           backgroundSize: `${ringSize}px ${ringSize}px`,
         };
       }
-      case 'dots':
+      case "dots":
       default:
         return {
           backgroundColor: bgTop,
@@ -186,15 +189,15 @@ export function buildWallpaperBackground(
         };
     }
   }
-  if (wallpaperStyle === 'image') {
+  if (wallpaperStyle === "image") {
     return {
       backgroundColor: bgTop,
       backgroundImage: `linear-gradient(145deg, ${bgTop} 0%, ${accentHex}44 48%, #18181B33 100%)`,
     };
   }
-  if (wallpaperStyle === 'video') {
+  if (wallpaperStyle === "video") {
     return {
-      backgroundColor: '#121216',
+      backgroundColor: "#121216",
       backgroundImage: `radial-gradient(circle at 25% 25%, ${accentHex}55 0%, transparent 55%), radial-gradient(circle at 78% 72%, #E2374444 0%, transparent 55%)`,
     };
   }
@@ -204,15 +207,15 @@ export function buildWallpaperBackground(
 }
 
 export function getButtonShadowCss(
-  shadow: 'none' | 'soft' | 'strong' | 'hard',
+  shadow: "none" | "soft" | "strong" | "hard",
   shadowColor: string,
 ): string | undefined {
   switch (shadow) {
-    case 'soft':
+    case "soft":
       return `0 4px 14px -2px ${hexWithAlpha(shadowColor, 0.22)}`;
-    case 'strong':
+    case "strong":
       return `0 10px 26px -4px ${hexWithAlpha(shadowColor, 0.38)}`;
-    case 'hard':
+    case "hard":
       return `3px 3px 0px ${shadowColor}`;
     default:
       return undefined;

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
+import Link from "next/link";
 import {
   ArrowLeft,
   Moon,
@@ -10,8 +10,8 @@ import {
   Shuffle,
   Sun,
   Undo2,
-} from 'lucide-react';
-import { STUDIO_COPY, STUDIO_ROUTES } from '@/lib/constants/studio';
+} from "lucide-react";
+import { STUDIO_COPY, STUDIO_ROUTES } from "@/lib/constants/studio";
 
 interface StudioToolRailProps {
   isFlipped: boolean;
@@ -38,7 +38,9 @@ export function StudioToolRail({
   onRedo,
   onToggleDeskDark,
 }: StudioToolRailProps) {
-  const themeLabel = studioDeskDark ? STUDIO_COPY.rail.themeLight : STUDIO_COPY.rail.themeDark;
+  const themeLabel = studioDeskDark
+    ? STUDIO_COPY.rail.themeLight
+    : STUDIO_COPY.rail.themeDark;
 
   return (
     <div className="absolute left-5 top-1/2 -translate-y-1/2 z-20 hidden sm:flex flex-col items-center gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border border-stone-200/80 dark:border-zinc-800 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.22)]">
@@ -81,8 +83,8 @@ export function StudioToolRail({
         aria-pressed={isFlipped}
         className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
           isFlipped
-            ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900'
-            : 'text-stone-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800'
+            ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900"
+            : "text-stone-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800"
         }`}
       >
         <RotateCw className="w-4 h-4" />
@@ -121,7 +123,11 @@ export function StudioToolRail({
         aria-label={themeLabel}
         className="w-10 h-10 rounded-xl flex items-center justify-center text-stone-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
       >
-        {studioDeskDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        {studioDeskDark ? (
+          <Sun className="w-4 h-4" />
+        ) : (
+          <Moon className="w-4 h-4" />
+        )}
       </button>
     </div>
   );

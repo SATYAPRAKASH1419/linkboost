@@ -1,10 +1,10 @@
-import Link from 'next/link'
-import { LANDING_COPY } from '@/lib/constants/landing'
-import { Logo } from './Logo'
-import { Container } from './ui/Container'
+import Link from "next/link";
+import { LANDING_COPY } from "@/lib/constants/landing";
+import { Logo } from "./Logo";
+import { Container } from "./ui/Container";
 
 export function SiteFooter() {
-  const { tagline, columns, legal } = LANDING_COPY.footer
+  const { tagline, columns, legal } = LANDING_COPY.footer;
 
   return (
     <footer className="selection-inverse bg-ink py-16 text-white">
@@ -17,11 +17,16 @@ export function SiteFooter() {
 
           {columns.map((column) => (
             <div key={column.title}>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{column.title}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">
+                {column.title}
+              </p>
               <ul className="mt-4 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="link-underline text-white/80 hover:text-white">
+                    <Link
+                      href={link.href}
+                      className="link-underline text-white/80 hover:text-white"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -37,5 +42,5 @@ export function SiteFooter() {
         </div>
       </Container>
     </footer>
-  )
+  );
 }

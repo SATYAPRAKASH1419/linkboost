@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { exportLeadsCsv } from '../directory/LeadDirectoryView';
-import type { LeadRecord } from '../types';
+import { exportLeadsCsv } from "../directory/LeadDirectoryView";
+import type { LeadRecord } from "../types";
 
 export function ExportWebhooksView({ leads }: { leads: LeadRecord[] }) {
   const consentedLeads = leads.filter((l) => l.consented);
@@ -14,7 +14,8 @@ export function ExportWebhooksView({ leads }: { leads: LeadRecord[] }) {
           Instant CSV Exports
         </h2>
         <p className="mt-0.5 text-xs text-text-muted">
-          Own your audience list with zero lock-in. Export segmented CSVs anytime.
+          Own your audience list with zero lock-in. Export segmented CSVs
+          anytime.
         </p>
       </div>
 
@@ -31,7 +32,7 @@ export function ExportWebhooksView({ leads }: { leads: LeadRecord[] }) {
           <button
             type="button"
             disabled={leads.length === 0}
-            onClick={() => exportLeadsCsv(leads, 'crowdup-all-leads.csv')}
+            onClick={() => exportLeadsCsv(leads, "crowdup-all-leads.csv")}
             className="h-8 shrink-0 rounded-lg border border-border-default bg-surface-card px-3 text-xs font-medium text-text-primary hover:bg-surface-panel disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
           >
             Export ({leads.length})
@@ -50,7 +51,9 @@ export function ExportWebhooksView({ leads }: { leads: LeadRecord[] }) {
           <button
             type="button"
             disabled={consentedLeads.length === 0}
-            onClick={() => exportLeadsCsv(consentedLeads, 'crowdup-subscribers.csv')}
+            onClick={() =>
+              exportLeadsCsv(consentedLeads, "crowdup-subscribers.csv")
+            }
             className="h-8 shrink-0 rounded-lg border border-border-default bg-surface-card px-3 text-xs font-medium text-text-primary hover:bg-surface-panel disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
           >
             Export ({consentedLeads.length})
@@ -69,7 +72,9 @@ export function ExportWebhooksView({ leads }: { leads: LeadRecord[] }) {
           <button
             type="button"
             disabled={phoneLeads.length === 0}
-            onClick={() => exportLeadsCsv(phoneLeads, 'crowdup-whatsapp-leads.csv')}
+            onClick={() =>
+              exportLeadsCsv(phoneLeads, "crowdup-whatsapp-leads.csv")
+            }
             className="h-8 shrink-0 rounded-lg border border-border-default bg-surface-card px-3 text-xs font-medium text-text-primary hover:bg-surface-panel disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
           >
             Export ({phoneLeads.length})

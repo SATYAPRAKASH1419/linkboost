@@ -1,14 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { SettingsSection } from '../shared/SettingsSection';
-import { SettingsRow } from '../shared/SettingsRow';
+import { useState } from "react";
+import { SettingsSection } from "../shared/SettingsSection";
+import { SettingsRow } from "../shared/SettingsRow";
 
 export function GstSection() {
-  const [gstin, setGstin] = useState('');
-  const [bizName, setBizName] = useState('');
+  const [gstin, setGstin] = useState("");
+  const [bizName, setBizName] = useState("");
 
-  const gstinValid = gstin === '' || /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin);
+  const gstinValid =
+    gstin === "" ||
+    /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin);
 
   return (
     <SettingsSection

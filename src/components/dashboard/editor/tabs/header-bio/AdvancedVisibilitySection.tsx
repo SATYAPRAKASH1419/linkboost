@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ToggleSwitch } from './HeaderBioWireframes';
+import { useState } from "react";
+import { ToggleSwitch } from "./HeaderBioWireframes";
 
 interface AdvancedVisibilitySectionProps {
   showHeader: boolean;
@@ -52,7 +52,7 @@ export function AdvancedVisibilitySection({
           )}
         </div>
         <svg
-          className={`w-4 h-4 text-stone-400 transition-transform ${visibilityOpen ? 'rotate-180' : ''}`}
+          className={`w-4 h-4 text-stone-400 transition-transform ${visibilityOpen ? "rotate-180" : ""}`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -69,9 +69,12 @@ export function AdvancedVisibilitySection({
         <div className="border-t border-border-subtle px-4 py-4 space-y-3">
           <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/40 px-3.5 py-2.5">
             <div>
-              <p className="text-xs font-medium text-text-primary">Show profile header</p>
+              <p className="text-xs font-medium text-text-primary">
+                Show profile header
+              </p>
               <p className="text-[11px] text-text-muted">
-                Hides the entire header while keeping your social icons, links, and saved data intact.
+                Hides the entire header while keeping your social icons, links,
+                and saved data intact.
               </p>
             </div>
             <ToggleSwitch
@@ -83,7 +86,9 @@ export function AdvancedVisibilitySection({
 
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="flex items-center justify-between gap-2 rounded-xl border border-border-subtle px-3 py-2">
-              <span className="text-xs font-medium text-text-secondary">Show profile photo</span>
+              <span className="text-xs font-medium text-text-secondary">
+                Show profile photo
+              </span>
               <ToggleSwitch
                 checked={showAvatar}
                 label="Show profile photo"
@@ -91,7 +96,9 @@ export function AdvancedVisibilitySection({
               />
             </div>
             <div className="flex items-center justify-between gap-2 rounded-xl border border-border-subtle px-3 py-2">
-              <span className="text-xs font-medium text-text-secondary">Show display name</span>
+              <span className="text-xs font-medium text-text-secondary">
+                Show display name
+              </span>
               <ToggleSwitch
                 checked={showDisplayName}
                 label="Show display name"
@@ -99,7 +106,9 @@ export function AdvancedVisibilitySection({
               />
             </div>
             <div className="flex items-center justify-between gap-2 rounded-xl border border-border-subtle px-3 py-2">
-              <span className="text-xs font-medium text-text-secondary">Show bio</span>
+              <span className="text-xs font-medium text-text-secondary">
+                Show bio
+              </span>
               <ToggleSwitch
                 checked={showBio}
                 label="Show bio"
@@ -107,7 +116,9 @@ export function AdvancedVisibilitySection({
               />
             </div>
             <div className="flex items-center justify-between gap-2 rounded-xl border border-border-subtle px-3 py-2">
-              <span className="text-xs font-medium text-text-secondary">Show additional details</span>
+              <span className="text-xs font-medium text-text-secondary">
+                Show additional details
+              </span>
               <ToggleSwitch
                 checked={showDetails}
                 label="Show additional profile details"
@@ -120,9 +131,12 @@ export function AdvancedVisibilitySection({
             {!confirmReset ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-medium text-text-primary">Restore default header appearance</p>
+                  <p className="text-xs font-medium text-text-primary">
+                    Restore default header appearance
+                  </p>
                   <p className="text-[11px] text-text-muted">
-                    Resets layout, avatar styling, and visibility defaults. Your name, bio, and photo are kept.
+                    Resets layout, avatar styling, and visibility defaults. Your
+                    name, bio, and photo are kept.
                   </p>
                 </div>
                 <button
@@ -139,7 +153,11 @@ export function AdvancedVisibilitySection({
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-default bg-surface-panel/80 px-3.5 py-2.5 text-xs"
               >
                 <p className="text-text-primary">
-                  <span className="font-semibold">Restore default appearance?</span> Visual header settings will reset; your name, bio, photo, and links are preserved.
+                  <span className="font-semibold">
+                    Restore default appearance?
+                  </span>{" "}
+                  Visual header settings will reset; your name, bio, photo, and
+                  links are preserved.
                 </p>
                 <div className="flex items-center gap-2 shrink-0">
                   <button

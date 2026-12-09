@@ -1,9 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react';
-import type {
-  AvatarBorder,
-  HeaderLayout,
-} from '../../types';
-import type { ThemePalette } from '../previewPalettes';
+import type { CSSProperties, ReactNode } from "react";
+import type { AvatarBorder, HeaderLayout } from "../../types";
+import type { ThemePalette } from "../previewPalettes";
 
 export interface SharedHeaderRenderProps {
   username: string;
@@ -18,11 +15,11 @@ export interface SharedHeaderRenderProps {
   avatarBorder: AvatarBorder;
   avatarBorderStyle: CSSProperties;
   headerLayout: HeaderLayout;
-  frameShape: 'arch' | 'squircle' | 'capsule' | 'seal' | 'prism';
+  frameShape: "arch" | "squircle" | "capsule" | "seal" | "prism";
   headerBannerColor: string;
   showHandle: boolean;
   showAvatar: boolean;
-  titleStyle: 'text' | 'logo';
+  titleStyle: "text" | "logo";
   titleLogoUrl: string | null;
   altTitleFont: boolean;
   customTitleColor?: string;

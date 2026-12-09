@@ -4,23 +4,23 @@ import type {
   FrameShape,
   HeaderLayout,
   ProfileBadgeLabel,
-} from '../../types';
+} from "../../types";
 
 export const DEFAULT_ADDITIONAL_DETAILS: AdditionalProfileDetails = {
-  category: '',
+  category: "",
   showCategory: false,
-  designation: '',
+  designation: "",
   showDesignation: false,
-  company: '',
+  company: "",
   showCompany: false,
-  location: '',
+  location: "",
   showLocation: false,
-  website: '',
+  website: "",
   showWebsite: false,
-  pronouns: '',
+  pronouns: "",
   showPronouns: false,
   badgeEnabled: false,
-  badgeLabel: 'Creator',
+  badgeLabel: "Creator",
 };
 
 export const DEFAULT_AVATAR_TRANSFORM: AvatarTransform = {
@@ -34,11 +34,11 @@ export const STANDARD_LAYOUTS: {
   label: string;
   desc: string;
 }[] = [
-  { id: 'classic', label: 'Portrait', desc: 'Centered avatar & bio' },
-  { id: 'spotlight', label: 'Spotlight', desc: 'Faded full-bleed hero' },
-  { id: 'banner', label: 'Cover', desc: 'Top banner & avatar' },
-  { id: 'framed', label: 'Sculpted', desc: 'Custom cutout frame' },
-  { id: 'minimal', label: 'Editorial', desc: 'Compact left-aligned' },
+  { id: "classic", label: "Portrait", desc: "Centered avatar & bio" },
+  { id: "spotlight", label: "Spotlight", desc: "Faded full-bleed hero" },
+  { id: "banner", label: "Cover", desc: "Top banner & avatar" },
+  { id: "framed", label: "Sculpted", desc: "Custom cutout frame" },
+  { id: "minimal", label: "Editorial", desc: "Compact left-aligned" },
 ];
 
 export const PRO_LAYOUTS: {
@@ -46,16 +46,20 @@ export const PRO_LAYOUTS: {
   label: string;
   desc: string;
 }[] = [
-  { id: 'frosted', label: 'Frosted', desc: 'Blurred glass card' },
-  { id: 'cinema', label: 'Cinema', desc: 'Widescreen vignette' },
-  { id: 'floating_dock', label: 'Floating Dock', desc: 'Overlapping info card' },
-  { id: 'glass_banner', label: 'Glass Cover', desc: 'Overlay bar on cover' },
-  { id: 'gallery_frame', label: 'Gallery', desc: 'Framed print card' },
-  { id: 'mesh_glow', label: 'Ambient Glow', desc: 'Soft radial aura' },
-  { id: 'prism_glass', label: 'Prism Glass', desc: 'Split glass card' },
-  { id: 'halo_blur', label: 'Soft Halo', desc: 'Halo backdrop blur' },
-  { id: 'velvet_fade', label: 'Velvet Fade', desc: 'Top-down color fade' },
-  { id: 'obsidian_glass', label: 'Dark Glass', desc: 'Moody smoked card' },
+  { id: "frosted", label: "Frosted", desc: "Blurred glass card" },
+  { id: "cinema", label: "Cinema", desc: "Widescreen vignette" },
+  {
+    id: "floating_dock",
+    label: "Floating Dock",
+    desc: "Overlapping info card",
+  },
+  { id: "glass_banner", label: "Glass Cover", desc: "Overlay bar on cover" },
+  { id: "gallery_frame", label: "Gallery", desc: "Framed print card" },
+  { id: "mesh_glow", label: "Ambient Glow", desc: "Soft radial aura" },
+  { id: "prism_glass", label: "Prism Glass", desc: "Split glass card" },
+  { id: "halo_blur", label: "Soft Halo", desc: "Halo backdrop blur" },
+  { id: "velvet_fade", label: "Velvet Fade", desc: "Top-down color fade" },
+  { id: "obsidian_glass", label: "Dark Glass", desc: "Moody smoked card" },
 ];
 
 export const REQUIRES_PHOTO: Record<HeaderLayout, boolean> = {
@@ -77,50 +81,52 @@ export const REQUIRES_PHOTO: Record<HeaderLayout, boolean> = {
 };
 
 export const FRAME_SHAPES: { id: FrameShape; label: string }[] = [
-  { id: 'arch', label: 'Arch' },
-  { id: 'squircle', label: 'Squircle' },
-  { id: 'capsule', label: 'Capsule' },
-  { id: 'seal', label: 'Seal' },
-  { id: 'prism', label: 'Prism' },
+  { id: "arch", label: "Arch" },
+  { id: "squircle", label: "Squircle" },
+  { id: "capsule", label: "Capsule" },
+  { id: "seal", label: "Seal" },
+  { id: "prism", label: "Prism" },
 ];
 
 export const CATEGORY_SUGGESTIONS = [
-  'Content Creator',
-  'Digital Marketer',
-  'Designer',
-  'Coach',
-  'Consultant',
-  'Educator',
-  'Founder',
-  'Freelancer',
+  "Content Creator",
+  "Digital Marketer",
+  "Designer",
+  "Coach",
+  "Consultant",
+  "Educator",
+  "Founder",
+  "Freelancer",
 ];
 
 export const DESIGNATION_SUGGESTIONS = [
-  'Founder',
-  'Content Creator',
-  'CEO',
-  'Marketing Consultant',
-  'Freelance Designer',
+  "Founder",
+  "Content Creator",
+  "CEO",
+  "Marketing Consultant",
+  "Freelance Designer",
 ];
 
-export const PRONOUN_SUGGESTIONS = ['He/Him', 'She/Her', 'They/Them'];
+export const PRONOUN_SUGGESTIONS = ["He/Him", "She/Her", "They/Them"];
 export const BADGE_LABELS: ProfileBadgeLabel[] = [
-  'Creator',
-  'Founder',
-  'Coach',
-  'Business',
-  'Designer',
+  "Creator",
+  "Founder",
+  "Coach",
+  "Business",
+  "Designer",
 ];
 
 export function isValidWebsiteUrl(raw: string): boolean {
   const trimmed = raw.trim();
   if (!trimmed) return true;
-  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
   try {
     const parsed = new URL(candidate);
     return (
-      (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
-      parsed.hostname.includes('.')
+      (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+      parsed.hostname.includes(".")
     );
   } catch {
     return false;

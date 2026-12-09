@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 import type {
   ProfileAnalyticsData,
   ProfileGranularity,
   ProfileTimeRange,
-} from '../types';
-import { ProfileFilterBar } from './ProfileFilterBar';
-import { ProfilePulseStrip } from './ProfilePulseStrip';
-import { ProfileTimelineSection } from './ProfileTimelineSection';
-import { ProfileSourcesAndFunnel } from './ProfileSourcesAndFunnel';
-import { ProfileAudienceSection } from './ProfileAudienceSection';
+} from "../types";
+import { ProfileFilterBar } from "./ProfileFilterBar";
+import { ProfilePulseStrip } from "./ProfilePulseStrip";
+import { ProfileTimelineSection } from "./ProfileTimelineSection";
+import { ProfileSourcesAndFunnel } from "./ProfileSourcesAndFunnel";
+import { ProfileAudienceSection } from "./ProfileAudienceSection";
 
 interface ProfileAnalyticsViewProps {
   username: string;
@@ -25,7 +25,7 @@ export function ProfileAnalyticsView({
   onRangeChange,
   data,
 }: ProfileAnalyticsViewProps) {
-  const [granularity, setGranularity] = useState<ProfileGranularity>('day');
+  const [granularity, setGranularity] = useState<ProfileGranularity>("day");
 
   return (
     <div className="space-y-6">

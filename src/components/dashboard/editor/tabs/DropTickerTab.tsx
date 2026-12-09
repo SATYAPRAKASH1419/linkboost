@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
 import type {
   AnnouncementSettings,
   AnnouncementStyle,
   UserPlan,
-} from '../types';
-import { PRO_STYLES } from './announcement/announcementConstants';
-import { AnnouncementPreview } from './announcement/AnnouncementPreview';
-import { AnnouncementContentSection } from './announcement/AnnouncementContentSection';
-import { AnnouncementScheduleSection } from './announcement/AnnouncementScheduleSection';
-import { AnnouncementStyleSection } from './announcement/AnnouncementStyleSection';
-import { AnnouncementPositionSection } from './announcement/AnnouncementPositionSection';
-import { AnnouncementColorsSection } from './announcement/AnnouncementColorsSection';
+} from "../types";
+import { PRO_STYLES } from "./announcement/announcementConstants";
+import { AnnouncementPreview } from "./announcement/AnnouncementPreview";
+import { AnnouncementContentSection } from "./announcement/AnnouncementContentSection";
+import { AnnouncementScheduleSection } from "./announcement/AnnouncementScheduleSection";
+import { AnnouncementStyleSection } from "./announcement/AnnouncementStyleSection";
+import { AnnouncementPositionSection } from "./announcement/AnnouncementPositionSection";
+import { AnnouncementColorsSection } from "./announcement/AnnouncementColorsSection";
 
 interface DropTickerTabProps {
   userPlan: UserPlan;
   settings: AnnouncementSettings;
   previewStyle: AnnouncementStyle | null;
-  saveStatus: 'saved' | 'saving';
+  saveStatus: "saved" | "saving";
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -40,9 +40,8 @@ export function DropTickerTab({
   onPreviewStyleChange,
   onChange,
 }: DropTickerTabProps) {
-
   const style = previewStyle ?? settings.style;
-  const isProUser = userPlan === 'pro';
+  const isProUser = userPlan === "pro";
 
   function handleSelectStyle(id: AnnouncementStyle) {
     const isProStyle = PRO_STYLES.some((s) => s.id === id);
@@ -75,12 +74,14 @@ export function DropTickerTab({
           aria-label="Enable Spotlight Banner"
           onClick={() => onChange({ enabled: !settings.enabled })}
           className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 cursor-pointer ${
-            settings.enabled ? 'bg-stone-900 dark:bg-rose-600' : 'bg-stone-300 dark:bg-zinc-700'
+            settings.enabled
+              ? "bg-stone-900 dark:bg-rose-600"
+              : "bg-stone-300 dark:bg-zinc-700"
           }`}
         >
           <span
             className={`block w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-              settings.enabled ? 'translate-x-5' : 'translate-x-0'
+              settings.enabled ? "translate-x-5" : "translate-x-0"
             }`}
           />
         </button>
@@ -90,7 +91,9 @@ export function DropTickerTab({
         aria-disabled={!settings.enabled}
         inert={!settings.enabled}
         className={`space-y-6 transition-opacity duration-200 ${
-          settings.enabled ? 'opacity-100' : 'opacity-40 pointer-events-none select-none'
+          settings.enabled
+            ? "opacity-100"
+            : "opacity-40 pointer-events-none select-none"
         }`}
       >
         <AnnouncementPreview settings={settings} style={style} />

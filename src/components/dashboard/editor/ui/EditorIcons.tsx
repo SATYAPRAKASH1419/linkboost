@@ -108,9 +108,7 @@ export function DesignRowBtn({
       <span className="flex-1 text-left text-sm font-medium text-text-primary">
         {label}
       </span>
-      {value && (
-        <span className="text-xs text-text-muted mr-1">{value}</span>
-      )}
+      {value && <span className="text-xs text-text-muted mr-1">{value}</span>}
       <ChevronRight />
     </button>
   );

@@ -4,11 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { validateUsername } from "../validation/authValidation";
 
 export type UsernameCheckStatus =
-  | "idle"
-  | "checking"
-  | "available"
-  | "taken"
-  | "error";
+  "idle" | "checking" | "available" | "taken" | "error";
 
 export interface UseUsernameAvailabilityReturn {
   status: UsernameCheckStatus;

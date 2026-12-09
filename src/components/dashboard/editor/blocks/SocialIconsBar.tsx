@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight, GripVertical } from 'lucide-react';
-import type { SocialLinkItem, SocialPlatform } from '../types';
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, GripVertical } from "lucide-react";
+import type { SocialLinkItem, SocialPlatform } from "../types";
 
 interface SocialIconsBarProps {
   socials: SocialLinkItem[];
@@ -12,30 +12,61 @@ interface SocialIconsBarProps {
 }
 
 function SocialGlyph({ id }: { id: SocialPlatform }) {
-  if (id === 'instagram') {
+  if (id === "instagram") {
     return (
-      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-3.5 h-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
       </svg>
     );
   }
-  if (id === 'youtube') {
+  if (id === "youtube") {
     return (
-      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg
+        className="w-3.5 h-3.5"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M9 7l8 5-8 5z" />
       </svg>
     );
   }
-  if (id === 'x') {
+  if (id === "x") {
     return (
-      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <svg
+        className="w-3 h-3"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
         <path d="M4 4l16 16M20 4L4 20" />
       </svg>
     );
   }
   return (
-    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="w-3.5 h-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
     </svg>
@@ -70,7 +101,8 @@ export function SocialIconsBar({
       <div className="flex flex-wrap gap-1.5">
         {socials.map((item, idx) => {
           const isEditing = editingId === item.id;
-          const isDragOver = dragOverIndex === idx && dragIndex !== null && dragIndex !== idx;
+          const isDragOver =
+            dragOverIndex === idx && dragIndex !== null && dragIndex !== idx;
           return (
             <button
               key={item.id}
@@ -79,13 +111,13 @@ export function SocialIconsBar({
               onDragStart={(e) => {
                 if (!onReorderSocial) return;
                 setDragIndex(idx);
-                e.dataTransfer.effectAllowed = 'move';
-                e.dataTransfer.setData('text/plain', item.id);
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", item.id);
               }}
               onDragOver={(e) => {
                 if (!onReorderSocial || dragIndex === null) return;
                 e.preventDefault();
-                e.dataTransfer.dropEffect = 'move';
+                e.dataTransfer.dropEffect = "move";
                 if (dragOverIndex !== idx) setDragOverIndex(idx);
               }}
               onDrop={(e) => {
@@ -102,14 +134,16 @@ export function SocialIconsBar({
               onClick={() => setEditingId(isEditing ? null : item.id)}
               aria-expanded={isEditing}
               aria-label={`${item.label} social link`}
-              title={onReorderSocial ? `${item.label} · Drag to reorder` : item.label}
+              title={
+                onReorderSocial ? `${item.label} · Drag to reorder` : item.label
+              }
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                 item.enabled
-                  ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
-                  : 'bg-stone-100 dark:bg-zinc-900 text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
-              } ${isEditing ? 'ring-2 ring-rose-600 ring-offset-1 ring-offset-transparent' : ''} ${
-                isDragOver ? 'ring-2 ring-rose-500 scale-[1.03]' : ''
-              } ${dragIndex === idx ? 'opacity-50' : ''}`}
+                  ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900"
+                  : "bg-stone-100 dark:bg-zinc-900 text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
+              } ${isEditing ? "ring-2 ring-rose-600 ring-offset-1 ring-offset-transparent" : ""} ${
+                isDragOver ? "ring-2 ring-rose-500 scale-[1.03]" : ""
+              } ${dragIndex === idx ? "opacity-50" : ""}`}
             >
               {onReorderSocial && (
                 <GripVertical className="w-3 h-3 opacity-45 cursor-grab active:cursor-grabbing shrink-0 -ml-0.5" />
@@ -127,7 +161,7 @@ export function SocialIconsBar({
             type="url"
             value={editingItem.url}
             onChange={(e) => onUpdateSocialUrl(editingItem.id, e.target.value)}
-            placeholder={`https://${editingItem.id === 'website' ? 'yoursite.com' : `${editingItem.id}.com/username`}`}
+            placeholder={`https://${editingItem.id === "website" ? "yoursite.com" : `${editingItem.id}.com/username`}`}
             aria-label={`${editingItem.label} URL`}
             className="h-8 min-w-[180px] flex-1 rounded-lg border border-border-default bg-surface-card px-2.5 text-xs text-text-primary placeholder:text-text-subtle focus:border-ink focus:outline-none"
           />
@@ -139,11 +173,11 @@ export function SocialIconsBar({
             onClick={() => onToggleSocial(editingItem.id)}
             className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
               editingItem.enabled
-                ? 'border-ink bg-ink text-white'
-                : 'border-border-default bg-surface-card text-text-muted hover:text-text-primary'
+                ? "border-ink bg-ink text-white"
+                : "border-border-default bg-surface-card text-text-muted hover:text-text-primary"
             }`}
           >
-            <span>{editingItem.enabled ? 'Visible' : 'Hidden'}</span>
+            <span>{editingItem.enabled ? "Visible" : "Hidden"}</span>
           </button>
           {onReorderSocial && (
             <div className="flex items-center gap-1">

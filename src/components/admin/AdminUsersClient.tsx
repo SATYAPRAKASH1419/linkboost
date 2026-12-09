@@ -1,22 +1,28 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useState } from 'react';
-import type { AdminUserRecord, UserPlan } from '@/lib/admin/types';
+import { useCallback, useEffect, useState } from "react";
+import type { AdminUserRecord, UserPlan } from "@/lib/admin/types";
 
-export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: string }) {
+export function AdminUsersClient({
+  initialStatus = "all",
+}: {
+  initialStatus?: string;
+}) {
   const [users, setUsers] = useState<AdminUserRecord[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState(initialStatus);
-  const [planFilter, setPlanFilter] = useState('all');
+  const [planFilter, setPlanFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   // Suspend modal state
-  const [suspendTarget, setSuspendTarget] = useState<AdminUserRecord | null>(null);
-  const [suspendReason, setSuspendReason] = useState('');
+  const [suspendTarget, setSuspendTarget] = useState<AdminUserRecord | null>(
+    null,
+  );
+  const [suspendReason, setSuspendReason] = useState("");
 
   const fetchUsers = useCallback(async () => {
     setLoading(true);
@@ -24,21 +30,21 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
     try {
       const params = new URLSearchParams({
         page: String(page),
-        limit: '20',
+        limit: "20",
         status: statusFilter,
         plan: planFilter,
       });
-      if (search.trim()) params.set('search', search.trim());
+      if (search.trim()) params.set("search", search.trim());
 
       const res = await fetch(`/api/admin/users?${params.toString()}`);
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message || 'Failed to load users');
+        throw new Error(json.error?.message || "Failed to load users");
       }
       setUsers(json.data ?? []);
       setTotal(json.pagination?.total ?? 0);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to load users');
+      setError(err instanceof Error ? err.message : "Failed to load users");
     } finally {
       setLoading(false);
     }
@@ -55,17 +61,19 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
     setBusyId(userId);
     try {
       const res = await fetch(`/api/admin/users/${userId}/plan`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan }),
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message || 'Failed to update plan');
+        throw new Error(json.error?.message || "Failed to update plan");
       }
-      setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, plan } : u)));
+      setUsers((prev) =>
+        prev.map((u) => (u.id === userId ? { ...u, plan } : u)),
+      );
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : 'Failed to update plan');
+      alert(err instanceof Error ? err.message : "Failed to update plan");
     } finally {
       setBusyId(null);
     }
@@ -77,20 +85,20 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
     setBusyId(suspendTarget.id);
     try {
       const res = await fetch(`/api/admin/pages/${suspendTarget.id}/suspend`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reason: suspendReason.trim() }),
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message || 'Failed to suspend page');
+        throw new Error(json.error?.message || "Failed to suspend page");
       }
       setUsers((prev) =>
         prev.map((u) =>
           u.id === suspendTarget.id
             ? {
                 ...u,
-                status: 'suspended',
+                status: "suspended",
                 suspended_reason: suspendReason.trim(),
                 suspended_at: new Date().toISOString(),
               }
@@ -98,9 +106,9 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
         ),
       );
       setSuspendTarget(null);
-      setSuspendReason('');
+      setSuspendReason("");
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : 'Failed to suspend page');
+      alert(err instanceof Error ? err.message : "Failed to suspend page");
     } finally {
       setBusyId(null);
     }
@@ -110,21 +118,26 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
     setBusyId(user.id);
     try {
       const res = await fetch(`/api/admin/pages/${user.id}/unsuspend`, {
-        method: 'POST',
+        method: "POST",
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message || 'Failed to unsuspend page');
+        throw new Error(json.error?.message || "Failed to unsuspend page");
       }
       setUsers((prev) =>
         prev.map((u) =>
           u.id === user.id
-            ? { ...u, status: 'active', suspended_reason: null, suspended_at: null }
+            ? {
+                ...u,
+                status: "active",
+                suspended_reason: null,
+                suspended_at: null,
+              }
             : u,
         ),
       );
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : 'Failed to unsuspend page');
+      alert(err instanceof Error ? err.message : "Failed to unsuspend page");
     } finally {
       setBusyId(null);
     }
@@ -138,15 +151,17 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
 
     setBusyId(user.id);
     try {
-      const res = await fetch(`/api/admin/users/${user.id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/admin/users/${user.id}`, {
+        method: "DELETE",
+      });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        throw new Error(json.error?.message || 'Failed to delete user');
+        throw new Error(json.error?.message || "Failed to delete user");
       }
       setUsers((prev) => prev.filter((u) => u.id !== user.id));
       setTotal((t) => Math.max(0, t - 1));
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : 'Failed to delete user');
+      alert(err instanceof Error ? err.message : "Failed to delete user");
     } finally {
       setBusyId(null);
     }
@@ -237,14 +252,16 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
                     <tr key={user.id} className="hover:bg-surface-subtle/50">
                       <td className="py-3.5 px-4">
                         <div className="font-medium text-text-primary">
-                          {user.display_name || user.username || 'Unnamed'}
-                          {user.role === 'admin' && (
+                          {user.display_name || user.username || "Unnamed"}
+                          {user.role === "admin" && (
                             <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-brand-light text-brand uppercase">
                               Admin
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-text-muted">{user.email || '—'}</div>
+                        <div className="text-xs text-text-muted">
+                          {user.email || "—"}
+                        </div>
                         {user.category && (
                           <div className="text-[11px] text-text-secondary mt-0.5">
                             {user.category}
@@ -263,10 +280,14 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
                             /{user.username}
                           </a>
                         ) : (
-                          <span className="text-xs text-text-muted">Not claimed</span>
+                          <span className="text-xs text-text-muted">
+                            Not claimed
+                          </span>
                         )}
                         <div className="text-[11px] text-text-muted mt-0.5">
-                          {user.onboarding_completed ? 'Onboarded' : 'Onboarding pending'}
+                          {user.onboarding_completed
+                            ? "Onboarded"
+                            : "Onboarding pending"}
                         </div>
                       </td>
 
@@ -276,7 +297,10 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
                           value={user.plan}
                           disabled={isBusy}
                           onChange={(e) =>
-                            void handlePlanChange(user.id, e.target.value as UserPlan)
+                            void handlePlanChange(
+                              user.id,
+                              e.target.value as UserPlan,
+                            )
                           }
                           className="px-2.5 py-1 rounded-lg bg-surface-input border border-border-default text-xs font-medium text-text-primary disabled:opacity-50"
                         >
@@ -287,7 +311,7 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
                       </td>
 
                       <td className="py-3.5 px-4">
-                        {user.status === 'suspended' ? (
+                        {user.status === "suspended" ? (
                           <div>
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sushi-error-bg text-sushi-error">
                               Suspended
@@ -309,11 +333,12 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
                       </td>
 
                       <td className="py-3.5 px-4 text-xs text-text-secondary tabular-nums">
-                        {user.social_links_count} links · {user.store_items_count} items
+                        {user.social_links_count} links ·{" "}
+                        {user.store_items_count} items
                       </td>
 
                       <td className="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
-                        {user.status === 'suspended' ? (
+                        {user.status === "suspended" ? (
                           <button
                             type="button"
                             disabled={isBusy}
@@ -325,10 +350,10 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
                         ) : (
                           <button
                             type="button"
-                            disabled={isBusy || user.role === 'admin'}
+                            disabled={isBusy || user.role === "admin"}
                             onClick={() => {
                               setSuspendTarget(user);
-                              setSuspendReason('');
+                              setSuspendReason("");
                             }}
                             className="px-2.5 py-1 rounded-lg text-xs font-medium bg-sushi-warning-bg text-sushi-warning hover:opacity-90 disabled:opacity-40 cursor-pointer"
                           >
@@ -338,7 +363,7 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
 
                         <button
                           type="button"
-                          disabled={isBusy || user.role === 'admin'}
+                          disabled={isBusy || user.role === "admin"}
                           onClick={() => void handleDeleteUser(user)}
                           className="px-2.5 py-1 rounded-lg text-xs font-medium bg-sushi-error-bg text-sushi-error hover:opacity-90 disabled:opacity-40 cursor-pointer"
                         >
@@ -391,9 +416,10 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
               Suspend @{suspendTarget.username || suspendTarget.email}
             </h2>
             <p className="text-xs text-text-secondary">
-              Suspending this page immediately blocks public visitors from viewing{' '}
-              <span className="font-mono">/{suspendTarget.username}</span> and records an
-              entry in the audit log.
+              Suspending this page immediately blocks public visitors from
+              viewing{" "}
+              <span className="font-mono">/{suspendTarget.username}</span> and
+              records an entry in the audit log.
             </p>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-text-primary block">
@@ -419,7 +445,9 @@ export function AdminUsersClient({ initialStatus = 'all' }: { initialStatus?: st
               </button>
               <button
                 type="submit"
-                disabled={busyId === suspendTarget.id || suspendReason.trim().length < 3}
+                disabled={
+                  busyId === suspendTarget.id || suspendReason.trim().length < 3
+                }
                 className="px-3.5 py-2 rounded-lg bg-sushi-error text-white text-xs font-medium hover:opacity-90 disabled:opacity-50 cursor-pointer"
               >
                 Confirm Suspend

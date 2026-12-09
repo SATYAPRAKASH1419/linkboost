@@ -1,9 +1,9 @@
-import { ABOUT_COPY } from '@/lib/constants/about'
-import { Container } from '../landing/ui/Container'
-import { SectionHeading } from '../landing/ui/SectionHeading'
+import { ABOUT_COPY } from "@/lib/constants/about";
+import { Container } from "../landing/ui/Container";
+import { SectionHeading } from "../landing/ui/SectionHeading";
 
 export function AboutStory() {
-  const { eyebrow, title, paragraphs } = ABOUT_COPY.story
+  const { eyebrow, title, paragraphs } = ABOUT_COPY.story;
 
   return (
     <section className="py-20 sm:py-32">
@@ -18,5 +18,5 @@ export function AboutStory() {
         </div>
       </Container>
     </section>
-  )
+  );
 }

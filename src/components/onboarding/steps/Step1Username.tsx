@@ -1,15 +1,15 @@
-'use client'
+"use client";
 
-import React from 'react'
-import { Loader2 } from 'lucide-react'
-import { UseUsernameAvailabilityReturn } from '@/lib/hooks/useUsernameAvailability'
-import { sanitizeUsernameInput } from '@/lib/validation/authValidation'
+import React from "react";
+import { Loader2 } from "lucide-react";
+import { UseUsernameAvailabilityReturn } from "@/lib/hooks/useUsernameAvailability";
+import { sanitizeUsernameInput } from "@/lib/validation/authValidation";
 
 interface Step1UsernameProps {
-  username: string
-  setUsername: (val: string) => void
-  usernameCheck: UseUsernameAvailabilityReturn
-  onNext: () => void
+  username: string;
+  setUsername: (val: string) => void;
+  usernameCheck: UseUsernameAvailabilityReturn;
+  onNext: () => void;
 }
 
 export function Step1Username({
@@ -35,11 +35,11 @@ export function Step1Username({
         </label>
         <div
           className={`relative flex items-center h-11 w-full rounded-xl bg-zinc-50 border transition-all duration-150 ${
-            usernameCheck.status === 'taken' || usernameCheck.status === 'error'
-              ? 'border-red-400 bg-red-50/20 ring-2 ring-red-500/10'
-              : usernameCheck.status === 'available'
-              ? 'border-emerald-500 bg-emerald-50/20 ring-2 ring-emerald-500/10'
-              : 'border-zinc-300 focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/10'
+            usernameCheck.status === "taken" || usernameCheck.status === "error"
+              ? "border-red-400 bg-red-50/20 ring-2 ring-red-500/10"
+              : usernameCheck.status === "available"
+                ? "border-emerald-500 bg-emerald-50/20 ring-2 ring-emerald-500/10"
+                : "border-zinc-300 focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/10"
           }`}
         >
           <span className="pl-3.5 pr-1 text-xs font-mono text-zinc-400 select-none">
@@ -49,8 +49,8 @@ export function Step1Username({
             type="text"
             value={username}
             onChange={(e) => {
-              const clean = sanitizeUsernameInput(e.target.value)
-              setUsername(clean)
+              const clean = sanitizeUsernameInput(e.target.value);
+              setUsername(clean);
             }}
             placeholder="yourname"
             className="w-full h-full bg-transparent pr-12 text-xs font-semibold text-zinc-900 outline-none placeholder:text-zinc-400"
@@ -61,12 +61,12 @@ export function Step1Username({
             {usernameCheck.isChecking && (
               <Loader2 className="w-3.5 h-3.5 text-zinc-400 animate-spin" />
             )}
-            {usernameCheck.status === 'available' && (
+            {usernameCheck.status === "available" && (
               <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-100/70 px-2 py-0.5 rounded-full">
                 Available
               </span>
             )}
-            {usernameCheck.status === 'taken' && (
+            {usernameCheck.status === "taken" && (
               <span className="text-[11px] font-semibold text-red-600 bg-red-100/70 px-2 py-0.5 rounded-full">
                 Taken
               </span>
@@ -88,10 +88,20 @@ export function Step1Username({
         className="w-full h-11 mt-2 rounded-xl bg-brand hover:bg-brand-hover active:scale-[0.96] text-white font-semibold text-xs tracking-wide transition-all shadow-md shadow-brand/25 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-1.5"
       >
         <span>Continue to Profile</span>
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+        <svg
+          className="w-3.5 h-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M9 5l7 7-7 7"
+          />
         </svg>
       </button>
     </div>
-  )
+  );
 }

@@ -1,14 +1,20 @@
-'use client'
+"use client";
 
-import React, { useState, useId, forwardRef, useRef, useImperativeHandle } from 'react'
+import React, {
+  useState,
+  useId,
+  forwardRef,
+  useRef,
+  useImperativeHandle,
+} from "react";
 
 export interface AuthInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  label: string
-  error?: string | null
-  accessory?: React.ReactNode
-  prefixElement?: React.ReactNode
-  showSuccess?: boolean
-  helperText?: string
+  label: string;
+  error?: string | null;
+  accessory?: React.ReactNode;
+  prefixElement?: React.ReactNode;
+  showSuccess?: boolean;
+  helperText?: string;
 }
 
 export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
@@ -20,50 +26,57 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
       prefixElement,
       showSuccess = false,
       helperText,
-      type = 'text',
+      type = "text",
       id,
-      className = '',
+      className = "",
       onChange,
       onBlur,
       onKeyDown,
       onKeyUp,
       ...props
     },
-    ref
+    ref,
   ) => {
-    const generatedId = useId()
-    const inputId = id || generatedId
-    const errorId = `${inputId}-error`
-    const helperId = `${inputId}-helper`
+    const generatedId = useId();
+    const inputId = id || generatedId;
+    const errorId = `${inputId}-error`;
+    const helperId = `${inputId}-helper`;
 
-    const innerInputRef = useRef<HTMLInputElement>(null)
-    useImperativeHandle(ref, () => innerInputRef.current as HTMLInputElement)
+    const innerInputRef = useRef<HTMLInputElement>(null);
+    useImperativeHandle(ref, () => innerInputRef.current as HTMLInputElement);
 
-    const [isPasswordVisible, setIsPasswordVisible] = useState(false)
-    const [capsLockActive, setCapsLockActive] = useState(false)
-    const isPasswordType = type === 'password'
-    const computedType = isPasswordType ? (isPasswordVisible ? 'text' : 'password') : type
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+    const [capsLockActive, setCapsLockActive] = useState(false);
+    const isPasswordType = type === "password";
+    const computedType = isPasswordType
+      ? isPasswordVisible
+        ? "text"
+        : "password"
+      : type;
 
-    const hasError = Boolean(error)
+    const hasError = Boolean(error);
 
     function handleContainerClick(e: React.MouseEvent<HTMLDivElement>) {
-      if ((e.target as HTMLElement).closest('button')) return
-      innerInputRef.current?.focus()
+      if ((e.target as HTMLElement).closest("button")) return;
+      innerInputRef.current?.focus();
     }
 
     function handleKeyEvent(e: React.KeyboardEvent<HTMLInputElement>) {
       if (isPasswordType) {
-        setCapsLockActive(e.getModifierState('CapsLock'))
+        setCapsLockActive(e.getModifierState("CapsLock"));
       }
-      if (e.type === 'keydown' && onKeyDown) onKeyDown(e)
-      if (e.type === 'keyup' && onKeyUp) onKeyUp(e)
+      if (e.type === "keydown" && onKeyDown) onKeyDown(e);
+      if (e.type === "keyup" && onKeyUp) onKeyUp(e);
     }
 
     return (
       <div className="w-full text-left">
         {/* Label & Header Row */}
         <div className="flex items-center justify-between mb-1.5">
-          <label htmlFor={inputId} className="text-[13px] font-semibold text-zinc-700 select-none cursor-pointer">
+          <label
+            htmlFor={inputId}
+            className="text-[13px] font-semibold text-zinc-700 select-none cursor-pointer"
+          >
             {label}
           </label>
           {accessory}
@@ -74,8 +87,8 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           onClick={handleContainerClick}
           className={`group relative flex items-center h-11 w-full rounded-xl bg-white border transition-all duration-150 shadow-2xs cursor-text ${
             hasError
-              ? 'border-red-400 ring-2 ring-red-500/10 bg-red-50/20'
-              : 'border-zinc-300 focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/10 hover:border-zinc-400'
+              ? "border-red-400 ring-2 ring-red-500/10 bg-red-50/20"
+              : "border-zinc-300 focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/10 hover:border-zinc-400"
           }`}
         >
           {/* Prefix (e.g., crowdup.bio/) */}
@@ -92,14 +105,16 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
             type={computedType}
             suppressHydrationWarning
             aria-invalid={hasError}
-            aria-describedby={hasError ? errorId : helperText ? helperId : undefined}
+            aria-describedby={
+              hasError ? errorId : helperText ? helperId : undefined
+            }
             onChange={onChange}
             onBlur={onBlur}
             onKeyDown={handleKeyEvent}
             onKeyUp={handleKeyEvent}
             className={`w-full h-full bg-transparent px-3.5 text-sm text-zinc-900 font-medium placeholder-zinc-400 outline-none transition ${
-              prefixElement ? 'pl-0' : ''
-            } ${isPasswordType || showSuccess ? 'pr-10' : ''} ${className}`}
+              prefixElement ? "pl-0" : ""
+            } ${isPasswordType || showSuccess ? "pr-10" : ""} ${className}`}
             {...props}
           />
 
@@ -107,8 +122,15 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           <div className="absolute right-3 flex items-center gap-1.5">
             {/* Success indicator checkmark */}
             {showSuccess && !hasError && !isPasswordType && (
-              <span className="text-emerald-600 transition-opacity animate-slide-down-fade" title="Valid">
-                <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+              <span
+                className="text-emerald-600 transition-opacity animate-slide-down-fade"
+                title="Valid"
+              >
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
                   <path
                     fillRule="evenodd"
                     d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
@@ -124,16 +146,24 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
                 type="button"
                 suppressHydrationWarning
                 onClick={(e) => {
-                  e.stopPropagation()
-                  setIsPasswordVisible(!isPasswordVisible)
+                  e.stopPropagation();
+                  setIsPasswordVisible(!isPasswordVisible);
                 }}
                 className="text-zinc-400 hover:text-zinc-700 active:scale-95 transition-all p-1 rounded-md focus:outline-none cursor-pointer"
-                aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+                aria-label={
+                  isPasswordVisible ? "Hide password" : "Show password"
+                }
                 tabIndex={-1}
               >
                 {isPasswordVisible ? (
                   // Eye-Off Icon
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -142,7 +172,13 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
                   </svg>
                 ) : (
                   // Eye Icon
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -163,8 +199,18 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
         {/* Caps Lock Alert */}
         {capsLockActive && (
           <div className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 animate-slide-down-fade">
-            <svg className="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 11l7-7 7 7M5 19h14" />
+            <svg
+              className="w-3.5 h-3.5 text-amber-600 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M5 11l7-7 7 7M5 19h14"
+              />
             </svg>
             <span>Caps Lock is ON</span>
           </div>
@@ -177,7 +223,11 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
             role="alert"
             className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-red-600 animate-slide-down-fade"
           >
-            <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+            <svg
+              className="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
               <path
                 fillRule="evenodd"
                 d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z"
@@ -195,8 +245,8 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(
           </p>
         )}
       </div>
-    )
-  }
-)
+    );
+  },
+);
 
-AuthInput.displayName = 'AuthInput'
+AuthInput.displayName = "AuthInput";

@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import React from 'react'
-import { SocialLinkItem, StoreDocItem } from '@/lib/types/onboarding'
+import React from "react";
+import { SocialLinkItem, StoreDocItem } from "@/lib/types/onboarding";
 import {
   InstagramIcon,
   TwitterXIcon,
@@ -21,17 +21,17 @@ import {
   AffiliateIcon,
   BeaconsLogoIcon,
   LinkExternalIcon,
-} from './BrandIcons'
+} from "./BrandIcons";
 
 interface PhonePreviewProps {
-  username: string
-  displayName: string
-  bio: string
-  category?: string
-  keywords: string[]
-  socialLinks: SocialLinkItem[]
-  storeItems: StoreDocItem[]
-  currentStep: number
+  username: string;
+  displayName: string;
+  bio: string;
+  category?: string;
+  keywords: string[];
+  socialLinks: SocialLinkItem[];
+  storeItems: StoreDocItem[];
+  currentStep: number;
 }
 
 export function PhonePreview({
@@ -44,19 +44,23 @@ export function PhonePreview({
   storeItems,
 }: PhonePreviewProps) {
   // Live values as per what the user enters
-  const hasUsername = Boolean(username.trim())
-  const hasDisplayName = Boolean(displayName.trim())
-  const hasBio = Boolean(bio.trim())
-  const hasCategory = Boolean(category && category !== 'General' && category !== '')
+  const hasUsername = Boolean(username.trim());
+  const hasDisplayName = Boolean(displayName.trim());
+  const hasBio = Boolean(bio.trim());
+  const hasCategory = Boolean(
+    category && category !== "General" && category !== "",
+  );
 
   const activeName = hasDisplayName
     ? displayName.trim()
     : hasUsername
-    ? `@${username.trim()}`
-    : 'Your Name'
+      ? `@${username.trim()}`
+      : "Your Name";
 
-  const initial = (activeName.replace(/^@/, '')[0] || 'C').toUpperCase()
-  const displayHandle = hasUsername ? `crowdup.bio/${username.trim()}` : 'crowdup.bio/yourhandle'
+  const initial = (activeName.replace(/^@/, "")[0] || "C").toUpperCase();
+  const displayHandle = hasUsername
+    ? `crowdup.bio/${username.trim()}`
+    : "crowdup.bio/yourhandle";
 
   return (
     <div className="relative flex items-center justify-center w-full select-none">
@@ -64,7 +68,6 @@ export function PhonePreview({
       {/* PHYSICAL PHONE CHASSIS (Adaptive Height, No Overflow/Clipping) */}
       {/* ============================================================== */}
       <div className="relative aspect-[9/18.5] h-[min(540px,calc(100vh-90px))] bg-[#18181B] rounded-[44px] p-2.5 shadow-2xl border-4 border-zinc-700/80 ring-1 ring-zinc-500/30 transition-transform duration-300">
-        
         {/* Dynamic Island Capsule */}
         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-40 flex items-center justify-end px-2.5 shadow-inner">
           <div className="w-2 h-2 rounded-full bg-zinc-900 ring-1 ring-zinc-800" />
@@ -78,11 +81,10 @@ export function PhonePreview({
 
         {/* Screen Glass Surface (Warm Porcelain Tone: #FAF8F5) */}
         <div className="relative w-full h-full bg-[#FAF8F5] rounded-[34px] overflow-hidden flex flex-col justify-between pt-2 pb-2.5 px-3 border border-stone-200/60 shadow-inner">
-
           {/* 1. Top Status Bar: Time & Telephony Icons */}
           <div className="relative z-30 flex items-center justify-between px-2 pt-0.5 pb-1 text-zinc-900">
             <span className="text-[11px] font-bold tracking-tight">9:41</span>
-            
+
             {/* Right Status Group: Signal, Wifi, Battery */}
             <div className="flex items-center gap-1.5 text-zinc-800">
               {/* Cellular Signal (4 bars) */}
@@ -94,7 +96,11 @@ export function PhonePreview({
               </div>
 
               {/* Wi-Fi Icon */}
-              <svg className="w-3 h-3 text-zinc-800" viewBox="0 0 24 24" fill="currentColor">
+              <svg
+                className="w-3 h-3 text-zinc-800"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
                 <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0012 4zm0 3.5c3.74 0 7.15 1.48 9.68 3.89L12 19.34 2.32 11.39C4.85 8.98 8.26 7.5 12 7.5z" />
               </svg>
 
@@ -127,12 +133,15 @@ export function PhonePreview({
 
           {/* 3. Screen Scrollable Body - Renders User Items Live */}
           <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col items-center text-center px-1">
-            
             {/* Creator Avatar with Pink Ring & Radiating Delight Ticks */}
             <div className="relative mt-1 mb-1.5 shrink-0">
               {/* Radiating Delight Spark Ticks at 2 o'clock - Rotated Clockwise with Extended Length */}
               <div className="absolute -top-2.5 -right-3 text-[#F26464] pointer-events-none select-none">
-                <svg className="w-5.5 h-5.5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                <svg
+                  className="w-5.5 h-5.5 sm:w-6 sm:h-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
                   <path
                     d="M4 14L9 4M10 16L18 7M15 19L22 13"
                     stroke="#F26464"
@@ -151,7 +160,11 @@ export function PhonePreview({
                     </div>
                   ) : (
                     <div className="w-full h-full bg-stone-100 flex items-center justify-center text-stone-400">
-                      <svg className="w-8 h-8 text-stone-300" viewBox="0 0 24 24" fill="currentColor">
+                      <svg
+                        className="w-8 h-8 text-stone-300"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                      >
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                       </svg>
                     </div>
@@ -162,7 +175,9 @@ export function PhonePreview({
 
             {/* Display Name & Brand Red Verified Badge */}
             <div className="flex items-center justify-center gap-1 mb-0.5 max-w-[200px]">
-              <h3 className={`font-bold text-[14px] sm:text-[15px] truncate tracking-tight ${hasDisplayName || hasUsername ? 'text-zinc-900' : 'text-zinc-400 font-normal italic'}`}>
+              <h3
+                className={`font-bold text-[14px] sm:text-[15px] truncate tracking-tight ${hasDisplayName || hasUsername ? "text-zinc-900" : "text-zinc-400 font-normal italic"}`}
+              >
                 {activeName}
               </h3>
               {(hasDisplayName || hasUsername) && (
@@ -220,48 +235,48 @@ export function PhonePreview({
                         className="w-8 h-8 rounded-xl bg-white border border-stone-200/80 shadow-2xs flex items-center justify-center hover:scale-105 transition-transform"
                         title={s.platform}
                       >
-                        {s.platform === 'instagram' && (
+                        {s.platform === "instagram" && (
                           <div className="w-full h-full rounded-xl bg-gradient-to-tr from-[#FD1D1D] via-[#E1306C] to-[#833AB4] flex items-center justify-center text-white">
                             <InstagramIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'twitter' && (
+                        {s.platform === "twitter" && (
                           <div className="w-full h-full rounded-xl bg-zinc-900 flex items-center justify-center text-white">
                             <TwitterXIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'youtube' && (
+                        {s.platform === "youtube" && (
                           <div className="w-full h-full rounded-xl bg-[#FF0000] flex items-center justify-center text-white">
                             <YouTubeIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'tiktok' && (
+                        {s.platform === "tiktok" && (
                           <div className="w-full h-full rounded-xl bg-black flex items-center justify-center text-white">
                             <TikTokIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'github' && (
+                        {s.platform === "github" && (
                           <div className="w-full h-full rounded-xl bg-zinc-800 flex items-center justify-center text-white">
                             <GitHubIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'linkedin' && (
+                        {s.platform === "linkedin" && (
                           <div className="w-full h-full rounded-xl bg-[#0A66C2] flex items-center justify-center text-white">
                             <LinkedInIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'spotify' && (
+                        {s.platform === "spotify" && (
                           <div className="w-full h-full rounded-xl bg-[#1DB954] flex items-center justify-center text-white">
                             <SpotifyIcon className="w-4 h-4 text-white" />
                           </div>
                         )}
-                        {s.platform === 'other' && (
+                        {s.platform === "other" && (
                           <div className="w-full h-full rounded-xl bg-stone-100 flex items-center justify-center text-zinc-700">
                             <LinkExternalIcon className="w-4 h-4 text-zinc-700" />
                           </div>
                         )}
                       </div>
-                    )
+                    );
                   })}
 
                   {/* Plus Squircle tile indicating more can be added */}
@@ -289,35 +304,40 @@ export function PhonePreview({
                   // Cycle aesthetic styling matching the bento cards
                   const cardThemes = [
                     {
-                      bg: 'bg-[#18181B] text-white border-zinc-800',
-                      subText: 'text-zinc-400',
-                      badgeBg: 'bg-white/10 text-white',
+                      bg: "bg-[#18181B] text-white border-zinc-800",
+                      subText: "text-zinc-400",
+                      badgeBg: "bg-white/10 text-white",
                       icon: <ProductIcon className="w-3.5 h-3.5 text-white" />,
-                      btnBg: 'bg-white/10 text-white hover:bg-white/20',
+                      btnBg: "bg-white/10 text-white hover:bg-white/20",
                     },
                     {
-                      bg: 'bg-[#F3EFEA] text-zinc-900 border-stone-200/70',
-                      subText: 'text-zinc-500',
-                      badgeBg: 'bg-stone-200/70 text-zinc-800',
-                      icon: <DocumentIcon className="w-3.5 h-3.5 text-zinc-800" />,
-                      btnBg: 'bg-stone-200/70 text-zinc-800 hover:bg-stone-300',
+                      bg: "bg-[#F3EFEA] text-zinc-900 border-stone-200/70",
+                      subText: "text-zinc-500",
+                      badgeBg: "bg-stone-200/70 text-zinc-800",
+                      icon: (
+                        <DocumentIcon className="w-3.5 h-3.5 text-zinc-800" />
+                      ),
+                      btnBg: "bg-stone-200/70 text-zinc-800 hover:bg-stone-300",
                     },
                     {
-                      bg: 'bg-blush text-zinc-900 border-blush-strong/60',
-                      subText: 'text-wine/70',
-                      badgeBg: 'bg-blush-strong/70 text-brand',
+                      bg: "bg-blush text-zinc-900 border-blush-strong/60",
+                      subText: "text-wine/70",
+                      badgeBg: "bg-blush-strong/70 text-brand",
                       icon: <CalendarIcon className="w-3.5 h-3.5 text-brand" />,
-                      btnBg: 'bg-blush-strong/70 text-brand hover:bg-blush-strong',
+                      btnBg:
+                        "bg-blush-strong/70 text-brand hover:bg-blush-strong",
                     },
                     {
-                      bg: 'bg-white text-zinc-900 border-stone-200/90 shadow-2xs',
-                      subText: 'text-zinc-400',
-                      badgeBg: 'bg-stone-100 text-zinc-700',
-                      icon: <AffiliateIcon className="w-3.5 h-3.5 text-zinc-700" />,
-                      btnBg: 'bg-stone-100 text-zinc-700 hover:bg-stone-200',
+                      bg: "bg-white text-zinc-900 border-stone-200/90 shadow-2xs",
+                      subText: "text-zinc-400",
+                      badgeBg: "bg-stone-100 text-zinc-700",
+                      icon: (
+                        <AffiliateIcon className="w-3.5 h-3.5 text-zinc-700" />
+                      ),
+                      btnBg: "bg-stone-100 text-zinc-700 hover:bg-stone-200",
                     },
-                  ]
-                  const theme = cardThemes[idx % cardThemes.length]
+                  ];
+                  const theme = cardThemes[idx % cardThemes.length];
 
                   return (
                     <div
@@ -325,12 +345,14 @@ export function PhonePreview({
                       className={`w-full p-2.5 rounded-2xl ${theme.bg} border shadow-2xs flex items-center justify-between transition-transform hover:scale-[1.01]`}
                     >
                       <div className="flex items-center gap-2 min-w-0 pr-1.5">
-                        <div className={`w-7 h-7 rounded-xl ${theme.badgeBg} flex items-center justify-center shrink-0`}>
-                          {item.type === 'document' ? (
+                        <div
+                          className={`w-7 h-7 rounded-xl ${theme.badgeBg} flex items-center justify-center shrink-0`}
+                        >
+                          {item.type === "document" ? (
                             <DocumentIcon className="w-3.5 h-3.5" />
-                          ) : item.type === 'service' ? (
+                          ) : item.type === "service" ? (
                             <CalendarIcon className="w-3.5 h-3.5" />
-                          ) : item.type === 'affiliate' ? (
+                          ) : item.type === "affiliate" ? (
                             <AffiliateIcon className="w-3.5 h-3.5" />
                           ) : (
                             <ShoppingBagFilledIcon className="w-3.5 h-3.5" />
@@ -339,7 +361,9 @@ export function PhonePreview({
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 mb-0.5">
-                            <span className={`text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded ${theme.badgeBg}`}>
+                            <span
+                              className={`text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded ${theme.badgeBg}`}
+                            >
                               {item.type}
                             </span>
                             {item.price && (
@@ -354,11 +378,13 @@ export function PhonePreview({
                         </div>
                       </div>
 
-                      <div className={`w-6 h-6 rounded-lg ${theme.btnBg} flex items-center justify-center shrink-0 transition-colors`}>
+                      <div
+                        className={`w-6 h-6 rounded-lg ${theme.btnBg} flex items-center justify-center shrink-0 transition-colors`}
+                      >
                         <LinkExternalIcon className="w-3 h-3" />
                       </div>
                     </div>
-                  )
+                  );
                 })
               ) : (
                 /* Empty state when user hasn't added any items yet */
@@ -384,5 +410,5 @@ export function PhonePreview({
         </div>
       </div>
     </div>
-  )
+  );
 }

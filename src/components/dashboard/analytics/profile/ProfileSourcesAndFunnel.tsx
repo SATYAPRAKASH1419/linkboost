@@ -1,22 +1,22 @@
-import { EmptyStateBox } from '../shared/EmptyStateBox';
-import { formatCompact, formatINR } from '../formatters';
-import type { FunnelStage, SourceRow } from '../types';
+import { EmptyStateBox } from "../shared/EmptyStateBox";
+import { formatCompact, formatINR } from "../formatters";
+import type { FunnelStage, SourceRow } from "../types";
 
-function PlatformBadge({ platform }: { platform: SourceRow['platform'] }) {
-  const styles: Record<SourceRow['platform'], string> = {
-    instagram: 'bg-pink-50 text-pink-700',
-    youtube: 'bg-red-50 text-red-700',
-    whatsapp: 'bg-emerald-50 text-emerald-700',
-    x: 'bg-zinc-100 text-zinc-800',
-    direct: 'bg-surface-panel text-text-muted',
+function PlatformBadge({ platform }: { platform: SourceRow["platform"] }) {
+  const styles: Record<SourceRow["platform"], string> = {
+    instagram: "bg-pink-50 text-pink-700",
+    youtube: "bg-red-50 text-red-700",
+    whatsapp: "bg-emerald-50 text-emerald-700",
+    x: "bg-zinc-100 text-zinc-800",
+    direct: "bg-surface-panel text-text-muted",
   };
 
-  const labels: Record<SourceRow['platform'], string> = {
-    instagram: 'IG',
-    youtube: 'YT',
-    whatsapp: 'WA',
-    x: 'X',
-    direct: 'DIR',
+  const labels: Record<SourceRow["platform"], string> = {
+    instagram: "IG",
+    youtube: "YT",
+    whatsapp: "WA",
+    x: "X",
+    direct: "DIR",
   };
 
   return (
@@ -119,7 +119,7 @@ export function ProfileSourcesAndFunnel({
                     {stage.label}
                   </span>
                   <span className="font-mono tabular-nums text-text-secondary">
-                    {formatCompact(stage.count)}{' '}
+                    {formatCompact(stage.count)}{" "}
                     <span className="text-text-muted">
                       ({stage.rateFromStart}%)
                     </span>

@@ -1,13 +1,20 @@
-import { LANDING_COPY } from '@/lib/constants/landing'
+import { LANDING_COPY } from "@/lib/constants/landing";
 
 export function CreatorMarquee() {
-  const items = LANDING_COPY.marquee
+  const items = LANDING_COPY.marquee;
 
   return (
-    <section aria-label="Who CrowdUp is for" className="selection-inverse overflow-hidden bg-ink py-6">
+    <section
+      aria-label="Who CrowdUp is for"
+      className="selection-inverse overflow-hidden bg-ink py-6"
+    >
       <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
         {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
+          <ul
+            key={copy}
+            aria-hidden={copy === 1}
+            className="flex shrink-0 items-center"
+          >
             {items.map((item) => (
               <li
                 key={item}
@@ -21,5 +28,5 @@ export function CreatorMarquee() {
         ))}
       </div>
     </section>
-  )
+  );
 }

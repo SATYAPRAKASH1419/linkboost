@@ -1,34 +1,43 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { CONTACT_COPY, CONTACT_EMAILS, type ContactTopic } from '@/lib/constants/contact'
-import { ButtonArrow, buttonClasses } from '../landing/ui/ButtonLink'
+import { useState } from "react";
+import {
+  CONTACT_COPY,
+  CONTACT_EMAILS,
+  type ContactTopic,
+} from "@/lib/constants/contact";
+import { ButtonArrow, buttonClasses } from "../landing/ui/ButtonLink";
 
 const FIELD_CLASSES =
-  'w-full rounded-2xl bg-white px-4 py-3.5 text-[15px] text-ink ring-1 ring-border-default outline-none transition-shadow duration-200 placeholder:text-text-subtle focus:ring-2 focus:ring-brand'
+  "w-full rounded-2xl bg-white px-4 py-3.5 text-[15px] text-ink ring-1 ring-border-default outline-none transition-shadow duration-200 placeholder:text-text-subtle focus:ring-2 focus:ring-brand";
 
-const LABEL_CLASSES = 'mb-2 block text-sm font-semibold text-ink'
+const LABEL_CLASSES = "mb-2 block text-sm font-semibold text-ink";
 
 export function ContactForm() {
-  const { title, fields, topics, submit, success } = CONTACT_COPY.form
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [topic, setTopic] = useState<ContactTopic>('general')
-  const [message, setMessage] = useState('')
-  const [sent, setSent] = useState(false)
+  const { title, fields, topics, submit, success } = CONTACT_COPY.form;
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState<ContactTopic>("general");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const topicLabel = topics.find((item) => item.value === topic)?.label ?? ''
-    const subject = encodeURIComponent(`${topicLabel} · ${name}`)
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`)
-    window.location.href = `mailto:${CONTACT_EMAILS[topic]}?subject=${subject}&body=${body}`
-    setSent(true)
+    e.preventDefault();
+    const topicLabel = topics.find((item) => item.value === topic)?.label ?? "";
+    const subject = encodeURIComponent(`${topicLabel} · ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${CONTACT_EMAILS[topic]}?subject=${subject}&body=${body}`;
+    setSent(true);
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[2rem] bg-blush p-6 sm:p-10">
-      <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-[2rem] bg-blush p-6 sm:p-10"
+    >
+      <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        {title}
+      </h2>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <div>
@@ -99,7 +108,7 @@ export function ContactForm() {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button type="submit" className={buttonClasses('brand', 'lg')}>
+        <button type="submit" className={buttonClasses("brand", "lg")}>
           {submit}
           <ButtonArrow />
         </button>
@@ -108,5 +117,5 @@ export function ContactForm() {
         </p>
       </div>
     </form>
-  )
+  );
 }

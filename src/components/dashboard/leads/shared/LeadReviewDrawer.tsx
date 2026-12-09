@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { Check, Copy, Mail, MapPin, MessageSquare, X } from 'lucide-react';
-import { useCopyToClipboard } from '@/lib/hooks/useCopyToClipboard';
+import { Check, Copy, Mail, MapPin, MessageSquare, X } from "lucide-react";
+import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 import {
   LEAD_STATUS_META,
   formatResponseKindLabel,
   type LeadReviewStatus,
-} from '@/lib/constants/leads';
-import type { LeadRecord } from '../types';
+} from "@/lib/constants/leads";
+import type { LeadRecord } from "../types";
 
 interface LeadReviewDrawerProps {
   lead: LeadRecord | null;
@@ -15,7 +15,7 @@ interface LeadReviewDrawerProps {
   onStatusChange: (leadId: string, status: LeadReviewStatus) => void;
 }
 
-const STATUS_ORDER: LeadReviewStatus[] = ['new', 'reviewed', 'replied'];
+const STATUS_ORDER: LeadReviewStatus[] = ["new", "reviewed", "replied"];
 
 export function LeadReviewDrawer({
   lead,
@@ -51,7 +51,9 @@ export function LeadReviewDrawer({
             <h2 className="mt-2 font-display text-base font-semibold text-text-primary truncate">
               {lead.name || lead.email}
             </h2>
-            <p className="text-xs text-text-muted truncate">{lead.blockTitle}</p>
+            <p className="text-xs text-text-muted truncate">
+              {lead.blockTitle}
+            </p>
           </div>
 
           <button
@@ -81,8 +83,8 @@ export function LeadReviewDrawer({
                     onClick={() => onStatusChange(lead.id, status)}
                     className={`py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-2xs'
-                        : 'text-text-muted hover:text-text-primary'
+                        ? "bg-[#161514] dark:bg-white text-white dark:text-[#161514] shadow-2xs"
+                        : "text-text-muted hover:text-text-primary"
                     }`}
                   >
                     {LEAD_STATUS_META[status].label}
@@ -148,7 +150,9 @@ export function LeadReviewDrawer({
               {lead.phone && (
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-text-muted">Phone / WhatsApp</span>
-                  <span className="font-mono text-text-primary">{lead.phone}</span>
+                  <span className="font-mono text-text-primary">
+                    {lead.phone}
+                  </span>
                 </div>
               )}
               <div className="flex items-center justify-between gap-2">
@@ -166,18 +170,20 @@ export function LeadReviewDrawer({
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-text-muted">Captured</span>
-                <span className="text-text-secondary tabular-nums">{lead.capturedAt}</span>
+                <span className="text-text-secondary tabular-nums">
+                  {lead.capturedAt}
+                </span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-text-muted">Consent</span>
                 <span
                   className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${
                     lead.consented
-                      ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'
-                      : 'bg-surface-panel text-text-muted'
+                      ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+                      : "bg-surface-panel text-text-muted"
                   }`}
                 >
-                  {lead.consented ? 'Opted in' : 'Transactional'}
+                  {lead.consented ? "Opted in" : "Transactional"}
                 </span>
               </div>
             </div>

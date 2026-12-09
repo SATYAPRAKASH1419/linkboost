@@ -1,44 +1,48 @@
-import Image from 'next/image'
-import { ASSETS } from '@/lib/constants/assetConstants'
-import { LANDING_COPY } from '@/lib/constants/landing'
-import { PLATFORM_ICONS, PlatformIcon, type PlatformKey } from '../ui/PlatformIcon'
+import Image from "next/image";
+import { ASSETS } from "@/lib/constants/assetConstants";
+import { LANDING_COPY } from "@/lib/constants/landing";
+import {
+  PLATFORM_ICONS,
+  PlatformIcon,
+  type PlatformKey,
+} from "../ui/PlatformIcon";
 
-type OrbitItem = { platform: PlatformKey; where: string }
+type OrbitItem = { platform: PlatformKey; where: string };
 
 interface Ring {
-  items: readonly OrbitItem[]
+  items: readonly OrbitItem[];
   /** Distance from the center, as % of the orbit's width */
-  radius: number
+  radius: number;
   /** Seconds per full turn; the inner ring spins the other way */
-  duration: number
-  reverse?: boolean
+  duration: number;
+  reverse?: boolean;
 }
 
-const PLATFORMS = LANDING_COPY.platforms.items
+const PLATFORMS = LANDING_COPY.platforms.items;
 
 const RINGS: Ring[] = [
   { items: PLATFORMS.slice(0, 5), radius: 25, duration: 45, reverse: true },
   { items: PLATFORMS.slice(5), radius: 43, duration: 70 },
-]
+];
 
 function pointOnCircle(index: number, total: number, radius: number) {
-  const angle = (index / total) * 2 * Math.PI - Math.PI / 2
+  const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
   return {
     left: `${(50 + radius * Math.cos(angle)).toFixed(3)}%`,
     top: `${(50 + radius * Math.sin(angle)).toFixed(3)}%`,
-  }
+  };
 }
 
 export function PlatformOrbit() {
-  const { hubLabel } = LANDING_COPY.platforms
+  const { hubLabel } = LANDING_COPY.platforms;
 
   return (
     <div className="group/orbit relative mx-auto aspect-square w-full max-w-[34rem]">
       {RINGS.map((ring) => {
         const spin = {
           animationDuration: `${ring.duration}s`,
-          animationDirection: ring.reverse ? 'reverse' : 'normal',
-        }
+          animationDirection: ring.reverse ? "reverse" : "normal",
+        };
 
         return (
           <div
@@ -49,7 +53,10 @@ export function PlatformOrbit() {
             <span
               aria-hidden="true"
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15"
-              style={{ width: `${ring.radius * 2}%`, height: `${ring.radius * 2}%` }}
+              style={{
+                width: `${ring.radius * 2}%`,
+                height: `${ring.radius * 2}%`,
+              }}
             />
             {/* Glowing "traffic" dots riding along the ring */}
             {[0.18, 0.68].map((position) => (
@@ -72,17 +79,24 @@ export function PlatformOrbit() {
                   className="group/icon relative animate-orbit-counter group-hover/orbit:[animation-play-state:paused]"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-out-quart group-hover/icon:scale-115 sm:h-14 sm:w-14">
-                    <PlatformIcon platform={item.platform} className="h-5 w-5 sm:h-7 sm:w-7" />
+                    <PlatformIcon
+                      platform={item.platform}
+                      className="h-5 w-5 sm:h-7 sm:w-7"
+                    />
                   </span>
                   <span className="pointer-events-none absolute left-1/2 top-full z-10 mt-3 hidden w-max -translate-x-1/2 translate-y-1 rounded-xl bg-white px-3 py-2 text-center opacity-0 shadow-xl transition-[opacity,translate] duration-300 ease-out-quart group-hover/icon:translate-y-0 group-hover/icon:opacity-100 lg:block">
-                    <span className="block text-sm font-semibold text-ink">{PLATFORM_ICONS[item.platform].title}</span>
-                    <span className="block font-mono text-[11px] text-text-muted">{item.where}</span>
+                    <span className="block text-sm font-semibold text-ink">
+                      {PLATFORM_ICONS[item.platform].title}
+                    </span>
+                    <span className="block font-mono text-[11px] text-text-muted">
+                      {item.where}
+                    </span>
                   </span>
                 </div>
               </div>
             ))}
           </div>
-        )
+        );
       })}
 
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -110,5 +124,5 @@ export function PlatformOrbit() {
         </span>
       </div>
     </div>
-  )
+  );
 }

@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { SettingsSection } from '../shared/SettingsSection';
-import { SettingsRow } from '../shared/SettingsRow';
-import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
-import { SITE_DOMAIN } from '@/lib/constants/site';
+import { useState } from "react";
+import { SettingsSection } from "../shared/SettingsSection";
+import { SettingsRow } from "../shared/SettingsRow";
+import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
+import { SITE_DOMAIN } from "@/lib/constants/site";
 
 export function SourceAttributionSection() {
-  const [srcTag, setSrcTag] = useState('');
+  const [srcTag, setSrcTag] = useState("");
   const [autoUtm, setAutoUtm] = useState(false);
 
   return (
@@ -25,7 +25,9 @@ export function SourceAttributionSection() {
           <input
             type="text"
             value={srcTag}
-            onChange={(e) => setSrcTag(e.target.value.replace(/\s+/g, '-').toLowerCase())}
+            onChange={(e) =>
+              setSrcTag(e.target.value.replace(/\s+/g, "-").toLowerCase())
+            }
             placeholder="instagram-bio"
             maxLength={40}
             className="flex-1 rounded-lg border border-border-default bg-surface-panel px-3 py-2 font-mono text-sm text-text-primary placeholder:text-text-subtle focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"

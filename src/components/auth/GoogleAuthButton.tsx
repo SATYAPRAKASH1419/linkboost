@@ -1,13 +1,13 @@
 interface GoogleAuthButtonProps {
-  onClick: () => void
-  disabled?: boolean
-  label?: string
+  onClick: () => void;
+  disabled?: boolean;
+  label?: string;
 }
 
 export function GoogleAuthButton({
   onClick,
   disabled = false,
-  label = 'Continue with Google',
+  label = "Continue with Google",
 }: GoogleAuthButtonProps) {
   return (
     <button
@@ -37,5 +37,5 @@ export function GoogleAuthButton({
       </svg>
       <span>{label}</span>
     </button>
-  )
+  );
 }

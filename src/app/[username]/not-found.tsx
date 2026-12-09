@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 
 export default function PublicProfileNotFound() {
   return (
@@ -11,7 +11,8 @@ export default function PublicProfileNotFound() {
           This page doesn&apos;t exist yet
         </h1>
         <p className="text-sm text-black/65 leading-relaxed">
-          The handle you visited hasn&apos;t been claimed or published yet. Want to make it yours?
+          The handle you visited hasn&apos;t been claimed or published yet. Want
+          to make it yours?
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { EmptyStateBox } from '../shared/EmptyStateBox';
-import { formatCompact, formatINR } from '../formatters';
-import type { GrowthAnalyticsData, GrowthPeriodFilter } from '../types';
+import { useState } from "react";
+import Link from "next/link";
+import { EmptyStateBox } from "../shared/EmptyStateBox";
+import { formatCompact, formatINR } from "../formatters";
+import type { GrowthAnalyticsData, GrowthPeriodFilter } from "../types";
 
 export function GrowthOffersSection({
   data,
@@ -13,7 +13,7 @@ export function GrowthOffersSection({
   data: GrowthAnalyticsData;
   hasActiveBlocks: boolean;
 }) {
-  const [typeFilter, setTypeFilter] = useState<GrowthPeriodFilter>('lifetime');
+  const [typeFilter, setTypeFilter] = useState<GrowthPeriodFilter>("lifetime");
 
   const typeRows = data.revenueByType[typeFilter];
   const maxOfferRevenue = Math.max(
@@ -63,7 +63,10 @@ export function GrowthOffersSection({
                       style={{
                         width: `${
                           offer.revenue > 0
-                            ? Math.max(8, (offer.revenue / maxOfferRevenue) * 100)
+                            ? Math.max(
+                                8,
+                                (offer.revenue / maxOfferRevenue) * 100,
+                              )
                             : 0
                         }%`,
                       }}
@@ -73,19 +76,25 @@ export function GrowthOffersSection({
 
                 <div className="flex items-center gap-5 font-mono text-xs tabular-nums">
                   <div className="text-right">
-                    <p className="text-[10px] uppercase text-text-muted">Clicks</p>
+                    <p className="text-[10px] uppercase text-text-muted">
+                      Clicks
+                    </p>
                     <p className="font-semibold text-text-primary">
                       {formatCompact(offer.clicks)}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] uppercase text-text-muted">Conv.</p>
+                    <p className="text-[10px] uppercase text-text-muted">
+                      Conv.
+                    </p>
                     <p className="font-semibold text-text-primary">
                       {formatCompact(offer.conversions)}
                     </p>
                   </div>
                   <div className="min-w-[72px] text-right">
-                    <p className="text-[10px] uppercase text-text-muted">Revenue</p>
+                    <p className="text-[10px] uppercase text-text-muted">
+                      Revenue
+                    </p>
                     <p className="font-semibold text-text-primary">
                       {formatINR(offer.revenue)}
                     </p>
@@ -96,7 +105,11 @@ export function GrowthOffersSection({
           </div>
         ) : (
           <EmptyStateBox
-            title={hasActiveBlocks ? 'No offer activity yet' : 'No blocks published yet'}
+            title={
+              hasActiveBlocks
+                ? "No offer activity yet"
+                : "No blocks published yet"
+            }
             description="Add digital products, 1:1 coaching, courses, or gated PDFs in Page Studio to track per-block conversions."
           />
         )}
@@ -116,7 +129,9 @@ export function GrowthOffersSection({
           <select
             aria-label="Offer type period"
             value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value as GrowthPeriodFilter)}
+            onChange={(e) =>
+              setTypeFilter(e.target.value as GrowthPeriodFilter)
+            }
             className="h-8 rounded-lg border border-border-subtle bg-surface-panel px-2.5 text-xs font-medium text-text-primary focus:border-brand focus:outline-none"
           >
             <option value="lifetime">Lifetime</option>
@@ -130,10 +145,14 @@ export function GrowthOffersSection({
             {typeRows.map((row) => (
               <div key={row.type}>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-text-primary">{row.type}</span>
+                  <span className="font-medium text-text-primary">
+                    {row.type}
+                  </span>
                   <span className="font-mono tabular-nums text-text-secondary">
-                    {formatINR(row.revenue)}{' '}
-                    <span className="text-text-muted">({row.sharePercent}%)</span>
+                    {formatINR(row.revenue)}{" "}
+                    <span className="text-text-muted">
+                      ({row.sharePercent}%)
+                    </span>
                   </span>
                 </div>
                 <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-surface-panel">

@@ -1,22 +1,28 @@
-'use client';
+"use client";
 
-import { useState, useRef, useEffect } from 'react';
-import { Loader2 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import { useRouter } from 'next/navigation';
-import { AUTH_COPY } from '@/lib/constants/auth';
-import { AuthInput } from './AuthInput';
-import { AuthLoadingScreen, AuthPageShell } from './AuthPageShell';
-import { validateEmail, validatePassword } from '@/lib/validation/authValidation';
+import { useState, useRef, useEffect } from "react";
+import { Loader2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
+import { AUTH_COPY } from "@/lib/constants/auth";
+import { AuthInput } from "./AuthInput";
+import { AuthLoadingScreen, AuthPageShell } from "./AuthPageShell";
+import {
+  validateEmail,
+  validatePassword,
+} from "@/lib/validation/authValidation";
 
 export function LoginForm() {
   const [isCheckingSession, setIsCheckingSession] = useState(true);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<{ email?: string | null; password?: string | null }>({});
+  const [fieldErrors, setFieldErrors] = useState<{
+    email?: string | null;
+    password?: string | null;
+  }>({});
   const [isShaking, setIsShaking] = useState(false);
 
   const emailInputRef = useRef<HTMLInputElement>(null);
@@ -34,26 +40,26 @@ export function LoginForm() {
         if (session?.user) {
           const userMeta = session.user.user_metadata || {};
           if (userMeta.onboarding_completed) {
-            router.replace('/dashboard');
+            router.replace("/dashboard");
             return;
           }
 
           const { data: profile } = await supabase
-            .from('profiles')
-            .select('onboarding_completed')
-            .eq('id', session.user.id)
+            .from("profiles")
+            .select("onboarding_completed")
+            .eq("id", session.user.id)
             .maybeSingle();
 
           if (profile?.onboarding_completed) {
-            router.replace('/dashboard');
+            router.replace("/dashboard");
             return;
           }
 
-          router.replace('/signup?step=onboarding');
+          router.replace("/signup?step=onboarding");
           return;
         }
       } catch (err) {
-        console.error('Session check error on login:', err);
+        console.error("Session check error on login:", err);
       } finally {
         setIsCheckingSession(false);
       }
@@ -78,7 +84,10 @@ export function LoginForm() {
     const val = e.target.value;
     setPassword(val);
     if (hasAttemptedSubmit) {
-      setFieldErrors((prev) => ({ ...prev, password: validatePassword(val, 'login') }));
+      setFieldErrors((prev) => ({
+        ...prev,
+        password: validatePassword(val, "login"),
+      }));
     }
   }
 
@@ -86,7 +95,7 @@ export function LoginForm() {
     setLoading(true);
     setServerError(null);
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider: "google",
       options: { redirectTo: `${location.origin}/api/auth/callback` },
     });
     if (error) {
@@ -102,7 +111,7 @@ export function LoginForm() {
     setHasAttemptedSubmit(true);
 
     const emailErr = validateEmail(email);
-    const passwordErr = validatePassword(password, 'login');
+    const passwordErr = validatePassword(password, "login");
     setFieldErrors({ email: emailErr, password: passwordErr });
 
     if (emailErr || passwordErr) {
@@ -123,7 +132,7 @@ export function LoginForm() {
       triggerShake();
       setLoading(false);
     } else {
-      router.push('/dashboard');
+      router.push("/dashboard");
       router.refresh();
     }
   }
@@ -170,7 +179,9 @@ export function LoginForm() {
               href="#forgot"
               onClick={(e) => {
                 e.preventDefault();
-                alert('Password reset link will be sent to your email address.');
+                alert(
+                  "Password reset link will be sent to your email address.",
+                );
               }}
               className="text-xs text-brand hover:underline font-semibold transition"
             >

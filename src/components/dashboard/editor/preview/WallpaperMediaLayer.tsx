@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import type { CSSProperties } from 'react';
-import type { WallpaperStyle, WallpaperTransform } from '../types';
+import type { CSSProperties } from "react";
+import type { WallpaperStyle, WallpaperTransform } from "../types";
 
 interface WallpaperMediaLayerProps {
   wallpaperStyle: WallpaperStyle;
@@ -22,7 +22,7 @@ export function WallpaperMediaLayer({
   bgTop,
   fixed = false,
 }: WallpaperMediaLayerProps) {
-  if (wallpaperStyle !== 'image' && wallpaperStyle !== 'video') {
+  if (wallpaperStyle !== "image" && wallpaperStyle !== "video") {
     return null;
   }
 
@@ -35,13 +35,20 @@ export function WallpaperMediaLayer({
   const scrimStyle: CSSProperties = {
     backgroundColor: `rgba(0, 0, 0, ${wallpaperTransform.overlayOpacity / 100})`,
   };
-  const posClass = fixed ? 'fixed' : 'absolute';
-  const orbSizeClass = fixed ? 'h-96 w-96 -top-24 -left-24' : 'h-64 w-64 -top-16 -left-16';
-  const orbSizeBottomClass = fixed ? 'h-96 w-96 -bottom-24 -right-24' : 'h-64 w-64 -bottom-16 -right-16';
+  const posClass = fixed ? "fixed" : "absolute";
+  const orbSizeClass = fixed
+    ? "h-96 w-96 -top-24 -left-24"
+    : "h-64 w-64 -top-16 -left-16";
+  const orbSizeBottomClass = fixed
+    ? "h-96 w-96 -bottom-24 -right-24"
+    : "h-64 w-64 -bottom-16 -right-16";
 
-  if (wallpaperStyle === 'image') {
+  if (wallpaperStyle === "image") {
     return (
-      <div className={`pointer-events-none ${posClass} inset-0 z-0 overflow-hidden`} aria-hidden="true">
+      <div
+        className={`pointer-events-none ${posClass} inset-0 z-0 overflow-hidden`}
+        aria-hidden="true"
+      >
         {wallpaperImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -54,7 +61,7 @@ export function WallpaperMediaLayer({
           <div
             className="h-full w-full"
             style={{
-              background: `radial-gradient(circle at 20% 20%, ${headerBannerColor || '#5C0F1B'}88 0%, transparent 55%), radial-gradient(circle at 80% 80%, #E2374466 0%, transparent 55%), linear-gradient(160deg, ${bgTop}, #18181B)`,
+              background: `radial-gradient(circle at 20% 20%, ${headerBannerColor || "#5C0F1B"}88 0%, transparent 55%), radial-gradient(circle at 80% 80%, #E2374466 0%, transparent 55%), linear-gradient(160deg, ${bgTop}, #18181B)`,
             }}
           />
         )}
@@ -64,7 +71,10 @@ export function WallpaperMediaLayer({
   }
 
   return (
-    <div className={`pointer-events-none ${posClass} inset-0 z-0 overflow-hidden bg-[#121216]`} aria-hidden="true">
+    <div
+      className={`pointer-events-none ${posClass} inset-0 z-0 overflow-hidden bg-[#121216]`}
+      aria-hidden="true"
+    >
       {wallpaperVideoUrl ? (
         <video
           src={wallpaperVideoUrl}
@@ -79,11 +89,11 @@ export function WallpaperMediaLayer({
         <>
           <div
             className={`absolute ${orbSizeClass} rounded-full blur-3xl opacity-60 animate-pulse`}
-            style={{ backgroundColor: headerBannerColor || '#5C0F1B' }}
+            style={{ backgroundColor: headerBannerColor || "#5C0F1B" }}
           />
           <div
             className={`absolute ${orbSizeBottomClass} rounded-full blur-3xl opacity-50 animate-pulse`}
-            style={{ backgroundColor: '#E23744', animationDelay: '700ms' }}
+            style={{ backgroundColor: "#E23744", animationDelay: "700ms" }}
           />
         </>
       )}

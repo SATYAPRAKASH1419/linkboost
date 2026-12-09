@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Eye,
   LayoutGrid,
@@ -11,22 +11,22 @@ import {
   TrendingUp,
   UserCircle2,
   Users,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   CheckIcon,
   ChevronRightIcon,
   CopyIcon,
   ExternalLinkIcon,
-} from '@/components/dashboard/shell/DashboardIcons';
-import { EditorPhonePreview } from '@/components/dashboard/editor/EditorPhonePreview';
-import type { PublicPageRenderData } from '@/lib/publicPageConfig';
+} from "@/components/dashboard/shell/DashboardIcons";
+import { EditorPhonePreview } from "@/components/dashboard/editor/EditorPhonePreview";
+import type { PublicPageRenderData } from "@/lib/publicPageConfig";
 
 interface DashboardHomeProps {
   username: string;
   displayName: string;
   bio: string;
   avatarUrl: string | null;
-  plan: 'free' | 'creator' | 'pro';
+  plan: "free" | "creator" | "pro";
   blockCount: number;
   socialCount: number;
   hasLeadMagnet: boolean;
@@ -36,24 +36,24 @@ interface DashboardHomeProps {
 
 function getGreeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
 }
 
 const SOURCE_PRESETS = [
-  { label: 'Instagram', tag: 'ig-reel' },
-  { label: 'YouTube', tag: 'yt-video' },
-  { label: 'WhatsApp', tag: 'wa-dm' },
-  { label: 'X', tag: 'x-post' },
+  { label: "Instagram", tag: "ig-reel" },
+  { label: "YouTube", tag: "yt-video" },
+  { label: "WhatsApp", tag: "wa-dm" },
+  { label: "X", tag: "x-post" },
 ];
 
 const RANGE_METRICS: Record<
-  '7d' | '30d',
+  "7d" | "30d",
   { views: string; clicks: string; ctr: string; leads: string }
 > = {
-  '7d': { views: '0', clicks: '0', ctr: '0%', leads: '0' },
-  '30d': { views: '0', clicks: '0', ctr: '0%', leads: '0' },
+  "7d": { views: "0", clicks: "0", ctr: "0%", leads: "0" },
+  "30d": { views: "0", clicks: "0", ctr: "0%", leads: "0" },
 };
 
 export function DashboardHome({
@@ -68,60 +68,60 @@ export function DashboardHome({
   hasSavedConfig,
   pageData,
 }: DashboardHomeProps) {
-  const [range, setRange] = useState<'7d' | '30d'>('7d');
-  const [selectedTag, setSelectedTag] = useState('ig-reel');
-  const [customTag, setCustomTag] = useState('');
+  const [range, setRange] = useState<"7d" | "30d">("7d");
+  const [selectedTag, setSelectedTag] = useState("ig-reel");
+  const [customTag, setCustomTag] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sharedOnce, setSharedOnce] = useState(false);
 
-  const [greeting, setGreeting] = useState('Welcome back');
+  const [greeting, setGreeting] = useState("Welcome back");
 
   useEffect(() => {
     setGreeting(getGreeting());
   }, []);
-  const nameToShow = displayName || username || 'Creator';
-  const pagePath = username ? `crowdup.bio/${username}` : 'crowdup.bio';
+  const nameToShow = displayName || username || "Creator";
+  const pagePath = username ? `crowdup.bio/${username}` : "crowdup.bio";
   const fullPageUrl = `https://${pagePath}`;
 
   const activeTag = (customTag.trim() || selectedTag)
     .toLowerCase()
-    .replace(/[^a-z0-9-_]/g, '');
+    .replace(/[^a-z0-9-_]/g, "");
   const taggedUrl = activeTag ? `${fullPageUrl}?src=${activeTag}` : fullPageUrl;
 
   const isLive = hasSavedConfig || blockCount > 0;
   const activeStats = RANGE_METRICS[range];
   const hasAnyStats =
-    activeStats.views !== '0' ||
-    activeStats.clicks !== '0' ||
-    activeStats.leads !== '0';
+    activeStats.views !== "0" ||
+    activeStats.clicks !== "0" ||
+    activeStats.leads !== "0";
 
   const checklist = [
     {
-      id: 'blocks',
-      title: 'Add your first link or offer',
-      detail: 'Add links, bookings, or products to your page.',
-      href: '/dashboard/editor',
+      id: "blocks",
+      title: "Add your first link or offer",
+      detail: "Add links, bookings, or products to your page.",
+      href: "/dashboard/editor",
       completed: blockCount > 0,
     },
     {
-      id: 'customize',
-      title: 'Customize your profile & theme',
-      detail: 'Set your bio, avatar, and page palette.',
-      href: '/dashboard/editor?tab=themes',
+      id: "customize",
+      title: "Customize your profile & theme",
+      detail: "Set your bio, avatar, and page palette.",
+      href: "/dashboard/editor?tab=themes",
       completed: hasSavedConfig || Boolean(bio.trim()) || Boolean(avatarUrl),
     },
     {
-      id: 'lead-magnet',
-      title: 'Add a gated PDF or lead capture',
-      detail: 'Collect emails before delivering a resource.',
-      href: '/dashboard/editor',
+      id: "lead-magnet",
+      title: "Add a gated PDF or lead capture",
+      detail: "Collect emails before delivering a resource.",
+      href: "/dashboard/editor",
       completed: hasLeadMagnet,
     },
     {
-      id: 'share',
-      title: 'Share your page link',
-      detail: 'Add your CrowdUp URL to your social bios.',
-      href: '/dashboard/editor?tab=share',
+      id: "share",
+      title: "Share your page link",
+      detail: "Add your CrowdUp URL to your social bios.",
+      href: "/dashboard/editor?tab=share",
       completed: sharedOnce || isLive,
     },
   ];
@@ -132,7 +132,7 @@ export function DashboardHome({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
-      if (key === 'header' || key === 'builder') {
+      if (key === "header" || key === "builder") {
         setSharedOnce(true);
       }
       setTimeout(() => setCopiedKey(null), 1800);
@@ -153,28 +153,29 @@ export function DashboardHome({
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-card px-2.5 py-0.5 text-[11px] font-medium text-text-muted">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isLive ? 'bg-emerald-500' : 'bg-text-subtle'
+                  isLive ? "bg-emerald-500" : "bg-text-subtle"
                 }`}
               />
-              {isLive ? 'Live' : 'Draft'} · {plan}
+              {isLive ? "Live" : "Draft"} · {plan}
             </span>
           </div>
           <p className="mt-1 text-xs text-text-muted">
-            Manage your bio page, track clicks, and share tagged links from one place.
+            Manage your bio page, track clicks, and share tagged links from one
+            place.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => copyText(fullPageUrl, 'header')}
+            onClick={() => copyText(fullPageUrl, "header")}
             disabled={!username}
             className="inline-flex h-9 items-center gap-2 rounded-full border border-border-default bg-surface-card px-3.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel disabled:opacity-50"
             title="Copy page link"
           >
             <span className="h-2 w-2 rounded-full bg-brand" />
             <span className="font-mono text-[11px]">{pagePath}</span>
-            {copiedKey === 'header' ? (
+            {copiedKey === "header" ? (
               <CheckIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             ) : (
               <CopyIcon className="w-3.5 h-3.5 text-text-muted" />
@@ -200,63 +201,63 @@ export function DashboardHome({
         {/* 2/5 Phone Mockup Card */}
         <div className="rounded-2xl border border-border-subtle bg-surface-card p-5 flex flex-col justify-between gap-4">
           <div className="relative h-[272px] overflow-hidden rounded-xl border border-border-subtle studio-desk-light pt-4">
-              <div className="pointer-events-none select-none flex justify-center">
-                <div className="origin-top scale-[0.76]">
-                  <EditorPhonePreview
-                    username={pageData.username}
-                    displayName={pageData.headerBio.displayName}
-                    bio={pageData.headerBio.bio}
-                    avatarUrl={pageData.headerBio.avatarUrl}
-                    avatarTransform={pageData.headerBio.avatarTransform}
-                    headerLayout={pageData.headerBio.headerLayout}
-                    frameShape={pageData.headerBio.frameShape}
-                    headerBannerColor={pageData.headerBio.headerBannerColor}
-                    announcement={pageData.announcement}
-                    showHandle={pageData.headerBio.showHandle}
-                    showHeader={pageData.headerBio.showHeader}
-                    showAvatar={pageData.headerBio.showAvatar}
-                    showDisplayName={pageData.headerBio.showDisplayName}
-                    showBio={pageData.headerBio.showBio}
-                    showDetails={pageData.headerBio.showDetails}
-                    avatarSize={pageData.headerBio.avatarSize}
-                    avatarShape={pageData.headerBio.avatarShape}
-                    avatarBorder={pageData.headerBio.avatarBorder}
-                    avatarBorderWidth={pageData.headerBio.avatarBorderWidth}
-                    titleStyle={pageData.headerBio.titleStyle}
-                    titleLogoUrl={pageData.headerBio.titleLogoUrl}
-                    titleLogoAlt={pageData.headerBio.titleLogoAlt}
-                    showTitleLogo={pageData.headerBio.showTitleLogo}
-                    titleLogoWidth={pageData.headerBio.titleLogoWidth}
-                    titleLogoAlign={pageData.headerBio.titleLogoAlign}
-                    altTitleFont={pageData.headerBio.altTitleFont}
-                    customTitleColor={pageData.headerBio.titleColor}
-                    details={pageData.headerBio.details}
-                    themeId={pageData.themeId}
-                    wallpaperStyle={pageData.wallpaperStyle}
-                    wallpaperImageUrl={pageData.wallpaperImageUrl}
-                    wallpaperVideoUrl={pageData.wallpaperVideoUrl}
-                    wallpaperTransform={pageData.wallpaperTransform}
-                    wallpaperOptions={pageData.wallpaperOptions}
-                    buttonStyle={pageData.buttonStyle}
-                    cornerStyle={pageData.cornerStyle}
-                    cornerIdx={pageData.cornerIdx}
-                    btnShadow={pageData.btnShadow}
-                    btnShadowColor={pageData.btnShadowColor}
-                    blocks={pageData.blocks}
-                    socials={pageData.socials}
-                    customBgColor={pageData.customBgColor}
-                    customBtnColor={pageData.customBtnColor}
-                    customBtnTextColor={pageData.customBtnTextColor}
-                    customPageTextColor={pageData.customPageTextColor}
-                    customPageFont={pageData.customPageFont}
-                    qrSettings={pageData.qrSettings}
-                  />
-                </div>
+            <div className="pointer-events-none select-none flex justify-center">
+              <div className="origin-top scale-[0.76]">
+                <EditorPhonePreview
+                  username={pageData.username}
+                  displayName={pageData.headerBio.displayName}
+                  bio={pageData.headerBio.bio}
+                  avatarUrl={pageData.headerBio.avatarUrl}
+                  avatarTransform={pageData.headerBio.avatarTransform}
+                  headerLayout={pageData.headerBio.headerLayout}
+                  frameShape={pageData.headerBio.frameShape}
+                  headerBannerColor={pageData.headerBio.headerBannerColor}
+                  announcement={pageData.announcement}
+                  showHandle={pageData.headerBio.showHandle}
+                  showHeader={pageData.headerBio.showHeader}
+                  showAvatar={pageData.headerBio.showAvatar}
+                  showDisplayName={pageData.headerBio.showDisplayName}
+                  showBio={pageData.headerBio.showBio}
+                  showDetails={pageData.headerBio.showDetails}
+                  avatarSize={pageData.headerBio.avatarSize}
+                  avatarShape={pageData.headerBio.avatarShape}
+                  avatarBorder={pageData.headerBio.avatarBorder}
+                  avatarBorderWidth={pageData.headerBio.avatarBorderWidth}
+                  titleStyle={pageData.headerBio.titleStyle}
+                  titleLogoUrl={pageData.headerBio.titleLogoUrl}
+                  titleLogoAlt={pageData.headerBio.titleLogoAlt}
+                  showTitleLogo={pageData.headerBio.showTitleLogo}
+                  titleLogoWidth={pageData.headerBio.titleLogoWidth}
+                  titleLogoAlign={pageData.headerBio.titleLogoAlign}
+                  altTitleFont={pageData.headerBio.altTitleFont}
+                  customTitleColor={pageData.headerBio.titleColor}
+                  details={pageData.headerBio.details}
+                  themeId={pageData.themeId}
+                  wallpaperStyle={pageData.wallpaperStyle}
+                  wallpaperImageUrl={pageData.wallpaperImageUrl}
+                  wallpaperVideoUrl={pageData.wallpaperVideoUrl}
+                  wallpaperTransform={pageData.wallpaperTransform}
+                  wallpaperOptions={pageData.wallpaperOptions}
+                  buttonStyle={pageData.buttonStyle}
+                  cornerStyle={pageData.cornerStyle}
+                  cornerIdx={pageData.cornerIdx}
+                  btnShadow={pageData.btnShadow}
+                  btnShadowColor={pageData.btnShadowColor}
+                  blocks={pageData.blocks}
+                  socials={pageData.socials}
+                  customBgColor={pageData.customBgColor}
+                  customBtnColor={pageData.customBtnColor}
+                  customBtnTextColor={pageData.customBtnTextColor}
+                  customPageTextColor={pageData.customPageTextColor}
+                  customPageFont={pageData.customPageFont}
+                  qrSettings={pageData.qrSettings}
+                />
               </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#f3f1ec] via-[#f3f1ec]/80 dark:from-[#111113] dark:via-[#111113]/80 to-transparent"
-              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#f3f1ec] via-[#f3f1ec]/80 dark:from-[#111113] dark:via-[#111113]/80 to-transparent"
+            />
           </div>
 
           <div className="flex items-center gap-2">
@@ -286,15 +287,16 @@ export function DashboardHome({
                   Your bio page is set up
                 </h2>
                 <p className="mt-0.5 text-xs text-text-muted">
-                  Jump directly into a Studio section to refine blocks, identity, or share cards.
+                  Jump directly into a Studio section to refine blocks,
+                  identity, or share cards.
                 </p>
               </div>
               <div className="flex items-center gap-2 text-xs text-text-muted">
                 <span className="rounded-lg border border-border-subtle bg-surface-panel px-2.5 py-1 font-mono-tabular">
-                  {blockCount} {blockCount === 1 ? 'block' : 'blocks'}
+                  {blockCount} {blockCount === 1 ? "block" : "blocks"}
                 </span>
                 <span className="rounded-lg border border-border-subtle bg-surface-panel px-2.5 py-1 font-mono-tabular">
-                  {socialCount} {socialCount === 1 ? 'social' : 'socials'}
+                  {socialCount} {socialCount === 1 ? "social" : "socials"}
                 </span>
               </div>
             </div>
@@ -309,8 +311,12 @@ export function DashboardHome({
                     <LayoutGrid className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-text-primary">Manage Blocks</p>
-                    <p className="text-[11px] text-text-muted truncate">Links, offers &amp; embeds</p>
+                    <p className="text-xs font-semibold text-text-primary">
+                      Manage Blocks
+                    </p>
+                    <p className="text-[11px] text-text-muted truncate">
+                      Links, offers &amp; embeds
+                    </p>
                   </div>
                 </div>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
@@ -325,8 +331,12 @@ export function DashboardHome({
                     <UserCircle2 className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-text-primary">Identity &amp; Bio</p>
-                    <p className="text-[11px] text-text-muted truncate">Avatar, header &amp; title</p>
+                    <p className="text-xs font-semibold text-text-primary">
+                      Identity &amp; Bio
+                    </p>
+                    <p className="text-[11px] text-text-muted truncate">
+                      Avatar, header &amp; title
+                    </p>
                   </div>
                 </div>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
@@ -341,8 +351,12 @@ export function DashboardHome({
                     <Palette className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-text-primary">Appearance</p>
-                    <p className="text-[11px] text-text-muted truncate capitalize">{pageData.themeId} theme</p>
+                    <p className="text-xs font-semibold text-text-primary">
+                      Appearance
+                    </p>
+                    <p className="text-[11px] text-text-muted truncate capitalize">
+                      {pageData.themeId} theme
+                    </p>
                   </div>
                 </div>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
@@ -357,8 +371,12 @@ export function DashboardHome({
                     <QrCode className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-text-primary">Share Card &amp; QR</p>
-                    <p className="text-[11px] text-text-muted truncate">Download or print QR</p>
+                    <p className="text-xs font-semibold text-text-primary">
+                      Share Card &amp; QR
+                    </p>
+                    <p className="text-[11px] text-text-muted truncate">
+                      Download or print QR
+                    </p>
                   </div>
                 </div>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-text-subtle" />
@@ -408,7 +426,9 @@ export function DashboardHome({
                       <div className="min-w-0">
                         <p
                           className={`text-sm font-medium ${
-                            step.completed ? 'text-text-muted line-through' : 'text-text-primary'
+                            step.completed
+                              ? "text-text-muted line-through"
+                              : "text-text-primary"
                           }`}
                         >
                           {step.title}
@@ -432,18 +452,18 @@ export function DashboardHome({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
-              In the last {range === '7d' ? '7 days' : '30 days'}
+              In the last {range === "7d" ? "7 days" : "30 days"}
             </h2>
             <div className="inline-flex rounded-lg border border-border-subtle bg-surface-panel p-0.5">
-              {(['7d', '30d'] as const).map((r) => (
+              {(["7d", "30d"] as const).map((r) => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => setRange(r)}
                   className={`rounded-md px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
                     range === r
-                      ? 'bg-surface-card text-text-primary shadow-2xs'
-                      : 'text-text-muted hover:text-text-primary'
+                      ? "bg-surface-card text-text-primary shadow-2xs"
+                      : "text-text-muted hover:text-text-primary"
                   }`}
                 >
                   {r}
@@ -482,7 +502,9 @@ export function DashboardHome({
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.views}
             </p>
-            <p className="mt-1 text-[11px] text-text-muted">Unique &amp; repeat visits</p>
+            <p className="mt-1 text-[11px] text-text-muted">
+              Unique &amp; repeat visits
+            </p>
           </Link>
 
           <Link
@@ -498,7 +520,9 @@ export function DashboardHome({
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.clicks}
             </p>
-            <p className="mt-1 text-[11px] text-text-muted">Across all blocks</p>
+            <p className="mt-1 text-[11px] text-text-muted">
+              Across all blocks
+            </p>
           </Link>
 
           <Link
@@ -522,7 +546,9 @@ export function DashboardHome({
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-text-muted">Leads captured</p>
+              <p className="text-xs font-medium text-text-muted">
+                Leads captured
+              </p>
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
                 <Users className="w-3.5 h-3.5" />
               </span>
@@ -530,7 +556,9 @@ export function DashboardHome({
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.leads}
             </p>
-            <p className="mt-1 text-[11px] text-text-muted">From gated downloads</p>
+            <p className="mt-1 text-[11px] text-text-muted">
+              From gated downloads
+            </p>
           </Link>
         </div>
       </section>
@@ -543,7 +571,8 @@ export function DashboardHome({
               Quick source tagger
             </h2>
             <p className="mt-0.5 text-xs text-text-muted">
-              Tag your link before posting so you know which platform brings clicks.
+              Tag your link before posting so you know which platform brings
+              clicks.
             </p>
           </div>
 
@@ -556,12 +585,12 @@ export function DashboardHome({
                   type="button"
                   onClick={() => {
                     setSelectedTag(preset.tag);
-                    setCustomTag('');
+                    setCustomTag("");
                   }}
                   className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#161514] dark:bg-white text-white dark:text-[#161514]'
-                      : 'border border-border-subtle bg-surface-panel text-text-secondary hover:text-text-primary'
+                      ? "bg-[#161514] dark:bg-white text-white dark:text-[#161514]"
+                      : "border border-border-subtle bg-surface-panel text-text-secondary hover:text-text-primary"
                   }`}
                 >
                   {preset.label}
@@ -586,14 +615,16 @@ export function DashboardHome({
           </p>
           <button
             type="button"
-            onClick={() => copyText(taggedUrl, 'builder')}
+            onClick={() => copyText(taggedUrl, "builder")}
             disabled={!username}
             className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border-default bg-surface-card px-3 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-subtle disabled:opacity-50"
           >
-            {copiedKey === 'builder' ? (
+            {copiedKey === "builder" ? (
               <>
                 <CheckIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span className="text-emerald-700 dark:text-emerald-400">Copied</span>
+                <span className="text-emerald-700 dark:text-emerald-400">
+                  Copied
+                </span>
               </>
             ) : (
               <>

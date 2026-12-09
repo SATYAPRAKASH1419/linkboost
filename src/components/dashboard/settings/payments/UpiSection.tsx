@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { SettingsSection } from '../shared/SettingsSection';
-import { SettingsRow } from '../shared/SettingsRow';
+import { useState } from "react";
+import { SettingsSection } from "../shared/SettingsSection";
+import { SettingsRow } from "../shared/SettingsRow";
 
 export function UpiSection() {
-  const [upiId, setUpiId] = useState('');
+  const [upiId, setUpiId] = useState("");
   const isValid = /^[\w.\-_+]+@[\w]+$/.test(upiId);
 
   return (

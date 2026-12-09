@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { SavedPageConfig } from '@/lib/publicPageConfig';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { SavedPageConfig } from "@/lib/publicPageConfig";
 
 export function useHistoryLocalStorage<T>(
   storageKey: string,
@@ -12,7 +12,7 @@ export function useHistoryLocalStorage<T>(
   const [value, setValue] = useState<T>(initialValue);
   const [past, setPast] = useState<T[]>([]);
   const [future, setFuture] = useState<T[]>([]);
-  const [saveStatus, setSaveStatus] = useState<'saved' | 'saving'>('saved');
+  const [saveStatus, setSaveStatus] = useState<"saved" | "saving">("saved");
   const hydratedRef = useRef(false);
   const mergeRef = useRef(mergeStored);
 
@@ -33,7 +33,9 @@ export function useHistoryLocalStorage<T>(
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<T>;
           setValue((prev) =>
-            mergeRef.current ? mergeRef.current(parsed, prev) : { ...prev, ...parsed },
+            mergeRef.current
+              ? mergeRef.current(parsed, prev)
+              : { ...prev, ...parsed },
           );
         }
       } catch {
@@ -55,13 +57,13 @@ export function useHistoryLocalStorage<T>(
       } catch {
         // Ignore storage quota errors
       }
-      setSaveStatus('saved');
+      setSaveStatus("saved");
     }, 200);
     return () => window.clearTimeout(timer);
   }, [storageKey, value]);
 
   const update = useCallback((updater: (prev: T) => T) => {
-    setSaveStatus('saving');
+    setSaveStatus("saving");
     setValue((prev) => {
       const next = updater(prev);
       if (next === prev) return prev;
@@ -79,7 +81,7 @@ export function useHistoryLocalStorage<T>(
         setFuture((f) => [curr, ...f]);
         return previous;
       });
-      setSaveStatus('saving');
+      setSaveStatus("saving");
       return p.slice(0, -1);
     });
   }, []);
@@ -92,7 +94,7 @@ export function useHistoryLocalStorage<T>(
         setPast((p) => [...p.slice(-24), curr]);
         return next;
       });
-      setSaveStatus('saving');
+      setSaveStatus("saving");
       return rest;
     });
   }, []);
@@ -114,7 +116,7 @@ export function usePageConfigSync(
   initialPageConfig: Partial<SavedPageConfig> | null | undefined,
   onHydrateFromStorage: (parsed: Partial<SavedPageConfig>) => void,
 ) {
-  const storageKey = `crowdup:page-config:${username || 'default'}`;
+  const storageKey = `crowdup:page-config:${username || "default"}`;
   const hydratedRef = useRef(false);
   const hydrateCallbackRef = useRef(onHydrateFromStorage);
 

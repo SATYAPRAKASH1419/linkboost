@@ -1,13 +1,13 @@
-import Link from 'next/link'
-import { connection } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { ButtonLink, buttonBaseClasses } from './ui/ButtonLink'
-import { LANDING_COPY } from '@/lib/constants/landing'
-import { MobileMenu } from './MobileMenu'
+import Link from "next/link";
+import { connection } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { ButtonLink, buttonBaseClasses } from "./ui/ButtonLink";
+import { LANDING_COPY } from "@/lib/constants/landing";
+import { MobileMenu } from "./MobileMenu";
 
 /** Logged-out fallback shown while streaming / during static prerender */
 export function HeaderAuthFallback() {
-  const { login, signup } = LANDING_COPY.header
+  const { login, signup } = LANDING_COPY.header;
   return (
     <>
       <Link
@@ -16,21 +16,27 @@ export function HeaderAuthFallback() {
       >
         {login.label}
       </Link>
-      <ButtonLink href={signup.href} variant="ink" className="[--fill:var(--color-brand)]!">
+      <ButtonLink
+        href={signup.href}
+        variant="ink"
+        className="[--fill:var(--color-brand)]!"
+      >
         {signup.label}
       </ButtonLink>
       <MobileMenu isLoggedIn={false} />
     </>
-  )
+  );
 }
 
 /** Async — reads cookies(). Must be wrapped in <Suspense> in the parent. */
 export async function HeaderAuthControls() {
-  const { login, signup } = LANDING_COPY.header
-  await connection()
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  const isLoggedIn = !!user
+  const { login, signup } = LANDING_COPY.header;
+  await connection();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isLoggedIn = !!user;
 
   if (isLoggedIn) {
     return (
@@ -51,7 +57,7 @@ export async function HeaderAuthControls() {
         </form>
         <MobileMenu isLoggedIn={true} />
       </>
-    )
+    );
   }
 
   return (
@@ -62,10 +68,14 @@ export async function HeaderAuthControls() {
       >
         {login.label}
       </Link>
-      <ButtonLink href={signup.href} variant="ink" className="[--fill:var(--color-brand)]!">
+      <ButtonLink
+        href={signup.href}
+        variant="ink"
+        className="[--fill:var(--color-brand)]!"
+      >
         {signup.label}
       </ButtonLink>
       <MobileMenu isLoggedIn={false} />
     </>
-  )
+  );
 }

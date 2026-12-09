@@ -1,5 +1,5 @@
-import Image from 'next/image'
-import { AUTH_COPY } from '@/lib/constants/auth'
+import Image from "next/image";
+import { AUTH_COPY } from "@/lib/constants/auth";
 
 export function AuthHeroShowcase() {
   return (
@@ -25,5 +25,5 @@ export function AuthHeroShowcase() {
         </h2>
       </div>
     </section>
-  )
+  );
 }

@@ -1,6 +1,11 @@
-import { NextResponse } from 'next/server';
-import { requireAdminApi } from '@/lib/admin/auth';
-import type { AdminUserRecord, AccountStatus, UserPlan, UserRole } from '@/lib/admin/types';
+import { NextResponse } from "next/server";
+import { requireAdminApi } from "@/lib/admin/auth";
+import type {
+  AdminUserRecord,
+  AccountStatus,
+  UserPlan,
+  UserRole,
+} from "@/lib/admin/types";
 
 export async function GET(request: Request) {
   const auth = await requireAdminApi();
@@ -8,32 +13,35 @@ export async function GET(request: Request) {
 
   const { supabaseAdmin } = auth;
   const { searchParams } = new URL(request.url);
-  const search = (searchParams.get('search') ?? '').trim().toLowerCase();
-  const statusFilter = searchParams.get('status') ?? 'all';
-  const planFilter = searchParams.get('plan') ?? 'all';
-  const page = Math.max(1, Number(searchParams.get('page') ?? '1') || 1);
-  const limit = Math.min(100, Math.max(1, Number(searchParams.get('limit') ?? '20') || 20));
+  const search = (searchParams.get("search") ?? "").trim().toLowerCase();
+  const statusFilter = searchParams.get("status") ?? "all";
+  const planFilter = searchParams.get("plan") ?? "all";
+  const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
+  const limit = Math.min(
+    100,
+    Math.max(1, Number(searchParams.get("limit") ?? "20") || 20),
+  );
 
   // Fetch profiles (with fallback if admin columns are not yet added)
   let rawProfiles: Array<Record<string, unknown>> = [];
   const fullRes = await supabaseAdmin
-    .from('profiles')
+    .from("profiles")
     .select(
-      'id, username, display_name, category, avatar_url, onboarding_completed, plan, status, role, suspended_reason, suspended_at, social_links, store_items, created_at',
+      "id, username, display_name, category, avatar_url, onboarding_completed, plan, status, role, suspended_reason, suspended_at, social_links, store_items, created_at",
     )
-    .order('created_at', { ascending: false });
+    .order("created_at", { ascending: false });
 
   if (fullRes.error) {
     const fallbackRes = await supabaseAdmin
-      .from('profiles')
+      .from("profiles")
       .select(
-        'id, username, display_name, category, avatar_url, onboarding_completed, social_links, store_items',
+        "id, username, display_name, category, avatar_url, onboarding_completed, social_links, store_items",
       );
     if (fallbackRes.error) {
       return NextResponse.json(
         {
           success: false,
-          error: { code: 'DB_ERROR', message: fallbackRes.error.message },
+          error: { code: "DB_ERROR", message: fallbackRes.error.message },
         },
         { status: 500 },
       );
@@ -54,7 +62,7 @@ export async function GET(request: Request) {
   });
   for (const u of authList?.users ?? []) {
     authUsersMap.set(u.id, {
-      email: u.email ?? '',
+      email: u.email ?? "",
       created_at: u.created_at ?? null,
       last_sign_in_at: u.last_sign_in_at ?? null,
     });
@@ -68,24 +76,27 @@ export async function GET(request: Request) {
 
     return {
       id,
-      email: authUser?.email ?? '',
-      username: String(row.username ?? ''),
-      display_name: String(row.display_name ?? ''),
-      category: typeof row.category === 'string' ? row.category : null,
-      avatar_url: typeof row.avatar_url === 'string' ? row.avatar_url : null,
+      email: authUser?.email ?? "",
+      username: String(row.username ?? ""),
+      display_name: String(row.display_name ?? ""),
+      category: typeof row.category === "string" ? row.category : null,
+      avatar_url: typeof row.avatar_url === "string" ? row.avatar_url : null,
       onboarding_completed: Boolean(row.onboarding_completed),
-      plan: (['free', 'creator', 'pro'].includes(String(row.plan))
+      plan: (["free", "creator", "pro"].includes(String(row.plan))
         ? String(row.plan)
-        : 'free') as UserPlan,
-      status: (row.status === 'suspended' ? 'suspended' : 'active') as AccountStatus,
-      role: (row.role === 'admin' ? 'admin' : 'user') as UserRole,
+        : "free") as UserPlan,
+      status: (row.status === "suspended"
+        ? "suspended"
+        : "active") as AccountStatus,
+      role: (row.role === "admin" ? "admin" : "user") as UserRole,
       suspended_reason:
-        typeof row.suspended_reason === 'string' ? row.suspended_reason : null,
-      suspended_at: typeof row.suspended_at === 'string' ? row.suspended_at : null,
+        typeof row.suspended_reason === "string" ? row.suspended_reason : null,
+      suspended_at:
+        typeof row.suspended_at === "string" ? row.suspended_at : null,
       social_links_count: socialLinks.length,
       store_items_count: storeItems.length,
       created_at:
-        (typeof row.created_at === 'string' ? row.created_at : null) ??
+        (typeof row.created_at === "string" ? row.created_at : null) ??
         authUser?.created_at ??
         null,
       last_sign_in_at: authUser?.last_sign_in_at ?? null,
@@ -93,11 +104,11 @@ export async function GET(request: Request) {
   });
 
   const filtered = merged.filter((item) => {
-    if (statusFilter !== 'all' && item.status !== statusFilter) return false;
-    if (planFilter !== 'all' && item.plan !== planFilter) return false;
+    if (statusFilter !== "all" && item.status !== statusFilter) return false;
+    if (planFilter !== "all" && item.plan !== planFilter) return false;
     if (search) {
       const haystack =
-        `${item.username} ${item.display_name} ${item.email} ${item.category ?? ''}`.toLowerCase();
+        `${item.username} ${item.display_name} ${item.email} ${item.category ?? ""}`.toLowerCase();
       if (!haystack.includes(search)) return false;
     }
     return true;

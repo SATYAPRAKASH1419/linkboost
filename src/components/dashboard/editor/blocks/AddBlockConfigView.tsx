@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { BlockKindIcon } from './BlockKindIcon';
-import { BlockFieldsForm, type BlockCoreDraft } from './BlockFieldsForm';
-import { buildBlockSubtitle, type BlockCatalogItem } from './blockCatalog';
-import type { BlockMeta } from '../types';
+import { BlockKindIcon } from "./BlockKindIcon";
+import { BlockFieldsForm, type BlockCoreDraft } from "./BlockFieldsForm";
+import { buildBlockSubtitle, type BlockCatalogItem } from "./blockCatalog";
+import type { BlockMeta } from "../types";
 
 interface AddBlockConfigViewProps {
   item: BlockCatalogItem;
@@ -26,7 +26,8 @@ export function AddBlockConfigView({
   onBack,
   onSubmit,
 }: AddBlockConfigViewProps) {
-  const livePreviewTitle = coreDraft.title.trim() || item.title || 'Block title';
+  const livePreviewTitle =
+    coreDraft.title.trim() || item.title || "Block title";
   const livePreviewSubtitle =
     coreDraft.subtitle.trim() ||
     buildBlockSubtitle(

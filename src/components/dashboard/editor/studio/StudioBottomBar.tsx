@@ -1,12 +1,21 @@
-'use client';
+"use client";
 
-import { Eye, LocateFixed, Minus, Monitor, Plus, Smartphone, Tablet, type LucideIcon } from 'lucide-react';
+import {
+  Eye,
+  LocateFixed,
+  Minus,
+  Monitor,
+  Plus,
+  Smartphone,
+  Tablet,
+  type LucideIcon,
+} from "lucide-react";
 import {
   STUDIO_COPY,
   STUDIO_DEVICES,
   stepStudioZoom,
   type StudioDeviceMode,
-} from '@/lib/constants/studio';
+} from "@/lib/constants/studio";
 
 export type { StudioDeviceMode };
 
@@ -37,7 +46,11 @@ export function StudioBottomBar({
 }: StudioBottomBarProps) {
   return (
     <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100%-24px)] overflow-x-auto no-scrollbar flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border border-stone-200/80 dark:border-zinc-800 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.25)]">
-      <div className="flex items-center gap-0.5" role="radiogroup" aria-label={STUDIO_COPY.bottomBar.deviceGroupAria}>
+      <div
+        className="flex items-center gap-0.5"
+        role="radiogroup"
+        aria-label={STUDIO_COPY.bottomBar.deviceGroupAria}
+      >
         {STUDIO_DEVICES.map((d) => {
           const Icon = DEVICE_ICONS[d.id];
           const active = device === d.id;
@@ -51,8 +64,8 @@ export function StudioBottomBar({
               title={d.label}
               className={`px-2.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                 active
-                  ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900'
-                  : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900"
+                  : "text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -96,7 +109,9 @@ export function StudioBottomBar({
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-stone-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:hover:bg-transparent disabled:cursor-default whitespace-nowrap cursor-pointer transition-colors"
       >
         <LocateFixed className="w-3.5 h-3.5" />
-        <span className="hidden md:inline">{STUDIO_COPY.bottomBar.resetViewport}</span>
+        <span className="hidden md:inline">
+          {STUDIO_COPY.bottomBar.resetViewport}
+        </span>
       </button>
 
       <div className="w-px h-5 bg-stone-200 dark:bg-zinc-800 shrink-0" />
@@ -108,7 +123,9 @@ export function StudioBottomBar({
         className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-stone-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800 whitespace-nowrap cursor-pointer shrink-0"
       >
         <Eye className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">{STUDIO_COPY.bottomBar.preview}</span>
+        <span className="hidden sm:inline">
+          {STUDIO_COPY.bottomBar.preview}
+        </span>
       </button>
     </div>
   );

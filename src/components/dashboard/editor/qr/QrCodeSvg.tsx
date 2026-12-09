@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useId, useMemo } from 'react';
-import type { QrCodeSettings } from '../types';
-import { computeQrGeometry } from './qrUtils';
+import { useId, useMemo } from "react";
+import type { QrCodeSettings } from "../types";
+import { computeQrGeometry } from "./qrUtils";
 import {
   CROWDUP_SYMBOL_INNER_TRANSFORM,
   CROWDUP_SYMBOL_PATH,
   getCrowdUpBadgeTransform,
-} from './crowdupMark';
+} from "./crowdupMark";
 
 interface QrCodeSvgProps {
   settings: QrCodeSettings;
@@ -21,12 +21,12 @@ interface QrCodeSvgProps {
 export function QrCodeSvg({
   settings,
   url,
-  initialChar = 'L',
+  initialChar = "L",
   still = false,
-  className = '',
-  ariaLabel = 'QR code for public page',
+  className = "",
+  ariaLabel = "QR code for public page",
 }: QrCodeSvgProps) {
-  const uid = useId().replace(/:/g, '');
+  const uid = useId().replace(/:/g, "");
   const gradId = `qrg-${uid}`;
   const maskId = `qrm-${uid}`;
   const shineGradId = `qrs-${uid}`;
@@ -54,7 +54,7 @@ export function QrCodeSvg({
   } = geo;
 
   const sparklePoints = useMemo(() => {
-    if (still || settings.shine !== 'sparkle' || darkPoints.length === 0) {
+    if (still || settings.shine !== "sparkle" || darkPoints.length === 0) {
       return [];
     }
     const count = 3 + Math.round(((settings.shineStrength ?? 70) / 100) * 6);
@@ -79,7 +79,7 @@ export function QrCodeSvg({
           <stop offset="1" stopColor={settings.fgColor2} />
         </linearGradient>
 
-        {!still && settings.shine === 'sweep' && (
+        {!still && settings.shine === "sweep" && (
           <>
             <mask
               id={maskId}
@@ -91,9 +91,9 @@ export function QrCodeSvg({
             >
               <g fill="#ffffff">
                 {modules.map(({ x, y }, idx) =>
-                  settings.moduleStyle === 'dots' ? (
+                  settings.moduleStyle === "dots" ? (
                     <circle key={idx} cx={x + 0.5} cy={y + 0.5} r={0.44} />
-                  ) : settings.moduleStyle === 'rounded' ? (
+                  ) : settings.moduleStyle === "rounded" ? (
                     <rect
                       key={idx}
                       x={x + 0.04}
@@ -102,7 +102,7 @@ export function QrCodeSvg({
                       height={0.92}
                       rx={0.32}
                     />
-                  ) : settings.moduleStyle === 'diamond' ? (
+                  ) : settings.moduleStyle === "diamond" ? (
                     <path
                       key={idx}
                       d={`M${x + 0.5} ${y - 0.04}l.54 .54l-.54 .54l-.54 -.54z`}
@@ -124,7 +124,14 @@ export function QrCodeSvg({
                     stroke="#ffffff"
                     strokeWidth={1}
                   />
-                  <rect x={ex + 2} y={ey + 2} width={3} height={3} rx={ri} fill="#ffffff" />
+                  <rect
+                    x={ex + 2}
+                    y={ey + 2}
+                    width={3}
+                    height={3}
+                    rx={ri}
+                    fill="#ffffff"
+                  />
                 </g>
               ))}
             </mask>
@@ -148,9 +155,9 @@ export function QrCodeSvg({
 
       <g fill={fillRef}>
         {modules.map(({ x, y }, idx) =>
-          settings.moduleStyle === 'dots' ? (
+          settings.moduleStyle === "dots" ? (
             <circle key={idx} cx={x + 0.5} cy={y + 0.5} r={0.44} />
-          ) : settings.moduleStyle === 'rounded' ? (
+          ) : settings.moduleStyle === "rounded" ? (
             <rect
               key={idx}
               x={x + 0.04}
@@ -159,7 +166,7 @@ export function QrCodeSvg({
               height={0.92}
               rx={0.32}
             />
-          ) : settings.moduleStyle === 'diamond' ? (
+          ) : settings.moduleStyle === "diamond" ? (
             <path
               key={idx}
               d={`M${x + 0.5} ${y - 0.04}l.54 .54l-.54 .54l-.54 -.54z`}
@@ -182,7 +189,14 @@ export function QrCodeSvg({
             stroke={color}
             strokeWidth={1}
           />
-          <rect x={ex + 2} y={ey + 2} width={3} height={3} rx={ri} fill={color} />
+          <rect
+            x={ex + 2}
+            y={ey + 2}
+            width={3}
+            height={3}
+            rx={ri}
+            fill={color}
+          />
         </g>
       ))}
 
@@ -194,7 +208,7 @@ export function QrCodeSvg({
             r={badgeSize / 2 + 0.2}
             fill={settings.bgColor}
           />
-          {settings.badge === 'mark' ? (
+          {settings.badge === "mark" ? (
             <g transform={getCrowdUpBadgeTransform(badgeCenter, badgeSize)}>
               <path
                 transform={CROWDUP_SYMBOL_INNER_TRANSFORM}
@@ -213,13 +227,13 @@ export function QrCodeSvg({
               fontFamily="Georgia, serif"
               fill={settings.fgColor}
             >
-              {(initialChar || 'L').charAt(0).toUpperCase()}
+              {(initialChar || "L").charAt(0).toUpperCase()}
             </text>
           )}
         </g>
       )}
 
-      {!still && settings.shine === 'sweep' && (
+      {!still && settings.shine === "sweep" && (
         <g mask={`url(#${maskId})`}>
           <polygon
             className="qr-shine-sweep"
@@ -231,7 +245,7 @@ export function QrCodeSvg({
       )}
 
       {!still &&
-        settings.shine === 'sparkle' &&
+        settings.shine === "sparkle" &&
         sparklePoints.map(([px, py], idx) => (
           <g key={idx} transform={`translate(${px + 0.5} ${py + 0.5})`}>
             <path
