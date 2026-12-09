@@ -688,3 +688,252 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+/* ==========================================================================
+   Public profile 404 page (.cu404-*)
+   ========================================================================== */
+.cu404-root {
+  --cran: var(--app-brand, #e23744);
+  --wine: var(--app-wine, #5c0f1b);
+  --blush: var(--app-blush, #fdebed);
+  --ink: var(--app-ink, #18181b);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cran);
+  color: var(--blush);
+  font-family: var(--font-sans);
+  transition: background 0.6s;
+}
+
+.cu404-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 255, 255, 0.18),
+      transparent 55%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 15, 27, 0.07) 0 2px,
+      transparent 2px 28px
+    );
+}
+
+.cu404-header,
+.cu404-footer {
+  position: relative;
+  z-index: 2;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.cu404-footer {
+  font-size: 13px;
+  opacity: 0.85;
+  font-weight: 500;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.cu404-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.cu404-big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-size: clamp(120px, 27vw, 330px);
+  line-height: 0.75;
+  color: var(--blush);
+  user-select: none;
+  text-shadow: 0 0.04em 0 rgba(92, 15, 27, 0.35);
+}
+
+.cu404-big > span {
+  display: block;
+  padding-bottom: 0.02em;
+}
+
+.cu404-ring {
+  position: relative;
+  width: 0.74em;
+  height: 0.74em;
+  margin: 0 0.02em;
+}
+
+.cu404-half {
+  position: absolute;
+  inset: 0;
+}
+
+.cu404-half svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0.03em 0 rgba(0, 0, 0, 0.25));
+}
+
+.cu404-half path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+.cu404-title {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.cu404-sub {
+  margin-top: 8px;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.cu404-actions {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cu404-btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 24px;
+  border-radius: 99px;
+  text-decoration: none;
+  background: var(--blush);
+  color: var(--wine);
+  border: 2px solid var(--blush);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.cu404-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cu404-btn-ghost {
+  background: transparent;
+  color: var(--blush);
+}
+
+.cu404-fixed .cu404-btn-primary {
+  background: #ffffff;
+}
+
+.cu404-form {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  background: var(--blush);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 5px 5px 5px 18px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.cu404-form label {
+  opacity: 0.55;
+}
+
+.cu404-form input {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  width: 130px;
+  color: var(--ink);
+  padding: 8px 2px;
+}
+
+.cu404-form button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 99px;
+  background: var(--cran);
+  color: #ffffff;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.cu404-assist {
+  margin-top: 14px;
+  background: none;
+  border: 0;
+  color: var(--blush);
+  font: inherit;
+  font-size: 13px;
+  opacity: 0.75;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cu404-pill {
+  position: fixed;
+  top: -60px;
+  z-index: 1;
+  left: var(--x);
+  background: var(--blush);
+  color: var(--wine);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  box-shadow: 0 4px 0 rgba(92, 15, 27, 0.35);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: cu404-fall var(--d) var(--w) cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
+}
+
+@keyframes cu404-fall {
+  to {
+    transform: translateY(112vh) rotate(var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu404-root *,
+  .cu404-root {
+    animation: none !important;
+    transition: none !important;
+  }
+}
