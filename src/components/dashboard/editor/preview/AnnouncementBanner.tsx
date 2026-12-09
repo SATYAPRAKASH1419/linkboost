@@ -1,6 +1,7 @@
 "use client";
 
 import type { AnnouncementSettings } from "../types";
+import { isAnnouncementActiveNow } from "../tabs/announcement/announcementLogic";
 
 interface AnnouncementBannerProps {
   announcement: AnnouncementSettings;
@@ -17,10 +18,11 @@ export function AnnouncementBanner({
   fullscreenDesktop,
   publicPage,
 }: AnnouncementBannerProps) {
-  if (
-    !activeAnnouncement.enabled ||
-    activeAnnouncement.position !== targetPosition
-  ) {
+  const isVisible = publicPage
+    ? isAnnouncementActiveNow(activeAnnouncement)
+    : activeAnnouncement.enabled;
+
+  if (!isVisible || activeAnnouncement.position !== targetPosition) {
     return null;
   }
 

@@ -43,15 +43,22 @@ export function NotificationsSection() {
   const [savedNotice, setSavedNotice] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Record<string, boolean>;
-        setPrefs((prev) => ({ ...prev, ...parsed }));
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Record<string, boolean>;
+          setPrefs((prev) => ({ ...prev, ...parsed }));
+        }
+      } catch {
+        // Ignore malformed storage
       }
-    } catch {
-      // Ignore malformed storage
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   function toggle(id: string) {

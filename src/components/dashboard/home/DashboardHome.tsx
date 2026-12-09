@@ -77,7 +77,13 @@ export function DashboardHome({
   const [greeting, setGreeting] = useState("Welcome back");
 
   useEffect(() => {
-    setGreeting(getGreeting());
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) setGreeting(getGreeting());
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
   const nameToShow = displayName || username || "Creator";
   const pagePath = username ? `crowdup.bio/${username}` : "crowdup.bio";

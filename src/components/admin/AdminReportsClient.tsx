@@ -25,8 +25,21 @@ export function AdminReportsClient() {
   }, [statusFilter]);
 
   useEffect(() => {
-    void loadReports();
-  }, [loadReports]);
+    let cancelled = false;
+    fetch(`/api/admin/reports?status=${statusFilter}`)
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled) return;
+        setReports(json.data ?? []);
+        setWarning(json.warning ?? null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [statusFilter]);
 
   async function handleAction(
     report: AbuseReportRecord,

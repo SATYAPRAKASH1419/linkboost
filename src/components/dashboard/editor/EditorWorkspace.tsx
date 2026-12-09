@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Check,
@@ -17,13 +17,11 @@ import type { SavedPageConfig } from "@/lib/publicPageConfig";
 import {
   STUDIO_COPY,
   STUDIO_DESIGN_SUBTABS,
-  STUDIO_INSPECTOR_BOUNDS,
   STUDIO_LIMITS,
   STUDIO_ROUTES,
-  getStudioInspectorBounds,
   type PublishStatus,
-  type StudioDeviceMode,
 } from "@/lib/constants/studio";
+import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
@@ -41,6 +39,7 @@ import {
 } from "./hooks/useEditorPersistence";
 import { useEditorBlocks } from "./hooks/useEditorBlocks";
 import { useEditorTheme } from "./hooks/useEditorTheme";
+import { useStudioViewport } from "./hooks/useStudioViewport";
 import { BlocksTab } from "./tabs/BlocksTab";
 import { HeaderBioTab } from "./tabs/HeaderBioTab";
 import { DropTickerTab } from "./tabs/DropTickerTab";
@@ -66,7 +65,6 @@ import {
 import type {
   AnnouncementSettings,
   AnnouncementStyle,
-  DesignPanel,
   EditorTab,
   HeaderBioSettings,
   HeaderLayout,
@@ -110,16 +108,29 @@ export function EditorWorkspace({
         : rawTab
       : "blocks";
 
-  const [device, setDevice] = useState<StudioDeviceMode>("mobile");
-  const [zoom, setZoom] = useState<number>(STUDIO_LIMITS.defaultZoom);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [isDraggingDevice, setIsDraggingDevice] = useState(false);
-  const dragOriginRef = useRef<{
-    pointerX: number;
-    pointerY: number;
-    originX: number;
-    originY: number;
-  } | null>(null);
+  const {
+    workspaceRef,
+    device,
+    setDevice,
+    zoom,
+    setZoom,
+    pan,
+    isDraggingDevice,
+    isResizingInspector,
+    deviceMaxInspector,
+    effectiveInspectorWidth,
+    setInspectorWidth,
+    canResetViewport,
+    handleResetViewport,
+    handleDividerPointerDown,
+    handleDividerPointerMove,
+    handleDividerPointerEnd,
+    handleDividerKeyDown,
+    handleDevicePointerDown,
+    handleDevicePointerMove,
+    handleDevicePointerEnd,
+  } = useStudioViewport();
+
   const appTheme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -130,119 +141,6 @@ export function EditorWorkspace({
     "inspector",
   );
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
-
-  const workspaceRef = useRef<HTMLDivElement | null>(null);
-  const [inspectorWidth, setInspectorWidth] = useState<number>(
-    STUDIO_LIMITS.defaultInspectorWidth,
-  );
-  const [isResizingInspector, setIsResizingInspector] = useState(false);
-  const resizeOriginRef = useRef<{
-    pointerX: number;
-    startWidth: number;
-  } | null>(null);
-
-  const deviceMaxInspector = STUDIO_INSPECTOR_BOUNDS[device].maxInspector;
-  const effectiveInspectorWidth = Math.max(
-    STUDIO_LIMITS.minInspectorWidth,
-    Math.min(inspectorWidth, deviceMaxInspector),
-  );
-
-  function handleDividerPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if (e.button !== 0) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    resizeOriginRef.current = {
-      pointerX: e.clientX,
-      startWidth: effectiveInspectorWidth,
-    };
-    setIsResizingInspector(true);
-  }
-
-  function handleDividerPointerMove(e: React.PointerEvent<HTMLDivElement>) {
-    const origin = resizeOriginRef.current;
-    if (!origin) return;
-    const containerWidth =
-      workspaceRef.current?.clientWidth ?? window.innerWidth;
-    const { min, max } = getStudioInspectorBounds(device, containerWidth);
-    const delta = origin.pointerX - e.clientX;
-    const next = Math.max(min, Math.min(max, origin.startWidth + delta));
-    setInspectorWidth(next);
-  }
-
-  function handleDividerPointerEnd(e: React.PointerEvent<HTMLDivElement>) {
-    if (!resizeOriginRef.current) return;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-    resizeOriginRef.current = null;
-    setIsResizingInspector(false);
-  }
-
-  function handleDividerKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
-    const containerWidth =
-      workspaceRef.current?.clientWidth ?? window.innerWidth;
-    const { min, max } = getStudioInspectorBounds(device, containerWidth);
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      setInspectorWidth(
-        Math.min(max, effectiveInspectorWidth + STUDIO_LIMITS.inspectorKeyStep),
-      );
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      setInspectorWidth(
-        Math.max(min, effectiveInspectorWidth - STUDIO_LIMITS.inspectorKeyStep),
-      );
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      setInspectorWidth(STUDIO_LIMITS.defaultInspectorWidth);
-    }
-  }
-
-  const canResetViewport =
-    pan.x !== 0 ||
-    pan.y !== 0 ||
-    Math.abs(zoom - STUDIO_LIMITS.defaultZoom) > 0.001;
-
-  function handleResetViewport() {
-    setPan({ x: 0, y: 0 });
-    setZoom(STUDIO_LIMITS.defaultZoom);
-  }
-
-  function handleDevicePointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if (e.button !== 0) return;
-    if (
-      (e.target as HTMLElement).closest(
-        "button, a, input, textarea, select, label, [data-studio-selectable]",
-      )
-    ) {
-      return;
-    }
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragOriginRef.current = {
-      pointerX: e.clientX,
-      pointerY: e.clientY,
-      originX: pan.x,
-      originY: pan.y,
-    };
-    setIsDraggingDevice(true);
-  }
-
-  function handleDevicePointerMove(e: React.PointerEvent<HTMLDivElement>) {
-    const origin = dragOriginRef.current;
-    if (!origin) return;
-    setPan({
-      x: origin.originX + (e.clientX - origin.pointerX),
-      y: origin.originY + (e.clientY - origin.pointerY),
-    });
-  }
-
-  function handleDevicePointerEnd(e: React.PointerEvent<HTMLDivElement>) {
-    if (!dragOriginRef.current) return;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-    dragOriginRef.current = null;
-    setIsDraggingDevice(false);
-  }
 
   // ── Profile & Header ─────────────────────────────────────────────────────
   const initialHeaderBio = useMemo(() => {
@@ -349,7 +247,9 @@ export function EditorWorkspace({
     useState<HeaderLayout | null>(null);
   const [previewAnnouncementStyle, setPreviewAnnouncementStyle] =
     useState<AnnouncementStyle | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard(
+    STUDIO_LIMITS.clipboardFeedbackMs,
+  );
   const [publishStatus, setPublishStatus] = useState<PublishStatus>("idle");
   const [historyTargetTab, setHistoryTargetTab] = useState<EditorTab | null>(
     null,
@@ -442,13 +342,7 @@ export function EditorWorkspace({
 
   async function handleCopy() {
     if (!username) return;
-    try {
-      await navigator.clipboard.writeText(pageUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), STUDIO_LIMITS.clipboardFeedbackMs);
-    } catch {
-      // Clipboard unavailable
-    }
+    await copy(pageUrl);
   }
 
   async function handlePublish() {

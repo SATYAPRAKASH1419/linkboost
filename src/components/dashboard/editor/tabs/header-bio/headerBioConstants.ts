@@ -115,20 +115,3 @@ export const BADGE_LABELS: ProfileBadgeLabel[] = [
   "Business",
   "Designer",
 ];
-
-export function isValidWebsiteUrl(raw: string): boolean {
-  const trimmed = raw.trim();
-  if (!trimmed) return true;
-  const candidate = /^https?:\/\//i.test(trimmed)
-    ? trimmed
-    : `https://${trimmed}`;
-  try {
-    const parsed = new URL(candidate);
-    return (
-      (parsed.protocol === "http:" || parsed.protocol === "https:") &&
-      parsed.hostname.includes(".")
-    );
-  } catch {
-    return false;
-  }
-}
