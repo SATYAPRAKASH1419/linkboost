@@ -2,12 +2,14 @@
  * Authentication copy & configuration constants
  */
 
+import { ASSETS } from './assetConstants'
+
 export const AUTH_COPY = {
   hero: {
     badge: 'One link • Every platform • Every lead',
     title: 'Turn comments into captured leads & sales.',
     imageAlt: 'CrowdUp Creator Storefront Showcase',
-    imageSrc: '/creator_storefront_v2.png',
+    imageSrc: ASSETS.images.auth.creatorStorefront,
   },
   signup: {
     title: 'Claim your creator page',

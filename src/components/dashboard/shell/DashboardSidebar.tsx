@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { DASHBOARD_NAV, type DashboardSubNavItem, type DashboardUser } from '@/lib/constants/dashboard';
+import { ASSETS } from '@/lib/constants/assetConstants';
 import {
   ChevronDownIcon,
   CloseIcon,
@@ -101,12 +102,12 @@ export function DashboardSidebar({
             title="CrowdUp Home"
           >
             <img
-              src="/brand/logo-horizontal-light.svg"
+              src={ASSETS.brand.logoHorizontalLight}
               alt="CrowdUp"
               className="h-7 w-auto dark:hidden"
             />
             <img
-              src="/brand/logo-horizontal-dark.svg"
+              src={ASSETS.brand.logoHorizontalDark}
               alt="CrowdUp"
               className="hidden h-7 w-auto dark:block"
             />

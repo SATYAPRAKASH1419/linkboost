@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import type { BlockCoreDraft } from './BlockFieldsForm';
-import { AddBlockConfigView } from './AddBlockConfigView';
-import { AddBlockLibraryView } from './AddBlockLibraryView';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import type { BlockCoreDraft } from "./BlockFieldsForm";
+import { AddBlockConfigView } from "./AddBlockConfigView";
+import { AddBlockLibraryView } from "./AddBlockLibraryView";
 import {
   V1_CATALOG,
   MODAL_CATEGORIES,
@@ -14,12 +14,17 @@ import {
   getCatalogItem,
   looksLikeUrl,
   type BlockCatalogItem,
-} from './blockCatalog';
-import type { BlockCategory, BlockKind, BlockMeta, EditorBlock } from '../types';
+} from "./blockCatalog";
+import type {
+  BlockCategory,
+  BlockKind,
+  BlockMeta,
+  EditorBlock,
+} from "../types";
 
 export interface AddBlockPayload {
-  type: EditorBlock['type'];
-  layout?: EditorBlock['layout'];
+  type: EditorBlock["type"];
+  layout?: EditorBlock["layout"];
   kind?: BlockKind;
   category?: BlockCategory;
   title: string;
@@ -42,10 +47,10 @@ function createInitialDraft(
   prefill?: { url?: string; title?: string; thumbnailUrl?: string },
 ): { core: BlockCoreDraft; meta: BlockMeta } {
   const core: BlockCoreDraft = {
-    title: prefill?.title ?? '',
-    subtitle: '',
-    url: prefill?.url ?? '',
-    price: '',
+    title: prefill?.title ?? "",
+    subtitle: "",
+    url: prefill?.url ?? "",
+    price: "",
     layout: item.defaultLayout,
     thumbnailUrl: prefill?.thumbnailUrl,
   };
@@ -53,15 +58,16 @@ function createInitialDraft(
 
   for (const field of item.fields) {
     if (field.defaultValue !== undefined) {
-      if (field.target === 'core') {
-        if (field.key === 'price' && !core.price) core.price = String(field.defaultValue);
+      if (field.target === "core") {
+        if (field.key === "price" && !core.price)
+          core.price = String(field.defaultValue);
       } else {
         meta[field.key] = field.defaultValue;
       }
     }
   }
 
-  if (item.kind === 'youtube' && core.url && !core.thumbnailUrl) {
+  if (item.kind === "youtube" && core.url && !core.thumbnailUrl) {
     core.thumbnailUrl = extractYouTubeThumb(core.url);
   }
 
@@ -70,19 +76,24 @@ function createInitialDraft(
 
 export function AddBlockModal({
   initialKind,
-  initialCategory = 'suggested',
+  initialCategory = "suggested",
   onAdd,
   onClose,
 }: AddBlockModalProps) {
-  const initialItem = initialKind ? getCatalogItem(initialKind) ?? null : null;
+  const initialItem = initialKind
+    ? (getCatalogItem(initialKind) ?? null)
+    : null;
 
-  const [activeCategory, setActiveCategory] = useState<BlockCategory>(initialCategory);
-  const [query, setQuery] = useState('');
-  const [selectedItem, setSelectedItem] = useState<BlockCatalogItem | null>(initialItem);
+  const [activeCategory, setActiveCategory] =
+    useState<BlockCategory>(initialCategory);
+  const [query, setQuery] = useState("");
+  const [selectedItem, setSelectedItem] = useState<BlockCatalogItem | null>(
+    initialItem,
+  );
   const [coreDraft, setCoreDraft] = useState<BlockCoreDraft>(() =>
     initialItem
       ? createInitialDraft(initialItem).core
-      : { title: '', subtitle: '', url: '', price: '', layout: 'classic' },
+      : { title: "", subtitle: "", url: "", price: "", layout: "classic" },
   );
   const [metaDraft, setMetaDraft] = useState<BlockMeta>(() =>
     initialItem ? createInitialDraft(initialItem).meta : {},
@@ -92,7 +103,7 @@ export function AddBlockModal({
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         if (selectedItem && !initialItem) {
           setSelectedItem(null);
           setErrors({});
@@ -101,8 +112,8 @@ export function AddBlockModal({
         }
       }
     }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose, selectedItem, initialItem]);
 
   useEffect(() => {
@@ -138,8 +149,9 @@ export function AddBlockModal({
           (item.sectionLabel?.toLowerCase().includes(q) ?? false),
       );
     }
-    if (activeCategory === 'suggested') return V1_CATALOG.filter((item) => item.suggested);
-    if (activeCategory === 'all') return V1_CATALOG;
+    if (activeCategory === "suggested")
+      return V1_CATALOG.filter((item) => item.suggested);
+    if (activeCategory === "all") return V1_CATALOG;
     return V1_CATALOG.filter((item) => item.category === activeCategory);
   }, [activeCategory, trimmedQuery]);
 
@@ -149,12 +161,13 @@ export function AddBlockModal({
 
     for (const item of visibleItems) {
       const groupLabel = trimmedQuery
-        ? 'Search results'
-        : activeCategory === 'suggested'
-          ? 'Popular integrations'
-          : activeCategory === 'all'
-            ? MODAL_CATEGORIES.find((c) => c.id === item.category)?.label ?? 'Blocks'
-            : item.sectionLabel ?? '';
+        ? "Search results"
+        : activeCategory === "suggested"
+          ? "Popular integrations"
+          : activeCategory === "all"
+            ? (MODAL_CATEGORIES.find((c) => c.id === item.category)?.label ??
+              "Blocks")
+            : (item.sectionLabel ?? "");
 
       const existingIdx = seen.get(groupLabel);
       if (existingIdx !== undefined) {
@@ -175,10 +188,10 @@ export function AddBlockModal({
     for (const field of selectedItem.fields) {
       if (!field.required) continue;
       const val =
-        field.target === 'core'
+        field.target === "core"
           ? coreDraft[field.key as keyof BlockCoreDraft]
           : metaDraft[field.key];
-      const strVal = typeof val === 'string' ? val.trim() : '';
+      const strVal = typeof val === "string" ? val.trim() : "";
       if (!strVal) nextErrors[field.key] = `${field.label} is required`;
     }
 
@@ -202,17 +215,22 @@ export function AddBlockModal({
 
     onAdd({
       type: selectedItem.blockType,
-      layout: selectedItem.blockType === 'header' ? 'classic' : coreDraft.layout,
+      layout:
+        selectedItem.blockType === "header" ? "classic" : coreDraft.layout,
       kind: selectedItem.kind,
       category: selectedItem.category,
       title: cleanTitle,
       subtitle: computedSubtitle,
-      url: selectedItem.blockType === 'header' ? undefined : cleanUrl,
+      url: selectedItem.blockType === "header" ? undefined : cleanUrl,
       price:
-        selectedItem.blockType === 'product_card' || selectedItem.kind === 'event'
+        selectedItem.blockType === "product_card" ||
+        selectedItem.kind === "event"
           ? cleanPrice
           : undefined,
-      thumbnailUrl: selectedItem.blockType === 'header' ? undefined : coreDraft.thumbnailUrl,
+      thumbnailUrl:
+        selectedItem.blockType === "header"
+          ? undefined
+          : coreDraft.thumbnailUrl,
       meta: Object.keys(metaDraft).length > 0 ? metaDraft : undefined,
     });
   }
@@ -240,7 +258,15 @@ export function AddBlockModal({
                 aria-label="Back to block library"
                 className="inline-flex h-8 items-center gap-1 rounded-xl border border-border-default bg-surface-card px-2.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors"
               >
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-3.5 h-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M19 12H5M12 19l-7-7 7-7" />
                 </svg>
                 <span>Library</span>
@@ -252,7 +278,9 @@ export function AddBlockModal({
             )}
             <div className="min-w-0">
               <h2 className="truncate text-sm font-semibold text-text-primary">
-                {selectedItem ? `Configure ${selectedItem.title}` : 'Add to your page'}
+                {selectedItem
+                  ? `Configure ${selectedItem.title}`
+                  : "Add to your page"}
               </h2>
               {!selectedItem && (
                 <p className="text-[11px] text-text-muted hidden sm:block">
@@ -268,7 +296,14 @@ export function AddBlockModal({
             aria-label="Close modal"
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-text-muted hover:bg-surface-panel hover:text-text-primary transition-colors"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
@@ -319,6 +354,6 @@ export function AddBlockModal({
     </div>
   );
 
-  if (typeof document === 'undefined') return null;
+  if (typeof document === "undefined") return null;
   return createPortal(modalNode, document.body);
 }

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { siSpotify } from 'simple-icons'
+import { ASSETS } from '@/lib/constants/assetConstants'
 import { BrandIcon, PlatformIcon, type PlatformKey } from '../ui/PlatformIcon'
 
 const SOCIALS: PlatformKey[] = ['instagram', 'youtube', 'x', 'spotify', 'whatsapp']
@@ -48,7 +49,7 @@ export function CreatorPagePhone() {
         <div className="px-4 pb-3 pt-6">
           <div className="flex flex-col items-center text-center">
             <Image
-              src="/landing/creator-nutrition.jpg"
+              src={ASSETS.images.landing.creatorNutrition}
               alt=""
               width={68}
               height={68}
@@ -78,7 +79,7 @@ export function CreatorPagePhone() {
             </li>
             <li className="flex items-center gap-3 rounded-xl bg-white p-2 pr-3 text-ink ring-1 ring-black/5">
               <Image
-                src="/landing/creator-nutrition.jpg"
+                src={ASSETS.images.landing.creatorNutrition}
                 alt=""
                 width={44}
                 height={44}

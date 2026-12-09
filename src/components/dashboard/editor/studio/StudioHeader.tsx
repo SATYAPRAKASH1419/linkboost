@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Check, Loader2, SlidersHorizontal } from 'lucide-react';
+import { ASSETS } from '@/lib/constants/assetConstants';
 import {
   STUDIO_CHAPTERS,
   STUDIO_COPY,
@@ -39,12 +40,12 @@ export function StudioHeader({
         className="order-1 h-13 sm:h-auto flex items-center shrink-0 focus:outline-none"
       >
         <img
-          src="/brand/logo-horizontal-light.svg"
+          src={ASSETS.brand.logoHorizontalLight}
           alt={STUDIO_COPY.header.brandAlt}
           className="h-6 sm:h-7 w-auto dark:hidden"
         />
         <img
-          src="/brand/logo-horizontal-dark.svg"
+          src={ASSETS.brand.logoHorizontalDark}
           alt={STUDIO_COPY.header.brandAlt}
           className="hidden h-6 sm:h-7 w-auto dark:block"
         />

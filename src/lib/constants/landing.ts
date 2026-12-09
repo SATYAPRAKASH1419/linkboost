@@ -2,6 +2,8 @@
  * Landing page copy, navigation & content data
  */
 
+import { ASSETS } from './assetConstants'
+
 export const LANDING_NAV = [
   { label: 'Who it’s for', href: '/#who-its-for' },
   { label: 'How it works', href: '/#how-it-works' },
@@ -26,7 +28,7 @@ export const LANDING_COPY = {
     lead: 'One link that showcases your products, collects your leads and accepts UPI. Share it on Instagram, YouTube, X, Spotify or WhatsApp and see exactly which post brought every follower in.',
     microcopy: 'Free to start. No card. Live in 5 minutes.',
     image: {
-      src: '/landing/hero-creator.jpg',
+      src: ASSETS.images.landing.heroCreator,
       alt: 'A creator in a warm home studio filming a reel on her phone',
     },
   },
@@ -194,19 +196,19 @@ export const LANDING_COPY = {
         quote: 'One meal-prep reel brought 400 emails in a week. For the first time I know which content actually grows my business.',
         name: 'Ananya R.',
         role: 'Nutrition creator',
-        image: '/landing/creator-nutrition.jpg',
+        image: ASSETS.images.landing.creatorNutrition,
       },
       {
         quote: 'I put my pitch deck and waitlist behind one link. Investors and early users both came through it, and I could see exactly from where.',
         name: 'Rohit M.',
         role: 'Fintech founder',
-        image: '/landing/creator-finance.jpg',
+        image: ASSETS.images.landing.creatorFinance,
       },
       {
         quote: 'Customers used to ask for my UPI in DMs. Now they tap, pay and order straight from my page. No more back-and-forth.',
         name: 'Meher K.',
         role: 'Home bakery owner',
-        image: '/landing/creator-baker.jpg',
+        image: ASSETS.images.landing.creatorBaker,
       },
     ],
   },

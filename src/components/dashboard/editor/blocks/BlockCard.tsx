@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { BLOCK_BADGE } from '../types';
+import { BLOCK_BADGE } from '../constants';
 import { BLOCK_LAYOUT_OPTIONS } from './BlockViewPicker';
 import { BlockKindIcon } from './BlockKindIcon';
 import { BlockCardInlineEditor } from './BlockCardInlineEditor';

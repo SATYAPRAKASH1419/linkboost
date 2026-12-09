@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
+import { ASSETS } from "@/lib/constants/assetConstants";
 import {
   DM_Sans,
   Inter,
@@ -15,42 +16,76 @@ import {
 import "./globals.css";
 import { RouteThemeSync } from "@/components/theme/RouteThemeSync";
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-outfit" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+});
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-outfit",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const playfairDisplay = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
-const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono" });
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+});
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
+});
 const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 const raleway = Raleway({ subsets: ["latin"], variable: "--font-raleway" });
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
-const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta" });
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+});
 
 export const metadata: Metadata = {
   title: "CrowdUp — Share once. Grow everywhere.",
-  description: "One link that showcases your products, captures leads and accepts UPI, with per-post analytics across every platform.",
-  manifest: "/site.webmanifest",
+  description:
+    "One link that showcases your products, captures leads and accepts UPI, with per-post analytics across every platform.",
+  manifest: ASSETS.metadata.manifest,
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: ASSETS.icons.faviconIco, sizes: "48x48" },
+      { url: ASSETS.icons.faviconSvg, type: "image/svg+xml" },
+      { url: ASSETS.icons.favicon32, sizes: "32x32", type: "image/png" },
+      { url: ASSETS.icons.favicon16, sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#E23744" }],
+    apple: [
+      { url: ASSETS.icons.appleTouch, sizes: "180x180", type: "image/png" },
+    ],
+    other: [
+      { rel: "mask-icon", url: ASSETS.icons.safariPinnedTab, color: "#E23744" },
+    ],
   },
   openGraph: {
     title: "CrowdUp — Share once. Grow everywhere.",
-    description: "One link that showcases your products, captures leads and accepts UPI, with per-post analytics across every platform.",
-    images: [{ url: "/og-image-1200x630.png", width: 1200, height: 630, alt: "CrowdUp" }],
+    description:
+      "One link that showcases your products, captures leads and accepts UPI, with per-post analytics across every platform.",
+    images: [
+      {
+        url: ASSETS.images.social.openGraph,
+        width: 1200,
+        height: 630,
+        alt: "CrowdUp",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/og-image-1200x630.png"],
+    images: [ASSETS.images.social.openGraph],
   },
   other: {
-    "msapplication-config": "/browserconfig.xml",
+    "msapplication-config": ASSETS.metadata.browserConfig,
   },
 };
 

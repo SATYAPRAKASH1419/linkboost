@@ -6,17 +6,19 @@ import { useHistoryLocalStorage } from './useEditorPersistence';
 import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-  type ButtonStyle,
-  type CornerIdx,
-  type DesignPanel,
-  type DesignSetters,
-  type DesignState,
-  type HeaderBioSettings,
-  type PageThemeId,
-  type ShadowStyle,
-  type WallpaperCustomOptions,
-  type WallpaperStyle,
-  type WallpaperTransform,
+} from '../panels/themeConstants';
+import type {
+  ButtonStyle,
+  CornerIdx,
+  DesignPanel,
+  DesignSetters,
+  DesignState,
+  HeaderBioSettings,
+  PageThemeId,
+  ShadowStyle,
+  WallpaperCustomOptions,
+  WallpaperStyle,
+  WallpaperTransform,
 } from '../types';
 
 export interface ThemeSettings {

@@ -1,4 +1,5 @@
-import type { ImgHTMLAttributes, ReactNode } from 'react';
+import type { ImgHTMLAttributes, ReactNode } from "react";
+import { ASSETS } from "@/lib/constants/assetConstants";
 
 interface CrowdUpLoaderProps {
   /** Width and height in pixels (defaults to 48). */
@@ -8,17 +9,20 @@ interface CrowdUpLoaderProps {
   /** Optional visible caption rendered below the loader. */
   caption?: string;
   className?: string;
-  imgProps?: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt' | 'width' | 'height'>;
+  imgProps?: Omit<
+    ImgHTMLAttributes<HTMLImageElement>,
+    "src" | "alt" | "width" | "height"
+  >;
 }
 
 /**
- * Animated CrowdUp pen-draw loader sourced from `/loader/crowdup-loader-draw.svg`.
+ * Animated CrowdUp pen-draw loader.
  */
 export function CrowdUpLoader({
   size = 48,
-  label = 'Loading',
+  label = "Loading",
   caption,
-  className = '',
+  className = "",
   imgProps,
 }: CrowdUpLoaderProps) {
   return (
@@ -30,8 +34,8 @@ export function CrowdUpLoader({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/loader/crowdup-loader-draw.svg"
-        alt={caption ? '' : label}
+        src={ASSETS.loader.crowdUpDraw}
+        alt={caption ? "" : label}
         aria-hidden={caption ? true : undefined}
         width={size}
         height={size}
@@ -62,9 +66,9 @@ interface CrowdUpLoadingScreenProps {
  */
 export function CrowdUpLoadingScreen({
   size = 56,
-  label = 'Loading',
+  label = "Loading",
   caption,
-  className = 'min-h-screen w-full bg-surface-app',
+  className = "min-h-screen w-full bg-surface-app",
 }: CrowdUpLoadingScreenProps) {
   return (
     <div className={`flex items-center justify-center ${className}`.trim()}>
@@ -88,9 +92,9 @@ interface CrowdUpSkeletonOverlayProps {
 export function CrowdUpSkeletonOverlay({
   children,
   size = 48,
-  label = 'Loading',
+  label = "Loading",
   caption,
-  className = '',
+  className = "",
 }: CrowdUpSkeletonOverlayProps) {
   return (
     <div className={`relative ${className}`.trim()}>

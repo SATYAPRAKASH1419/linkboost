@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
+import { ASSETS } from '@/lib/constants/assetConstants';
 import type { ButtonStyle } from '../EditorPhonePreview';
 import type { QrCodeSettings, ShadowStyle } from '../types';
 import { QrCodeSvg } from '../qr/QrCodeSvg';
@@ -171,7 +172,7 @@ export function QrShareFace({
     >
       <span aria-hidden="true" className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}>
         <img
-          src={isLightBg ? '/brand/symbol-cranberry.svg' : '/brand/symbol-white.svg'}
+          src={isLightBg ? ASSETS.brand.symbolCranberry : ASSETS.brand.symbolWhite}
           alt=""
           className="h-3.5 w-auto"
         />

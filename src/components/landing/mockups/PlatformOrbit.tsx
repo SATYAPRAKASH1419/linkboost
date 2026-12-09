@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import { ASSETS } from '@/lib/constants/assetConstants'
 import { LANDING_COPY } from '@/lib/constants/landing'
 import { PLATFORM_ICONS, PlatformIcon, type PlatformKey } from '../ui/PlatformIcon'
 
@@ -93,8 +95,14 @@ export function PlatformOrbit() {
               className="absolute inset-0 animate-pulse-ring rounded-full bg-brand"
             />
           ))}
-          <span className="relative flex h-full w-full items-center justify-center rounded-full bg-brand font-display text-3xl font-black text-white shadow-[0_0_60px_-5px_rgba(226,55,68,0.8)] sm:text-5xl">
-            L
+          <span className="relative flex h-full w-full items-center justify-center rounded-full bg-brand shadow-[0_0_60px_-5px_rgba(226,55,68,0.8)]">
+            <Image
+              src={ASSETS.brand.symbolWhite}
+              alt="CrowdUp"
+              width={72}
+              height={40}
+              className="h-8 w-14 object-contain sm:h-10 sm:w-[4.5rem]"
+            />
           </span>
         </div>
         <span className="absolute left-1/2 top-full mt-3 hidden -translate-x-1/2 whitespace-nowrap sm:block rounded-full bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-ink sm:text-xs">

@@ -9,10 +9,12 @@ import { buildWallpaperBackground } from '../preview/previewPalettes';
 import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-  type DesignState,
-  type DesignSetters,
-  type UserPlan,
-  type WallpaperStyle,
+} from './themeConstants';
+import type {
+  DesignState,
+  DesignSetters,
+  UserPlan,
+  WallpaperStyle,
 } from '../types';
 import {
   AMBIENT_WALLPAPER_PRESETS,

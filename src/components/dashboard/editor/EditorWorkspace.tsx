@@ -40,24 +40,28 @@ import { TextPanel } from './panels/TextPanel';
 import { ColorsPanel } from './panels/ColorsPanel';
 import { CURATED_THEME_PRESETS } from './panels/themeUtils';
 
+import { DEFAULT_ANNOUNCEMENT_SETTINGS } from './tabs/announcement/announcementConstants';
 import {
-  DEFAULT_AVATAR_TRANSFORM,
   DEFAULT_ADDITIONAL_DETAILS,
-  DEFAULT_ANNOUNCEMENT_SETTINGS,
-  DEFAULT_QR_SETTINGS,
+  DEFAULT_AVATAR_TRANSFORM,
+} from './tabs/header-bio/headerBioConstants';
+import { createDefaultHeaderBioSettings } from './tabs/header-bio/headerBioLogic';
+import { DEFAULT_QR_SETTINGS } from './qr/qrConstants';
+import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-  createDefaultHeaderBioSettings,
-  type AnnouncementSettings,
-  type AnnouncementStyle,
-  type DesignPanel,
-  type EditorTab,
-  type HeaderBioSettings,
-  type HeaderLayout,
-  type QrCodeSettings,
-  type UserPlan,
-  type CornerIdx,
-  type CornerStyle,
+} from './panels/themeConstants';
+import type {
+  AnnouncementSettings,
+  AnnouncementStyle,
+  DesignPanel,
+  EditorTab,
+  HeaderBioSettings,
+  HeaderLayout,
+  QrCodeSettings,
+  UserPlan,
+  CornerIdx,
+  CornerStyle,
 } from './types';
 
 function cornerStyleFromIdx(idx: CornerIdx): CornerStyle {

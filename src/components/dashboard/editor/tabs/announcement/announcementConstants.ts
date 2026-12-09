@@ -1,8 +1,26 @@
 import type {
   AnnouncementBadge,
   AnnouncementPosition,
+  AnnouncementSettings,
   AnnouncementStyle,
 } from '../../types';
+
+export const DEFAULT_ANNOUNCEMENT_SETTINGS: AnnouncementSettings = {
+  enabled: false,
+  style: 'marquee',
+  position: 'top',
+  text: 'NEW DROP · NEW ARRIVAL IS HERE ·',
+  badge: 'none',
+  ctaLabel: '',
+  ctaUrl: '',
+  bgColor: '#18181B',
+  bgGradient: null,
+  textColor: '#FFFFFF',
+  align: 'center',
+  scheduleEnabled: false,
+  startsAt: '',
+  endsAt: '',
+};
 
 export const PRESET_RIBBONS = [
   'NEW DROP · 1:1 BOOKINGS OPEN ·',

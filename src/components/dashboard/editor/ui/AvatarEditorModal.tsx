@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { DEFAULT_AVATAR_TRANSFORM, type AvatarTransform } from '../types';
+import { DEFAULT_AVATAR_TRANSFORM } from '../tabs/header-bio/headerBioConstants';
+import type { AvatarTransform } from '../types';
 
 interface AvatarEditorModalProps {
   avatarUrl: string | null;

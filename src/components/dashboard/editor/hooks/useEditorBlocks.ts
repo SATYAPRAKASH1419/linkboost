@@ -1,15 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  INITIAL_BLOCKS,
-  INITIAL_SOCIALS,
-  type BlockCategory,
-  type BlockFilter,
-  type BlockKind,
-  type EditorBlock,
-  type SocialLinkItem,
-  type SocialPlatform,
+import { INITIAL_BLOCKS, INITIAL_SOCIALS } from '../constants';
+import type {
+  BlockCategory,
+  BlockFilter,
+  BlockKind,
+  EditorBlock,
+  SocialLinkItem,
+  SocialPlatform,
 } from '../types';
 
 export interface AddBlockInput {

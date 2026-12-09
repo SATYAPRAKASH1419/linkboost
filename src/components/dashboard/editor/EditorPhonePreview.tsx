@@ -1,49 +1,55 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { getPageFontFamily } from '@/lib/pageFonts';
+import { useState } from "react";
+import Link from "next/link";
+import { ASSETS } from "@/lib/constants/assetConstants";
+import { getPageFontFamily } from "@/lib/pageFonts";
+import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "./tabs/announcement/announcementConstants";
+import { DEFAULT_QR_SETTINGS } from "./qr/qrConstants";
 import {
-  DEFAULT_ANNOUNCEMENT_SETTINGS,
-  DEFAULT_QR_SETTINGS,
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-  type AdditionalProfileDetails,
-  type AnnouncementSettings,
-  type AvatarBorder,
-  type AvatarShape,
-  type AvatarSize,
-  type BlockKind,
-  type BlockMeta,
-  type CornerIdx,
-  type EditorTab,
-  type LogoAlignment,
-  type QrCodeSettings,
-  type ShadowStyle,
-  type WallpaperCustomOptions,
-  type WallpaperStyle,
-  type WallpaperTransform,
-} from './types';
+} from "./panels/themeConstants";
+import type {
+  AdditionalProfileDetails,
+  AnnouncementSettings,
+  AvatarBorder,
+  AvatarShape,
+  AvatarSize,
+  BlockKind,
+  BlockMeta,
+  CornerIdx,
+  EditorTab,
+  LogoAlignment,
+  QrCodeSettings,
+  ShadowStyle,
+  WallpaperCustomOptions,
+  WallpaperStyle,
+  WallpaperTransform,
+} from "./types";
 import {
   THEME_PALETTES,
   buildWallpaperBackground,
   isLightColor,
-} from './preview/previewPalettes';
-import { AnnouncementBanner } from './preview/AnnouncementBanner';
-import { PreviewHeaderSection } from './preview/PreviewHeaderSection';
-import { PreviewBlocksSection, PreviewSocialsRow } from './preview/PreviewBlocksSection';
-import { WallpaperMediaLayer } from './preview/WallpaperMediaLayer';
-import { PreviewFlipContainer } from './preview/PreviewFlipContainer';
+} from "./preview/previewPalettes";
+import { AnnouncementBanner } from "./preview/AnnouncementBanner";
+import { PreviewHeaderSection } from "./preview/PreviewHeaderSection";
+import {
+  PreviewBlocksSection,
+  PreviewSocialsRow,
+} from "./preview/PreviewBlocksSection";
+import { WallpaperMediaLayer } from "./preview/WallpaperMediaLayer";
+import { PreviewFlipContainer } from "./preview/PreviewFlipContainer";
 
-export type PageThemeId = 'porcelain' | 'wine' | 'blush' | 'ink' | 'cranberry';
-export type ButtonStyle = 'filled' | 'outline' | 'soft';
-export type CornerStyle = 'rounded' | 'pill';
+export type PageThemeId = "porcelain" | "wine" | "blush" | "ink" | "cranberry";
+export type ButtonStyle = "filled" | "outline" | "soft";
+export type CornerStyle = "rounded" | "pill";
 
 export interface PreviewBlock {
   id: string;
-  type: 'link' | 'product_card' | 'header';
+  type: "link" | "product_card" | "header";
   kind?: BlockKind;
-  layout?: 'classic' | 'youtube' | 'featured' | 'poster';
+  layout?: "classic" | "youtube" | "featured" | "poster";
   title: string;
   subtitle: string;
   url?: string;
@@ -54,7 +60,7 @@ export interface PreviewBlock {
 }
 
 export interface PreviewSocial {
-  id: 'instagram' | 'youtube' | 'x' | 'website';
+  id: "instagram" | "youtube" | "x" | "website";
   label: string;
   url?: string;
   enabled: boolean;
@@ -67,22 +73,22 @@ export interface EditorPhonePreviewProps {
   avatarUrl?: string | null;
   avatarTransform?: { zoom: number; offsetX: number; offsetY: number };
   headerLayout?:
-    | 'classic'
-    | 'spotlight'
-    | 'banner'
-    | 'framed'
-    | 'minimal'
-    | 'frosted'
-    | 'cinema'
-    | 'floating_dock'
-    | 'glass_banner'
-    | 'gallery_frame'
-    | 'mesh_glow'
-    | 'prism_glass'
-    | 'halo_blur'
-    | 'velvet_fade'
-    | 'obsidian_glass';
-  frameShape?: 'arch' | 'squircle' | 'capsule' | 'seal' | 'prism';
+    | "classic"
+    | "spotlight"
+    | "banner"
+    | "framed"
+    | "minimal"
+    | "frosted"
+    | "cinema"
+    | "floating_dock"
+    | "glass_banner"
+    | "gallery_frame"
+    | "mesh_glow"
+    | "prism_glass"
+    | "halo_blur"
+    | "velvet_fade"
+    | "obsidian_glass";
+  frameShape?: "arch" | "squircle" | "capsule" | "seal" | "prism";
   headerBannerColor?: string;
   tickerEnabled?: boolean;
   tickerText?: string;
@@ -99,7 +105,7 @@ export interface EditorPhonePreviewProps {
   avatarShape?: AvatarShape;
   avatarBorder?: AvatarBorder;
   avatarBorderWidth?: number;
-  titleStyle?: 'text' | 'logo';
+  titleStyle?: "text" | "logo";
   titleLogoUrl?: string | null;
   titleLogoAlt?: string;
   showTitleLogo?: boolean;
@@ -108,7 +114,7 @@ export interface EditorPhonePreviewProps {
   altTitleFont?: boolean;
   customTitleColor?: string;
   details?: AdditionalProfileDetails;
-  previewMode?: 'mobile' | 'tablet' | 'desktop';
+  previewMode?: "mobile" | "tablet" | "desktop";
   fullscreenDesktop?: boolean;
   publicPage?: boolean;
   themeId: PageThemeId;
@@ -148,13 +154,13 @@ export function EditorPhonePreview({
   bio,
   avatarUrl,
   avatarTransform = { zoom: 1, offsetX: 0, offsetY: 0 },
-  headerLayout = 'classic',
-  frameShape = 'arch',
-  headerBannerColor = '#5C0F1B',
+  headerLayout = "classic",
+  frameShape = "arch",
+  headerBannerColor = "#5C0F1B",
   tickerEnabled = false,
-  tickerText = 'NEW DROP · 1:1 BOOKINGS OPEN ·',
-  tickerBgColor = '#18181B',
-  tickerTextColor = '#FFFFFF',
+  tickerText = "NEW DROP · 1:1 BOOKINGS OPEN ·",
+  tickerBgColor = "#18181B",
+  tickerTextColor = "#FFFFFF",
   announcement,
   showHandle = false,
   showHeader = true,
@@ -162,24 +168,24 @@ export function EditorPhonePreview({
   showDisplayName = true,
   showBio = true,
   showDetails = true,
-  avatarSize = 'md',
-  avatarShape = 'circle',
-  avatarBorder = 'none',
+  avatarSize = "md",
+  avatarShape = "circle",
+  avatarBorder = "none",
   avatarBorderWidth = 2,
-  titleStyle = 'text',
+  titleStyle = "text",
   titleLogoUrl = null,
-  titleLogoAlt = '',
+  titleLogoAlt = "",
   showTitleLogo = true,
   titleLogoWidth = 130,
-  titleLogoAlign = 'center',
+  titleLogoAlign = "center",
   altTitleFont = false,
   customTitleColor,
   details,
-  previewMode = 'mobile',
+  previewMode = "mobile",
   fullscreenDesktop = false,
   publicPage = false,
   themeId,
-  wallpaperStyle = 'fill',
+  wallpaperStyle = "fill",
   wallpaperImageUrl = null,
   wallpaperVideoUrl = null,
   wallpaperTransform = DEFAULT_WALLPAPER_TRANSFORM,
@@ -187,7 +193,7 @@ export function EditorPhonePreview({
   buttonStyle,
   cornerStyle,
   cornerIdx,
-  btnShadow = 'none',
+  btnShadow = "none",
   btnShadowColor,
   blocks,
   socials,
@@ -209,7 +215,8 @@ export function EditorPhonePreview({
   onStudioCycleBlockLayout,
 }: EditorPhonePreviewProps) {
   const [internalFlipped, setInternalFlipped] = useState(false);
-  const flipped = isShareFlipped !== undefined ? isShareFlipped : internalFlipped;
+  const flipped =
+    isShareFlipped !== undefined ? isShareFlipped : internalFlipped;
   const setFlipped = (next: boolean) => {
     if (onShareFlipChange) onShareFlipChange(next);
     else setInternalFlipped(next);
@@ -221,14 +228,24 @@ export function EditorPhonePreview({
   const textColor = customPageTextColor ?? palette.text;
   const btnBg = customBtnColor ?? palette.btnBg;
   const btnText = customBtnTextColor ?? palette.btnText;
-  const fontFamily = customPageFont ?? 'Inter';
+  const fontFamily = customPageFont ?? "Inter";
   const isLightBg = isLightColor(bgTop, palette.isLight);
 
-  const activeName = displayName.trim() || (username ? `@${username}` : 'Your Name');
-  const initial = (activeName.replace(/^@/, '')[0] || 'C').toUpperCase();
-  const radiusClass = cornerStyle === 'pill' ? 'rounded-full' : 'rounded-[13px]';
+  const activeName =
+    displayName.trim() || (username ? `@${username}` : "Your Name");
+  const initial = (activeName.replace(/^@/, "")[0] || "C").toUpperCase();
+  const radiusClass =
+    cornerStyle === "pill" ? "rounded-full" : "rounded-[13px]";
   const cornerRadiusPx =
-    cornerIdx === 0 ? '4px' : cornerIdx === 1 ? '8px' : cornerIdx === 2 ? '14px' : cornerIdx === 3 ? '999px' : undefined;
+    cornerIdx === 0
+      ? "4px"
+      : cornerIdx === 1
+        ? "8px"
+        : cornerIdx === 2
+          ? "14px"
+          : cornerIdx === 3
+            ? "999px"
+            : undefined;
 
   const wallpaperBgStyle = buildWallpaperBackground(
     wallpaperStyle,
@@ -237,15 +254,16 @@ export function EditorPhonePreview({
     headerBannerColor || palette.heroBg,
     wallpaperOptions,
   );
-  const isMediaWallpaper = wallpaperStyle === 'image' || wallpaperStyle === 'video';
+  const isMediaWallpaper =
+    wallpaperStyle === "image" || wallpaperStyle === "video";
   const resolvedFontFamily = getPageFontFamily(fontFamily);
 
   const visibleBlocks = blocks.filter((b) => b.enabled);
   const activeSocials = (
     socials ?? [
-      { id: 'instagram', label: 'Instagram', enabled: true },
-      { id: 'youtube', label: 'YouTube', enabled: true },
-      { id: 'x', label: 'X', enabled: true },
+      { id: "instagram", label: "Instagram", enabled: true },
+      { id: "youtube", label: "YouTube", enabled: true },
+      { id: "x", label: "X", enabled: true },
     ]
   ).filter((s) => s.enabled);
 
@@ -256,27 +274,31 @@ export function EditorPhonePreview({
     bgColor: tickerBgColor,
     textColor: tickerTextColor,
   };
-  const announcementTopActive = activeAnnouncement.enabled && activeAnnouncement.position === 'top';
-  const contentPreviewMode: 'mobile' | 'desktop' = previewMode === 'desktop' ? 'desktop' : 'mobile';
+  const announcementTopActive =
+    activeAnnouncement.enabled && activeAnnouncement.position === "top";
+  const contentPreviewMode: "mobile" | "desktop" =
+    previewMode === "desktop" ? "desktop" : "mobile";
 
   const screenContent = (
     <div
       className={
         publicPage
-          ? 'relative w-full max-w-[540px] flex-1 flex flex-col items-center px-5 pt-10 pb-12 sm:px-6 sm:pt-14'
+          ? "relative w-full max-w-[540px] flex-1 flex flex-col items-center px-5 pt-10 pb-12 sm:px-6 sm:pt-14"
           : `relative h-full w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col items-center transition-colors duration-300 ${
-              previewMode === 'desktop'
+              previewMode === "desktop"
                 ? fullscreenDesktop
-                  ? 'rounded-b-[16px] px-8 pt-8 pb-10'
-                  : 'rounded-b-[14px] px-[18px] pt-6 pb-[20px]'
-                : 'rounded-[34px] px-[16px] pt-[44px] pb-[20px]'
+                  ? "rounded-b-[16px] px-8 pt-8 pb-10"
+                  : "rounded-b-[14px] px-[18px] pt-6 pb-[20px]"
+                : "rounded-[34px] px-[16px] pt-[44px] pb-[20px]"
             }`
       }
       style={
         publicPage
           ? undefined
           : {
-              ...(isMediaWallpaper ? { backgroundColor: 'transparent' } : wallpaperBgStyle),
+              ...(isMediaWallpaper
+                ? { backgroundColor: "transparent" }
+                : wallpaperBgStyle),
               color: textColor,
               fontFamily: resolvedFontFamily,
             }
@@ -290,18 +312,21 @@ export function EditorPhonePreview({
           }
         }}
       >
-        {!publicPage && studioInteractive && activeAnnouncement.enabled && activeAnnouncement.position === 'top' ? (
+        {!publicPage &&
+        studioInteractive &&
+        activeAnnouncement.enabled &&
+        activeAnnouncement.position === "top" ? (
           <div
             data-studio-selectable="true"
             onClick={(e) => {
               e.stopPropagation();
               onStudioSelectBlock?.(null);
-              onStudioSelectTab?.('ticker');
+              onStudioSelectTab?.("ticker");
             }}
             className={`w-full cursor-pointer rounded-2xl transition-all ${
-              studioActiveTab === 'ticker'
-                ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
-                : 'hover:ring-1 hover:ring-rose-500/60'
+              studioActiveTab === "ticker"
+                ? "ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent"
+                : "hover:ring-1 hover:ring-rose-500/60"
             }`}
           >
             <AnnouncementBanner
@@ -324,21 +349,23 @@ export function EditorPhonePreview({
 
         {showHeader && (
           <div
-            data-studio-selectable={!publicPage && studioInteractive ? 'true' : undefined}
+            data-studio-selectable={
+              !publicPage && studioInteractive ? "true" : undefined
+            }
             onClick={(e) => {
               if (publicPage || !studioInteractive) return;
               e.stopPropagation();
               onStudioSelectBlock?.(null);
-              onStudioSelectTab?.('header');
+              onStudioSelectTab?.("header");
             }}
             className={
               !publicPage && studioInteractive
                 ? `w-full cursor-pointer rounded-2xl transition-all ${
-                    studioActiveTab === 'header'
-                      ? 'ring-2 ring-rose-500 ring-offset-4 ring-offset-transparent'
-                      : 'hover:ring-1 hover:ring-rose-500/45'
+                    studioActiveTab === "header"
+                      ? "ring-2 ring-rose-500 ring-offset-4 ring-offset-transparent"
+                      : "hover:ring-1 hover:ring-rose-500/45"
                   }`
-                : 'w-full'
+                : "w-full"
             }
           >
             <PreviewHeaderSection
@@ -383,34 +410,42 @@ export function EditorPhonePreview({
         )}
 
         <div
-          data-studio-selectable={!publicPage && studioInteractive && activeSocials.length > 0 ? 'true' : undefined}
+          data-studio-selectable={
+            !publicPage && studioInteractive && activeSocials.length > 0
+              ? "true"
+              : undefined
+          }
           onClick={(e) => {
-            if (publicPage || !studioInteractive || activeSocials.length === 0) return;
+            if (publicPage || !studioInteractive || activeSocials.length === 0)
+              return;
             e.stopPropagation();
             onStudioSelectBlock?.(null);
-            onStudioSelectTab?.('blocks');
+            onStudioSelectTab?.("blocks");
           }}
           className={
             !publicPage && studioInteractive && activeSocials.length > 0
-              ? 'cursor-pointer rounded-full px-2 py-0.5 transition-all hover:ring-1 hover:ring-rose-500/50'
+              ? "cursor-pointer rounded-full px-2 py-0.5 transition-all hover:ring-1 hover:ring-rose-500/50"
               : undefined
           }
         >
           <PreviewSocialsRow socials={activeSocials} publicPage={publicPage} />
         </div>
 
-        {!publicPage && studioInteractive && activeAnnouncement.enabled && activeAnnouncement.position === 'below_header' ? (
+        {!publicPage &&
+        studioInteractive &&
+        activeAnnouncement.enabled &&
+        activeAnnouncement.position === "below_header" ? (
           <div
             data-studio-selectable="true"
             onClick={(e) => {
               e.stopPropagation();
               onStudioSelectBlock?.(null);
-              onStudioSelectTab?.('ticker');
+              onStudioSelectTab?.("ticker");
             }}
             className={`w-full cursor-pointer rounded-2xl transition-all ${
-              studioActiveTab === 'ticker'
-                ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
-                : 'hover:ring-1 hover:ring-rose-500/60'
+              studioActiveTab === "ticker"
+                ? "ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent"
+                : "hover:ring-1 hover:ring-rose-500/60"
             }`}
           >
             <AnnouncementBanner
@@ -452,18 +487,21 @@ export function EditorPhonePreview({
           onStudioCycleBlockLayout={onStudioCycleBlockLayout}
         />
 
-        {!publicPage && studioInteractive && activeAnnouncement.enabled && activeAnnouncement.position === 'bottom' ? (
+        {!publicPage &&
+        studioInteractive &&
+        activeAnnouncement.enabled &&
+        activeAnnouncement.position === "bottom" ? (
           <div
             data-studio-selectable="true"
             onClick={(e) => {
               e.stopPropagation();
               onStudioSelectBlock?.(null);
-              onStudioSelectTab?.('ticker');
+              onStudioSelectTab?.("ticker");
             }}
             className={`w-full cursor-pointer rounded-2xl transition-all ${
-              studioActiveTab === 'ticker'
-                ? 'ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent'
-                : 'hover:ring-1 hover:ring-rose-500/60'
+              studioActiveTab === "ticker"
+                ? "ring-2 ring-rose-500 ring-offset-2 ring-offset-transparent"
+                : "hover:ring-1 hover:ring-rose-500/60"
             }`}
           >
             <AnnouncementBanner
@@ -492,7 +530,9 @@ export function EditorPhonePreview({
             Made with CrowdUp.
           </Link>
         ) : (
-          <p className="mt-[16px] text-[10.5px] font-semibold opacity-60">Made with CrowdUp.</p>
+          <p className="mt-[16px] text-[10.5px] font-semibold opacity-60">
+            Made with CrowdUp.
+          </p>
         )}
       </div>
     </div>
@@ -501,12 +541,12 @@ export function EditorPhonePreview({
   const useDarkFrostedBadge = Boolean(headerBannerColor) || !isLightBg;
   const frostedPillClass = `z-20 grid h-9 w-9 place-items-center rounded-full backdrop-blur-md border transition-transform ${
     useDarkFrostedBadge
-      ? 'bg-black/30 border-white/15 text-white'
-      : 'bg-black/5 border-black/10 text-[#111111]'
+      ? "bg-black/30 border-white/15 text-white"
+      : "bg-black/5 border-black/10 text-[#111111]"
   }`;
   const brandBadgeSrc = useDarkFrostedBadge
-    ? '/brand/symbol-white.svg'
-    : '/brand/symbol-cranberry.svg';
+    ? ASSETS.brand.symbolWhite
+    : ASSETS.brand.symbolCranberry;
 
   const brandCornerBadge = publicPage ? (
     <Link
@@ -517,7 +557,10 @@ export function EditorPhonePreview({
       <img src={brandBadgeSrc} alt="CrowdUp" className="h-3.5 w-auto" />
     </Link>
   ) : (
-    <span aria-hidden="true" className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}>
+    <span
+      aria-hidden="true"
+      className={`absolute top-3.5 left-3.5 ${frostedPillClass}`}
+    >
       <img src={brandBadgeSrc} alt="" className="h-3.5 w-auto" />
     </span>
   );
@@ -532,7 +575,17 @@ export function EditorPhonePreview({
           aria-label="Share page"
           className={`absolute top-3.5 right-3.5 ${frostedPillClass} hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2`}
         >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M12 15V3M7 8l5-5 5 5" />
             <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
           </svg>
@@ -545,7 +598,9 @@ export function EditorPhonePreview({
     username,
     displayName: activeName,
     qrSettings,
-    bgStyle: isMediaWallpaper ? { backgroundColor: 'transparent' } : wallpaperBgStyle,
+    bgStyle: isMediaWallpaper
+      ? { backgroundColor: "transparent" }
+      : wallpaperBgStyle,
     textColor,
     btnBg,
     btnText,
@@ -562,7 +617,11 @@ export function EditorPhonePreview({
     return (
       <main
         className="relative min-h-screen w-full flex flex-col items-center overflow-x-hidden transition-colors duration-300"
-        style={{ ...wallpaperBgStyle, color: textColor, fontFamily: resolvedFontFamily }}
+        style={{
+          ...wallpaperBgStyle,
+          color: textColor,
+          fontFamily: resolvedFontFamily,
+        }}
       >
         <WallpaperMediaLayer
           wallpaperStyle={wallpaperStyle}
@@ -598,13 +657,14 @@ export function EditorPhonePreview({
     />
   );
 
-  if (previewMode === 'tablet') {
+  if (previewMode === "tablet") {
     return (
       <div className="flex w-full max-w-full justify-center select-none">
         <div
           className="relative w-[460px] max-w-full h-[min(660px,calc(100dvh-210px))] rounded-[28px] bg-[#17110f] p-[11px]"
           style={{
-            boxShadow: '0 30px 60px -24px rgba(15, 23, 42, 0.55), inset 0 0 0 1.5px #3a2c29',
+            boxShadow:
+              "0 30px 60px -24px rgba(15, 23, 42, 0.55), inset 0 0 0 1.5px #3a2c29",
           }}
         >
           <div className="absolute top-[18px] left-1/2 -translate-x-1/2 w-2 h-2 bg-[#2d2422] rounded-full z-20 pointer-events-none" />
@@ -623,14 +683,14 @@ export function EditorPhonePreview({
     );
   }
 
-  if (previewMode === 'desktop') {
+  if (previewMode === "desktop") {
     return (
       <div className="flex w-full max-w-full justify-center select-none">
         <div
           className={`overflow-hidden rounded-[18px] border border-border-default bg-surface-card shadow-xl ${
             fullscreenDesktop
-              ? 'w-[680px] max-w-full h-[min(640px,calc(100dvh-210px))] flex flex-col'
-              : 'w-full max-w-[300px] h-[min(520px,calc(100vh-140px))] flex flex-col'
+              ? "w-[680px] max-w-full h-[min(640px,calc(100dvh-210px))] flex flex-col"
+              : "w-full max-w-[300px] h-[min(520px,calc(100vh-140px))] flex flex-col"
           }`}
         >
           <div className="flex items-center gap-2 border-b border-border-subtle bg-surface-panel px-3 py-2 shrink-0">
@@ -640,7 +700,7 @@ export function EditorPhonePreview({
               <span className="h-2 w-2 rounded-full bg-border-default" />
             </div>
             <div className="flex-1 truncate rounded-md bg-surface-card border border-border-subtle px-2 py-0.5 text-center font-mono text-[10px] text-text-muted">
-              crowdup.bio/{username || 'username'}
+              crowdup.bio/{username || "username"}
             </div>
           </div>
           <PreviewFlipContainer
@@ -663,7 +723,8 @@ export function EditorPhonePreview({
       <div
         className="relative w-[260px] h-[min(540px,calc(100vh-120px))] rounded-[40px] bg-[#17110f] p-[9px]"
         style={{
-          boxShadow: '0 30px 60px -24px rgba(92, 15, 27, 0.45), inset 0 0 0 1.5px #3a2c29',
+          boxShadow:
+            "0 30px 60px -24px rgba(92, 15, 27, 0.45), inset 0 0 0 1.5px #3a2c29",
         }}
       >
         <div className="absolute top-[18px] left-1/2 -translate-x-1/2 w-[72px] h-[20px] bg-[#17110f] rounded-full z-20 pointer-events-none" />

@@ -1,28 +1,31 @@
+import { INITIAL_BLOCKS, INITIAL_SOCIALS } from "@/components/dashboard/editor/constants";
+import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "@/components/dashboard/editor/tabs/announcement/announcementConstants";
 import {
-  createDefaultHeaderBioSettings,
   DEFAULT_ADDITIONAL_DETAILS,
-  DEFAULT_ANNOUNCEMENT_SETTINGS,
   DEFAULT_AVATAR_TRANSFORM,
-  DEFAULT_QR_SETTINGS,
+} from "@/components/dashboard/editor/tabs/header-bio/headerBioConstants";
+import { createDefaultHeaderBioSettings } from "@/components/dashboard/editor/tabs/header-bio/headerBioLogic";
+import { DEFAULT_QR_SETTINGS } from "@/components/dashboard/editor/qr/qrConstants";
+import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-  INITIAL_BLOCKS,
-  INITIAL_SOCIALS,
-  type AnnouncementSettings,
-  type ButtonStyle,
-  type CornerIdx,
-  type CornerStyle,
-  type EditorBlock,
-  type HeaderBioSettings,
-  type PageThemeId,
-  type QrCodeSettings,
-  type ShadowStyle,
-  type SocialLinkItem,
-  type SocialPlatform,
-  type WallpaperStyle,
-  type WallpaperCustomOptions,
-  type WallpaperTransform,
-} from '@/components/dashboard/editor/types';
+} from "@/components/dashboard/editor/panels/themeConstants";
+import type {
+  AnnouncementSettings,
+  ButtonStyle,
+  CornerIdx,
+  CornerStyle,
+  EditorBlock,
+  HeaderBioSettings,
+  PageThemeId,
+  QrCodeSettings,
+  ShadowStyle,
+  SocialLinkItem,
+  SocialPlatform,
+  WallpaperStyle,
+  WallpaperCustomOptions,
+  WallpaperTransform,
+} from "@/components/dashboard/editor/types";
 
 export interface SavedPageConfig {
   headerBio: HeaderBioSettings;
@@ -97,11 +100,11 @@ export interface PublicPageRenderData {
 }
 
 function cornerStyleFromIdx(idx: CornerIdx): CornerStyle {
-  return idx >= 3 ? 'pill' : 'rounded';
+  return idx >= 3 ? "pill" : "rounded";
 }
 
 function mapOnboardingSocials(
-  socialLinks: ProfileRecord['social_links'],
+  socialLinks: ProfileRecord["social_links"],
 ): SocialLinkItem[] {
   if (!Array.isArray(socialLinks) || socialLinks.length === 0) {
     return INITIAL_SOCIALS;
@@ -110,12 +113,14 @@ function mapOnboardingSocials(
   const byPlatform = new Map<SocialPlatform, string>();
   for (const item of socialLinks) {
     const rawPlatform = item.platform?.toLowerCase();
-    const url = item.url?.trim() ?? '';
+    const url = item.url?.trim() ?? "";
     if (!url) continue;
-    if (rawPlatform === 'instagram') byPlatform.set('instagram', url);
-    else if (rawPlatform === 'youtube') byPlatform.set('youtube', url);
-    else if (rawPlatform === 'twitter' || rawPlatform === 'x') byPlatform.set('x', url);
-    else if (rawPlatform === 'other' || rawPlatform === 'website') byPlatform.set('website', url);
+    if (rawPlatform === "instagram") byPlatform.set("instagram", url);
+    else if (rawPlatform === "youtube") byPlatform.set("youtube", url);
+    else if (rawPlatform === "twitter" || rawPlatform === "x")
+      byPlatform.set("x", url);
+    else if (rawPlatform === "other" || rawPlatform === "website")
+      byPlatform.set("website", url);
   }
 
   if (byPlatform.size === 0) {
@@ -133,7 +138,7 @@ function mapOnboardingSocials(
 }
 
 function mapOnboardingBlocks(
-  storeItems: ProfileRecord['store_items'],
+  storeItems: ProfileRecord["store_items"],
 ): EditorBlock[] {
   if (!Array.isArray(storeItems) || storeItems.length === 0) {
     return INITIAL_BLOCKS;
@@ -142,15 +147,15 @@ function mapOnboardingBlocks(
   return storeItems
     .filter((item) => Boolean(item.title?.trim()))
     .map((item, idx) => {
-      const isProduct = item.type === 'product' || item.type === 'service';
+      const isProduct = item.type === "product" || item.type === "service";
       return {
         id: item.id || `onboarding-block-${idx}`,
-        type: isProduct ? 'product_card' : 'link',
-        layout: 'classic',
+        type: isProduct ? "product_card" : "link",
+        layout: "classic",
         title: item.title!.trim(),
         subtitle:
           item.description?.trim() ||
-          (item.url ? item.url.replace(/^https?:\/\//, '') : 'Featured link'),
+          (item.url ? item.url.replace(/^https?:\/\//, "") : "Featured link"),
         url: item.url?.trim() || undefined,
         price: item.price?.trim() || undefined,
         clicks: 0,
@@ -159,10 +164,12 @@ function mapOnboardingBlocks(
     });
 }
 
-export function buildPublicPageData(profile: ProfileRecord): PublicPageRenderData {
+export function buildPublicPageData(
+  profile: ProfileRecord,
+): PublicPageRenderData {
   const username = profile.username;
   const displayName = profile.display_name?.trim() || username;
-  const bio = profile.bio?.trim() || '';
+  const bio = profile.bio?.trim() || "";
   const saved = profile.page_config;
 
   const defaultHeaderBio = createDefaultHeaderBioSettings(displayName, bio);
@@ -174,7 +181,7 @@ export function buildPublicPageData(profile: ProfileRecord): PublicPageRenderDat
     };
   }
 
-  if (saved && typeof saved === 'object') {
+  if (saved && typeof saved === "object") {
     const mergedHeaderBio: HeaderBioSettings = {
       ...defaultHeaderBio,
       ...(saved.headerBio ?? {}),
@@ -194,7 +201,10 @@ export function buildPublicPageData(profile: ProfileRecord): PublicPageRenderDat
     };
 
     const cornerIdx: CornerIdx =
-      saved.cornerIdx === 0 || saved.cornerIdx === 1 || saved.cornerIdx === 2 || saved.cornerIdx === 3
+      saved.cornerIdx === 0 ||
+      saved.cornerIdx === 1 ||
+      saved.cornerIdx === 2 ||
+      saved.cornerIdx === 3
         ? saved.cornerIdx
         : 2;
 
@@ -202,10 +212,14 @@ export function buildPublicPageData(profile: ProfileRecord): PublicPageRenderDat
       username,
       headerBio: mergedHeaderBio,
       announcement: mergedAnnouncement,
-      blocks: Array.isArray(saved.blocks) ? saved.blocks : mapOnboardingBlocks(profile.store_items),
-      socials: Array.isArray(saved.socials) ? saved.socials : mapOnboardingSocials(profile.social_links),
-      themeId: saved.selectedTheme ?? 'porcelain',
-      wallpaperStyle: saved.wallpaperStyle ?? 'fill',
+      blocks: Array.isArray(saved.blocks)
+        ? saved.blocks
+        : mapOnboardingBlocks(profile.store_items),
+      socials: Array.isArray(saved.socials)
+        ? saved.socials
+        : mapOnboardingSocials(profile.social_links),
+      themeId: saved.selectedTheme ?? "porcelain",
+      wallpaperStyle: saved.wallpaperStyle ?? "fill",
       wallpaperImageUrl: saved.wallpaperImageUrl ?? null,
       wallpaperVideoUrl: saved.wallpaperVideoUrl ?? null,
       wallpaperTransform: {
@@ -216,10 +230,10 @@ export function buildPublicPageData(profile: ProfileRecord): PublicPageRenderDat
         ...DEFAULT_WALLPAPER_OPTIONS,
         ...(saved.wallpaperOptions ?? {}),
       },
-      buttonStyle: saved.buttonStyle ?? 'filled',
+      buttonStyle: saved.buttonStyle ?? "filled",
       cornerStyle: cornerStyleFromIdx(cornerIdx),
       cornerIdx,
-      btnShadow: saved.btnShadow ?? 'none',
+      btnShadow: saved.btnShadow ?? "none",
       btnShadowColor: saved.btnShadowColor,
       customBgColor: saved.bgColor,
       customBtnColor: saved.btnColor,
@@ -240,15 +254,15 @@ export function buildPublicPageData(profile: ProfileRecord): PublicPageRenderDat
     announcement: DEFAULT_ANNOUNCEMENT_SETTINGS,
     blocks: mapOnboardingBlocks(profile.store_items),
     socials: mapOnboardingSocials(profile.social_links),
-    themeId: 'porcelain',
-    wallpaperStyle: 'fill',
+    themeId: "porcelain",
+    wallpaperStyle: "fill",
     wallpaperTransform: DEFAULT_WALLPAPER_TRANSFORM,
     wallpaperOptions: DEFAULT_WALLPAPER_OPTIONS,
-    buttonStyle: 'filled',
-    cornerStyle: 'rounded',
+    buttonStyle: "filled",
+    cornerStyle: "rounded",
     cornerIdx: 2,
-    btnShadow: 'none',
-    btnShadowColor: '#18181B',
+    btnShadow: "none",
+    btnShadowColor: "#18181B",
     qrSettings: DEFAULT_QR_SETTINGS,
     hasSavedConfig: false,
   };

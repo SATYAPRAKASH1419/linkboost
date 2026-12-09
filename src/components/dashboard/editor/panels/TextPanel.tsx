@@ -2,7 +2,7 @@
 
 import { ColorPill } from '../ui/EditorIcons';
 import { getPageFontFamily } from '@/lib/pageFonts';
-import { PAGE_FONTS } from '../types';
+import { PAGE_FONTS } from './themeConstants';
 import type { DesignState, DesignSetters } from '../types';
 import {
   FONT_METADATA,

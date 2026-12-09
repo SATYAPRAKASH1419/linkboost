@@ -1,16 +1,16 @@
-export type AppTheme = 'light' | 'dark';
+export type AppTheme = "light" | "dark";
 
-export const THEME_STORAGE_KEY = 'crowdup-theme';
+export const THEME_STORAGE_KEY = "crowdup-theme";
 
 const listeners = new Set<() => void>();
 
 export function getThemeSnapshot(): AppTheme {
-  if (typeof document === 'undefined') return 'light';
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 export function getServerThemeSnapshot(): AppTheme {
-  return 'light';
+  return "light";
 }
 
 export function subscribeTheme(listener: () => void): () => void {
@@ -21,14 +21,14 @@ export function subscribeTheme(listener: () => void): () => void {
 }
 
 export function applyAppTheme(next: AppTheme): void {
-  if (typeof document === 'undefined') return;
+  if (typeof document === "undefined") return;
   const root = document.documentElement;
-  if (next === 'dark') {
-    root.classList.add('dark');
-    root.setAttribute('data-theme', 'dark');
+  if (next === "dark") {
+    root.classList.add("dark");
+    root.setAttribute("data-theme", "dark");
   } else {
-    root.classList.remove('dark');
-    root.setAttribute('data-theme', 'light');
+    root.classList.remove("dark");
+    root.setAttribute("data-theme", "light");
   }
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, next);
@@ -39,7 +39,7 @@ export function applyAppTheme(next: AppTheme): void {
 }
 
 export function toggleAppTheme(): AppTheme {
-  const next: AppTheme = getThemeSnapshot() === 'dark' ? 'light' : 'dark';
+  const next: AppTheme = getThemeSnapshot() === "dark" ? "light" : "dark";
   applyAppTheme(next);
   return next;
 }

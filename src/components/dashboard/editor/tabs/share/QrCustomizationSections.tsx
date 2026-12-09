@@ -3,12 +3,14 @@
 import {
   DEFAULT_QR_SETTINGS,
   QR_STYLE_PRESETS,
-  type QrBadgeStyle,
-  type QrCodeSettings,
-  type QrEyeStyle,
-  type QrModuleStyle,
-  type QrShineEffect,
-  type QrShineTint,
+} from '../../qr/qrConstants';
+import type {
+  QrBadgeStyle,
+  QrCodeSettings,
+  QrEyeStyle,
+  QrModuleStyle,
+  QrShineEffect,
+  QrShineTint,
 } from '../../types';
 import { QrCodeSvg } from '../../qr/QrCodeSvg';
 import { ColorRow, OptionGroup, ToggleRow } from './QrControlsPrimitives';

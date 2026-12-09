@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  DEFAULT_WALLPAPER_TRANSFORM,
-  type WallpaperTransform,
-} from '../types';
+import { DEFAULT_WALLPAPER_TRANSFORM } from '../panels/themeConstants';
+import type { WallpaperTransform } from '../types';
 
 interface WallpaperMediaModalProps {
   mediaType: 'image' | 'video';

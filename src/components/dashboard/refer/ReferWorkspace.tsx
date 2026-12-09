@@ -19,7 +19,8 @@ import {
   Users,
 } from "lucide-react";
 import { QrCodeSvg } from "@/components/dashboard/editor/qr/QrCodeSvg";
-import { DEFAULT_QR_SETTINGS } from "@/components/dashboard/editor/types";
+import { DEFAULT_QR_SETTINGS } from "@/components/dashboard/editor/qr/qrConstants";
+import { ASSETS } from "@/lib/constants/assetConstants";
 import {
   REFER_COPY,
   REFERRAL_STEPS,
@@ -73,53 +74,31 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/12 text-rose-600 dark:text-rose-400">
-            <Gift className="w-5 h-5" />
-          </span>
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-xl font-semibold tracking-tight text-text-primary">
-                {REFER_COPY.title}
-              </h1>
-              <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-                {REFER_COPY.badge}
-              </span>
-            </div>
-            <p className="mt-0.5 text-xs text-text-muted">
-              {REFER_COPY.subtitle}
-            </p>
-          </div>
-        </div>
-
+      {/* Hero Banner */}
+      <section className="relative rounded-2xl border border-border-subtle overflow-hidden px-6 pb-6 pt-28 sm:pt-36 min-h-[290px] sm:min-h-[320px] flex items-end justify-center text-center">
         {IS_DEV && (
           <button
             type="button"
             onClick={() => setSampleMode((prev) => !prev)}
             aria-pressed={sampleMode}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`absolute top-3 right-3 z-20 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium backdrop-blur-sm transition-colors cursor-pointer ${
               sampleMode
-                ? "border-brand/40 bg-brand-muted text-brand"
-                : "border-border-subtle bg-surface-card text-text-secondary hover:border-border-default hover:text-text-primary"
+                ? "border-brand/50 bg-[#141213]/80 text-brand"
+                : "border-white/15 bg-[#141213]/70 text-stone-200 hover:border-white/30 hover:text-white"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                sampleMode ? "bg-brand" : "bg-text-subtle"
+                sampleMode ? "bg-brand" : "bg-stone-400"
               }`}
             />
             {sampleMode ? "Viewing sample data" : "Preview sample data"}
           </button>
         )}
-      </div>
 
-      {/* Hero Banner */}
-      <section className="relative rounded-2xl border border-border-subtle overflow-hidden px-6 pb-6 pt-28 sm:pt-36 min-h-[290px] sm:min-h-[320px] flex items-end justify-center text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/Creators%20Sharing%20a%20Glowing%20Gift.png"
+          src={ASSETS.images.community.creatorsSharingGift}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-top"
@@ -134,9 +113,9 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
             <Gift className="w-3.5 h-3.5 text-rose-400" />
             <span>{REFER_COPY.badge}</span>
           </span>
-          <h2 className="mt-2.5 font-display text-xl sm:text-2xl font-bold tracking-tight leading-tight text-white drop-shadow-xs">
+          <h1 className="mt-2.5 font-display text-xl sm:text-2xl font-bold tracking-tight leading-tight text-white drop-shadow-xs">
             Invite creators. Earn rewards when they publish.
-          </h2>
+          </h1>
           <p className="mt-1.5 text-xs sm:text-sm text-stone-200/95 leading-relaxed">
             Share your personal invite link with fellow creators. Once a friend
             publishes their CrowdUp page, you both unlock rewards.

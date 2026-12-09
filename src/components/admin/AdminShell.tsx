@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { AdminActor } from '@/lib/admin/auth';
+import { ASSETS } from '@/lib/constants/assetConstants';
 
 const ADMIN_NAV = [
   { id: 'overview', label: 'Overview', href: '/admin' },
@@ -27,7 +28,7 @@ export function AdminShell({
       <div className="h-14 px-4 flex items-center justify-between border-b border-border-subtle">
         <Link href="/admin" className="flex items-center gap-2.5">
           <img
-            src="/brand/app-icon-gradient.svg"
+            src={ASSETS.brand.appIconGradient}
             alt=""
             className="h-7 w-7 shrink-0 rounded-lg"
           />

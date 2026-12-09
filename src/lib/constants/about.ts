@@ -2,6 +2,8 @@
  * About page copy
  */
 
+import { ASSETS } from './assetConstants'
+
 export const ABOUT_COPY = {
   meta: {
     title: 'About us · CrowdUp',
@@ -13,9 +15,9 @@ export const ABOUT_COPY = {
     lead: 'Every day, millions of people say “link in bio”. We think that one link should work as hard as the person behind it.',
   },
   gallery: [
-    { src: '/landing/creator-nutrition.jpg', alt: 'A nutrition creator holding a fresh salad bowl', label: 'Creators' },
-    { src: '/landing/creator-finance.jpg', alt: 'A founder recording at his desk with a laptop and microphone', label: 'Innovators' },
-    { src: '/landing/creator-baker.jpg', alt: 'A home baker presenting a cake and fresh pastries', label: 'Sellers' },
+    { src: ASSETS.images.landing.creatorNutrition, alt: 'A nutrition creator holding a fresh salad bowl', label: 'Creators' },
+    { src: ASSETS.images.landing.creatorFinance, alt: 'A founder recording at his desk with a laptop and microphone', label: 'Innovators' },
+    { src: ASSETS.images.landing.creatorBaker, alt: 'A home baker presenting a cake and fresh pastries', label: 'Sellers' },
   ],
   story: {
     eyebrow: 'Why we exist',

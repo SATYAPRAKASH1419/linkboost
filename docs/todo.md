@@ -10,3 +10,8 @@ but as per the image it should be provided with small images and it will use it
 - in celebration modal no confetti right now
 - sell the template
 
+
+
+# NEW BUG
+- Proxy.ts : this file checks or refreshes the session, but it does not itself block unauthenticated users or redirect them. That access-control logic would need to be added elsewhere or in this proxy.
+

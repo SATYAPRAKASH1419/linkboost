@@ -2,16 +2,20 @@
 
 import { useEffect, useState } from 'react';
 import { EditorPhonePreview } from '@/components/dashboard/editor/EditorPhonePreview';
+import { DEFAULT_ANNOUNCEMENT_SETTINGS } from '@/components/dashboard/editor/tabs/announcement/announcementConstants';
 import {
   DEFAULT_ADDITIONAL_DETAILS,
-  DEFAULT_ANNOUNCEMENT_SETTINGS,
   DEFAULT_AVATAR_TRANSFORM,
-  DEFAULT_QR_SETTINGS,
+} from '@/components/dashboard/editor/tabs/header-bio/headerBioConstants';
+import { DEFAULT_QR_SETTINGS } from '@/components/dashboard/editor/qr/qrConstants';
+import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-  type AnnouncementSettings,
-  type HeaderBioSettings,
-  type QrCodeSettings,
+} from '@/components/dashboard/editor/panels/themeConstants';
+import type {
+  AnnouncementSettings,
+  HeaderBioSettings,
+  QrCodeSettings,
 } from '@/components/dashboard/editor/types';
 import type { PublicPageRenderData, SavedPageConfig } from '@/lib/publicPageConfig';
 

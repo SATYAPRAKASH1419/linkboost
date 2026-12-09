@@ -1,8 +1,6 @@
 import type { PageThemeId } from '../EditorPhonePreview';
-import {
-  DEFAULT_WALLPAPER_OPTIONS,
-  type WallpaperCustomOptions,
-} from '../types';
+import { DEFAULT_WALLPAPER_OPTIONS } from '../panels/themeConstants';
+import type { WallpaperCustomOptions } from '../types';
 
 export interface ThemePalette {
   bgTop: string;

@@ -1,4 +1,33 @@
-import type { FrameShape, HeaderLayout, ProfileBadgeLabel } from '../../types';
+import type {
+  AdditionalProfileDetails,
+  AvatarTransform,
+  FrameShape,
+  HeaderLayout,
+  ProfileBadgeLabel,
+} from '../../types';
+
+export const DEFAULT_ADDITIONAL_DETAILS: AdditionalProfileDetails = {
+  category: '',
+  showCategory: false,
+  designation: '',
+  showDesignation: false,
+  company: '',
+  showCompany: false,
+  location: '',
+  showLocation: false,
+  website: '',
+  showWebsite: false,
+  pronouns: '',
+  showPronouns: false,
+  badgeEnabled: false,
+  badgeLabel: 'Creator',
+};
+
+export const DEFAULT_AVATAR_TRANSFORM: AvatarTransform = {
+  zoom: 1,
+  offsetX: 0,
+  offsetY: 0,
+};
 
 export const STANDARD_LAYOUTS: {
   id: HeaderLayout;

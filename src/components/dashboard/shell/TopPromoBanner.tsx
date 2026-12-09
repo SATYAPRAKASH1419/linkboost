@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ASSETS } from '@/lib/constants/assetConstants';
 
 interface PromoAd {
   id: string;
@@ -60,7 +61,7 @@ export function TopPromoBanner() {
   return (
     <div className="relative z-30 shrink-0 flex h-14 sm:h-10 items-center justify-between gap-2 sm:gap-3 bg-gradient-deep-berry px-3 sm:px-4 text-white border-b border-white/10 overflow-hidden">
       <div className="hidden sm:flex items-center gap-2 shrink-0">
-        <img src="/brand/symbol-white.svg" alt="CrowdUp" className="h-5 w-5" />
+        <img src={ASSETS.brand.symbolWhite} alt="CrowdUp" className="h-5 w-5" />
       </div>
 
       <div

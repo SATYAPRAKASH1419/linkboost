@@ -6,6 +6,7 @@ import type {
   WallpaperPatternType,
   WallpaperStyle,
 } from '../types';
+import { ASSETS } from '@/lib/constants/assetConstants';
 
 function hexToRgb(hex: string): [number, number, number] | null {
   const clean = hex.replace('#', '').trim();
@@ -312,7 +313,7 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     accent: '#B45309',
     btnShadowColor: '#141413',
     wallpaperStyle: 'image',
-    wallpaperImageUrl: '/images/studio/wallpaper_ceramic_sun_1796404422755.jpg',
+    wallpaperImageUrl: ASSETS.images.studio.wallpaperCeramicSun,
     buttonStyle: 'soft',
     cornerIdx: 0,
     btnShadow: 'hard',
@@ -397,7 +398,7 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
     accent: '#1D3557',
     btnShadowColor: '#172536',
     wallpaperStyle: 'image',
-    wallpaperImageUrl: '/images/studio/wallpaper_botanical_ink_1796404423841.jpg',
+    wallpaperImageUrl: ASSETS.images.studio.wallpaperBotanicalInk,
     buttonStyle: 'filled',
     cornerIdx: 2,
     btnShadow: 'hard',
@@ -407,8 +408,8 @@ export const CURATED_THEME_PRESETS: CuratedThemePreset[] = [
 ];
 
 export const EDITORIAL_WALLPAPER_PLATES = [
-  { label: 'Travertine Sun', src: '/images/studio/wallpaper_ceramic_sun_1796404422755.jpg' },
-  { label: 'Botanical Ink', src: '/images/studio/wallpaper_botanical_ink_1796404423841.jpg' },
+  { label: 'Travertine Sun', src: ASSETS.images.studio.wallpaperCeramicSun },
+  { label: 'Botanical Ink', src: ASSETS.images.studio.wallpaperBotanicalInk },
 ];
 
 export const BIO_TONE_STARTERS = [
