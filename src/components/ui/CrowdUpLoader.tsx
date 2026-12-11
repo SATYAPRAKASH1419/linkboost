@@ -1,5 +1,5 @@
 import type { ImgHTMLAttributes, ReactNode } from "react";
-import { ASSETS } from "@/lib/constants/assetConstants";
+import { ASSETS } from "@/constants/assets";
 
 interface CrowdUpLoaderProps {
   /** Width and height in pixels (defaults to 48). */

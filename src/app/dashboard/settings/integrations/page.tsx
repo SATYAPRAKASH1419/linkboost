@@ -1,5 +1,5 @@
-import { PixelsSection } from "@/components/dashboard/settings/tracking/PixelsSection";
-import { SourceAttributionSection } from "@/components/dashboard/settings/tracking/SourceAttributionSection";
+import { PixelsSection } from "@/features/settings/components/PixelsSection";
+import { SourceAttributionSection } from "@/features/settings/components/SourceAttributionSection";
 
 export default function IntegrationsSettingsPage() {
   return (

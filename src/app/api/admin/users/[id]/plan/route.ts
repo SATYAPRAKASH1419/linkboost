@@ -1,10 +1,9 @@
-import { z } from "zod";
-import { logAdminAction, requireAdminApi } from "@/lib/admin/auth";
-import { apiError, apiOk, parseJsonBody } from "@/lib/api/http";
-
-const planSchema = z.object({
-  plan: z.enum(["free", "creator", "pro"]),
-});
+import {
+  logAdminAction,
+  requireAdminApi,
+} from "@/server/services/adminService";
+import { planSchema } from "@/server/validators/admin";
+import { apiError, apiOk, parseJsonBody } from "@/lib/http";
 
 export async function PATCH(
   request: Request,

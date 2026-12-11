@@ -3,8 +3,8 @@ import { CrowdUpLoadingScreen } from "@/components/ui/CrowdUpLoader";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { getAdminSession } from "@/lib/admin/auth";
-import { AdminShell } from "@/components/admin/AdminShell";
+import { getAdminSession } from "@/server/services/adminService";
+import { AdminShell } from "@/features/admin/components/AdminShell";
 
 async function AdminLayoutContent({ children }: { children: React.ReactNode }) {
   await connection();
@@ -19,7 +19,7 @@ async function AdminLayoutContent({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center bg-surface-panel p-4">
         <div className="max-w-md w-full rounded-2xl bg-surface-card border border-border-subtle p-6 space-y-4 shadow-sm">
           <div className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-sushi-error-bg text-sushi-error">
-            403 · Forbidden
+            403 Â· Forbidden
           </div>
           <h1 className="text-xl font-semibold text-text-primary">
             Admin access required
@@ -69,7 +69,7 @@ export default function AdminLayout({
       fallback={
         <CrowdUpLoadingScreen
           size={64}
-          caption="Loading admin console…"
+          caption="Loading admin consoleâ€¦"
           className="min-h-screen bg-surface-panel"
         />
       }

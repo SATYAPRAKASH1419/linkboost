@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdminApi } from "@/lib/admin/auth";
+import { requireAdminApi } from "@/server/services/adminService";
 
 export async function GET(request: Request) {
   const auth = await requireAdminApi();

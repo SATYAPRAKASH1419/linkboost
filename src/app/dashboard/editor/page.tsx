@@ -2,9 +2,9 @@ import { Suspense } from "react";
 import {
   extractPageConfig,
   getDashboardProfile,
-} from "@/lib/dashboard/getDashboardProfile";
-import { EditorWorkspace } from "@/components/dashboard/editor/EditorWorkspace";
-import { EditorWorkspaceSkeleton } from "@/components/dashboard/shell/DashboardSkeletons";
+} from "@/server/services/profileService";
+import { EditorWorkspace } from "@/features/editor/components/EditorWorkspace";
+import { EditorWorkspaceSkeleton } from "@/components/common/DashboardSkeletons";
 
 async function EditorContent() {
   const { user, profile } = await getDashboardProfile();

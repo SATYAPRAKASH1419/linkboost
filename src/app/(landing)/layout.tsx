@@ -1,6 +1,8 @@
-import { AnnouncementBar } from "@/components/landing/AnnouncementBar";
-import { SiteFooter } from "@/components/landing/SiteFooter";
-import { SiteHeader } from "@/components/landing/SiteHeader";
+import {
+  AnnouncementBar,
+  SiteHeader,
+} from "@/features/landing/components/SiteHeader";
+import { SiteFooter } from "@/features/landing/components/SiteFooter";
 
 export default function LandingLayout({
   children,

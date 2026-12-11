@@ -1,7 +1,7 @@
-import { SettingsSection } from "@/components/dashboard/settings/shared/SettingsSection";
-import { FileManagerTable } from "@/components/dashboard/settings/files/FileManagerTable";
-import { FileUploadZone } from "@/components/dashboard/settings/files/FileUploadZone";
-import { StorageUsageBar } from "@/components/dashboard/settings/files/StorageUsageBar";
+import { SettingsSection } from "@/features/settings/components/SettingsPrimitives";
+import { FileManagerTable } from "@/features/settings/components/FileManagerTable";
+import { FileUploadZone } from "@/features/settings/components/FileUploadZone";
+import { StorageUsageBar } from "@/features/settings/components/StorageUsageBar";
 
 export default function FileManagerSettingsPage() {
   return (
@@ -12,7 +12,7 @@ export default function FileManagerSettingsPage() {
         action={
           <label className="cursor-pointer rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover">
             Upload PDF
-            {/* Hidden input — real upload handled by FileUploadZone */}
+            {/* Hidden input Ã¢â‚¬â€ real upload handled by FileUploadZone */}
           </label>
         }
       >

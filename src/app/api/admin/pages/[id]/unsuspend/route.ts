@@ -1,5 +1,8 @@
-import { logAdminAction, requireAdminApi } from "@/lib/admin/auth";
-import { apiError, apiOk } from "@/lib/api/http";
+import {
+  logAdminAction,
+  requireAdminApi,
+} from "@/server/services/adminService";
+import { apiError, apiOk } from "@/lib/http";
 
 export async function POST(
   _request: Request,

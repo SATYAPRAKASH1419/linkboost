@@ -3,9 +3,9 @@ import { connection } from "next/server";
 import {
   extractPageConfig,
   getDashboardProfile,
-} from "@/lib/dashboard/getDashboardProfile";
-import { DashboardHome } from "@/components/dashboard/home/DashboardHome";
-import { DashboardHomeSkeleton } from "@/components/dashboard/shell/DashboardSkeletons";
+} from "@/server/services/profileService";
+import { DashboardHome } from "@/features/dashboard/components/DashboardHome";
+import { DashboardHomeSkeleton } from "@/components/common/DashboardSkeletons";
 import { buildPublicPageData } from "@/lib/publicPageConfig";
 
 async function DashboardHomeContent() {

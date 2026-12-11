@@ -1,4 +1,4 @@
-import { AdminOverviewClient } from "@/components/admin/AdminOverviewClient";
+import { AdminOverviewClient } from "@/features/admin/components/AdminOverviewClient";
 
 export default function AdminOverviewPage() {
   return (

@@ -1,14 +1,9 @@
-import { z } from "zod";
-import { logAdminAction, requireAdminApi } from "@/lib/admin/auth";
-import { apiError, apiOk, parseJsonBody } from "@/lib/api/http";
-
-const suspendSchema = z.object({
-  reason: z
-    .string()
-    .trim()
-    .min(3, "Reason must be at least 3 characters")
-    .max(500),
-});
+import {
+  logAdminAction,
+  requireAdminApi,
+} from "@/server/services/adminService";
+import { suspendSchema } from "@/server/validators/admin";
+import { apiError, apiOk, parseJsonBody } from "@/lib/http";
 
 export async function POST(
   request: Request,

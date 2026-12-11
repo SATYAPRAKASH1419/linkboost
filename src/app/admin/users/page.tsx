@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
-import { AdminUsersClient } from "@/components/admin/AdminUsersClient";
+import { AdminUsersClient } from "@/features/admin/components/AdminUsersClient";
 
 async function UsersContent({
   searchParams,

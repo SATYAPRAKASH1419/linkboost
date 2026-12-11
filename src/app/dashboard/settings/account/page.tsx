@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
 import { connection } from "next/server";
-import { getDashboardProfile } from "@/lib/dashboard/getDashboardProfile";
-import { ProfileIdentityForm } from "@/components/dashboard/settings/account/ProfileIdentityForm";
-import { LoginSecuritySection } from "@/components/dashboard/settings/account/LoginSecuritySection";
-import { NotificationsSection } from "@/components/dashboard/settings/account/NotificationsSection";
-import { DangerZoneSection } from "@/components/dashboard/settings/account/DangerZoneSection";
+import { getDashboardProfile } from "@/server/services/profileService";
+import { ProfileIdentityForm } from "@/features/settings/components/ProfileIdentityForm";
+import { LoginSecuritySection } from "@/features/settings/components/LoginSecuritySection";
+import { NotificationsSection } from "@/features/settings/components/NotificationsSection";
+import { DangerZoneSection } from "@/features/settings/components/DangerZoneSection";
 
 async function AccountSettingsContent() {
   await connection();

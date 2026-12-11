@@ -921,7 +921,8 @@ dialog::backdrop {
   box-shadow: 0 4px 0 rgba(92, 15, 27, 0.35);
   white-space: nowrap;
   pointer-events: none;
-  animation: cu404-fall var(--d) var(--w) cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
+  animation: cu404-fall var(--d) var(--w) cubic-bezier(0.3, 0.1, 0.6, 1)
+    forwards;
 }
 
 @keyframes cu404-fall {

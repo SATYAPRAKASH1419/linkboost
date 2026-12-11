@@ -1,24 +1,17 @@
 import type { Metadata } from "next";
-import { AboutFacts } from "@/components/about/AboutFacts";
-import { AboutGallery } from "@/components/about/AboutGallery";
-import { AboutRoadmap } from "@/components/about/AboutRoadmap";
-import { AboutStory } from "@/components/about/AboutStory";
-import { AboutValues } from "@/components/about/AboutValues";
-import { FinalCta } from "@/components/landing/FinalCta";
-import { PageHero } from "@/components/landing/ui/PageHero";
-import { ABOUT_COPY } from "@/lib/constants/about";
+import { STRINGS } from "@/constants/strings";
+import { AboutView } from "@/features/landing/components/AboutView";
+import { FinalCta } from "@/features/landing/components/FinalCta";
 
-export const metadata: Metadata = ABOUT_COPY.meta;
+export const metadata: Metadata = {
+  title: STRINGS.meta.aboutTitle,
+  description: STRINGS.meta.aboutDescription,
+};
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero {...ABOUT_COPY.hero} />
-      <AboutGallery />
-      <AboutStory />
-      <AboutFacts />
-      <AboutValues />
-      <AboutRoadmap />
+      <AboutView />
       <FinalCta />
     </>
   );

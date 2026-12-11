@@ -1,18 +1,18 @@
 import {
   INITIAL_BLOCKS,
   INITIAL_SOCIALS,
-} from "@/components/dashboard/editor/constants";
-import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "@/components/dashboard/editor/tabs/announcement/announcementConstants";
+} from "@/features/editor/data/constants";
+import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "@/features/editor/data/announcementConstants";
 import {
   DEFAULT_ADDITIONAL_DETAILS,
   DEFAULT_AVATAR_TRANSFORM,
-} from "@/components/dashboard/editor/tabs/header-bio/headerBioConstants";
-import { createDefaultHeaderBioSettings } from "@/components/dashboard/editor/tabs/header-bio/headerBioLogic";
-import { DEFAULT_QR_SETTINGS } from "@/components/dashboard/editor/qr/qrConstants";
+} from "@/features/editor/data/headerBioConstants";
+import { createDefaultHeaderBioSettings } from "@/features/editor/data/headerBioLogic";
+import { DEFAULT_QR_SETTINGS } from "@/features/editor/data/qrConstants";
 import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
-} from "@/components/dashboard/editor/panels/themeConstants";
+} from "@/features/editor/data/themeConstants";
 import type {
   AnnouncementSettings,
   ButtonStyle,
@@ -28,7 +28,7 @@ import type {
   WallpaperStyle,
   WallpaperCustomOptions,
   WallpaperTransform,
-} from "@/components/dashboard/editor/types";
+} from "@/features/editor/types";
 
 export interface SavedPageConfig {
   headerBio: HeaderBioSettings;

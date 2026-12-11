@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
 import { connection } from "next/server";
-import { getDashboardProfile } from "@/lib/dashboard/getDashboardProfile";
-import { ReferWorkspace } from "@/components/dashboard/refer/ReferWorkspace";
+import { getDashboardProfile } from "@/server/services/profileService";
+import { ReferWorkspace } from "@/features/dashboard/components/ReferWorkspace";
 
 async function ReferContent() {
   await connection();

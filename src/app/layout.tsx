@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { ASSETS } from "@/lib/constants/assetConstants";
+import { ASSETS } from "@/constants/assets";
+import { STRINGS } from "@/constants/strings";
 import {
   DM_Sans,
   Inter,
@@ -14,7 +15,7 @@ import {
   Space_Mono,
 } from "next/font/google";
 import "./globals.css";
-import { RouteThemeSync } from "@/components/theme/RouteThemeSync";
+import { RouteThemeSync } from "@/components/common/RouteThemeSync";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -49,9 +50,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CrowdUp — Share once. Grow everywhere.",
-  description:
-    "One link that showcases your products, captures leads and accepts UPI, with per-post analytics across every platform.",
+  title: STRINGS.meta.siteTitle,
+  description: STRINGS.meta.siteDescription,
   manifest: ASSETS.metadata.manifest,
   icons: {
     icon: [
@@ -68,15 +68,14 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "CrowdUp — Share once. Grow everywhere.",
-    description:
-      "One link that showcases your products, captures leads and accepts UPI, with per-post analytics across every platform.",
+    title: STRINGS.meta.siteTitle,
+    description: STRINGS.meta.siteDescription,
     images: [
       {
         url: ASSETS.images.social.openGraph,
         width: 1200,
         height: 630,
-        alt: "CrowdUp",
+        alt: STRINGS.meta.ogAlt,
       },
     ],
   },

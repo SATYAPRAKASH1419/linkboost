@@ -3,15 +3,15 @@ import { connection } from "next/server";
 import {
   extractPageConfig,
   getDashboardProfile,
-} from "@/lib/dashboard/getDashboardProfile";
+} from "@/server/services/profileService";
 import { buildPublicPageData } from "@/lib/publicPageConfig";
-import { LeadsWorkspace } from "@/components/dashboard/leads/LeadsWorkspace";
+import { LeadsWorkspace } from "@/features/leads/components/LeadsWorkspace";
 import {
   formatResponseKindLabel,
   getResponseBlockMeta,
   isResponseBlockKind,
-} from "@/lib/constants/leads";
-import type { CaptureBlockMetric } from "@/components/dashboard/leads/types";
+} from "@/features/leads/constants";
+import type { CaptureBlockMetric } from "@/features/leads/types";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
 
 function LeadsSkeleton() {

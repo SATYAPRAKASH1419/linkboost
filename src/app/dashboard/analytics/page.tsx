@@ -3,10 +3,10 @@ import { connection } from "next/server";
 import {
   extractPageConfig,
   getDashboardProfile,
-} from "@/lib/dashboard/getDashboardProfile";
+} from "@/server/services/profileService";
 import { buildPublicPageData } from "@/lib/publicPageConfig";
-import { AnalyticsWorkspace } from "@/components/dashboard/analytics/AnalyticsWorkspace";
-import type { ActiveBlockSummary } from "@/components/dashboard/analytics/types";
+import { AnalyticsWorkspace } from "@/features/analytics/components/AnalyticsWorkspace";
+import type { ActiveBlockSummary } from "@/features/analytics/types";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
 
 function AnalyticsSkeleton() {

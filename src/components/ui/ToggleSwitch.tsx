@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils/format";
+import { cn } from "@/lib/format";
 
 interface ToggleSwitchProps {
   checked: boolean;

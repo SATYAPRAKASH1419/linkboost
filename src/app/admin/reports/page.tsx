@@ -1,4 +1,4 @@
-import { AdminReportsClient } from "@/components/admin/AdminReportsClient";
+import { AdminReportsClient } from "@/features/admin/components/AdminReportsClient";
 
 export default function AdminReportsPage() {
   return (

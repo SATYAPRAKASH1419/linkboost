@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { getDashboardProfile } from "@/lib/dashboard/getDashboardProfile";
-import { DashboardShell } from "@/components/dashboard/shell/DashboardShell";
-import { DashboardShellSkeleton } from "@/components/dashboard/shell/DashboardSkeletons";
-import type { DashboardUser } from "@/lib/constants/dashboard";
+import { getDashboardProfile } from "@/server/services/profileService";
+import { DashboardShell } from "@/components/common/DashboardShell";
+import { DashboardShellSkeleton } from "@/components/common/DashboardSkeletons";
+import type { DashboardUser } from "@/types/dashboard";
 
 async function DashboardLayoutContent({
   children,

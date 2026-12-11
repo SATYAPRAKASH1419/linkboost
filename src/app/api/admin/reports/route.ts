@@ -1,13 +1,9 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
-import { logAdminAction, requireAdminApi } from "@/lib/admin/auth";
-
-const updateReportSchema = z.object({
-  id: z.string().uuid(),
-  status: z.enum(["open", "resolved", "dismissed"]),
-  suspendTarget: z.boolean().optional().default(false),
-  suspendReason: z.string().trim().max(500).optional(),
-});
+import {
+  logAdminAction,
+  requireAdminApi,
+} from "@/server/services/adminService";
+import { updateReportSchema } from "@/server/validators/admin";
 
 export async function GET(request: Request) {
   const auth = await requireAdminApi();
