@@ -255,11 +255,11 @@ export function SignupForm() {
 
   return (
     <AuthPageShell
-      title={STRINGS.auth.signup.title}
-      subtitle={STRINGS.auth.signup.subtitle}
-      switchPrompt={STRINGS.auth.signup.switchPrompt}
-      switchCta={STRINGS.auth.signup.switchCta}
-      switchHref={STRINGS.auth.signup.switchHref}
+      title={STRINGS.authSignup.title}
+      subtitle={STRINGS.authSignup.subtitle}
+      switchPrompt={STRINGS.authSignup.switchPrompt}
+      switchCta={STRINGS.authSignup.switchCta}
+      switchHref={STRINGS.authSignup.switchHref}
       loading={loading}
       isShaking={isShaking}
       serverError={serverError}
@@ -351,10 +351,10 @@ export function SignupForm() {
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>{STRINGS.auth.signup.loadingCta}</span>
+              <span>{STRINGS.authSignup.loadingCta}</span>
             </>
           ) : (
-            <span>{STRINGS.auth.signup.submitCta}</span>
+            <span>{STRINGS.authSignup.submitCta}</span>
           )}
         </button>
       </form>

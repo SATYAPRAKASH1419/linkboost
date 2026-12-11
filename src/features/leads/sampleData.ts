@@ -2,7 +2,7 @@ import {
   RESPONSE_BLOCK_REGISTRY,
   formatResponseKindLabel,
   isResponseBlockKind,
-} from "@/features/leads/constants";
+} from "@/constants/config";
 import type { CaptureBlockMetric, LeadRecord } from "./types";
 
 export {

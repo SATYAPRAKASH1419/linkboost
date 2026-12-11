@@ -9,7 +9,7 @@ import { SectionHeading } from "./LandingPrimitives";
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export function Faq() {
-  const { eyebrow, title, contact, items } = STRINGS.landing.faq;
+  const { eyebrow, title, contact, items } = STRINGS.landingFaq;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 

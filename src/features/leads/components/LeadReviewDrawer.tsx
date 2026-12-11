@@ -6,7 +6,7 @@ import {
   LEAD_STATUS_META,
   formatResponseKindLabel,
   type LeadReviewStatus,
-} from "@/features/leads/constants";
+} from "@/constants/config";
 import type { LeadRecord } from "@/features/leads/types";
 
 interface LeadReviewDrawerProps {

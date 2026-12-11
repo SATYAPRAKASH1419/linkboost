@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { ArrowLeft, Check, CreditCard, Lock, Smartphone } from "lucide-react";
 import {
-  BILLING_COPY,
   BILLING_PLANS,
   getBillingPlan,
   type BillingCycle,
   type BillingPlanId,
   type PaymentMethodId,
-} from "@/features/settings/constants";
+} from "@/constants/config";
+import { STRINGS } from "@/constants/strings";
 import { formatINR as formatInr } from "@/lib/format";
 
 interface BillingWorkspaceProps {
@@ -68,10 +68,10 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-text-primary">
-              {BILLING_COPY.selectPlan.title}
+              {STRINGS.billingSelectPlanTitle}
             </h2>
             <p className="mt-1 text-xs text-text-muted">
-              {BILLING_COPY.selectPlan.subtitle}
+              {STRINGS.billingSelectPlanSubtitle}
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
             >
               <span>Annual</span>
               <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                {BILLING_COPY.selectPlan.annualSaveBadge}
+                {STRINGS.billingAnnualSaveBadge}
               </span>
             </button>
           </div>
@@ -123,7 +123,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
               >
                 {plan.recommended && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-rose-600 px-3 py-0.5 text-[11px] font-semibold text-white whitespace-nowrap shadow-xs">
-                    {BILLING_COPY.selectPlan.recommendedBadge}
+                    {STRINGS.recommendedText}
                   </span>
                 )}
 
@@ -204,7 +204,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
         className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
-        <span>{BILLING_COPY.checkout.backToPlans}</span>
+        <span>{STRINGS.billingBackToPlans}</span>
       </button>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px] items-start">
@@ -212,11 +212,11 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
         <div className="space-y-4">
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight text-text-primary">
-              {BILLING_COPY.checkout.trialHeadingPrefix} {selectedPlan.name}{" "}
-              {BILLING_COPY.checkout.trialHeadingSuffix}
+              {STRINGS.billingTrialHeadingPrefix} {selectedPlan.name}{" "}
+              {STRINGS.billingTrialHeadingSuffix}
             </h2>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-              {BILLING_COPY.checkout.trialBullets.map((item) => (
+              {STRINGS.billingTrialBullets.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-1.5 text-[11px] text-text-muted"
@@ -231,7 +231,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
           {/* Billing Cycle Cards */}
           <div className="space-y-2">
             <h3 className="text-xs font-semibold text-text-primary">
-              {BILLING_COPY.checkout.billingCycleHeading}
+              {STRINGS.billingCycleHeading}
             </h3>
             <div className="grid sm:grid-cols-2 gap-3">
               <button
@@ -267,7 +267,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
                 }`}
               >
                 <span className="absolute top-3 right-3 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white">
-                  {BILLING_COPY.selectPlan.annualSaveBadge}
+                  {STRINGS.billingAnnualSaveBadge}
                 </span>
                 <div className="flex items-baseline gap-1">
                   <span className="font-display text-xl font-bold text-text-primary tabular-nums">
@@ -289,7 +289,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
           {/* Payment Method */}
           <div className="space-y-2">
             <h3 className="text-xs font-semibold text-text-primary">
-              {BILLING_COPY.checkout.paymentHeading}
+              {STRINGS.billingPaymentHeading}
             </h3>
             <div className="rounded-2xl border border-border-subtle bg-surface-card p-4 space-y-3">
               <div className="inline-flex rounded-xl border border-border-subtle bg-surface-panel p-1 text-xs">
@@ -375,7 +375,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
         {/* Right: Sticky Summary Card */}
         <aside className="rounded-2xl border border-border-subtle bg-surface-card p-4 sm:p-5 space-y-3 lg:sticky lg:top-6">
           <h3 className="font-display text-base font-bold text-text-primary">
-            {BILLING_COPY.checkout.summaryHeading}
+            {STRINGS.billingSummaryHeading}
           </h3>
 
           <div className="flex items-start justify-between gap-3 text-xs">
@@ -403,7 +403,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
               onClick={() => setShowCoupon(true)}
               className="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
             >
-              {BILLING_COPY.checkout.couponToggle}
+              {STRINGS.billingCouponToggle}
             </button>
           ) : (
             <form onSubmit={handleApplyCoupon} className="flex gap-2">
@@ -411,14 +411,14 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
                 type="text"
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value)}
-                placeholder={BILLING_COPY.checkout.couponPlaceholder}
+                placeholder={STRINGS.billingCouponPlaceholder}
                 className="h-8 flex-1 rounded-lg border border-border-default bg-surface-panel px-2.5 font-mono text-xs text-text-primary placeholder:text-text-subtle focus:border-rose-600 focus:outline-none"
               />
               <button
                 type="submit"
                 className="h-8 rounded-lg border border-border-default bg-surface-panel px-3 text-xs font-medium text-text-primary hover:bg-surface-subtle cursor-pointer"
               >
-                {BILLING_COPY.checkout.couponApply}
+                {STRINGS.applyText}
               </button>
             </form>
           )}
@@ -438,13 +438,13 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
               </span>
             </div>
             <div className="flex items-center justify-between font-semibold text-text-primary text-sm">
-              <span>{BILLING_COPY.checkout.dueTodayLabel}</span>
+              <span>{STRINGS.billingDueTodayLabel}</span>
               <span className="font-mono tabular-nums">Ã¢â€šÂ¹0.00</span>
             </div>
           </div>
 
           <p className="text-[11px] text-text-muted leading-relaxed">
-            {BILLING_COPY.checkout.disclaimer}
+            {STRINGS.billingDisclaimer}
           </p>
 
           <button
@@ -456,7 +456,7 @@ export function BillingWorkspace({ currentPlan }: BillingWorkspaceProps) {
             <span>
               {trialStarted
                 ? "Checkout ready (gateway pending)"
-                : BILLING_COPY.checkout.startTrialCta}
+                : STRINGS.billingStartTrialCta}
             </span>
           </button>
 

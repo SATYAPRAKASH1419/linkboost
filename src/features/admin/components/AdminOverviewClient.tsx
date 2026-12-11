@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
-import { getBillingPlan } from "@/features/settings/constants";
+import { getBillingPlan } from "@/constants/config";
 import { formatINR } from "@/lib/format";
 import Link from "next/link";
 import type { AdminOverviewStats } from "@/types/admin";

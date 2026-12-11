@@ -2,7 +2,7 @@ import type {
   LeadReviewStatus,
   ResponseBlockCategory,
   ResponseBlockKind,
-} from "@/features/leads/constants";
+} from "@/constants/config";
 
 export type AudienceTab = "directory" | "channels" | "automations";
 export type CaptureBlockKind = ResponseBlockKind;

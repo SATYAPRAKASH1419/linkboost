@@ -7,7 +7,7 @@ import { MobileMenu } from "./MobileMenu";
 
 /** Logged-out fallback shown while streaming / during static prerender */
 export function HeaderAuthFallback() {
-  const { login, signup } = STRINGS.landing.header;
+  const { login, signup } = STRINGS.landingHeader;
   return (
     <>
       <Link
@@ -30,7 +30,7 @@ export function HeaderAuthFallback() {
 
 /** Async Ã¢â‚¬â€ reads cookies(). Must be wrapped in <Suspense> in the parent. */
 export async function HeaderAuthControls() {
-  const { login, signup } = STRINGS.landing.header;
+  const { login, signup } = STRINGS.landingHeader;
   await connection();
   const user = await getAuthUserSummary();
   const isLoggedIn = !!user;

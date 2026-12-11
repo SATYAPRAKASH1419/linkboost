@@ -3,7 +3,7 @@ import { Container } from "./LandingPrimitives";
 import { SectionHeading } from "./LandingPrimitives";
 
 export function AudienceGrid() {
-  const { eyebrow, title, body, items } = STRINGS.landing.audience;
+  const { eyebrow, title, body, items } = STRINGS.landingAudience;
 
   return (
     <section id="who-its-for" className="scroll-mt-24 bg-white py-20 sm:py-28">

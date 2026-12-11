@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
+  Crown,
   Gift,
   Home,
   LayoutPanelLeft,
@@ -105,6 +106,10 @@ export function LogoutIcon({ className = "w-4 h-4" }: IconProps) {
 
 export function GiftIcon({ className = "w-3.5 h-3.5" }: IconProps) {
   return <Gift className={className} strokeWidth={1.75} aria-hidden="true" />;
+}
+
+export function CrownIcon({ className = "w-4 h-4" }: IconProps) {
+  return <Crown className={className} strokeWidth={1.75} aria-hidden="true" />;
 }
 
 export function SidebarToggleIcon({ className = "w-4 h-4" }: IconProps) {

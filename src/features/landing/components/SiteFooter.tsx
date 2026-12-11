@@ -4,7 +4,7 @@ import { Logo } from "./SiteHeader";
 import { Container } from "./LandingPrimitives";
 
 export function SiteFooter() {
-  const { tagline, columns, legal } = STRINGS.landing.footer;
+  const { tagline, columns, legal } = STRINGS.landingFooter;
 
   return (
     <footer className="selection-inverse bg-ink py-16 text-white">

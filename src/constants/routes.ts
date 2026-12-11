@@ -16,6 +16,9 @@ export const ROUTES = {
   dashboard: {
     root: "/dashboard",
     editor: "/dashboard/editor",
+    editorHeader: "/dashboard/editor?tab=header",
+    editorThemes: "/dashboard/editor?tab=themes",
+    editorShare: "/dashboard/editor?tab=share",
     leads: "/dashboard/leads",
     leadsChannels: "/dashboard/leads?tab=channels",
     leadsAutomations: "/dashboard/leads?tab=automations",

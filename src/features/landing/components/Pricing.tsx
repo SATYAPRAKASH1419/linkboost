@@ -4,7 +4,7 @@ import { Container } from "./LandingPrimitives";
 
 export function Pricing() {
   const { eyebrow, stat, statLabel, body, stackTitle, stack, cta } =
-    STRINGS.landing.pricing;
+    STRINGS.landingPricing;
 
   return (
     <section id="pricing" className="scroll-mt-24 bg-white py-20 sm:py-28">

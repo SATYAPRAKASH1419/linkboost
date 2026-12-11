@@ -21,13 +21,13 @@ import {
 import { QrCodeSvg } from "@/features/editor/components/QrCodeSvg";
 import { DEFAULT_QR_SETTINGS } from "@/features/editor/data/qrConstants";
 import { ASSETS } from "@/constants/assets";
+import { STRINGS } from "@/constants/strings";
 import {
-  REFER_COPY,
   REFERRAL_STEPS,
   REFERRAL_TIERS,
   SAMPLE_REFERRAL_ACTIVITY,
   SAMPLE_REFERRAL_STATS,
-} from "@/features/dashboard/constants";
+} from "@/constants/config";
 
 const IS_DEV = process.env.NODE_ENV !== "production";
 
@@ -111,7 +111,7 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
         <div className="relative z-10 max-w-xl mx-auto">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-[#141213]/65 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold text-rose-200">
             <Gift className="w-3.5 h-3.5 text-rose-400" />
-            <span>{REFER_COPY.badge}</span>
+            <span>{STRINGS.referBadge}</span>
           </span>
           <h1 className="mt-2.5 font-display text-xl sm:text-2xl font-bold tracking-tight leading-tight text-white drop-shadow-xs">
             Invite creators. Earn rewards when they publish.
@@ -129,10 +129,10 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
           <div className="min-w-0 space-y-3">
             <div>
               <h2 className="font-display text-base font-semibold text-text-primary">
-                {REFER_COPY.linkTitle}
+                {STRINGS.referLinkTitle}
               </h2>
               <p className="mt-0.5 text-xs text-text-muted">
-                {REFER_COPY.linkSubtitle}
+                {STRINGS.referLinkSubtitle}
               </p>
             </div>
 
@@ -148,12 +148,12 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
                 {copiedKey === "link" ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
-                    <span>{REFER_COPY.copiedLink}</span>
+                    <span>{STRINGS.copiedText}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>{REFER_COPY.copyLink}</span>
+                    <span>{STRINGS.copyLinkText}</span>
                   </>
                 )}
               </button>
@@ -224,7 +224,7 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
               ariaLabel="Referral invite QR code"
             />
             <p className="mt-1.5 text-[11px] font-semibold text-stone-700">
-              {REFER_COPY.qrCaption}
+              {STRINGS.referQrCaption}
             </p>
           </div>
         </div>
@@ -233,7 +233,7 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
       {/* How It Works */}
       <section className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6">
         <h2 className="font-display text-base font-semibold text-text-primary">
-          {REFER_COPY.howItWorksTitle}
+          {STRINGS.referHowItWorksTitle}
         </h2>
         <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
           {REFERRAL_STEPS.map((item, idx) => {
@@ -307,7 +307,7 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
       <section className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-text-primary">
-            {REFER_COPY.milestonesTitle}
+            {STRINGS.referMilestonesTitle}
           </h2>
           <span className="text-xs text-text-muted">
             {nextTier
@@ -366,7 +366,7 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
       {/* Referral Activity */}
       <section className="rounded-2xl border border-border-subtle bg-surface-card p-5 sm:p-6">
         <h2 className="font-display text-base font-semibold text-text-primary">
-          {REFER_COPY.activityTitle}
+          {STRINGS.referActivityTitle}
         </h2>
 
         {activity.length > 0 ? (
@@ -409,10 +409,10 @@ export function ReferWorkspace({ username }: ReferWorkspaceProps) {
         ) : (
           <div className="mt-4 rounded-xl border border-dashed border-border-default bg-surface-panel/50 p-8 text-center">
             <p className="text-sm font-medium text-text-primary">
-              {REFER_COPY.emptyTitle}
+              {STRINGS.referEmptyTitle}
             </p>
             <p className="mx-auto mt-1 max-w-md text-xs text-text-muted">
-              {REFER_COPY.emptyDetail}
+              {STRINGS.referEmptyDetail}
             </p>
           </div>
         )}

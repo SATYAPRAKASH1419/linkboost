@@ -4,8 +4,8 @@ import { AboutView } from "@/features/landing/components/AboutView";
 import { FinalCta } from "@/features/landing/components/FinalCta";
 
 export const metadata: Metadata = {
-  title: STRINGS.meta.aboutTitle,
-  description: STRINGS.meta.aboutDescription,
+  title: STRINGS.aboutTitle,
+  description: STRINGS.aboutDescription,
 };
 
 export default function AboutPage() {

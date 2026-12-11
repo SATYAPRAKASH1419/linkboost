@@ -5,6 +5,7 @@ import { getDashboardProfile } from "@/server/services/profileService";
 import { DashboardShell } from "@/components/common/DashboardShell";
 import { DashboardShellSkeleton } from "@/components/common/DashboardSkeletons";
 import type { DashboardUser } from "@/types/dashboard";
+import { ROUTES } from "@/constants/routes";
 
 async function DashboardLayoutContent({
   children,
@@ -15,7 +16,7 @@ async function DashboardLayoutContent({
   const { user, profile } = await getDashboardProfile();
 
   if (!user) {
-    redirect("/login");
+    redirect(ROUTES.login);
   }
 
   const meta = user.user_metadata;
@@ -24,7 +25,7 @@ async function DashboardLayoutContent({
   );
 
   if (!onboardingCompleted) {
-    redirect("/signup?step=onboarding");
+    redirect(ROUTES.signupOnboarding);
   }
 
   const dashboardUser: DashboardUser = {

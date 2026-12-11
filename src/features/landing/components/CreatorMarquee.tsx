@@ -1,7 +1,7 @@
 import { STRINGS } from "@/constants/strings";
 
 export function CreatorMarquee() {
-  const items = STRINGS.landing.marquee;
+  const items = STRINGS.landingMarquee;
 
   return (
     <section

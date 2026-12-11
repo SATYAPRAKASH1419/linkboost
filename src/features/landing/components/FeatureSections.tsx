@@ -1,5 +1,5 @@
 import { STRINGS } from "@/constants/strings";
-type FeatureTone = (typeof STRINGS.landing.features)[number]["tone"];
+type FeatureTone = (typeof STRINGS.landingFeatures)[number]["tone"];
 import { CheckoutDemo } from "./CheckoutDemo";
 import { CreatorPagePhone } from "./CreatorPagePhone";
 import { LeadMagnetCard } from "./LeadMagnetCard";
@@ -51,7 +51,7 @@ const VISUALS: Record<string, React.ReactNode> = {
 export function FeatureSections() {
   return (
     <div id="features" className="scroll-mt-24">
-      {STRINGS.landing.features.map((feature, index) => {
+      {STRINGS.landingFeatures.map((feature, index) => {
         const styles = TONE_STYLES[feature.tone];
         const visualFirst = index % 2 === 1;
 

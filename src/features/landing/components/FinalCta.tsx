@@ -3,7 +3,7 @@ import { ClaimLinkForm } from "./ClaimLinkForm";
 import { Container } from "./LandingPrimitives";
 
 export function FinalCta() {
-  const { title, body } = STRINGS.landing.finalCta;
+  const { title, body } = STRINGS.landingFinalCta;
 
   return (
     <section className="selection-inverse bg-gradient-deep-berry py-20 sm:py-28">

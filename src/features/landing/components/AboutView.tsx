@@ -5,7 +5,7 @@ import { Container, PageHero, SectionHeading } from "./LandingPrimitives";
 export function AboutView() {
   return (
     <>
-      <PageHero {...STRINGS.about.hero} />
+      <PageHero {...STRINGS.aboutHero} />
       <AboutGallery />
       <AboutStory />
       <AboutFacts />
@@ -19,7 +19,7 @@ function AboutGallery() {
   return (
     <Container>
       <ul className="grid animate-rise grid-cols-1 gap-4 [animation-delay:300ms] sm:grid-cols-3 sm:gap-5">
-        {STRINGS.about.gallery.map((image, index) => (
+        {STRINGS.aboutGallery.map((image, index) => (
           <li
             key={image.src}
             className={`relative aspect-[4/3] overflow-hidden rounded-[2rem] sm:aspect-[3/4] ${index === 1 ? "sm:translate-y-10" : ""}`}
@@ -42,7 +42,7 @@ function AboutGallery() {
 }
 
 function AboutStory() {
-  const { eyebrow, title, paragraphs } = STRINGS.about.story;
+  const { eyebrow, title, paragraphs } = STRINGS.aboutStory;
 
   return (
     <section className="py-20 sm:py-32">
@@ -68,7 +68,7 @@ function AboutFacts() {
     >
       <Container>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
-          {STRINGS.about.facts.map((fact) => (
+          {STRINGS.aboutFacts.map((fact) => (
             <div
               key={fact.label}
               className="reveal flex flex-col-reverse gap-2 border-l border-white/15 pl-5 sm:pl-6"
@@ -86,7 +86,7 @@ function AboutFacts() {
 }
 
 function AboutValues() {
-  const { eyebrow, title, items } = STRINGS.about.values;
+  const { eyebrow, title, items } = STRINGS.aboutValues;
 
   return (
     <section className="bg-surface-panel py-20 sm:py-28">
@@ -117,7 +117,7 @@ function AboutValues() {
 }
 
 function AboutRoadmap() {
-  const { eyebrow, title, stages } = STRINGS.about.roadmap;
+  const { eyebrow, title, stages } = STRINGS.aboutRoadmap;
 
   return (
     <section className="bg-white py-20 sm:py-28">

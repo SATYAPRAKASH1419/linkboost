@@ -10,7 +10,7 @@ interface ClaimLinkFormProps {
 }
 
 export function ClaimLinkForm({ buttonVariant = "brand" }: ClaimLinkFormProps) {
-  const { prefix, placeholder, cta, inputLabel } = STRINGS.landing.claim;
+  const { prefix, placeholder, cta, inputLabel } = STRINGS.landingClaim;
   const [username, setUsername] = useState("");
   const router = useRouter();
   const inputId = useId();

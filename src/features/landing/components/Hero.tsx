@@ -6,7 +6,7 @@ import { ReelComments } from "./ReelComments";
 import { Container } from "./LandingPrimitives";
 
 export function Hero() {
-  const { eyebrow, titleLines, lead, microcopy, image } = STRINGS.landing.hero;
+  const { eyebrow, titleLines, lead, microcopy, image } = STRINGS.landingHero;
 
   return (
     <section className="pb-16 pt-10 sm:pt-16 lg:pb-24">

@@ -10,7 +10,7 @@ import {
   formatResponseKindLabel,
   getResponseBlockMeta,
   isResponseBlockKind,
-} from "@/features/leads/constants";
+} from "@/constants/config";
 import type { CaptureBlockMetric } from "@/features/leads/types";
 import { CrowdUpSkeletonOverlay } from "@/components/ui/CrowdUpLoader";
 

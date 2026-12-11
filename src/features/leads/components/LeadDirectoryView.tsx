@@ -6,7 +6,7 @@ import {
   LEAD_STATUS_META,
   formatResponseKindLabel,
   type LeadReviewStatus,
-} from "@/features/leads/constants";
+} from "@/constants/config";
 import { FilterDropdown } from "./FilterDropdown";
 import type { CaptureBlockMetric, LeadRecord } from "@/features/leads/types";
 

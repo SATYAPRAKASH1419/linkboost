@@ -4,7 +4,7 @@ import { Container } from "./LandingPrimitives";
 import { SectionHeading } from "./LandingPrimitives";
 
 export function Testimonials() {
-  const { eyebrow, title, items } = STRINGS.landing.testimonials;
+  const { eyebrow, title, items } = STRINGS.landingTestimonials;
 
   return (
     <section className="bg-surface-panel py-20 sm:py-28">

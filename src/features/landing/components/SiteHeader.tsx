@@ -6,7 +6,7 @@ import { STRINGS } from "@/constants/strings";
 import { HeaderAuthControls, HeaderAuthFallback } from "./HeaderAuthControls";
 
 export function AnnouncementBar() {
-  const { text, cta, href } = STRINGS.landing.announcement;
+  const { text, cta, href } = STRINGS.landingAnnouncement;
 
   return (
     <div className="selection-inverse bg-wine px-5 py-2.5 text-center text-sm text-blush">
@@ -44,7 +44,7 @@ export function SiteHeader() {
         <Logo />
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {STRINGS.landing.nav.map((item) => (
+          {STRINGS.landingNav.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}

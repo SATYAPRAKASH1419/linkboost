@@ -3,7 +3,7 @@ import { Container } from "./LandingPrimitives";
 import { SectionHeading } from "./LandingPrimitives";
 
 export function HowItWorks() {
-  const { eyebrow, title, steps } = STRINGS.landing.howItWorks;
+  const { eyebrow, title, steps } = STRINGS.landingHowItWorks;
 
   return (
     <section

@@ -38,7 +38,7 @@ export function MobileMenu({ isLoggedIn }: MobileMenuProps) {
       >
         <div className="overflow-hidden">
           <ul className="flex flex-col gap-1 p-3">
-            {STRINGS.landing.nav.map((item) => (
+            {STRINGS.landingNav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
@@ -74,11 +74,11 @@ export function MobileMenu({ isLoggedIn }: MobileMenuProps) {
                 </>
               ) : (
                 <Link
-                  href={STRINGS.landing.header.login.href}
+                  href={STRINGS.landingHeader.login.href}
                   onClick={close}
                   className="fill-hover block rounded-2xl px-4 py-3 text-lg font-medium text-ink [--fill:var(--color-blush)]"
                 >
-                  {STRINGS.landing.header.login.label}
+                  {STRINGS.landingHeader.login.label}
                 </Link>
               )}
             </li>

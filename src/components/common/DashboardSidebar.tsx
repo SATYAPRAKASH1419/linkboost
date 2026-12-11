@@ -6,9 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { DASHBOARD_NAV, type DashboardSubNavItem } from "@/constants/config";
 import type { DashboardUser } from "@/types/dashboard";
 import { ASSETS } from "@/constants/assets";
+import { ROUTES } from "@/constants/routes";
+import { STRINGS } from "@/constants/strings";
 import {
   ChevronDownIcon,
   CloseIcon,
+  CrownIcon,
   GiftIcon,
   LogoutIcon,
   NavIcon,
@@ -36,14 +39,14 @@ function SidebarChildLinks({
           ? new URLSearchParams(childQuery).get("tab")
           : null;
         const isChildActive =
-          childBase === "/dashboard/editor" ||
-          childBase === "/dashboard/leads" ||
-          childBase === "/dashboard/analytics"
+          childBase === ROUTES.dashboard.editor ||
+          childBase === ROUTES.dashboard.leads ||
+          childBase === ROUTES.dashboard.analytics
             ? pathname === childBase &&
               (childTab
                 ? currentTab === childTab
                 : !currentTab ||
-                  (childBase === "/dashboard/analytics" &&
+                  (childBase === ROUTES.dashboard.analytics &&
                     currentTab === "growth"))
             : pathname === childBase;
 
@@ -100,19 +103,19 @@ export function DashboardSidebar({
       >
         {!isCollapsed && (
           <Link
-            href="/dashboard"
+            href={ROUTES.dashboard.root}
             className="flex items-center min-w-0 focus:outline-none"
             onClick={onCloseMobile}
-            title="CrowdUp Home"
+            title={STRINGS.dashboardHomeTitle}
           >
             <img
               src={ASSETS.brand.logoHorizontalLight}
-              alt="CrowdUp"
+              alt={STRINGS.brandName}
               className="h-7 w-auto dark:hidden"
             />
             <img
               src={ASSETS.brand.logoHorizontalDark}
-              alt="CrowdUp"
+              alt={STRINGS.brandName}
               className="hidden h-7 w-auto dark:block"
             />
           </Link>
@@ -122,8 +125,12 @@ export function DashboardSidebar({
           type="button"
           onClick={onToggleCollapse}
           className="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-panel hover:text-text-primary"
-          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={
+            isCollapsed ? STRINGS.expandSidebar : STRINGS.collapseSidebar
+          }
+          aria-label={
+            isCollapsed ? STRINGS.expandSidebar : STRINGS.collapseSidebar
+          }
         >
           <SidebarToggleIcon />
         </button>
@@ -133,7 +140,7 @@ export function DashboardSidebar({
             type="button"
             onClick={onCloseMobile}
             className="lg:hidden inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-surface-panel hover:text-text-primary"
-            aria-label="Close navigation"
+            aria-label={STRINGS.closeNavigation}
           >
             <CloseIcon />
           </button>
@@ -141,7 +148,7 @@ export function DashboardSidebar({
       </div>
 
       <nav
-        aria-label="Dashboard navigation"
+        aria-label={STRINGS.dashboardNavigation}
         className={`flex-1 space-y-1 py-3 overflow-y-auto no-scrollbar ${isCollapsed ? "px-2" : "px-3"}`}
       >
         {DASHBOARD_NAV.map((item) => {
@@ -224,34 +231,63 @@ export function DashboardSidebar({
         })}
       </nav>
 
-      {/* Compact Sidebar Upgrade + Refer Strip (Expanded only) */}
-      {!isCollapsed && (
-        <div className="px-3 pb-2.5 space-y-1.5">
-          {user.plan === "free" && (
+      {/* Compact Sidebar Upgrade + Refer Strip */}
+      <div
+        className={
+          isCollapsed ? "px-2 pb-2.5 space-y-1.5" : "px-3 pb-2.5 space-y-1.5"
+        }
+      >
+        {user.plan === "free" &&
+          (isCollapsed ? (
+            <Link
+              href={ROUTES.dashboard.settings.billing}
+              onClick={onCloseMobile}
+              title={STRINGS.upgradeToPro}
+              aria-label={STRINGS.upgradeToPro}
+              className="flex h-8 w-full items-center justify-center rounded-lg bg-rose-600 text-white transition-colors hover:bg-rose-700"
+            >
+              <CrownIcon className="w-4 h-4 shrink-0" />
+            </Link>
+          ) : (
             <div className="rounded-xl border border-border-subtle bg-surface-panel/70 p-2.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-text-primary">
-                  Free plan
+                  {STRINGS.freePlan}
                 </span>
                 <span className="text-[10px] font-medium text-text-muted">
-                  7-day Pro trial
+                  {STRINGS.proTrialLabel}
                 </span>
               </div>
               <Link
-                href="/dashboard/settings/billing"
+                href={ROUTES.dashboard.settings.billing}
                 onClick={onCloseMobile}
                 className="flex h-7 w-full items-center justify-center rounded-lg bg-rose-600 text-[11px] font-semibold text-white transition-colors hover:bg-rose-700"
               >
-                Upgrade to Pro
+                {STRINGS.upgradeToPro}
               </Link>
             </div>
-          )}
+          ))}
 
+        {isCollapsed ? (
           <Link
-            href="/dashboard/refer"
+            href={ROUTES.dashboard.refer}
+            onClick={onCloseMobile}
+            title={STRINGS.referTitle}
+            aria-label={STRINGS.referTitle}
+            className={`flex items-center justify-center rounded-lg px-2 py-2 text-xs font-medium transition-colors ${
+              pathname === ROUTES.dashboard.refer
+                ? "bg-surface-subtle text-text-primary font-semibold"
+                : "text-text-secondary hover:bg-surface-panel hover:text-text-primary"
+            }`}
+          >
+            <GiftIcon className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+          </Link>
+        ) : (
+          <Link
+            href={ROUTES.dashboard.refer}
             onClick={onCloseMobile}
             className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 transition-colors ${
-              pathname === "/dashboard/refer"
+              pathname === ROUTES.dashboard.refer
                 ? "border-rose-500/50 bg-rose-500/12"
                 : "border-rose-500/20 bg-rose-500/[0.05] hover:border-rose-500/40"
             }`}
@@ -260,32 +296,17 @@ export function DashboardSidebar({
               <GiftIcon className="w-3.5 h-3.5" />
             </span>
             <span className="text-xs font-semibold text-text-primary truncate flex-1">
-              Refer &amp; Earn
+              {STRINGS.referTitle}
             </span>
             <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-semibold text-white leading-none shrink-0">
-              New
+              {STRINGS.newText}
             </span>
           </Link>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="border-t border-border-subtle p-2.5 space-y-2">
         <ThemeToggle variant="sidebar" collapsed={isCollapsed} />
-
-        {isCollapsed && (
-          <Link
-            href="/dashboard/refer"
-            onClick={onCloseMobile}
-            title="Refer & Earn"
-            className={`flex items-center justify-center rounded-lg px-2 py-2 text-xs font-medium transition-colors ${
-              pathname === "/dashboard/refer"
-                ? "bg-surface-subtle text-text-primary font-semibold"
-                : "text-text-secondary hover:bg-surface-panel hover:text-text-primary"
-            }`}
-          >
-            <GiftIcon className="w-3.5 h-3.5 shrink-0 text-rose-500" />
-          </Link>
-        )}
 
         {isCollapsed ? (
           <div className="flex flex-col items-center gap-2">
@@ -295,11 +316,11 @@ export function DashboardSidebar({
             >
               {initials}
             </div>
-            <form action="/api/auth/signout" method="POST">
+            <form action={ROUTES.api.auth.signout} method="POST">
               <button
                 type="submit"
-                title="Sign out"
-                aria-label="Sign out"
+                title={STRINGS.signOutText}
+                aria-label={STRINGS.signOutText}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-panel hover:text-text-primary"
               >
                 <LogoutIcon />
@@ -322,11 +343,11 @@ export function DashboardSidebar({
               </div>
             </div>
 
-            <form action="/api/auth/signout" method="POST">
+            <form action={ROUTES.api.auth.signout} method="POST">
               <button
                 type="submit"
-                title="Sign out"
-                aria-label="Sign out"
+                title={STRINGS.signOutText}
+                aria-label={STRINGS.signOutText}
                 className="inline-flex h-7 w-7 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface-card hover:text-text-primary"
               >
                 <LogoutIcon />

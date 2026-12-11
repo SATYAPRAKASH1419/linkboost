@@ -7,6 +7,7 @@ import { ASSETS } from "@/constants/assets";
 import { DASHBOARD_NAV } from "@/constants/config";
 import type { DashboardUser } from "@/types/dashboard";
 import { ROUTES } from "@/constants/routes";
+import { STRINGS } from "@/constants/strings";
 import { GiftIcon, LogoutIcon, MenuIcon } from "./DashboardIcons";
 import { DashboardSidebar } from "./DashboardSidebar";
 
@@ -120,7 +121,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
           <MobileHeader
             title={
               pathname === ROUTES.dashboard.refer
-                ? "Refer & Earn"
+                ? STRINGS.referTitle
                 : activeNav.label
             }
             pathname={pathname}
@@ -198,7 +199,11 @@ function TopPromoBanner() {
   return (
     <div className="relative z-30 shrink-0 flex h-14 sm:h-10 items-center justify-between gap-2 sm:gap-3 bg-gradient-deep-berry px-3 sm:px-4 text-white border-b border-white/10 overflow-hidden">
       <div className="hidden sm:flex items-center gap-2 shrink-0">
-        <img src={ASSETS.brand.symbolWhite} alt="CrowdUp" className="h-5 w-5" />
+        <img
+          src={ASSETS.brand.symbolWhite}
+          alt={STRINGS.brandName}
+          className="h-5 w-5"
+        />
       </div>
 
       <div
@@ -300,8 +305,8 @@ function MobileHeader({
       <div className="flex items-center gap-2 shrink-0">
         <Link
           href={ROUTES.dashboard.refer}
-          aria-label="Refer & Earn"
-          title="Refer & Earn"
+          aria-label={STRINGS.referTitle}
+          title={STRINGS.referTitle}
           className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
             pathname === ROUTES.dashboard.refer
               ? "border-ink bg-surface-subtle text-text-primary"
@@ -344,7 +349,7 @@ function MobileHeader({
                   className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-text-secondary hover:bg-surface-panel hover:text-text-primary transition-colors"
                 >
                   <LogoutIcon className="w-3.5 h-3.5" />
-                  <span>Sign out</span>
+                  <span>{STRINGS.signOutText}</span>
                 </button>
               </form>
             </div>

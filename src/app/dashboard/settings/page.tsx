@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
+import { ROUTES } from "@/constants/routes";
 
 export default function SettingsIndexPage() {
-  redirect("/dashboard/settings/account");
+  redirect(ROUTES.dashboard.settings.account);
 }

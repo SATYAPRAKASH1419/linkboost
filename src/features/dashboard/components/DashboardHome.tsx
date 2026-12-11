@@ -20,6 +20,9 @@ import {
 } from "@/components/common/DashboardIcons";
 import { EditorPhonePreview } from "@/features/editor/components/EditorPhonePreview";
 import type { PublicPageRenderData } from "@/lib/publicPageConfig";
+import { ROUTES } from "@/constants/routes";
+import { RANGE_METRICS, SOURCE_PRESETS } from "@/constants/config";
+import { STRINGS } from "@/constants/strings";
 
 interface DashboardHomeProps {
   username: string;
@@ -36,25 +39,10 @@ interface DashboardHomeProps {
 
 function getGreeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  return "Good evening";
+  if (hour < 12) return STRINGS.greetingMorning;
+  if (hour < 17) return STRINGS.greetingAfternoon;
+  return STRINGS.greetingEvening;
 }
-
-const SOURCE_PRESETS = [
-  { label: "Instagram", tag: "ig-reel" },
-  { label: "YouTube", tag: "yt-video" },
-  { label: "WhatsApp", tag: "wa-dm" },
-  { label: "X", tag: "x-post" },
-];
-
-const RANGE_METRICS: Record<
-  "7d" | "30d",
-  { views: string; clicks: string; ctr: string; leads: string }
-> = {
-  "7d": { views: "0", clicks: "0", ctr: "0%", leads: "0" },
-  "30d": { views: "0", clicks: "0", ctr: "0%", leads: "0" },
-};
 
 export function DashboardHome({
   username,
@@ -74,7 +62,7 @@ export function DashboardHome({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sharedOnce, setSharedOnce] = useState(false);
 
-  const [greeting, setGreeting] = useState("Welcome back");
+  const [greeting, setGreeting] = useState<string>(STRINGS.welcomeBackText);
 
   useEffect(() => {
     let cancelled = false;
@@ -104,30 +92,30 @@ export function DashboardHome({
   const checklist = [
     {
       id: "blocks",
-      title: "Add your first link or offer",
-      detail: "Add links, bookings, or products to your page.",
-      href: "/dashboard/editor",
+      title: STRINGS.checklistBlocksTitle,
+      detail: STRINGS.checklistBlocksDetail,
+      href: ROUTES.dashboard.editor,
       completed: blockCount > 0,
     },
     {
       id: "customize",
-      title: "Customize your profile & theme",
-      detail: "Set your bio, avatar, and page palette.",
-      href: "/dashboard/editor?tab=themes",
+      title: STRINGS.checklistCustomizeTitle,
+      detail: STRINGS.checklistCustomizeDetail,
+      href: ROUTES.dashboard.editorThemes,
       completed: hasSavedConfig || Boolean(bio.trim()) || Boolean(avatarUrl),
     },
     {
       id: "lead-magnet",
-      title: "Add a gated PDF or lead capture",
-      detail: "Collect emails before delivering a resource.",
-      href: "/dashboard/editor",
+      title: STRINGS.checklistLeadMagnetTitle,
+      detail: STRINGS.checklistLeadMagnetDetail,
+      href: ROUTES.dashboard.editor,
       completed: hasLeadMagnet,
     },
     {
       id: "share",
-      title: "Share your page link",
-      detail: "Add your CrowdUp URL to your social bios.",
-      href: "/dashboard/editor?tab=share",
+      title: STRINGS.checklistShareTitle,
+      detail: STRINGS.checklistShareDetail,
+      href: ROUTES.dashboard.editorShare,
       completed: sharedOnce || isLive,
     },
   ];
@@ -162,12 +150,11 @@ export function DashboardHome({
                   isLive ? "bg-emerald-500" : "bg-text-subtle"
                 }`}
               />
-              {isLive ? "Live" : "Draft"} Ã‚Â· {plan}
+              {isLive ? STRINGS.liveText : STRINGS.draftText} · {plan}
             </span>
           </div>
           <p className="mt-1 text-xs text-text-muted">
-            Manage your bio page, track clicks, and share tagged links from one
-            place.
+            {STRINGS.dashboardHomeSubtitle}
           </p>
         </div>
 
@@ -177,7 +164,7 @@ export function DashboardHome({
             onClick={() => copyText(fullPageUrl, "header")}
             disabled={!username}
             className="inline-flex h-9 items-center gap-2 rounded-full border border-border-default bg-surface-card px-3.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel disabled:opacity-50"
-            title="Copy page link"
+            title={STRINGS.copyPageLinkTitle}
           >
             <span className="h-2 w-2 rounded-full bg-brand" />
             <span className="font-mono text-[11px]">{pagePath}</span>
@@ -195,7 +182,7 @@ export function DashboardHome({
               rel="noopener noreferrer"
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-default bg-surface-card px-3 text-xs font-medium text-text-primary transition-colors hover:bg-surface-panel"
             >
-              <span>Preview</span>
+              <span>{STRINGS.previewText}</span>
               <ExternalLinkIcon className="w-3.5 h-3.5 text-text-muted" />
             </Link>
           )}
@@ -268,15 +255,15 @@ export function DashboardHome({
 
           <div className="flex items-center gap-2">
             <Link
-              href="/dashboard/editor"
+              href={ROUTES.dashboard.editor}
               className="inline-flex h-9 flex-1 items-center justify-center rounded-xl bg-[#161514] dark:bg-white px-4 text-xs font-semibold text-white dark:text-[#161514] transition-colors hover:bg-rose-600 dark:hover:bg-rose-500 dark:hover:text-white"
             >
-              Open in Studio
+              {STRINGS.openInStudioCta}
             </Link>
             <Link
-              href="/dashboard/editor?tab=share"
-              title="Open QR Share Card"
-              aria-label="Open QR Share Card"
+              href={ROUTES.dashboard.editorShare}
+              title={STRINGS.openQrShareCardTitle}
+              aria-label={STRINGS.openQrShareCardTitle}
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-default bg-surface-panel text-text-primary transition-colors hover:bg-surface-subtle"
             >
               <QrCode className="w-4 h-4" />
@@ -290,11 +277,10 @@ export function DashboardHome({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
-                  Your bio page is set up
+                  {STRINGS.pageReadyTitle}
                 </h2>
                 <p className="mt-0.5 text-xs text-text-muted">
-                  Jump directly into a Studio section to refine blocks,
-                  identity, or share cards.
+                  {STRINGS.pageReadySubtitle}
                 </p>
               </div>
               <div className="flex items-center gap-2 text-xs text-text-muted">
@@ -309,7 +295,7 @@ export function DashboardHome({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <Link
-                href="/dashboard/editor"
+                href={ROUTES.dashboard.editor}
                 className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -318,10 +304,10 @@ export function DashboardHome({
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-text-primary">
-                      Manage Blocks
+                      {STRINGS.manageBlocksTitle}
                     </p>
                     <p className="text-[11px] text-text-muted truncate">
-                      Links, offers &amp; embeds
+                      {STRINGS.manageBlocksSubtitle}
                     </p>
                   </div>
                 </div>
@@ -329,7 +315,7 @@ export function DashboardHome({
               </Link>
 
               <Link
-                href="/dashboard/editor?tab=header"
+                href={ROUTES.dashboard.editorHeader}
                 className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -338,10 +324,10 @@ export function DashboardHome({
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-text-primary">
-                      Identity &amp; Bio
+                      {STRINGS.identityBioTitle}
                     </p>
                     <p className="text-[11px] text-text-muted truncate">
-                      Avatar, header &amp; title
+                      {STRINGS.identityBioSubtitle}
                     </p>
                   </div>
                 </div>
@@ -349,7 +335,7 @@ export function DashboardHome({
               </Link>
 
               <Link
-                href="/dashboard/editor?tab=themes"
+                href={ROUTES.dashboard.editorThemes}
                 className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -358,7 +344,7 @@ export function DashboardHome({
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-text-primary">
-                      Appearance
+                      {STRINGS.appearanceTitle}
                     </p>
                     <p className="text-[11px] text-text-muted truncate capitalize">
                       {pageData.themeId} theme
@@ -369,7 +355,7 @@ export function DashboardHome({
               </Link>
 
               <Link
-                href="/dashboard/editor?tab=share"
+                href={ROUTES.dashboard.editorShare}
                 className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-panel/70 p-3.5 transition-colors hover:border-border-default hover:bg-surface-panel"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -378,10 +364,10 @@ export function DashboardHome({
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-text-primary">
-                      Share Card &amp; QR
+                      {STRINGS.shareCardQrTitle}
                     </p>
                     <p className="text-[11px] text-text-muted truncate">
-                      Download or print QR
+                      {STRINGS.shareCardQrSubtitle}
                     </p>
                   </div>
                 </div>
@@ -394,10 +380,10 @@ export function DashboardHome({
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
-                  Finish setting up your page
+                  {STRINGS.checklistTitle}
                 </h2>
                 <p className="mt-0.5 text-xs text-text-muted">
-                  Complete these steps to start capturing clicks and leads.
+                  {STRINGS.checklistSubtitle}
                 </p>
               </div>
               <span className="font-mono text-xs font-medium tabular-nums text-text-secondary shrink-0">
@@ -409,7 +395,7 @@ export function DashboardHome({
               className="lb-progress mt-3.5 h-1.5 w-full block"
               value={completedCount}
               max={4}
-              aria-label="Page setup completion"
+              aria-label={STRINGS.checklistProgressAria}
             />
 
             <ol className="mt-4 divide-y divide-border-subtle">
@@ -458,7 +444,10 @@ export function DashboardHome({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <h2 className="font-display text-base font-semibold tracking-tight text-text-primary">
-              In the last {range === "7d" ? "7 days" : "30 days"}
+              {STRINGS.analyticsRangePrefix}{" "}
+              {range === "7d"
+                ? STRINGS.analyticsRange7d
+                : STRINGS.analyticsRange30d}
             </h2>
             <div className="inline-flex rounded-lg border border-border-subtle bg-surface-panel p-0.5">
               {(["7d", "30d"] as const).map((r) => (
@@ -481,14 +470,14 @@ export function DashboardHome({
           <div className="flex items-center gap-3">
             {!hasAnyStats && (
               <span className="hidden sm:inline-flex items-center rounded-full border border-border-subtle bg-surface-panel px-2.5 py-0.5 text-[11px] text-text-muted">
-                Share your link to start tracking
+                {STRINGS.startTrackingBadge}
               </span>
             )}
             <Link
-              href="/dashboard/analytics"
+              href={ROUTES.dashboard.analytics}
               className="inline-flex items-center gap-1 text-xs font-medium text-text-muted transition-colors hover:text-text-primary"
             >
-              <span>View full analytics</span>
+              <span>{STRINGS.viewFullAnalytics}</span>
               <ChevronRightIcon className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -496,11 +485,13 @@ export function DashboardHome({
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <Link
-            href="/dashboard/analytics"
+            href={ROUTES.dashboard.analytics}
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-text-muted">Page views</p>
+              <p className="text-xs font-medium text-text-muted">
+                {STRINGS.pageViewsLabel}
+              </p>
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
                 <Eye className="w-3.5 h-3.5" />
               </span>
@@ -509,16 +500,18 @@ export function DashboardHome({
               {activeStats.views}
             </p>
             <p className="mt-1 text-[11px] text-text-muted">
-              Unique &amp; repeat visits
+              {STRINGS.pageViewsDetail}
             </p>
           </Link>
 
           <Link
-            href="/dashboard/analytics"
+            href={ROUTES.dashboard.analytics}
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-text-muted">Link clicks</p>
+              <p className="text-xs font-medium text-text-muted">
+                {STRINGS.linkClicksLabel}
+              </p>
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
                 <MousePointerClick className="w-3.5 h-3.5" />
               </span>
@@ -527,16 +520,18 @@ export function DashboardHome({
               {activeStats.clicks}
             </p>
             <p className="mt-1 text-[11px] text-text-muted">
-              Across all blocks
+              {STRINGS.linkClicksDetail}
             </p>
           </Link>
 
           <Link
-            href="/dashboard/analytics"
+            href={ROUTES.dashboard.analytics}
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-text-muted">Click rate</p>
+              <p className="text-xs font-medium text-text-muted">
+                {STRINGS.clickRateLabel}
+              </p>
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
                 <TrendingUp className="w-3.5 h-3.5" />
               </span>
@@ -544,16 +539,18 @@ export function DashboardHome({
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight tabular-nums text-text-primary">
               {activeStats.ctr}
             </p>
-            <p className="mt-1 text-[11px] text-text-muted">Views to clicks</p>
+            <p className="mt-1 text-[11px] text-text-muted">
+              {STRINGS.clickRateDetail}
+            </p>
           </Link>
 
           <Link
-            href="/dashboard/leads"
+            href={ROUTES.dashboard.leads}
             className="rounded-xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-border-default"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-text-muted">
-                Leads captured
+                {STRINGS.leadsCapturedLabel}
               </p>
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-panel text-text-muted">
                 <Users className="w-3.5 h-3.5" />
@@ -563,7 +560,7 @@ export function DashboardHome({
               {activeStats.leads}
             </p>
             <p className="mt-1 text-[11px] text-text-muted">
-              From gated downloads
+              {STRINGS.leadsCapturedDetail}
             </p>
           </Link>
         </div>
@@ -574,11 +571,10 @@ export function DashboardHome({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="font-display text-sm font-semibold tracking-tight text-text-primary">
-              Quick source tagger
+              {STRINGS.sourceTaggerTitle}
             </h2>
             <p className="mt-0.5 text-xs text-text-muted">
-              Tag your link before posting so you know which platform brings
-              clicks.
+              {STRINGS.sourceTaggerSubtitle}
             </p>
           </div>
 
@@ -608,8 +604,8 @@ export function DashboardHome({
               type="text"
               value={customTag}
               onChange={(e) => setCustomTag(e.target.value)}
-              placeholder="Custom tag..."
-              aria-label="Custom source tag"
+              placeholder={STRINGS.customTagPlaceholder}
+              aria-label={STRINGS.customTagAria}
               className="h-8 w-36 rounded-md border border-border-default bg-surface-input px-2.5 font-mono text-xs text-text-primary placeholder:text-text-subtle focus:border-ink focus:outline-none"
             />
           </div>
@@ -629,13 +625,13 @@ export function DashboardHome({
               <>
                 <CheckIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span className="text-emerald-700 dark:text-emerald-400">
-                  Copied
+                  {STRINGS.copiedText}
                 </span>
               </>
             ) : (
               <>
                 <CopyIcon className="w-3.5 h-3.5 text-text-muted" />
-                <span>Copy link</span>
+                <span>{STRINGS.copyLinkText}</span>
               </>
             )}
           </button>

@@ -5,11 +5,11 @@ import { Container } from "./LandingPrimitives";
 import { PLATFORM_ICONS, PlatformIcon } from "./LandingPrimitives";
 import { SectionHeading } from "./LandingPrimitives";
 
-const PLATFORMS = STRINGS.landing.platforms.items;
+const PLATFORMS = STRINGS.landingPlatforms.items;
 const MARQUEE_ROWS = [PLATFORMS.slice(0, 6), PLATFORMS.slice(6)];
 
 export function PlatformsSection() {
-  const { eyebrow, title, body, footnote } = STRINGS.landing.platforms;
+  const { eyebrow, title, body, footnote } = STRINGS.landingPlatforms;
 
   return (
     <section className="selection-inverse overflow-hidden bg-ink py-20 sm:py-28">

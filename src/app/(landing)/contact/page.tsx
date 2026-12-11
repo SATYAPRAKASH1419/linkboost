@@ -3,8 +3,8 @@ import { STRINGS } from "@/constants/strings";
 import { ContactView } from "@/features/landing/components/ContactView";
 
 export const metadata: Metadata = {
-  title: STRINGS.meta.contactTitle,
-  description: STRINGS.meta.contactDescription,
+  title: STRINGS.contactTitle,
+  description: STRINGS.contactDescription,
 };
 
 export default function ContactPage() {

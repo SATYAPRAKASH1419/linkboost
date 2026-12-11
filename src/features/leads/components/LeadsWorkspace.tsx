@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import type { LeadReviewStatus } from "@/features/leads/constants";
+import type { LeadReviewStatus } from "@/constants/config";
 import { LeadDirectoryView } from "./LeadDirectoryView";
 import { CaptureBlocksView } from "./CaptureBlocksView";
 import { ExportWebhooksView } from "./ExportWebhooksView";

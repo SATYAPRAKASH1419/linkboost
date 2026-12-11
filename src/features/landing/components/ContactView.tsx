@@ -17,7 +17,7 @@ const FIELD_CLASSES =
 const LABEL_CLASSES = "mb-2 block text-sm font-semibold text-ink";
 
 export function ContactView() {
-  const { eyebrow, title, lead } = STRINGS.contact.hero;
+  const { eyebrow, title, lead } = STRINGS.contactHero;
 
   return (
     <>
@@ -33,7 +33,7 @@ export function ContactView() {
 }
 
 function ContactForm() {
-  const { title, fields, topics, submit, success } = STRINGS.contact.form;
+  const { title, fields, topics, submit, success } = STRINGS.contactForm;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<ContactTopic>("general");
@@ -140,7 +140,8 @@ function ContactForm() {
 }
 
 function ContactChannels() {
-  const { channels, faqCard } = STRINGS.contact;
+  const channels = STRINGS.contactChannels;
+  const faqCard = STRINGS.contactFaqCard;
 
   return (
     <div className="flex flex-col gap-4">

@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { ASSETS } from "@/constants/assets";
+import { STORAGE_KEYS } from "@/constants/config";
+import { ROUTES } from "@/constants/routes";
 import { STRINGS } from "@/constants/strings";
 import {
   DM_Sans,
@@ -50,8 +52,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: STRINGS.meta.siteTitle,
-  description: STRINGS.meta.siteDescription,
+  title: STRINGS.siteTitle,
+  description: STRINGS.siteDescription,
   manifest: ASSETS.metadata.manifest,
   icons: {
     icon: [
@@ -68,14 +70,14 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: STRINGS.meta.siteTitle,
-    description: STRINGS.meta.siteDescription,
+    title: STRINGS.siteTitle,
+    description: STRINGS.siteDescription,
     images: [
       {
         url: ASSETS.images.social.openGraph,
         width: 1200,
         height: 630,
-        alt: STRINGS.meta.ogAlt,
+        alt: STRINGS.brandName,
       },
     ],
   },
@@ -92,7 +94,16 @@ export const viewport: Viewport = {
   themeColor: "#E23744",
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var p=window.location.pathname;var lightOnly=p==='/'||p==='/about'||p==='/contact'||p==='/login'||p==='/signup';var k='crowdup-theme';var t=localStorage.getItem(k);var d=!lightOnly&&(t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d){r.classList.add('dark');r.setAttribute('data-theme','dark');}else{r.classList.remove('dark');r.setAttribute('data-theme','light');}}catch(e){}})();`;
+const LIGHT_ONLY_PATHS = JSON.stringify([
+  ROUTES.home,
+  ROUTES.about,
+  ROUTES.contact,
+  ROUTES.login,
+  ROUTES.signup,
+]);
+const THEME_STORAGE_KEY = JSON.stringify(STORAGE_KEYS.theme);
+
+const THEME_INIT_SCRIPT = `(function(){try{var p=window.location.pathname;var lightOnly=${LIGHT_ONLY_PATHS}.indexOf(p)!==-1;var k=${THEME_STORAGE_KEY};var t=localStorage.getItem(k);var d=!lightOnly&&(t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d){r.classList.add('dark');r.setAttribute('data-theme','dark');}else{r.classList.remove('dark');r.setAttribute('data-theme','light');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,

@@ -69,7 +69,7 @@ export function SourceFeedCard() {
     >
       <div className="flex items-center justify-between">
         <p className="font-display text-lg font-bold tracking-tight text-white">
-          {STRINGS.landing.platforms.feedTitle}
+          {STRINGS.landingPlatforms.feedTitle}
         </p>
         <span className="flex items-center gap-2 font-mono text-xs text-emerald-300">
           <span className="relative flex h-2 w-2">

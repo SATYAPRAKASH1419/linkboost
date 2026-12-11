@@ -18,7 +18,7 @@ interface Ring {
   reverse?: boolean;
 }
 
-const PLATFORMS = STRINGS.landing.platforms.items;
+const PLATFORMS = STRINGS.landingPlatforms.items;
 
 const RINGS: Ring[] = [
   { items: PLATFORMS.slice(0, 5), radius: 25, duration: 45, reverse: true },
@@ -34,7 +34,7 @@ function pointOnCircle(index: number, total: number, radius: number) {
 }
 
 export function PlatformOrbit() {
-  const { hubLabel } = STRINGS.landing.platforms;
+  const { hubLabel } = STRINGS.landingPlatforms;
 
   return (
     <div className="group/orbit relative mx-auto aspect-square w-full max-w-[34rem]">
