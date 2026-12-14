@@ -416,12 +416,6 @@ export const EDITORIAL_WALLPAPER_PLATES = [
   { label: "Botanical Ink", src: ASSETS.images.studio.wallpaperBotanicalInk },
 ];
 
-export const BIO_TONE_STARTERS = [
-  "Creative director sharing behind-the-scenes process, studio tools, and weekly essays.",
-  "Independent designer crafting digital objects, 1:1 critiques, and design systems.",
-  "Filmmaker & visual storyteller. New studio dispatch and breakdowns every Friday.",
-];
-
 export const BUTTON_PRESETS: {
   id: string;
   label: string;

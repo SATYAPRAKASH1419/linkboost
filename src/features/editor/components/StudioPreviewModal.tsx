@@ -17,19 +17,15 @@ import {
   STUDIO_LIMITS,
   type StudioDeviceMode,
 } from "@/features/editor/data/studioConfig";
-import {
-  EditorPhonePreview,
-  type EditorPhonePreviewProps,
-} from "@/features/editor/components/EditorPhonePreview";
+import { EditorPhonePreview } from "@/features/editor/components/EditorPhonePreview";
+import type { PublicPageRenderData } from "@/lib/publicPageConfig";
 
 interface StudioPreviewModalProps {
   open: boolean;
   pageUrl: string;
   initialDevice: StudioDeviceMode;
-  previewProps: Omit<
-    EditorPhonePreviewProps,
-    "previewMode" | "fullscreenDesktop"
-  >;
+  initialShareFlipped?: boolean;
+  pageData: PublicPageRenderData;
   onClose: () => void;
 }
 
@@ -43,7 +39,8 @@ export function StudioPreviewModal({
   open,
   pageUrl,
   initialDevice,
-  previewProps,
+  initialShareFlipped = false,
+  pageData,
   onClose,
 }: StudioPreviewModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -57,7 +54,7 @@ export function StudioPreviewModal({
     setPrevOpen(open);
     if (open) {
       setDevice(initialDevice);
-      setFlipped(Boolean(previewProps.isShareFlipped));
+      setFlipped(Boolean(initialShareFlipped));
     }
   }
 
@@ -203,7 +200,7 @@ export function StudioPreviewModal({
       {/* Centered Stage */}
       <div className="flex-1 min-h-0 flex items-center justify-center overflow-auto p-6 studio-scroll">
         <EditorPhonePreview
-          {...previewProps}
+          pageData={pageData}
           previewMode={device}
           fullscreenDesktop={device === "desktop"}
           isShareFlipped={flipped}

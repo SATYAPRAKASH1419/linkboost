@@ -31,6 +31,43 @@ export function isSafeHttpUrl(url: string): boolean {
   }
 }
 
+/**
+ * Validates whether a user-entered website string is a valid HTTP(S) URL.
+ */
+export function isValidWebsiteUrl(raw: string): boolean {
+  const candidate = ensureHttpUrl(raw);
+  if (!candidate) return true;
+  try {
+    const parsed = new URL(candidate);
+    return (
+      (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+      parsed.hostname.includes(".")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Sanitizes an external URL string, returning null for empty or non-HTTP(S) URLs.
+ */
+export function sanitizeExternalUrl(raw?: string): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

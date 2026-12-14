@@ -1,7 +1,7 @@
 "use client";
 
 import type { AnnouncementSettings } from "@/features/editor/types";
-import { isAnnouncementActiveNow } from "@/features/editor/data/announcementConstants";
+import { isAnnouncementActiveNow } from "@/features/editor/data/announcementLogic";
 
 interface AnnouncementBannerProps {
   announcement: AnnouncementSettings;

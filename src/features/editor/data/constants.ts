@@ -1,51 +1,9 @@
-import type {
-  EditorBlock,
-  EditorTab,
-  SocialLinkItem,
-} from "@/features/editor/types";
+import type { EditorBlock, SocialLinkItem } from "@/features/editor/types";
 
-export const TABS: { id: EditorTab; label: string }[] = [
-  { id: "blocks", label: "Blocks" },
-  { id: "header", label: "Header & Bio" },
-  { id: "themes", label: "Theme" },
-  { id: "ticker", label: "Announcement" },
-  { id: "share", label: "Share & QR" },
-];
-
-export const INITIAL_BLOCKS: EditorBlock[] = [
-  {
-    id: "starter-product",
-    type: "product_card",
-    title: "1:1 Strategy Call",
-    subtitle: "â‚¹499 Â· External checkout",
-    price: "â‚¹499",
-    clicks: 0,
-    enabled: true,
-  },
-  {
-    id: "starter-link",
-    type: "link",
-    title: "Read my weekly newsletter",
-    subtitle: "Standard URL block",
-    clicks: 0,
-    enabled: true,
-  },
-];
-
-export const INITIAL_SOCIALS: SocialLinkItem[] = [
-  {
-    id: "instagram",
-    label: "Instagram",
-    url: "https://instagram.com/",
-    enabled: true,
-  },
-  {
-    id: "youtube",
-    label: "YouTube",
-    url: "https://youtube.com/",
-    enabled: true,
-  },
-  { id: "x", label: "X", url: "https://x.com/", enabled: true },
+export const DEFAULT_SOCIAL_SLOTS: SocialLinkItem[] = [
+  { id: "instagram", label: "Instagram", url: "", enabled: false },
+  { id: "youtube", label: "YouTube", url: "", enabled: false },
+  { id: "x", label: "X", url: "", enabled: false },
   { id: "website", label: "Website", url: "", enabled: false },
 ];
 

@@ -8,7 +8,7 @@ import {
   getThemeSnapshot,
   subscribeTheme,
 } from "@/lib/themeStore";
-import { BIO_TONE_STARTERS } from "@/features/editor/data/themeUtils";
+import { BIO_TONE_STARTERS } from "@/features/editor/data/bioTemplates";
 import type {
   AdditionalProfileDetails,
   AvatarShape,

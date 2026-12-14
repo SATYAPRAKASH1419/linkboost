@@ -78,23 +78,6 @@ export const THEME_PALETTES: Record<PageThemeId, ThemePalette> = {
   },
 };
 
-export function sanitizeExternalUrl(raw?: string): string | null {
-  const trimmed = raw?.trim();
-  if (!trimmed) return null;
-  const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)
-    ? trimmed
-    : `https://${trimmed}`;
-  try {
-    const parsed = new URL(candidate);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 export function isLightColor(hexInput: string, fallback: boolean): boolean {
   const hex = hexInput.replace("#", "");
   if (hex.length !== 6) return fallback;

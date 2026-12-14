@@ -1,7 +1,7 @@
 "use client";
 
 import type { PreviewSocial } from "@/features/editor/components/EditorPhonePreview";
-import { sanitizeExternalUrl } from "@/features/editor/data/previewPalettes";
+import { sanitizeExternalUrl } from "@/lib/format";
 
 interface PreviewSocialsRowProps {
   socials: PreviewSocial[];

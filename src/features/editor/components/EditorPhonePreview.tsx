@@ -10,22 +10,11 @@ import {
   DEFAULT_WALLPAPER_OPTIONS,
   DEFAULT_WALLPAPER_TRANSFORM,
 } from "@/features/editor/data/themeConstants";
+import type { PublicPageRenderData } from "@/lib/publicPageConfig";
 import type {
-  AdditionalProfileDetails,
-  AnnouncementSettings,
-  AvatarBorder,
-  AvatarShape,
-  AvatarSize,
   BlockKind,
   BlockMeta,
-  CornerIdx,
   EditorTab,
-  LogoAlignment,
-  QrCodeSettings,
-  ShadowStyle,
-  WallpaperCustomOptions,
-  WallpaperStyle,
-  WallpaperTransform,
 } from "@/features/editor/types";
 import {
   THEME_PALETTES,
@@ -67,76 +56,11 @@ export interface PreviewSocial {
 }
 
 export interface EditorPhonePreviewProps {
-  username: string;
-  displayName: string;
-  bio: string;
-  avatarUrl?: string | null;
-  avatarTransform?: { zoom: number; offsetX: number; offsetY: number };
-  headerLayout?:
-    | "classic"
-    | "spotlight"
-    | "banner"
-    | "framed"
-    | "minimal"
-    | "frosted"
-    | "cinema"
-    | "floating_dock"
-    | "glass_banner"
-    | "gallery_frame"
-    | "mesh_glow"
-    | "prism_glass"
-    | "halo_blur"
-    | "velvet_fade"
-    | "obsidian_glass";
-  frameShape?: "arch" | "squircle" | "capsule" | "seal" | "prism";
-  headerBannerColor?: string;
-  tickerEnabled?: boolean;
-  tickerText?: string;
-  tickerBgColor?: string;
-  tickerTextColor?: string;
-  announcement?: AnnouncementSettings;
-  showHandle?: boolean;
-  showHeader?: boolean;
-  showAvatar?: boolean;
-  showDisplayName?: boolean;
-  showBio?: boolean;
-  showDetails?: boolean;
-  avatarSize?: AvatarSize;
-  avatarShape?: AvatarShape;
-  avatarBorder?: AvatarBorder;
-  avatarBorderWidth?: number;
-  titleStyle?: "text" | "logo";
-  titleLogoUrl?: string | null;
-  titleLogoAlt?: string;
-  showTitleLogo?: boolean;
-  titleLogoWidth?: number;
-  titleLogoAlign?: LogoAlignment;
-  altTitleFont?: boolean;
-  customTitleColor?: string;
-  details?: AdditionalProfileDetails;
+  pageData: PublicPageRenderData;
   previewMode?: "mobile" | "tablet" | "desktop";
   fullscreenDesktop?: boolean;
   publicPage?: boolean;
-  themeId: PageThemeId;
-  wallpaperStyle?: WallpaperStyle;
-  wallpaperImageUrl?: string | null;
-  wallpaperVideoUrl?: string | null;
-  wallpaperTransform?: WallpaperTransform;
-  wallpaperOptions?: WallpaperCustomOptions;
-  buttonStyle: ButtonStyle;
-  cornerStyle: CornerStyle;
-  cornerIdx?: CornerIdx;
-  btnShadow?: ShadowStyle;
-  btnShadowColor?: string;
-  blocks: PreviewBlock[];
-  socials?: PreviewSocial[];
   highlightedBlockId?: string | null;
-  customBgColor?: string;
-  customBtnColor?: string;
-  customBtnTextColor?: string;
-  customPageTextColor?: string;
-  customPageFont?: string;
-  qrSettings?: QrCodeSettings;
   isShareFlipped?: boolean;
   onShareFlipChange?: (flipped: boolean) => void;
   studioInteractive?: boolean;
@@ -149,61 +73,11 @@ export interface EditorPhonePreviewProps {
 }
 
 export function EditorPhonePreview({
-  username,
-  displayName,
-  bio,
-  avatarUrl,
-  avatarTransform = { zoom: 1, offsetX: 0, offsetY: 0 },
-  headerLayout = "classic",
-  frameShape = "arch",
-  headerBannerColor = "#5C0F1B",
-  tickerEnabled = false,
-  tickerText = "NEW DROP Ã‚Â· 1:1 BOOKINGS OPEN Ã‚Â·",
-  tickerBgColor = "#18181B",
-  tickerTextColor = "#FFFFFF",
-  announcement,
-  showHandle = false,
-  showHeader = true,
-  showAvatar = true,
-  showDisplayName = true,
-  showBio = true,
-  showDetails = true,
-  avatarSize = "md",
-  avatarShape = "circle",
-  avatarBorder = "none",
-  avatarBorderWidth = 2,
-  titleStyle = "text",
-  titleLogoUrl = null,
-  titleLogoAlt = "",
-  showTitleLogo = true,
-  titleLogoWidth = 130,
-  titleLogoAlign = "center",
-  altTitleFont = false,
-  customTitleColor,
-  details,
+  pageData,
   previewMode = "mobile",
   fullscreenDesktop = false,
   publicPage = false,
-  themeId,
-  wallpaperStyle = "fill",
-  wallpaperImageUrl = null,
-  wallpaperVideoUrl = null,
-  wallpaperTransform = DEFAULT_WALLPAPER_TRANSFORM,
-  wallpaperOptions = DEFAULT_WALLPAPER_OPTIONS,
-  buttonStyle,
-  cornerStyle,
-  cornerIdx,
-  btnShadow = "none",
-  btnShadowColor,
-  blocks,
-  socials,
   highlightedBlockId,
-  customBgColor,
-  customBtnColor,
-  customBtnTextColor,
-  customPageTextColor,
-  customPageFont,
-  qrSettings = DEFAULT_QR_SETTINGS,
   isShareFlipped,
   onShareFlipChange,
   studioInteractive = false,
@@ -214,6 +88,59 @@ export function EditorPhonePreview({
   onStudioMoveBlock,
   onStudioCycleBlockLayout,
 }: EditorPhonePreviewProps) {
+  const {
+    username,
+    headerBio,
+    announcement = DEFAULT_ANNOUNCEMENT_SETTINGS,
+    blocks,
+    socials,
+    themeId,
+    wallpaperStyle = "fill",
+    wallpaperImageUrl = null,
+    wallpaperVideoUrl = null,
+    wallpaperTransform = DEFAULT_WALLPAPER_TRANSFORM,
+    wallpaperOptions = DEFAULT_WALLPAPER_OPTIONS,
+    buttonStyle,
+    cornerStyle,
+    cornerIdx,
+    btnShadow = "none",
+    btnShadowColor,
+    customBgColor,
+    customBtnColor,
+    customBtnTextColor,
+    customPageTextColor,
+    customPageFont,
+    qrSettings = DEFAULT_QR_SETTINGS,
+  } = pageData;
+
+  const {
+    displayName,
+    bio,
+    avatarUrl,
+    avatarTransform = { zoom: 1, offsetX: 0, offsetY: 0 },
+    headerLayout = "classic",
+    frameShape = "arch",
+    headerBannerColor = "#5C0F1B",
+    showHandle = false,
+    showHeader = true,
+    showAvatar = true,
+    showDisplayName = true,
+    showBio = true,
+    showDetails = true,
+    avatarSize = "md",
+    avatarShape = "circle",
+    avatarBorder = "none",
+    avatarBorderWidth = 2,
+    titleStyle = "text",
+    titleLogoUrl = null,
+    titleLogoAlt = "",
+    showTitleLogo = true,
+    titleLogoWidth = 130,
+    titleLogoAlign = "center",
+    altTitleFont = false,
+    titleColor: customTitleColor,
+    details,
+  } = headerBio;
   const [internalFlipped, setInternalFlipped] = useState(false);
   const flipped =
     isShareFlipped !== undefined ? isShareFlipped : internalFlipped;
@@ -222,7 +149,7 @@ export function EditorPhonePreview({
     else setInternalFlipped(next);
   };
 
-  const palette = THEME_PALETTES[themeId];
+  const palette = THEME_PALETTES[themeId] ?? THEME_PALETTES.porcelain;
   const bgTop = customBgColor ?? palette.bgTop;
   const bgBottom = customBgColor ?? palette.bgBottom;
   const textColor = customPageTextColor ?? palette.text;
@@ -259,21 +186,9 @@ export function EditorPhonePreview({
   const resolvedFontFamily = getPageFontFamily(fontFamily);
 
   const visibleBlocks = blocks.filter((b) => b.enabled);
-  const activeSocials = (
-    socials ?? [
-      { id: "instagram", label: "Instagram", enabled: true },
-      { id: "youtube", label: "YouTube", enabled: true },
-      { id: "x", label: "X", enabled: true },
-    ]
-  ).filter((s) => s.enabled);
+  const activeSocials = (socials ?? []).filter((s) => s.enabled);
 
-  const activeAnnouncement: AnnouncementSettings = announcement ?? {
-    ...DEFAULT_ANNOUNCEMENT_SETTINGS,
-    enabled: tickerEnabled,
-    text: tickerText,
-    bgColor: tickerBgColor,
-    textColor: tickerTextColor,
-  };
+  const activeAnnouncement = announcement;
   const announcementTopActive =
     activeAnnouncement.enabled && activeAnnouncement.position === "top";
   const contentPreviewMode: "mobile" | "desktop" =

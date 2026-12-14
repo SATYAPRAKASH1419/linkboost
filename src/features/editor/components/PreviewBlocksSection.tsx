@@ -7,10 +7,8 @@ import type {
   PreviewBlock,
 } from "@/features/editor/components/EditorPhonePreview";
 import type { ShadowStyle } from "@/features/editor/types";
-import {
-  getButtonShadowCss,
-  sanitizeExternalUrl,
-} from "@/features/editor/data/previewPalettes";
+import { getButtonShadowCss } from "@/features/editor/data/previewPalettes";
+import { sanitizeExternalUrl } from "@/lib/format";
 import { renderSpecialBlock } from "@/features/editor/components/PreviewSpecialBlocks";
 import { renderLayoutBlock } from "@/features/editor/components/PreviewLayoutBlocks";
 

@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  INITIAL_BLOCKS,
-  INITIAL_SOCIALS,
-} from "@/features/editor/data/constants";
+import { DEFAULT_SOCIAL_SLOTS } from "@/features/editor/data/constants";
 import type {
   BlockCategory,
   BlockFilter,
@@ -32,10 +29,10 @@ export function useEditorBlocks(
   initialSocials?: SocialLinkItem[],
 ) {
   const [blocks, setBlocks] = useState<EditorBlock[]>(() =>
-    Array.isArray(initialBlocks) ? initialBlocks : INITIAL_BLOCKS,
+    Array.isArray(initialBlocks) ? initialBlocks : [],
   );
   const [socials, setSocials] = useState<SocialLinkItem[]>(() =>
-    Array.isArray(initialSocials) ? initialSocials : INITIAL_SOCIALS,
+    Array.isArray(initialSocials) ? initialSocials : DEFAULT_SOCIAL_SLOTS,
   );
   const [past, setPast] = useState<
     { blocks: EditorBlock[]; socials: SocialLinkItem[] }[]

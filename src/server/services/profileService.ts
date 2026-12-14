@@ -16,6 +16,7 @@ export interface DashboardProfileResult {
         avatar_url?: string | null;
         onboarding_completed?: boolean | null;
         category?: string | null;
+        draft_config?: Partial<SavedPageConfig> | null;
       })
     | null;
 }
@@ -36,20 +37,31 @@ export const getDashboardProfile = cache(
     const res = await supabase
       .from("profiles")
       .select(
-        "username, display_name, bio, avatar_url, category, onboarding_completed, social_links, store_items, page_config",
+        "username, display_name, bio, avatar_url, category, onboarding_completed, social_links, store_items, page_config, draft_config",
       )
       .eq("id", user.id)
       .maybeSingle();
 
     if (res.error) {
-      const fallback = await supabase
+      const legacyRes = await supabase
         .from("profiles")
         .select(
-          "username, display_name, bio, avatar_url, category, onboarding_completed, social_links, store_items",
+          "username, display_name, bio, avatar_url, category, onboarding_completed, social_links, store_items, page_config",
         )
         .eq("id", user.id)
         .maybeSingle();
-      profile = fallback.data as DashboardProfileResult["profile"];
+      if (legacyRes.error) {
+        const fallback = await supabase
+          .from("profiles")
+          .select(
+            "username, display_name, bio, avatar_url, category, onboarding_completed, social_links, store_items",
+          )
+          .eq("id", user.id)
+          .maybeSingle();
+        profile = fallback.data as DashboardProfileResult["profile"];
+      } else {
+        profile = legacyRes.data as DashboardProfileResult["profile"];
+      }
     } else {
       profile = res.data as DashboardProfileResult["profile"];
     }
@@ -70,6 +82,7 @@ export function extractPageConfig(
   meta: Record<string, unknown>,
 ): Partial<SavedPageConfig> | null {
   return (
+    (profile?.draft_config as Partial<SavedPageConfig> | null | undefined) ??
     (profile?.page_config as Partial<SavedPageConfig> | null | undefined) ??
     (meta.page_config as Partial<SavedPageConfig> | null | undefined) ??
     null

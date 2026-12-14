@@ -5,9 +5,9 @@ import type {
   AnnouncementSettings,
   AnnouncementStyle,
 } from "@/features/editor/types";
+import { isValidWebsiteUrl } from "@/lib/format";
 import {
   BADGE_OPTIONS,
-  isValidCtaUrl,
   PRESET_RIBBONS,
 } from "@/features/editor/data/announcementConstants";
 
@@ -31,7 +31,7 @@ export function AnnouncementContentSection({
   const [ctaOpen, setCtaOpen] = useState(() =>
     Boolean(ctaLabel.trim() || ctaUrl.trim()),
   );
-  const ctaUrlValid = isValidCtaUrl(ctaUrl);
+  const ctaUrlValid = isValidWebsiteUrl(ctaUrl);
 
   return (
     <div className="space-y-4 pb-5 border-b border-stone-200/80 dark:border-zinc-800">

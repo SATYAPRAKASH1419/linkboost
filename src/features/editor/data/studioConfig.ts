@@ -41,7 +41,7 @@ export const STUDIO_LIMITS = {
   minZoom: 0.5,
   maxZoom: 1.15,
   zoomStep: 0.1,
-  defaultInspectorWidth: 400,
+  defaultInspectorWidth: 560,
   minInspectorWidth: 340,
   inspectorKeyStep: 16,
   clipboardFeedbackMs: 1800,

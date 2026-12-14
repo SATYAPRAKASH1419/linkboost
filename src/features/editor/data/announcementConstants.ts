@@ -1,4 +1,3 @@
-import { ensureHttpUrl } from "@/lib/format";
 import type {
   AnnouncementBadge,
   AnnouncementPosition,
@@ -10,7 +9,7 @@ export const DEFAULT_ANNOUNCEMENT_SETTINGS: AnnouncementSettings = {
   enabled: false,
   style: "marquee",
   position: "top",
-  text: "NEW DROP Â· NEW ARRIVAL IS HERE Â·",
+  text: "NEW DROP · NEW ARRIVAL IS HERE ·",
   badge: "none",
   ctaLabel: "",
   ctaUrl: "",
@@ -24,10 +23,10 @@ export const DEFAULT_ANNOUNCEMENT_SETTINGS: AnnouncementSettings = {
 };
 
 export const PRESET_RIBBONS = [
-  "NEW DROP Â· 1:1 BOOKINGS OPEN Â·",
-  "LIMITED LAUNCH Â· 20% OFF THIS WEEK Â·",
-  "COHORT APPLICATIONS NOW OPEN Â·",
-  "LIVE WORKSHOP THIS FRIDAY AT 6 PM Â·",
+  "NEW DROP · 1:1 BOOKINGS OPEN ·",
+  "LIMITED LAUNCH · 20% OFF THIS WEEK ·",
+  "COHORT APPLICATIONS NOW OPEN ·",
+  "LIVE WORKSHOP THIS FRIDAY AT 6 PM ·",
 ];
 
 export const STANDARD_STYLES: {
@@ -155,35 +154,3 @@ export const GRADIENT_COLOR_PRESETS: {
     text: "#FAFAFA",
   },
 ];
-
-export function isValidCtaUrl(raw: string): boolean {
-  const candidate = ensureHttpUrl(raw);
-  if (!candidate) return true;
-  try {
-    const parsed = new URL(candidate);
-    return (
-      (parsed.protocol === "http:" || parsed.protocol === "https:") &&
-      parsed.hostname.includes(".")
-    );
-  } catch {
-    return false;
-  }
-}
-
-export function isAnnouncementActiveNow(
-  announcement: AnnouncementSettings,
-  now: Date = new Date(),
-): boolean {
-  if (!announcement.enabled) return false;
-  if (!announcement.scheduleEnabled) return true;
-
-  if (announcement.startsAt) {
-    const start = new Date(announcement.startsAt);
-    if (!Number.isNaN(start.getTime()) && now < start) return false;
-  }
-  if (announcement.endsAt) {
-    const end = new Date(announcement.endsAt);
-    if (!Number.isNaN(end.getTime()) && now > end) return false;
-  }
-  return true;
-}

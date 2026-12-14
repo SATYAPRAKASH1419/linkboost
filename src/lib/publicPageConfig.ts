@@ -1,7 +1,4 @@
-import {
-  INITIAL_BLOCKS,
-  INITIAL_SOCIALS,
-} from "@/features/editor/data/constants";
+import { DEFAULT_SOCIAL_SLOTS } from "@/features/editor/data/constants";
 import { DEFAULT_ANNOUNCEMENT_SETTINGS } from "@/features/editor/data/announcementConstants";
 import {
   DEFAULT_ADDITIONAL_DETAILS,
@@ -30,7 +27,10 @@ import type {
   WallpaperTransform,
 } from "@/features/editor/types";
 
+export const CURRENT_PAGE_SCHEMA_VERSION = 1;
+
 export interface SavedPageConfig {
+  schemaVersion?: number;
   headerBio: HeaderBioSettings;
   announcement: AnnouncementSettings;
   blocks: EditorBlock[];
@@ -77,6 +77,7 @@ export interface ProfileRecord {
 }
 
 export interface PublicPageRenderData {
+  schemaVersion: number;
   username: string;
   headerBio: HeaderBioSettings;
   announcement: AnnouncementSettings;
@@ -110,7 +111,7 @@ function mapOnboardingSocials(
   socialLinks: ProfileRecord["social_links"],
 ): SocialLinkItem[] {
   if (!Array.isArray(socialLinks) || socialLinks.length === 0) {
-    return INITIAL_SOCIALS;
+    return [];
   }
 
   const byPlatform = new Map<SocialPlatform, string>();
@@ -127,14 +128,14 @@ function mapOnboardingSocials(
   }
 
   if (byPlatform.size === 0) {
-    return INITIAL_SOCIALS;
+    return [];
   }
 
-  return INITIAL_SOCIALS.map((base) => {
+  return DEFAULT_SOCIAL_SLOTS.map((base) => {
     const url = byPlatform.get(base.id);
     return {
       ...base,
-      url: url ?? base.url,
+      url: url ?? "",
       enabled: Boolean(url),
     };
   });
@@ -144,7 +145,7 @@ function mapOnboardingBlocks(
   storeItems: ProfileRecord["store_items"],
 ): EditorBlock[] {
   if (!Array.isArray(storeItems) || storeItems.length === 0) {
-    return INITIAL_BLOCKS;
+    return [];
   }
 
   return storeItems
@@ -167,13 +168,118 @@ function mapOnboardingBlocks(
     });
 }
 
+/**
+ * Normalizes and migrates any persisted `page_config` JSON to the current schema version.
+ * Add versioned transforms here whenever `SavedPageConfig` structure evolves.
+ */
+export function migratePageConfig(
+  raw: unknown,
+): Partial<SavedPageConfig> | null {
+  if (!raw || typeof raw !== "object") return null;
+  const config = raw as Partial<SavedPageConfig>;
+  const version =
+    typeof config.schemaVersion === "number" ? config.schemaVersion : 1;
+
+  return {
+    ...config,
+    schemaVersion: Math.max(version, CURRENT_PAGE_SCHEMA_VERSION),
+  };
+}
+
+/**
+ * Merges a partial `SavedPageConfig` patch onto an existing `PublicPageRenderData`,
+ * preserving defaults for nested objects (`headerBio`, `announcement`, `wallpaper*`, `qrSettings`).
+ */
+export function mergePageConfigDefaults(
+  base: PublicPageRenderData,
+  patch: Partial<SavedPageConfig>,
+): PublicPageRenderData {
+  const cornerIdx: CornerIdx =
+    patch.cornerIdx === 0 ||
+    patch.cornerIdx === 1 ||
+    patch.cornerIdx === 2 ||
+    patch.cornerIdx === 3
+      ? patch.cornerIdx
+      : base.cornerIdx;
+
+  return {
+    ...base,
+    schemaVersion:
+      typeof patch.schemaVersion === "number"
+        ? patch.schemaVersion
+        : base.schemaVersion,
+    blocks: Array.isArray(patch.blocks) ? patch.blocks : base.blocks,
+    socials: Array.isArray(patch.socials) ? patch.socials : base.socials,
+    themeId: patch.selectedTheme ?? base.themeId,
+    wallpaperStyle: patch.wallpaperStyle ?? base.wallpaperStyle,
+    wallpaperImageUrl:
+      patch.wallpaperImageUrl !== undefined
+        ? patch.wallpaperImageUrl
+        : base.wallpaperImageUrl,
+    wallpaperVideoUrl:
+      patch.wallpaperVideoUrl !== undefined
+        ? patch.wallpaperVideoUrl
+        : base.wallpaperVideoUrl,
+    wallpaperTransform: {
+      ...DEFAULT_WALLPAPER_TRANSFORM,
+      ...base.wallpaperTransform,
+      ...(patch.wallpaperTransform ?? {}),
+    },
+    wallpaperOptions: {
+      ...DEFAULT_WALLPAPER_OPTIONS,
+      ...base.wallpaperOptions,
+      ...(patch.wallpaperOptions ?? {}),
+    },
+    buttonStyle: patch.buttonStyle ?? base.buttonStyle,
+    cornerStyle: cornerStyleFromIdx(cornerIdx),
+    cornerIdx,
+    btnShadow: patch.btnShadow ?? base.btnShadow,
+    btnShadowColor: patch.btnShadowColor ?? base.btnShadowColor,
+    customBgColor: patch.bgColor ?? base.customBgColor,
+    customBtnColor: patch.btnColor ?? base.customBtnColor,
+    customBtnTextColor: patch.btnTextColor ?? base.customBtnTextColor,
+    customPageTextColor: patch.pageTextColor ?? base.customPageTextColor,
+    customPageFont: patch.pageFont ?? base.customPageFont,
+    headerBio: patch.headerBio
+      ? {
+          ...base.headerBio,
+          ...patch.headerBio,
+          avatarTransform: {
+            ...DEFAULT_AVATAR_TRANSFORM,
+            ...base.headerBio.avatarTransform,
+            ...(patch.headerBio.avatarTransform ?? {}),
+          },
+          details: {
+            ...DEFAULT_ADDITIONAL_DETAILS,
+            ...base.headerBio.details,
+            ...(patch.headerBio.details ?? {}),
+          },
+        }
+      : base.headerBio,
+    announcement: patch.announcement
+      ? {
+          ...DEFAULT_ANNOUNCEMENT_SETTINGS,
+          ...base.announcement,
+          ...patch.announcement,
+        }
+      : base.announcement,
+    qrSettings: patch.qrSettings
+      ? {
+          ...DEFAULT_QR_SETTINGS,
+          ...base.qrSettings,
+          ...patch.qrSettings,
+        }
+      : base.qrSettings,
+  };
+}
+
 export function buildPublicPageData(
   profile: ProfileRecord,
 ): PublicPageRenderData {
   const username = profile.username;
   const displayName = profile.display_name?.trim() || username;
   const bio = profile.bio?.trim() || "";
-  const saved = profile.page_config;
+  const saved = migratePageConfig(profile.page_config);
 
   const defaultHeaderBio = createDefaultHeaderBioSettings(displayName, bio);
   if (profile.category?.trim()) {
@@ -184,74 +290,8 @@ export function buildPublicPageData(
     };
   }
 
-  if (saved && typeof saved === "object") {
-    const mergedHeaderBio: HeaderBioSettings = {
-      ...defaultHeaderBio,
-      ...(saved.headerBio ?? {}),
-      avatarTransform: {
-        ...DEFAULT_AVATAR_TRANSFORM,
-        ...(saved.headerBio?.avatarTransform ?? {}),
-      },
-      details: {
-        ...DEFAULT_ADDITIONAL_DETAILS,
-        ...(saved.headerBio?.details ?? {}),
-      },
-    };
-
-    const mergedAnnouncement: AnnouncementSettings = {
-      ...DEFAULT_ANNOUNCEMENT_SETTINGS,
-      ...(saved.announcement ?? {}),
-    };
-
-    const cornerIdx: CornerIdx =
-      saved.cornerIdx === 0 ||
-      saved.cornerIdx === 1 ||
-      saved.cornerIdx === 2 ||
-      saved.cornerIdx === 3
-        ? saved.cornerIdx
-        : 2;
-
-    return {
-      username,
-      headerBio: mergedHeaderBio,
-      announcement: mergedAnnouncement,
-      blocks: Array.isArray(saved.blocks)
-        ? saved.blocks
-        : mapOnboardingBlocks(profile.store_items),
-      socials: Array.isArray(saved.socials)
-        ? saved.socials
-        : mapOnboardingSocials(profile.social_links),
-      themeId: saved.selectedTheme ?? "porcelain",
-      wallpaperStyle: saved.wallpaperStyle ?? "fill",
-      wallpaperImageUrl: saved.wallpaperImageUrl ?? null,
-      wallpaperVideoUrl: saved.wallpaperVideoUrl ?? null,
-      wallpaperTransform: {
-        ...DEFAULT_WALLPAPER_TRANSFORM,
-        ...(saved.wallpaperTransform ?? {}),
-      },
-      wallpaperOptions: {
-        ...DEFAULT_WALLPAPER_OPTIONS,
-        ...(saved.wallpaperOptions ?? {}),
-      },
-      buttonStyle: saved.buttonStyle ?? "filled",
-      cornerStyle: cornerStyleFromIdx(cornerIdx),
-      cornerIdx,
-      btnShadow: saved.btnShadow ?? "none",
-      btnShadowColor: saved.btnShadowColor,
-      customBgColor: saved.bgColor,
-      customBtnColor: saved.btnColor,
-      customBtnTextColor: saved.btnTextColor,
-      customPageTextColor: saved.pageTextColor,
-      customPageFont: saved.pageFont,
-      qrSettings: {
-        ...DEFAULT_QR_SETTINGS,
-        ...(saved.qrSettings ?? {}),
-      },
-      hasSavedConfig: true,
-    };
-  }
-
-  return {
+  const baseData: PublicPageRenderData = {
+    schemaVersion: CURRENT_PAGE_SCHEMA_VERSION,
     username,
     headerBio: defaultHeaderBio,
     announcement: DEFAULT_ANNOUNCEMENT_SETTINGS,
@@ -269,4 +309,13 @@ export function buildPublicPageData(
     qrSettings: DEFAULT_QR_SETTINGS,
     hasSavedConfig: false,
   };
+
+  if (saved) {
+    return {
+      ...mergePageConfigDefaults(baseData, saved),
+      hasSavedConfig: true,
+    };
+  }
+
+  return baseData;
 }

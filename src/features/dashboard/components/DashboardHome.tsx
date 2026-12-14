@@ -196,55 +196,7 @@ export function DashboardHome({
           <div className="relative h-[272px] overflow-hidden rounded-xl border border-border-subtle studio-desk-light pt-4">
             <div className="pointer-events-none select-none flex justify-center">
               <div className="origin-top scale-[0.76]">
-                <EditorPhonePreview
-                  username={pageData.username}
-                  displayName={pageData.headerBio.displayName}
-                  bio={pageData.headerBio.bio}
-                  avatarUrl={pageData.headerBio.avatarUrl}
-                  avatarTransform={pageData.headerBio.avatarTransform}
-                  headerLayout={pageData.headerBio.headerLayout}
-                  frameShape={pageData.headerBio.frameShape}
-                  headerBannerColor={pageData.headerBio.headerBannerColor}
-                  announcement={pageData.announcement}
-                  showHandle={pageData.headerBio.showHandle}
-                  showHeader={pageData.headerBio.showHeader}
-                  showAvatar={pageData.headerBio.showAvatar}
-                  showDisplayName={pageData.headerBio.showDisplayName}
-                  showBio={pageData.headerBio.showBio}
-                  showDetails={pageData.headerBio.showDetails}
-                  avatarSize={pageData.headerBio.avatarSize}
-                  avatarShape={pageData.headerBio.avatarShape}
-                  avatarBorder={pageData.headerBio.avatarBorder}
-                  avatarBorderWidth={pageData.headerBio.avatarBorderWidth}
-                  titleStyle={pageData.headerBio.titleStyle}
-                  titleLogoUrl={pageData.headerBio.titleLogoUrl}
-                  titleLogoAlt={pageData.headerBio.titleLogoAlt}
-                  showTitleLogo={pageData.headerBio.showTitleLogo}
-                  titleLogoWidth={pageData.headerBio.titleLogoWidth}
-                  titleLogoAlign={pageData.headerBio.titleLogoAlign}
-                  altTitleFont={pageData.headerBio.altTitleFont}
-                  customTitleColor={pageData.headerBio.titleColor}
-                  details={pageData.headerBio.details}
-                  themeId={pageData.themeId}
-                  wallpaperStyle={pageData.wallpaperStyle}
-                  wallpaperImageUrl={pageData.wallpaperImageUrl}
-                  wallpaperVideoUrl={pageData.wallpaperVideoUrl}
-                  wallpaperTransform={pageData.wallpaperTransform}
-                  wallpaperOptions={pageData.wallpaperOptions}
-                  buttonStyle={pageData.buttonStyle}
-                  cornerStyle={pageData.cornerStyle}
-                  cornerIdx={pageData.cornerIdx}
-                  btnShadow={pageData.btnShadow}
-                  btnShadowColor={pageData.btnShadowColor}
-                  blocks={pageData.blocks}
-                  socials={pageData.socials}
-                  customBgColor={pageData.customBgColor}
-                  customBtnColor={pageData.customBtnColor}
-                  customBtnTextColor={pageData.customBtnTextColor}
-                  customPageTextColor={pageData.customPageTextColor}
-                  customPageFont={pageData.customPageFont}
-                  qrSettings={pageData.qrSettings}
-                />
+                <EditorPhonePreview pageData={pageData} />
               </div>
             </div>
             <div

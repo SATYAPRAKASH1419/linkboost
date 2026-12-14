@@ -112,3 +112,9 @@ export const AI_BIO_TASKS = [
 ] as const;
 
 export type AiBioTask = (typeof AI_BIO_TASKS)[number]["id"];
+
+export const BIO_TONE_STARTERS = [
+  "Creative director sharing behind-the-scenes process, studio tools, and weekly essays.",
+  "Independent designer crafting digital objects, 1:1 critiques, and design systems.",
+  "Filmmaker & visual storyteller. New studio dispatch and breakdowns every Friday.",
+];
